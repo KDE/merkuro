@@ -28,6 +28,10 @@ Kirigami.Page {
     property int daysToShow: 7
     property bool dragDropEnabled: true
 
+    // Navigation steps by page size: the work week shows five days but
+    // pages in whole calendar weeks, so it steps seven days, not five.
+    readonly property int navigationStep: daysToShow === 5 ? 7 : daysToShow
+
     readonly property var openOccurrence: applicationWindow().openOccurrence
     readonly property var mode: switch(daysToShow) {
         case 1:
@@ -56,7 +60,7 @@ Kirigami.Page {
                 return i18n("Previous Week")
         }
         shortcut: StandardKey.MoveToPreviousPage
-        onTriggered: Calendar.DateTimeState.addDays(-root.daysToShow)
+        onTriggered: Calendar.DateTimeState.addDays(-root.navigationStep)
         displayHint: Kirigami.DisplayHint.IconOnly
     }
     readonly property Kirigami.Action nextAction: Kirigami.Action {
@@ -72,7 +76,7 @@ Kirigami.Page {
                 return i18n("Next Week")
         }
         shortcut: StandardKey.MoveToNextPage
-        onTriggered: Calendar.DateTimeState.addDays(root.daysToShow)
+        onTriggered: Calendar.DateTimeState.addDays(root.navigationStep)
         displayHint: Kirigami.DisplayHint.IconOnly
     }
     readonly property Kirigami.Action todayAction: Kirigami.Action {
