@@ -30,8 +30,8 @@ FormCard.FormCardPage {
         if (!page.hasBirthday) {
             return "";
         }
-        // A year of zero means that only the day and month are known.
-        if (addressee.birthday.getFullYear() === 0) {
+        // KContacts uses a negative year; older versions retain Apple's placeholder.
+        if (addressee.birthday.getFullYear() <= 0 || addressee.birthday.getFullYear() === 1604) {
             return Qt.formatDate(addressee.birthday, KI18n.i18nc("Day month format", "dd.MM."));
         }
         return addressee.birthday.toLocaleDateString();

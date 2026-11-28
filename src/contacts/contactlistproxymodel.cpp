@@ -78,6 +78,10 @@ QVariant ContactListProxyModel::data(const QModelIndex &index, int role) const
             return next;
         }
         if (role == BirthdayAgeRole) {
+            // Apple uses 1604 as a placeholder when the birth year is unknown.
+            if (birthday.year() <= 0 || birthday.year() == 1604) {
+                return 0;
+            }
             return next.year() - birthday.year();
         }
         return next == QDate::currentDate() ? i18nc("@title:section", "Today") : QLocale().toString(next, u"MMMM yyyy"_s);
