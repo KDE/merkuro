@@ -548,6 +548,17 @@ RecurrenceData IncidenceWrapper::recurrenceData() const
     return RecurrenceData(m_incidence->recurrence());
 }
 
+void IncidenceWrapper::setRecurrenceEndDate(int year, int month, int day)
+{
+    const QDate date(year, month, day);
+    if (!date.isValid()) {
+        return;
+    }
+    m_incidence->recurrence()->setDuration(0);
+    m_incidence->recurrence()->setEndDate(date);
+    Q_EMIT recurrenceDataChanged();
+}
+
 void IncidenceWrapper::setRecurrenceDataItem(const QString &key, const QVariant &value)
 {
     const auto map = recurrenceData();
