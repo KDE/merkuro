@@ -12,6 +12,15 @@
 namespace
 {
 
+QDate recurrenceEndDate(const KCalendarCore::Recurrence *recurrence)
+{
+    if (recurrence->allDay() || !recurrence->startDateTime().isValid()) {
+        return recurrence->endDate();
+    }
+    // UNTIL may be read in UTC; its date belongs to the recurrence's timezone.
+    return recurrence->endDateTime().toTimeZone(recurrence->startDateTime().timeZone()).date();
+}
+
 QString ordinalNumberToString(int number)
 {
     const auto mod100 = number % 100;
@@ -39,6 +48,7 @@ RecurrenceData::RecurrenceData(const KCalendarCore::Recurrence *recurrence)
     , frequency(recurrence->frequency())
     , startDateTime(Merkuro::KDateTime(recurrence->startDateTime()))
     , endDateTime(Merkuro::KDateTime(recurrence->endDateTime()))
+    , endDate(recurrenceEndDate(recurrence).startOfDay())
     , allDay(recurrence->allDay())
     , type(recurrence->recurrenceType())
     , monthDays(recurrence->monthDays())
@@ -129,7 +139,7 @@ QString RecurrenceData::recurrenceEndToString() const
     case -1:
         return i18n("Never ends");
     case 0:
-        return endDateTime.isValid() ? i18n("Ends on %1", endDateTime.toLocaleDateString(QLocale::NarrowFormat)) : QString();
+        return endDate.isValid() ? i18n("Ends on %1", endDate.toLocaleDateString(QLocale::NarrowFormat)) : QString();
     default:
         return i18n("Ends after %1 occurrences", duration);
     }

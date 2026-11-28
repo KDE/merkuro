@@ -176,6 +176,7 @@ public:
     KCalendarCore::Recurrence *recurrence() const;
     RecurrenceData recurrenceData() const;
     Q_INVOKABLE void setRecurrenceDataItem(const QString &key, const QVariant &value);
+    Q_INVOKABLE void setRecurrenceEndDate(int year, int month, int day);
 
     QVariantMap organizer();
     uint organizerIdentity() const;

@@ -34,6 +34,7 @@ class RecurrenceData
     Q_PROPERTY(int frequency MEMBER frequency)
     Q_PROPERTY(Merkuro::KDateTime startDateTime MEMBER startDateTime)
     Q_PROPERTY(Merkuro::KDateTime endDateTime MEMBER endDateTime)
+    Q_PROPERTY(Merkuro::KDateTime endDate MEMBER endDate)
     Q_PROPERTY(bool allDay MEMBER allDay)
     Q_PROPERTY(ushort type MEMBER type)
     Q_PROPERTY(QList<int> monthDays MEMBER monthDays)
@@ -54,6 +55,7 @@ public:
     int frequency;
     Merkuro::KDateTime startDateTime;
     Merkuro::KDateTime endDateTime;
+    Merkuro::KDateTime endDate;
     bool allDay;
     ushort type;
     QList<int> monthDays;

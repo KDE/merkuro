@@ -281,7 +281,8 @@ FormCard.FormCard {
             if (index === 0) {
                 root.incidenceWrapper.setRecurrenceDataItem("duration", -1);
             } else if (index === 1) {
-                root.incidenceWrapper.setRecurrenceDataItem("endDateTime", root.incidenceWrapper?.recurrenceData.endDateTime.isValid ? root.incidenceWrapper?.recurrenceData.endDateTime : root.incidenceWrapper.incidenceEnd);
+                const endDate = root.incidenceWrapper.recurrenceData.endDate.isValid ? root.incidenceWrapper.recurrenceData.endDate : root.incidenceWrapper.incidenceEnd;
+                root.incidenceWrapper.setRecurrenceEndDate(endDate.year, endDate.month, endDate.day);
             } else {
                 root.incidenceWrapper.setRecurrenceOccurrences(Math.max(1, root.incidenceWrapper?.recurrenceData.duration ?? 1));
             }
@@ -311,9 +312,9 @@ FormCard.FormCard {
         contentItem: Calendar.DateCombo {
             id: recurEndDateCombo
             objectName: "recurEndDateCombo"
-            dateTime: root.incidenceWrapper?.recurrenceData.endDateTime ?? MerkuroComponents.KDateTimeFactory.invalid()
+            dateTime: root.incidenceWrapper?.recurrenceData.endDate ?? MerkuroComponents.KDateTimeFactory.invalid()
             onNewDateChosen: function (day: int, month: int, year: int): void {
-                root.incidenceWrapper.setRecurrenceDataItem("endDateTime", new Date(year, month - 1, day));
+                root.incidenceWrapper.setRecurrenceEndDate(year, month, day);
             }
         }
     }

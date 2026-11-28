@@ -14,6 +14,7 @@
 #include <Akonadi/ItemFetchScope>
 #include <Akonadi/ItemModifyJob>
 #include <KCalendarCore/ICalFormat>
+#include <KCalendarCore/MemoryCalendar>
 #include <KCheckableProxyModel>
 #include <KIdentityManagementCore/Identity>
 #include <KIdentityManagementCore/IdentityManager>
@@ -208,6 +209,53 @@ private:
     }
 
 private Q_SLOTS:
+    void recurrenceEndDateRoundTrip_data()
+    {
+        QTest::addColumn<QByteArray>("zoneId");
+        QTest::addColumn<bool>("allDay");
+        for (const auto &zone : {QByteArray("UTC"), QByteArray("America/New_York"), QByteArray("Pacific/Kiritimati")}) {
+            QTest::newRow(qPrintable(QString::fromLatin1(zone) + u"-timed")) << zone << false;
+            QTest::newRow(qPrintable(QString::fromLatin1(zone) + u"-all-day")) << zone << true;
+        }
+    }
+
+    void recurrenceEndDateRoundTrip()
+    {
+        QFETCH(QByteArray, zoneId);
+        QFETCH(bool, allDay);
+        const QTimeZone zone(zoneId);
+        const QDate lastDay(2026, 11, 1); // Includes a DST transition for New York.
+        auto event = KCalendarCore::Event::Ptr::create();
+        event->setDtStart(QDateTime(lastDay.addDays(-5), allDay ? QTime(0, 0) : QTime(9, 0), zone));
+        event->setDtEnd(event->dtStart().addSecs(3600));
+        event->setAllDay(allDay);
+        event->recurrence()->setDaily(1);
+        IncidenceWrapper wrapper(nullptr);
+        Akonadi::Item item;
+        item.setPayload<KCalendarCore::Incidence::Ptr>(event);
+        wrapper.setIncidenceItem(item);
+
+        KCalendarCore::ICalFormat format;
+        for (int roundTrip = 0; roundTrip < 3; ++roundTrip) {
+            wrapper.setRecurrenceEndDate(lastDay.year(), lastDay.month(), lastDay.day());
+            const auto date = wrapper.recurrenceData().endDate;
+            QCOMPARE(date.date(), lastDay);
+            QCOMPARE(date.toLocaleDateString(QLocale::NarrowFormat), QLocale().toString(lastDay, QLocale::NarrowFormat));
+            const auto recurrenceZone = wrapper.recurrence()->startDateTime().timeZone();
+            QVERIFY(wrapper.recurrence()->recursOn(lastDay, recurrenceZone));
+            QVERIFY(!wrapper.recurrence()->recursOn(lastDay.addDays(1), recurrenceZone));
+
+            const auto calendar = KCalendarCore::MemoryCalendar::Ptr::create(zone);
+            QVERIFY(calendar->addIncidence(wrapper.incidencePtr()));
+            const auto restored = format.fromString(format.toString(calendar));
+            QVERIFY(restored);
+            item.setPayload<KCalendarCore::Incidence::Ptr>(restored);
+            wrapper.setIncidenceItem(item);
+            QCOMPARE(wrapper.recurrenceData().endDate.date(), lastDay);
+            QVERIFY(wrapper.recurrence()->recursOn(lastDay, wrapper.recurrence()->startDateTime().timeZone()));
+        }
+    }
+
     void newIncidenceOrganizer_data()
     {
         QTest::addColumn<bool>("todo");

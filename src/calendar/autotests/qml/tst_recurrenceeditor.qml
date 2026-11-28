@@ -202,7 +202,7 @@ Item {
             compare(root.wrapper.recurrenceData.endDateTime.month, 8);
             compare(root.wrapper.recurrenceData.frequency, 2);
             compare(recurrenceSpy.count, 1);
-            root.wrapper.setRecurrenceDataItem("endDateTime", new Date(2026, 8, 15));
+            root.wrapper.setRecurrenceEndDate(2026, 9, 15);
             tryVerify(() => date.dateTime.day === 15 && date.dateTime.month === 9);
             compare(recurrenceSpy.count, 2);
         }
