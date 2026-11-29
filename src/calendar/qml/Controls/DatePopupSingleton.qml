@@ -31,6 +31,7 @@ QtObject {
 
     property DatePopup popup: DatePopup {
         id: popup
+        anchors.centerIn: undefined
         implicitWidth: Kirigami.Units.gridUnit * 20
         autoAccept: true
         onAccepted: root.accepted();

@@ -336,12 +336,15 @@ FormCard.FormCard {
         text: i18n("Exceptions:")
         visible: repeatComboBox.currentIndex !== 0
         trailing: QQC2.Button {
+            id: addExceptionButton
+
             text: i18nc("@action:button", "Add")
             icon.name: "list-add"
             onClicked: {
                 Calendar.DatePopupSingleton.value = root.incidenceWrapper.incidenceEnd.dateTime;
-                Calendar.DatePopupSingleton.popupParent = root;
-                Calendar.DatePopupSingleton.y = y + height;
+                Calendar.DatePopupSingleton.popupParent = addExceptionButton;
+                Calendar.DatePopupSingleton.x = 0;
+                Calendar.DatePopupSingleton.y = addExceptionButton.height;
                 Calendar.DatePopupSingleton.open();
                 connect.enabled = true;
             }
