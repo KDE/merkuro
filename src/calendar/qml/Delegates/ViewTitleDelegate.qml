@@ -11,6 +11,7 @@ import org.kde.kirigamiaddons.dateandtime
 RowLayout {
     id: root
 
+    property MerkuroComponents.KDateTime displayDate: Calendar.DateTimeState.firstDayOfMonth
     property alias titleDateButton: titleDateButton
     readonly property var openDateChangerAction: Calendar.CalendarApplication.action("open_date_changer")
 
@@ -20,6 +21,7 @@ RowLayout {
 
     Calendar.TitleDateButton {
         id: titleDateButton
+        date: root.displayDate
 
         onClicked: if (Calendar.DatePopupSingleton.visible) {
             Calendar.DatePopupSingleton.close();

@@ -12,7 +12,7 @@ QQC2.ToolButton {
 
     property bool range: false
     property MerkuroComponents.KDateTime lastDate
-    readonly property MerkuroComponents.KDateTime date: Calendar.DateTimeState.firstDayOfMonth
+    property MerkuroComponents.KDateTime date: Calendar.DateTimeState.firstDayOfMonth
 
     implicitHeight: contentItem.implicitHeight
     implicitWidth: contentItem.implicitWidth

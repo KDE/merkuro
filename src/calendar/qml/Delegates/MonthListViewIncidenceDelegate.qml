@@ -15,18 +15,29 @@ import org.kde.merkuro.components as MerkuroComponents
 Kirigami.AbstractCard {
     id: incidenceCard
 
+    required property var modelData
+    required property Calendar.SchedulePage schedulePage
+    required property MerkuroComponents.KDateTime periodStartDate
+
     property real paddingSize: Kirigami.Settings.isMobile ?
         Kirigami.Units.largeSpacing : Kirigami.Units.smallSpacing
-    property bool isOpenOccurrence: scrollView.openOccurrence ?
-        scrollView.openOccurrence.incidenceId === modelData.incidenceId : false
-    property bool multiday: !modelData.startTime.sameDay(modelData.endTime)
-    property int incidenceDays: Calendar.Utils.fullDaysBetweenDates(modelData.startTime, modelData.endTime)
-    property int dayOfMultidayIncidence: Calendar.Utils.fullDaysBetweenDates(modelData.startTime, periodStartDate)
+    readonly property bool isDark: schedulePage ? schedulePage.isDark : Calendar.CalendarUiUtils.darkMode
+    property bool isOpenOccurrence: incidenceCard.schedulePage && incidenceCard.schedulePage.openOccurrence ?
+        incidenceCard.schedulePage.openOccurrence.incidenceId === modelData.incidenceId : false
+    readonly property bool multiday: modelData.dayCount > 1
+    property int incidenceDays: modelData.dayCount
+    property int dayOfMultidayIncidence: modelData.dayNumber
 
     property alias mouseArea: incidenceMouseArea
     property var incidencePtr: modelData.incidencePtr
     property MerkuroComponents.KDateTime occurrenceDate: modelData.startTime
     property MerkuroComponents.KDateTime occurrenceEndDate: modelData.endTime
+    function resetDragState(): void {
+        caught = false;
+        repositionAnimationEnabled = false;
+        opacity = 1;
+    }
+
     property bool repositionAnimationEnabled: false
     property bool caught: false
     property real caughtX: 0
@@ -36,15 +47,13 @@ Kirigami.AbstractCard {
     Drag.hotSpot.x: mouseArea.mouseX
     Drag.hotSpot.y: mouseArea.mouseY
 
-    Layout.fillWidth: true
     topPadding: paddingSize
     bottomPadding: paddingSize
 
     showClickFeedback: true
     background: Calendar.IncidenceDelegateBackground {
-        id: incidenceDelegateBackground
         isOpenOccurrence: incidenceCard.isOpenOccurrence
-        isDark: scrollView.isDark
+        isDark: incidenceCard.isDark
     }
 
     Behavior on opacity { NumberAnimation { duration: Kirigami.Units.longDuration; easing.type: Easing.OutCubic } }
@@ -69,12 +78,12 @@ Kirigami.AbstractCard {
     states: [
         State {
             when: incidenceCard.mouseArea.drag.active
-            ParentChange { target: incidenceCard; parent: scrollView }
+            ParentChange { target: incidenceCard; parent: incidenceCard.schedulePage.dragOverlay }
             PropertyChanges { target: incidenceCard; isOpenOccurrence: true }
         },
         State {
             when: incidenceCard.caught
-            ParentChange { target: incidenceCard; parent: scrollView }
+            ParentChange { target: incidenceCard; parent: incidenceCard.schedulePage.dragOverlay }
             PropertyChanges {
                 target: incidenceCard
                 repositionAnimationEnabled: true
@@ -88,7 +97,7 @@ Kirigami.AbstractCard {
     contentItem: RowLayout {
         id: cardContents
 
-        property color textColor: Calendar.LabelUtils.getIncidenceLabelColor(incidenceCard.modelData.color, scrollView.isDark)
+        property color textColor: Calendar.LabelUtils.getIncidenceLabelColor(incidenceCard.modelData.color, incidenceCard.isDark)
 
         Kirigami.Icon {
             Layout.fillHeight: true
@@ -111,6 +120,8 @@ Kirigami.AbstractCard {
 
         ColumnLayout {
             Layout.fillWidth: true
+            Layout.fillHeight: false
+            Layout.alignment: Qt.AlignTop
 
             QQC2.Label {
                 Layout.fillWidth: true
@@ -127,6 +138,7 @@ Kirigami.AbstractCard {
                     }
                 }
                 elide: Text.ElideRight
+                textFormat: Text.PlainText
                 font.weight: Font.Medium
                 font.strikeout: incidenceCard.modelData.todoCompleted
             }
@@ -153,7 +165,6 @@ Kirigami.AbstractCard {
                         i18nc("Label for incidence in between multiday start/finish", "Runs All Day")
                     }
                 }
-                Component.onCompleted: if(implicitWidth > scrollView.maxTimeLabelWidth) scrollView.maxTimeLabelWidth = implicitWidth
                 visible: !incidenceCard.modelData.allDay && !incidenceCard.modelData.todoCompleted
             }
 
@@ -164,24 +175,23 @@ Kirigami.AbstractCard {
                     cardContents.textColor
                 Behavior on color { ColorAnimation { duration: Kirigami.Units.shortDuration; easing.type: Easing.OutCubic } }
                 text: i18nc("Location indicator for incidence. %1 is the location", "<b>Location</b>: %1", incidenceCard.modelData.location)
+                textFormat: Text.StyledText
                 visible: incidenceCard.modelData.location && !incidenceCard.modelData.todoCompleted
                 elide: Text.ElideRight
             }
-            
-            Text {
-                Layout.fillWidth: true
 
-                color: incidenceCard.isOpenOccurrence ? (Calendar.LabelUtils.isDarkColor(incidenceCard.modelData.color) ? "white" : "black") :
-                    cardContents.textColor
-                Behavior on color { ColorAnimation { duration: Kirigami.Units.shortDuration; easing.type: Easing.OutCubic } }
-                
-                text: modelData.description
+            QQC2.Label {
+                Layout.fillWidth: true
+                color: incidenceCard.isOpenOccurrence
+                    ? (Calendar.LabelUtils.isDarkColor(incidenceCard.modelData.color) ? "white" : "black")
+                    : cardContents.textColor
+                text: incidenceCard.modelData.description
                 wrapMode: Text.WordWrap
                 elide: Text.ElideRight
                 maximumLineCount: 3
-                
-                visible: modelData.description && !incidenceCard.modelData.todoCompleted
+                visible: text.length > 0 && !incidenceCard.modelData.todoCompleted
             }
+
         }
 
         RowLayout {
@@ -228,11 +238,13 @@ Kirigami.AbstractCard {
         incidenceData: incidenceCard.modelData
         collectionId: incidenceCard.modelData.collectionId
 
-        drag.target: !Kirigami.Settings.isMobile && !incidenceCard.modelData.isReadOnly && scrollView.dragDropEnabled ? incidenceCard : undefined
+        drag.target: !Kirigami.Settings.isMobile && !incidenceCard.modelData.isReadOnly && incidenceCard.schedulePage && incidenceCard.schedulePage.dragDropEnabled ? incidenceCard : undefined
         onReleased: incidenceCard.Drag.drop()
 
-        onViewClicked: scrollView.viewIncidence(incidenceCard.modelData, incidenceCard)
-        onDeleteClicked: (incidencePtr, deleteDate) => scrollView.deleteIncidence(incidenceCard.incidencePtr, deleteDate)
-        onTodoCompletedClicked: scrollView.completeTodo(incidenceCard.incidencePtr)
+        onViewClicked: incidenceCard.schedulePage.viewIncidence(incidenceCard.modelData, incidenceCard)
+        onDeleteClicked: function(incidencePtr: var, deleteDate: MerkuroComponents.KDateTime): void {
+            incidenceCard.schedulePage.deleteIncidence(incidencePtr, deleteDate);
+        }
+        onTodoCompletedClicked: incidenceCard.schedulePage.completeTodo(incidenceCard.incidencePtr)
     }
 }

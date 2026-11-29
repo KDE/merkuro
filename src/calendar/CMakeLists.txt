@@ -31,6 +31,8 @@ set(merkuro_calendar_SRCS
 
     models/attachmentsmodel.cpp
     models/attachmentsmodel.h
+    models/agendamodel.cpp
+    models/agendamodel.h
     models/attendeesmodel.cpp
     models/attendeesmodel.h
     models/hourlyincidencemodel.cpp
@@ -136,9 +138,7 @@ ecm_add_qml_module(merkuro_calendar_static GENERATE_PLUGIN_SOURCE
         qml/MainViews/DayGridView.qml
         qml/MainViews/SwipeableMonthGridView.qml
         qml/MainViews/MonthView.qml
-        qml/MainViews/SwipeableMonthListView.qml
-        qml/MainViews/BasicMonthListView.qml
-        qml/MainViews/ScheduleView.qml
+        qml/MainViews/SchedulePage.qml
         qml/MainViews/TodoTreeView.qml
         qml/MainViews/TodoView.qml
         qml/MainViews/SwipeableInternalHourlyView.qml
