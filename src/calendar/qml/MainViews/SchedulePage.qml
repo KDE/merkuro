@@ -253,6 +253,7 @@ Kirigami.Page {
                 spacing: Kirigami.Units.smallSpacing
 
                 Kirigami.Heading {
+                    id: monthHeading
                     Layout.fillWidth: true
                     Layout.leftMargin: scheduleListView.sideMargin + scheduleListView.gutterWidth
                     Layout.topMargin: Kirigami.Units.largeSpacing
@@ -262,7 +263,7 @@ Kirigami.Page {
                     textFormat: Text.StyledText
                     text: i18nc("%1 is month name, %2 is year", "<b>%1</b> %2",
                         Qt.locale().standaloneMonthName(heading.date.month - 1), String(heading.date.year))
-                    Accessible.name: heading.date.toLocaleDateString(i18nc("Month and year heading in the agenda", "MMMM yyyy"))
+                    Accessible.name: monthHeading.text.replace(/<\/?b>/g, '')
                 }
 
             }
@@ -294,7 +295,7 @@ Kirigami.Page {
                         spacing: 0
                         QQC2.Label {
                             Layout.alignment: Qt.AlignHCenter
-                            text: row.periodStartDate.toLocaleDateString(i18nc("Weekday in agenda day heading", "ddd"))
+                            text: row.periodStartDate.toLocaleDateString("ddd")
                             color: row.isToday ? Kirigami.Theme.highlightColor : Kirigami.Theme.textColor
                         }
                         Rectangle {
