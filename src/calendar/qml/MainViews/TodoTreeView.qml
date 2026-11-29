@@ -17,6 +17,8 @@ import org.kde.merkuro.components as MerkuroComponents
 ListView {
     id: root
 
+    readonly property Item dragOverlay: QQC2.Overlay.overlay
+
     // We need to store a copy of opened incidence data or we will lose it as we scroll the listviews.
     function viewAndRetainTodoData(todoData, incidenceItem) {
         retainedTodoData = {
@@ -213,14 +215,12 @@ ListView {
         states: [
             State {
                 when: listItem.mouseArea.drag.active
-                ParentChange { target: listItem; parent: applicationWindow().contentItem }
+                ParentChange { target: listItem; parent: root.dragOverlay }
                 PropertyChanges { target: listItem; highlighted: true; z: 9999 }
-                PropertyChanges { target: applicationWindow().contentItem; clip: false }
-                PropertyChanges { target: applicationWindow().globalDrawer; z: -1 }
             },
             State {
                 when: listItem.caught
-                ParentChange { target: listItem; parent: root }
+                ParentChange { target: listItem; parent: root.dragOverlay }
                 PropertyChanges {
                     target: listItem
                     repositionAnimationEnabled: true

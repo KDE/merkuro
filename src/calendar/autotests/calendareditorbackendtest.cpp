@@ -522,6 +522,25 @@ private Q_SLOTS:
         m_manager->changes = {};
     }
 
+    void moveTargetEligibility()
+    {
+        const auto incidence = m_item.payload<KCalendarCore::Incidence::Ptr>();
+        QVERIFY(m_manager->canMoveIncidenceToCollection(incidence, m_destination));
+        QVERIFY(!m_manager->canMoveIncidenceToCollection(incidence, m_source));
+        QVERIFY(!m_manager->canMoveIncidenceToCollection(incidence, {}));
+        QVERIFY(!m_manager->canMoveIncidenceToCollection({}, m_destination));
+
+        auto readOnly = m_destination;
+        readOnly.setRights(Akonadi::Collection::ReadOnly);
+        QVERIFY(!m_manager->canMoveIncidenceToCollection(incidence, readOnly));
+
+        auto eventsOnly = m_destination;
+        eventsOnly.setContentMimeTypes({KCalendarCore::Event::eventMimeType()});
+        QVERIFY(!m_manager->canMoveIncidenceToCollection(incidence, eventsOnly));
+
+        QCOMPARE(m_manager->incidenceItem(incidence).parentCollection().id(), m_source.id());
+    }
+
     void quickEditWaitsForModificationAndMove()
     {
         m_manager->controlled = true;

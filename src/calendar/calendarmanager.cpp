@@ -477,6 +477,19 @@ CalendarIncidenceJob *CalendarManager::deleteIncidence(KCalendarCore::Incidence:
     return startIncidenceJob(job);
 }
 
+bool CalendarManager::canMoveIncidenceToCollection(KCalendarCore::Incidence::Ptr incidence, const Akonadi::Collection &collection)
+{
+    if (!incidence) {
+        return false;
+    }
+    const auto item = incidenceItem(incidence);
+    if (!item.isValid() || item.parentCollection().id() == collection.id()) {
+        return false;
+    }
+    CalendarIncidenceJob job(this);
+    return job.prepareMove(item, collection);
+}
+
 CalendarIncidenceJob *CalendarManager::changeIncidenceCollection(KCalendarCore::Incidence::Ptr incidence, qint64 collectionId)
 {
     return changeIncidenceCollection(incidence ? m_calendar->item(incidence->instanceIdentifier()) : Akonadi::Item(), collectionId);

@@ -14,6 +14,8 @@ import org.kde.merkuro.components as MerkuroComponents
 Item {
     id: root
 
+    required property Item dragOverlay
+
     objectName: "monthView"
 
     property var openOccurrence
@@ -70,6 +72,7 @@ Item {
         asynchronous: !root.isCurrentView
         sourceComponent: DayGridViewBackground {
             id: rootBackgroundColumn
+            dragOverlay: root.dragOverlay
             parentGridView: root
             startDate: root.startDate
             month: root.month
@@ -93,6 +96,7 @@ Item {
 
         sourceComponent: DayGridViewForeground {
             id: rootForegroundColumn
+            dragOverlay: root.dragOverlay
             startDate: root.startDate
             month: root.month
             dayWidth: root.dayWidth

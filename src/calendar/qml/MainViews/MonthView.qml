@@ -14,6 +14,8 @@ import org.kde.merkuro.calendar as Calendar
 Kirigami.Page {
     id: root
 
+    readonly property Item dragOverlay: QQC2.Overlay.overlay
+
     required property QQC2.Action createEventAction
 
     property bool initialMonth: true
@@ -71,6 +73,7 @@ Kirigami.Page {
             anchors.fill: parent
 
             dragDropEnabled: root.dragDropEnabled
+            dragOverlay: root.dragOverlay
             openOccurrence: root.openOccurrence
         }
     }
@@ -85,6 +88,7 @@ Kirigami.Page {
             firstDayOfMonth: Calendar.DateTimeState.firstDayOfMonth
 
             dragDropEnabled: root.dragDropEnabled
+            dragOverlay: root.dragOverlay
             openOccurrence: root.openOccurrence
         }
     }

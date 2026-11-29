@@ -13,6 +13,8 @@ import org.kde.merkuro.components as MerkuroComponents
 Column {
     id: viewColumn
 
+    required property Item dragOverlay
+
     required property var openOccurrence
     required property int daysToShow
     required property MerkuroComponents.KDateTime startDate
@@ -386,6 +388,7 @@ Column {
                                                     isDark: viewColumn.isDark
                                                     reactToCurrentMonth: false
                                                     dragDropEnabled: viewColumn.dragDropEnabled
+                                                    dragOverlay: viewColumn.dragOverlay
                                                 }
                                             }
                                         }
@@ -444,7 +447,7 @@ Column {
                                                             return;
                                                         }
 
-                                                        const pos = mapToItem(viewColumn, x, y);
+                                                        const pos = mapToItem(viewColumn.dragOverlay, x, y);
                                                         drop.source.caughtX = pos.x + viewColumn.incidenceSpacing;
                                                         drop.source.caughtY = pos.y;
                                                         drop.source.caught = true;
@@ -751,7 +754,7 @@ Column {
                                                             if(drop.source.objectName === "hourlyIncidenceDelegateBackgroundBackground") {
                                                                 incidenceWrapper.incidenceItem = Calendar.CalendarManager.incidenceItem(drop.source.incidencePtr);
 
-                                                                const pos = mapToItem(viewColumn, dropAreaHighlightRectangle.x, dropAreaHighlightRectangle.y);
+                                                                const pos = mapToItem(viewColumn.dragOverlay, dropAreaHighlightRectangle.x, dropAreaHighlightRectangle.y);
                                                                 drop.source.caughtX = pos.x + incidenceSpacing;
                                                                 drop.source.caughtY = pos.y + incidenceSpacing;
                                                                 drop.source.caught = true;
@@ -772,7 +775,7 @@ Column {
                                                             } else if(drop.source.objectName === "multiDayIncidenceDelegateBackgroundBackground") {
                                                                 incidenceWrapper.incidenceItem = Calendar.CalendarManager.incidenceItem(drop.source.incidencePtr);
 
-                                                                const pos = mapToItem(viewColumn, dropAreaHighlightRectangle.x, dropAreaHighlightRectangle.y);
+                                                                const pos = mapToItem(viewColumn.dragOverlay, dropAreaHighlightRectangle.x, dropAreaHighlightRectangle.y);
                                                                 drop.source.caughtX = pos.x + incidenceSpacing;
                                                                 drop.source.caughtY = pos.y + incidenceSpacing;
                                                                 drop.source.caught = true;
@@ -901,7 +904,7 @@ Column {
                                         states: [
                                             State {
                                                 when: hourlyIncidenceDelegateBackgroundBackground.mouseArea.drag.active
-                                                ParentChange { target: hourlyIncidenceDelegateBackgroundBackground; parent: viewColumn }
+                                                ParentChange { target: hourlyIncidenceDelegateBackgroundBackground; parent: viewColumn.dragOverlay }
                                                 PropertyChanges { target: hourlyIncidenceDelegateBackgroundBackground; isOpenOccurrence: true }
                                             },
                                             State {
@@ -910,7 +913,7 @@ Column {
                                             },
                                             State {
                                                 when: hourlyIncidenceDelegateBackgroundBackground.caught
-                                                ParentChange { target: hourlyIncidenceDelegateBackgroundBackground; parent: viewColumn }
+                                                ParentChange { target: hourlyIncidenceDelegateBackgroundBackground; parent: viewColumn.dragOverlay }
                                                 PropertyChanges {
                                                     target: hourlyIncidenceDelegateBackgroundBackground
                                                     repositionAnimationEnabled: true
