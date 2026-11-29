@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kalendar\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-27 03:08+0000\n"
+"POT-Creation-Date: 2026-11-29 03:05+0000\n"
 "PO-Revision-Date: 2026-11-07 05:12+0100\n"
 "Last-Translator: Temuri Doghonadze <temuri.doghonadze@gmail.com>\n"
 "Language-Team: Georgian <kde-i18n-doc@kde.org>\n"
@@ -1385,8 +1385,8 @@ msgid "Repeat:"
 msgstr "გამეორება:"
 
 #: calendar/qml/incidenceeditor/RecurrenceEditor.qml:70
-#: calendar/qml/incidenceeditor/RecurrenceEditor.qml:293
-#: calendar/recurrencedata.cpp:66
+#: calendar/qml/incidenceeditor/RecurrenceEditor.qml:294
+#: calendar/recurrencedata.cpp:76
 #, kde-format
 msgid "Never"
 msgstr "არასდროს"
@@ -1472,35 +1472,35 @@ msgstr "%1 ყოველი თვის %2"
 msgid "Ends:"
 msgstr "მთავრდება:"
 
-#: calendar/qml/incidenceeditor/RecurrenceEditor.qml:297
+#: calendar/qml/incidenceeditor/RecurrenceEditor.qml:298
 #, kde-format
 msgid "On"
 msgstr "დრო"
 
-#: calendar/qml/incidenceeditor/RecurrenceEditor.qml:301
+#: calendar/qml/incidenceeditor/RecurrenceEditor.qml:302
 #, kde-format
 msgid "After"
 msgstr "შემდეგ"
 
-#: calendar/qml/incidenceeditor/RecurrenceEditor.qml:324
+#: calendar/qml/incidenceeditor/RecurrenceEditor.qml:325
 #, kde-format
 msgctxt "@label:spinbox"
 msgid "Ends after:"
 msgstr "სრულდება დროის შემდეგ:"
 
-#: calendar/qml/incidenceeditor/RecurrenceEditor.qml:326
+#: calendar/qml/incidenceeditor/RecurrenceEditor.qml:327
 #, kde-format
 msgid "%1 occurrence"
 msgid_plural "%1 occurrences"
 msgstr[0] "%1 შემთხვევა"
 msgstr[1] "%1 შემთხვევა"
 
-#: calendar/qml/incidenceeditor/RecurrenceEditor.qml:335
+#: calendar/qml/incidenceeditor/RecurrenceEditor.qml:336
 #, kde-format
 msgid "Exceptions:"
 msgstr "გამონაკლისები:"
 
-#: calendar/qml/incidenceeditor/RecurrenceEditor.qml:338
+#: calendar/qml/incidenceeditor/RecurrenceEditor.qml:339
 #, kde-format
 msgctxt "@action:button"
 msgid "Add"
@@ -2311,89 +2311,89 @@ msgstr "განრიგის ხედი"
 msgid "Month grid border width (pixels)"
 msgstr "თვის ბადის საზღვრის სიგანე (პიქსელებში):"
 
-#: calendar/recurrencedata.cpp:31
+#: calendar/recurrencedata.cpp:40
 #, kde-format
 msgid "%1%2"
 msgstr "%1%2"
 
-#: calendar/recurrencedata.cpp:68
+#: calendar/recurrencedata.cpp:78
 #, kde-format
 msgid "Every minute"
 msgid_plural "Every %1 minutes"
 msgstr[0] "ყოველ წუთს"
 msgstr[1] "ყოველ %1 წუთში"
 
-#: calendar/recurrencedata.cpp:70
+#: calendar/recurrencedata.cpp:80
 #, kde-format
 msgid "Every hour"
 msgid_plural "Every %1 hours"
 msgstr[0] "ყოველ საათში"
 msgstr[1] "ყოველ %1 საათში"
 
-#: calendar/recurrencedata.cpp:72
+#: calendar/recurrencedata.cpp:82
 #, kde-format
 msgid "Every day"
 msgid_plural "Every %1 days"
 msgstr[0] "ყოველდღე"
 msgstr[1] "ყოველ %1 დღეში"
 
-#: calendar/recurrencedata.cpp:74
+#: calendar/recurrencedata.cpp:84
 #, kde-format
 msgid "Every week"
 msgid_plural "Every %1 weeks"
 msgstr[0] "ყოველ %1 კვირაში"
 msgstr[1] "ყოველ %1 კვირაში"
 
-#: calendar/recurrencedata.cpp:82
+#: calendar/recurrencedata.cpp:92
 #, kde-format
 msgid "Every week on"
 msgid_plural "Every %1 weeks on"
 msgstr[0] "ყოველკვირა, დრო"
 msgstr[1] "ყოველ %1 კვირაში, დრო"
 
-#: calendar/recurrencedata.cpp:91 calendar/recurrencedata.cpp:94
+#: calendar/recurrencedata.cpp:101 calendar/recurrencedata.cpp:104
 #, kde-format
 msgid "Every month on the %2"
 msgid_plural "Every %1 months on the %2"
 msgstr[0] "ყოველთვე, %2-ზე"
 msgstr[1] "ყოველ %1 თვეში, %2-ზე"
 
-#: calendar/recurrencedata.cpp:96 calendar/recurrencedata.cpp:117
+#: calendar/recurrencedata.cpp:106 calendar/recurrencedata.cpp:127
 #, kde-format
 msgid "Every year on the %2 of %3"
 msgid_plural "Every %1 years on the %2 of %3"
 msgstr[0] "ყოველ წელს, %3-ის %2-ზე"
 msgstr[1] "ყოველ %1 წელში, %3-ის %2-ზე"
 
-#: calendar/recurrencedata.cpp:106
+#: calendar/recurrencedata.cpp:116
 #, kde-format
 msgid "Every year on the %2 day of the year"
 msgid_plural "Every %1 years on the %2 day of the year"
 msgstr[0] "ყოველ წელს, წლის %2-ზე"
 msgstr[1] "ყოველ %1 წელში, წლის %2-ზე"
 
-#: calendar/recurrencedata.cpp:120
+#: calendar/recurrencedata.cpp:130
 #, kde-format
 msgid "Complex recurrence rule"
 msgstr "გამეორების რთული წესი"
 
-#: calendar/recurrencedata.cpp:122
+#: calendar/recurrencedata.cpp:132
 #: contacts/qml/private/contact_editor/EmailEditorCard.qml:40
 #, kde-format
 msgid "Unknown"
 msgstr "უცნობი"
 
-#: calendar/recurrencedata.cpp:130
+#: calendar/recurrencedata.cpp:140
 #, kde-format
 msgid "Never ends"
 msgstr "არასდროს სრულდება"
 
-#: calendar/recurrencedata.cpp:132
+#: calendar/recurrencedata.cpp:142
 #, kde-format
 msgid "Ends on %1"
 msgstr "სრულდება: %1"
 
-#: calendar/recurrencedata.cpp:134
+#: calendar/recurrencedata.cpp:144
 #, kde-format
 msgid "Ends after %1 occurrences"
 msgstr "სრულდება %1 გამეორების შემდეგ"

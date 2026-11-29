@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: merkuro\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-27 03:08+0000\n"
+"POT-Creation-Date: 2026-11-29 03:05+0000\n"
 "PO-Revision-Date: 2026-11-07 21:38+0200\n"
 "Last-Translator: Yaron Shahrabani <sh.yaron@gmail.com>\n"
 "Language-Team: צוות התרגום של KDE ישראל\n"
@@ -1383,8 +1383,8 @@ msgid "Repeat:"
 msgstr "חזרה:"
 
 #: calendar/qml/incidenceeditor/RecurrenceEditor.qml:70
-#: calendar/qml/incidenceeditor/RecurrenceEditor.qml:293
-#: calendar/recurrencedata.cpp:66
+#: calendar/qml/incidenceeditor/RecurrenceEditor.qml:294
+#: calendar/recurrencedata.cpp:76
 #, kde-format
 msgid "Never"
 msgstr "אף פעם"
@@ -1478,23 +1478,23 @@ msgstr "ביום %2 ה־%1 בכל חודש"
 msgid "Ends:"
 msgstr "מסתיים:"
 
-#: calendar/qml/incidenceeditor/RecurrenceEditor.qml:297
+#: calendar/qml/incidenceeditor/RecurrenceEditor.qml:298
 #, kde-format
 msgid "On"
 msgstr "בתאריך"
 
-#: calendar/qml/incidenceeditor/RecurrenceEditor.qml:301
+#: calendar/qml/incidenceeditor/RecurrenceEditor.qml:302
 #, kde-format
 msgid "After"
 msgstr "אחרי"
 
-#: calendar/qml/incidenceeditor/RecurrenceEditor.qml:324
+#: calendar/qml/incidenceeditor/RecurrenceEditor.qml:325
 #, kde-format
 msgctxt "@label:spinbox"
 msgid "Ends after:"
 msgstr "מסתיים לאחר:"
 
-#: calendar/qml/incidenceeditor/RecurrenceEditor.qml:326
+#: calendar/qml/incidenceeditor/RecurrenceEditor.qml:327
 #, kde-format
 msgid "%1 occurrence"
 msgid_plural "%1 occurrences"
@@ -1503,12 +1503,12 @@ msgstr[1] "שתי חזרות"
 msgstr[2] "%1 חזרות"
 msgstr[3] "%1 חזרות"
 
-#: calendar/qml/incidenceeditor/RecurrenceEditor.qml:335
+#: calendar/qml/incidenceeditor/RecurrenceEditor.qml:336
 #, kde-format
 msgid "Exceptions:"
 msgstr "חריגות:"
 
-#: calendar/qml/incidenceeditor/RecurrenceEditor.qml:338
+#: calendar/qml/incidenceeditor/RecurrenceEditor.qml:339
 #, kde-format
 msgctxt "@action:button"
 msgid "Add"
@@ -2319,12 +2319,12 @@ msgstr "תצוגת לו״ז"
 msgid "Month grid border width (pixels)"
 msgstr "עובי מסגרת טבלת החודש (פיקסלים):"
 
-#: calendar/recurrencedata.cpp:31
+#: calendar/recurrencedata.cpp:40
 #, kde-format
 msgid "%1%2"
 msgstr "%1%2"
 
-#: calendar/recurrencedata.cpp:68
+#: calendar/recurrencedata.cpp:78
 #, kde-format
 msgid "Every minute"
 msgid_plural "Every %1 minutes"
@@ -2333,7 +2333,7 @@ msgstr[1] "כל שתי דקות"
 msgstr[2] "כל %1 דקות"
 msgstr[3] "כל %1 דקות"
 
-#: calendar/recurrencedata.cpp:70
+#: calendar/recurrencedata.cpp:80
 #, kde-format
 msgid "Every hour"
 msgid_plural "Every %1 hours"
@@ -2342,7 +2342,7 @@ msgstr[1] "כל שעתיים"
 msgstr[2] "כל %1 שעות"
 msgstr[3] "כל %1 שעות"
 
-#: calendar/recurrencedata.cpp:72
+#: calendar/recurrencedata.cpp:82
 #, kde-format
 msgid "Every day"
 msgid_plural "Every %1 days"
@@ -2351,7 +2351,7 @@ msgstr[1] "כל יומיים"
 msgstr[2] "כל %1 ימים"
 msgstr[3] "כל %1 ימים"
 
-#: calendar/recurrencedata.cpp:74
+#: calendar/recurrencedata.cpp:84
 #, kde-format
 msgid "Every week"
 msgid_plural "Every %1 weeks"
@@ -2360,7 +2360,7 @@ msgstr[1] "כל שבועיים"
 msgstr[2] "כל %1 שבועות"
 msgstr[3] "כל %1 שבועות"
 
-#: calendar/recurrencedata.cpp:82
+#: calendar/recurrencedata.cpp:92
 #, kde-format
 msgid "Every week on"
 msgid_plural "Every %1 weeks on"
@@ -2369,7 +2369,7 @@ msgstr[1] "כל שבועיים ב־"
 msgstr[2] "כל %1 שבועות ב־"
 msgstr[3] "כל %1 שבועות ב־"
 
-#: calendar/recurrencedata.cpp:91 calendar/recurrencedata.cpp:94
+#: calendar/recurrencedata.cpp:101 calendar/recurrencedata.cpp:104
 #, kde-format
 msgid "Every month on the %2"
 msgid_plural "Every %1 months on the %2"
@@ -2378,7 +2378,7 @@ msgstr[1] "כל חודשיים ב־%2"
 msgstr[2] "כל %1 חודשים ב־%2"
 msgstr[3] "כל %1 חודשים ב־%2"
 
-#: calendar/recurrencedata.cpp:96 calendar/recurrencedata.cpp:117
+#: calendar/recurrencedata.cpp:106 calendar/recurrencedata.cpp:127
 #, kde-format
 msgid "Every year on the %2 of %3"
 msgid_plural "Every %1 years on the %2 of %3"
@@ -2387,7 +2387,7 @@ msgstr[1] "כל שנתיים ב־%2 של %3"
 msgstr[2] "כל %1 שנים ב־%2 של %3"
 msgstr[3] "כל %1 שנים ב־%2 של %3"
 
-#: calendar/recurrencedata.cpp:106
+#: calendar/recurrencedata.cpp:116
 #, kde-format
 msgid "Every year on the %2 day of the year"
 msgid_plural "Every %1 years on the %2 day of the year"
@@ -2396,28 +2396,28 @@ msgstr[1] "כל שנתיים ביום ה־%2 של השנה"
 msgstr[2] "כל %1 שנים ביום ה־%2 של השנה"
 msgstr[3] "כל %1 שנים ביום ה־%2 של השנה"
 
-#: calendar/recurrencedata.cpp:120
+#: calendar/recurrencedata.cpp:130
 #, kde-format
 msgid "Complex recurrence rule"
 msgstr "כלל חזרה מורכב"
 
-#: calendar/recurrencedata.cpp:122
+#: calendar/recurrencedata.cpp:132
 #: contacts/qml/private/contact_editor/EmailEditorCard.qml:40
 #, kde-format
 msgid "Unknown"
 msgstr "לא ידוע"
 
-#: calendar/recurrencedata.cpp:130
+#: calendar/recurrencedata.cpp:140
 #, kde-format
 msgid "Never ends"
 msgstr "אף פעם לא מסתיים"
 
-#: calendar/recurrencedata.cpp:132
+#: calendar/recurrencedata.cpp:142
 #, kde-format
 msgid "Ends on %1"
 msgstr "מסתיים ב־%1"
 
-#: calendar/recurrencedata.cpp:134
+#: calendar/recurrencedata.cpp:144
 #, kde-format
 msgid "Ends after %1 occurrences"
 msgstr "מסתיים אחרי %1 חזרות"

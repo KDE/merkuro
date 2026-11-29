@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kalendar\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-27 03:08+0000\n"
+"POT-Creation-Date: 2026-11-29 03:05+0000\n"
 "PO-Revision-Date: 2026-09-14 20:10+0200\n"
 "Last-Translator: Roman Paholík <wizzardsk@gmail.com>\n"
 "Language-Team: Slovak <opensuse-translation@opensuse.org>\n"
@@ -1387,8 +1387,8 @@ msgid "Repeat:"
 msgstr "Opakovanie:"
 
 #: calendar/qml/incidenceeditor/RecurrenceEditor.qml:70
-#: calendar/qml/incidenceeditor/RecurrenceEditor.qml:293
-#: calendar/recurrencedata.cpp:66
+#: calendar/qml/incidenceeditor/RecurrenceEditor.qml:294
+#: calendar/recurrencedata.cpp:76
 #, kde-format
 msgid "Never"
 msgstr "Nikdy"
@@ -1478,23 +1478,23 @@ msgstr "%1 %2 každého mesiaca"
 msgid "Ends:"
 msgstr "Končí:"
 
-#: calendar/qml/incidenceeditor/RecurrenceEditor.qml:297
+#: calendar/qml/incidenceeditor/RecurrenceEditor.qml:298
 #, kde-format
 msgid "On"
 msgstr "V"
 
-#: calendar/qml/incidenceeditor/RecurrenceEditor.qml:301
+#: calendar/qml/incidenceeditor/RecurrenceEditor.qml:302
 #, kde-format
 msgid "After"
 msgstr "Po"
 
-#: calendar/qml/incidenceeditor/RecurrenceEditor.qml:324
+#: calendar/qml/incidenceeditor/RecurrenceEditor.qml:325
 #, kde-format
 msgctxt "@label:spinbox"
 msgid "Ends after:"
 msgstr "Končí po:"
 
-#: calendar/qml/incidenceeditor/RecurrenceEditor.qml:326
+#: calendar/qml/incidenceeditor/RecurrenceEditor.qml:327
 #, kde-format
 msgid "%1 occurrence"
 msgid_plural "%1 occurrences"
@@ -1502,12 +1502,12 @@ msgstr[0] "%1 výskyt"
 msgstr[1] "%1 výskyty"
 msgstr[2] "%1 výskytov"
 
-#: calendar/qml/incidenceeditor/RecurrenceEditor.qml:335
+#: calendar/qml/incidenceeditor/RecurrenceEditor.qml:336
 #, kde-format
 msgid "Exceptions:"
 msgstr "Výnimky:"
 
-#: calendar/qml/incidenceeditor/RecurrenceEditor.qml:338
+#: calendar/qml/incidenceeditor/RecurrenceEditor.qml:339
 #, kde-format
 msgctxt "@action:button"
 msgid "Add"
@@ -2316,12 +2316,12 @@ msgstr "Zobrazenie rozvrhu"
 msgid "Month grid border width (pixels)"
 msgstr "Šírka okraja mesačnej mriežky (v pixeloch)"
 
-#: calendar/recurrencedata.cpp:31
+#: calendar/recurrencedata.cpp:40
 #, kde-format
 msgid "%1%2"
 msgstr "%1%2"
 
-#: calendar/recurrencedata.cpp:68
+#: calendar/recurrencedata.cpp:78
 #, kde-format
 msgid "Every minute"
 msgid_plural "Every %1 minutes"
@@ -2329,7 +2329,7 @@ msgstr[0] "Každú minútu"
 msgstr[1] "Každé %1 minúty"
 msgstr[2] "Každých %1 minút"
 
-#: calendar/recurrencedata.cpp:70
+#: calendar/recurrencedata.cpp:80
 #, kde-format
 msgid "Every hour"
 msgid_plural "Every %1 hours"
@@ -2337,7 +2337,7 @@ msgstr[0] "Každú hodinu"
 msgstr[1] "Každé %1 hodiny"
 msgstr[2] "Každých %1 hodín"
 
-#: calendar/recurrencedata.cpp:72
+#: calendar/recurrencedata.cpp:82
 #, kde-format
 msgid "Every day"
 msgid_plural "Every %1 days"
@@ -2345,7 +2345,7 @@ msgstr[0] "Každý deň"
 msgstr[1] "Každé %1 dni"
 msgstr[2] "Každých %1 dní"
 
-#: calendar/recurrencedata.cpp:74
+#: calendar/recurrencedata.cpp:84
 #, kde-format
 msgid "Every week"
 msgid_plural "Every %1 weeks"
@@ -2353,7 +2353,7 @@ msgstr[0] "Každý týždeň"
 msgstr[1] "Každé %1 týždne"
 msgstr[2] "Každých %1 týždňov"
 
-#: calendar/recurrencedata.cpp:82
+#: calendar/recurrencedata.cpp:92
 #, kde-format
 msgid "Every week on"
 msgid_plural "Every %1 weeks on"
@@ -2361,7 +2361,7 @@ msgstr[0] "Každý týždeň v"
 msgstr[1] "Každé %1 týždne v"
 msgstr[2] "Každých %1 týždňov v"
 
-#: calendar/recurrencedata.cpp:91 calendar/recurrencedata.cpp:94
+#: calendar/recurrencedata.cpp:101 calendar/recurrencedata.cpp:104
 #, kde-format
 msgid "Every month on the %2"
 msgid_plural "Every %1 months on the %2"
@@ -2369,7 +2369,7 @@ msgstr[0] "Každý mesiac na %2"
 msgstr[1] "Každé %1 mesiace na %2"
 msgstr[2] "Každých %1 mesiacov na %2"
 
-#: calendar/recurrencedata.cpp:96 calendar/recurrencedata.cpp:117
+#: calendar/recurrencedata.cpp:106 calendar/recurrencedata.cpp:127
 #, kde-format
 msgid "Every year on the %2 of %3"
 msgid_plural "Every %1 years on the %2 of %3"
@@ -2377,7 +2377,7 @@ msgstr[0] "Každý rok v %2 z %3"
 msgstr[1] "Každé %1 roky v %2 z %3"
 msgstr[2] "Každých %1 rokov v %2 z %3"
 
-#: calendar/recurrencedata.cpp:106
+#: calendar/recurrencedata.cpp:116
 #, kde-format
 msgid "Every year on the %2 day of the year"
 msgid_plural "Every %1 years on the %2 day of the year"
@@ -2385,28 +2385,28 @@ msgstr[0] "Každý rok v %2 deň roku"
 msgstr[1] "Každé %1 roky v %2 deň roku"
 msgstr[2] "Každých %1 rokov v %2 deň roku"
 
-#: calendar/recurrencedata.cpp:120
+#: calendar/recurrencedata.cpp:130
 #, kde-format
 msgid "Complex recurrence rule"
 msgstr "Zložité pravidlo opakovania"
 
-#: calendar/recurrencedata.cpp:122
+#: calendar/recurrencedata.cpp:132
 #: contacts/qml/private/contact_editor/EmailEditorCard.qml:40
 #, kde-format
 msgid "Unknown"
 msgstr "Neznáme"
 
-#: calendar/recurrencedata.cpp:130
+#: calendar/recurrencedata.cpp:140
 #, kde-format
 msgid "Never ends"
 msgstr "Nikdy nekončí"
 
-#: calendar/recurrencedata.cpp:132
+#: calendar/recurrencedata.cpp:142
 #, kde-format
 msgid "Ends on %1"
 msgstr "Končí v %1"
 
-#: calendar/recurrencedata.cpp:134
+#: calendar/recurrencedata.cpp:144
 #, kde-format
 msgid "Ends after %1 occurrences"
 msgstr "Skončí sa po %1 výskytoch"
