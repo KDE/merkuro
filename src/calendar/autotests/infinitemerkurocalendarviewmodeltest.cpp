@@ -26,8 +26,9 @@ private:
 
     static struct MoveTestDates generatedMoveDates(const InfiniteMerkuroCalendarViewModel &model)
     {
-        const auto firstModelDate = model.index(0, 0).data(InfiniteMerkuroCalendarViewModel::StartDateRole).toDate();
-        const auto lastModelDate = model.index(model.rowCount() - 1, 0).data(InfiniteMerkuroCalendarViewModel::StartDateRole).toDate();
+        const auto firstModelDate = model.index(0, 0).data(InfiniteMerkuroCalendarViewModel::StartDateRole).value<Merkuro::KDateTime>().date();
+        const auto lastModelDate =
+            model.index(model.rowCount() - 1, 0).data(InfiniteMerkuroCalendarViewModel::StartDateRole).value<Merkuro::KDateTime>().date();
         const auto rng = QRandomGenerator::global();
 
         const QCalendar calendar;
@@ -55,7 +56,7 @@ private:
     moveToDateResult(InfiniteMerkuroCalendarViewModel &model, const QDate &selectedDate, const QDate &currentDate, const int currentRow)
     {
         const auto newIndex = model.moveToDate(selectedDate, currentDate, currentRow);
-        const auto newDate = model.index(newIndex, 0).data(InfiniteMerkuroCalendarViewModel::StartDateRole).toDate();
+        const auto newDate = model.index(newIndex, 0).data(InfiniteMerkuroCalendarViewModel::StartDateRole).value<Merkuro::KDateTime>().date();
         return {newIndex, newDate};
     };
 
@@ -68,7 +69,7 @@ private:
     {
         const auto currentRow = m_datesToLeftOfCenter + 1;
         const auto currentIndex = model.index(currentRow, 0);
-        const auto currentDate = currentIndex.data(InfiniteMerkuroCalendarViewModel::StartDateRole).toDate();
+        const auto currentDate = currentIndex.data(InfiniteMerkuroCalendarViewModel::StartDateRole).value<Merkuro::KDateTime>().date();
         const auto testDates = generatedMoveDates(model);
 
         const auto move1 = moveToDateResult(model, testDates.ungeneratedPast, currentDate, currentRow);
@@ -98,6 +99,55 @@ private:
     const QDate m_currentDate = QDate::currentDate();
 
 private Q_SLOTS:
+    void boundedPaging_data()
+    {
+        QTest::addColumn<int>("scale");
+        QTest::newRow("day") << int(InfiniteMerkuroCalendarViewModel::DayScale);
+        QTest::newRow("three-day") << int(InfiniteMerkuroCalendarViewModel::ThreeDayScale);
+        QTest::newRow("week") << int(InfiniteMerkuroCalendarViewModel::WeekScale);
+        QTest::newRow("work-week") << int(InfiniteMerkuroCalendarViewModel::WorkWeekScale);
+        QTest::newRow("month") << int(InfiniteMerkuroCalendarViewModel::MonthScale);
+        QTest::newRow("year") << int(InfiniteMerkuroCalendarViewModel::YearScale);
+        QTest::newRow("decade") << int(InfiniteMerkuroCalendarViewModel::DecadeScale);
+    }
+
+    void boundedPaging()
+    {
+        QFETCH(int, scale);
+        InfiniteMerkuroCalendarViewModel model;
+        model.setScale(scale);
+        QAbstractItemModelTester tester(&model, QAbstractItemModelTester::FailureReportingMode::QtTest);
+        for (const QDate target : {QDate(2100, 8, 17), QDate(1900, 3, 5)}) {
+            int row = model.indexForDate(Merkuro::KDateTime(target.startOfDay()));
+            const QDate anchor = model.dateAt(row).date();
+            QCOMPARE(model.rowCount(), model.datesToAdd());
+            if (scale == InfiniteMerkuroCalendarViewModel::MonthScale) {
+                QCOMPARE(anchor, QDate(target.year(), target.month(), 1));
+            } else if (scale == InfiniteMerkuroCalendarViewModel::YearScale) {
+                QCOMPARE(anchor.year(), target.year());
+            } else if (scale == InfiniteMerkuroCalendarViewModel::DecadeScale) {
+                QCOMPARE(anchor.year(), target.year() / 10 * 10 - 1);
+            } else {
+                QVERIFY(anchor <= target);
+                QVERIFY(anchor.daysTo(target) < 7);
+            }
+            if (scale == InfiniteMerkuroCalendarViewModel::WorkWeekScale) {
+                QCOMPARE(anchor.dayOfWeek(), 1);
+            }
+            for (int direction : {-1, 1}) {
+                for (int step = 0; step < 100; ++step) {
+                    row += direction;
+                    const auto selected = model.dateAt(row).date();
+                    row = model.maintainRange(row);
+                    QCOMPARE(model.dateAt(row).date(), selected);
+                    QVERIFY(model.rowCount() <= model.datesToAdd());
+                    QVERIFY(row > 0);
+                    QVERIFY(row < model.rowCount() - 1);
+                }
+            }
+        }
+    }
+
     void testDayDates()
     {
         InfiniteMerkuroCalendarViewModel model(this);
@@ -107,11 +157,11 @@ private Q_SLOTS:
         // We should dates to add / 2 both before and after the current date
         const auto firstDate = QDate::currentDate().addDays(-m_datesToLeftOfCenter);
         const auto firstIndex = model.index(0, 0);
-        QCOMPARE(firstIndex.data(InfiniteMerkuroCalendarViewModel::StartDateRole).toDate(), firstDate);
+        QCOMPARE(firstIndex.data(InfiniteMerkuroCalendarViewModel::StartDateRole).value<Merkuro::KDateTime>().date(), firstDate);
 
         for (auto i = 1; i < m_datesToAdd; ++i) {
             const auto index = model.index(i, 0);
-            const auto startDate = index.data(InfiniteMerkuroCalendarViewModel::StartDateRole).toDate();
+            const auto startDate = index.data(InfiniteMerkuroCalendarViewModel::StartDateRole).value<Merkuro::KDateTime>().date();
             const auto expectedStartDate = firstDate.addDays(i);
             QCOMPARE(startDate, expectedStartDate);
         }
@@ -127,11 +177,11 @@ private Q_SLOTS:
         constexpr auto daysToLeftOfCenter = static_cast<int>(m_datesToAdd * 3 / 2);
         const auto firstDate = QDate::currentDate().addDays(-daysToLeftOfCenter);
         const auto firstIndex = model.index(0, 0);
-        QCOMPARE(firstIndex.data(InfiniteMerkuroCalendarViewModel::StartDateRole).toDate(), firstDate);
+        QCOMPARE(firstIndex.data(InfiniteMerkuroCalendarViewModel::StartDateRole).value<Merkuro::KDateTime>().date(), firstDate);
 
         for (auto i = 1; i < m_datesToAdd; ++i) {
             const auto index = model.index(i, 0);
-            const auto startDate = index.data(InfiniteMerkuroCalendarViewModel::StartDateRole).toDate();
+            const auto startDate = index.data(InfiniteMerkuroCalendarViewModel::StartDateRole).value<Merkuro::KDateTime>().date();
             const auto expectedStartDate = firstDate.addDays(i * 3);
             QCOMPARE(startDate, expectedStartDate);
         }
@@ -147,11 +197,11 @@ private Q_SLOTS:
         constexpr auto weeksToLeftOfCenter = static_cast<int>(m_datesToAdd / 2);
         const auto firstDate = currentStartOfWeek.addDays(-weeksToLeftOfCenter * 7);
         const auto firstIndex = model.index(0, 0);
-        QCOMPARE(firstIndex.data(InfiniteMerkuroCalendarViewModel::StartDateRole).toDate(), firstDate);
+        QCOMPARE(firstIndex.data(InfiniteMerkuroCalendarViewModel::StartDateRole).value<Merkuro::KDateTime>().date(), firstDate);
 
         for (auto i = 1; i < m_datesToAdd; ++i) {
             const auto index = model.index(i, 0);
-            const auto startDate = index.data(InfiniteMerkuroCalendarViewModel::StartDateRole).toDate();
+            const auto startDate = index.data(InfiniteMerkuroCalendarViewModel::StartDateRole).value<Merkuro::KDateTime>().date();
             const auto expectedStartDate = firstDate.addDays(i * 7);
             QCOMPARE(startDate, expectedStartDate);
         }
@@ -176,13 +226,13 @@ private Q_SLOTS:
         QVERIFY(firstDateOfFirstMonthView < firstDayOfFirstMonth);
 
         const auto firstIndex = model.index(0, 0);
-        QCOMPARE(firstIndex.data(InfiniteMerkuroCalendarViewModel::FirstDayOfMonthRole).toDate(), firstDayOfFirstMonth);
-        QCOMPARE(firstIndex.data(InfiniteMerkuroCalendarViewModel::StartDateRole).toDate(), firstDateOfFirstMonthView);
+        QCOMPARE(firstIndex.data(InfiniteMerkuroCalendarViewModel::FirstDayOfMonthRole).value<Merkuro::KDateTime>().date(), firstDayOfFirstMonth);
+        QCOMPARE(firstIndex.data(InfiniteMerkuroCalendarViewModel::StartDateRole).value<Merkuro::KDateTime>().date(), firstDateOfFirstMonthView);
 
         for (auto i = 1; i < m_datesToAdd; ++i) {
             const auto index = model.index(i, 0);
-            const auto firstDayOfMonth = index.data(InfiniteMerkuroCalendarViewModel::FirstDayOfMonthRole).toDate();
-            const auto firstDayOfMonthView = index.data(InfiniteMerkuroCalendarViewModel::StartDateRole).toDate();
+            const auto firstDayOfMonth = index.data(InfiniteMerkuroCalendarViewModel::FirstDayOfMonthRole).value<Merkuro::KDateTime>().date();
+            const auto firstDayOfMonthView = index.data(InfiniteMerkuroCalendarViewModel::StartDateRole).value<Merkuro::KDateTime>().date();
             const auto expectedFirstDayOfMonth = firstDayOfFirstMonth.addMonths(i);
             const auto expectedFirstDateOfMonthView = generateFirstViewDateForFirstDayOfMonth(expectedFirstDayOfMonth);
             QCOMPARE(firstDayOfMonth, expectedFirstDayOfMonth);
@@ -200,11 +250,11 @@ private Q_SLOTS:
         const auto currentDate = QDate::currentDate();
         const auto firstYearDate = QDate(currentDate.year() - m_datesToLeftOfCenter, currentDate.month(), 1);
         const auto firstIndex = model.index(0, 0);
-        QCOMPARE(firstIndex.data(InfiniteMerkuroCalendarViewModel::StartDateRole).toDate(), firstYearDate);
+        QCOMPARE(firstIndex.data(InfiniteMerkuroCalendarViewModel::StartDateRole).value<Merkuro::KDateTime>().date(), firstYearDate);
 
         for (auto i = 1; i < m_datesToAdd; ++i) {
             const auto index = model.index(i, 0);
-            const auto startDate = index.data(InfiniteMerkuroCalendarViewModel::StartDateRole).toDate();
+            const auto startDate = index.data(InfiniteMerkuroCalendarViewModel::StartDateRole).value<Merkuro::KDateTime>().date();
             const auto expectedStartDate = firstYearDate.addYears(i);
             QCOMPARE(startDate, expectedStartDate);
         }
@@ -222,11 +272,11 @@ private Q_SLOTS:
         const auto currentDecadeFloorDate = QDate(currentDecadeFloor, currentDate.month(), 1);
         const auto firstDecadeDate = QDate(currentDecadeFloorDate.year() - m_datesToLeftOfCenter * 10, currentDate.month(), 1);
         const auto firstIndex = model.index(0, 0);
-        QCOMPARE(firstIndex.data(InfiniteMerkuroCalendarViewModel::StartDateRole).toDate(), firstDecadeDate);
+        QCOMPARE(firstIndex.data(InfiniteMerkuroCalendarViewModel::StartDateRole).value<Merkuro::KDateTime>().date(), firstDecadeDate);
 
         for (auto i = 1; i < m_datesToAdd; ++i) {
             const auto index = model.index(i, 0);
-            const auto startDate = index.data(InfiniteMerkuroCalendarViewModel::StartDateRole).toDate();
+            const auto startDate = index.data(InfiniteMerkuroCalendarViewModel::StartDateRole).value<Merkuro::KDateTime>().date();
             const auto expectedStartDate = firstDecadeDate.addYears(i * 10);
             QCOMPARE(startDate, expectedStartDate);
         }
@@ -278,7 +328,8 @@ private Q_SLOTS:
         setupModel(model, InfiniteMerkuroCalendarViewModel::MonthScale);
 
         const auto verifyMovedDate = [&model](const std::pair<int, QDate> &result, const QDate &selectedDate) {
-            const auto firstDayOfMonth = model.index(result.first, 0).data(InfiniteMerkuroCalendarViewModel::FirstDayOfMonthRole).toDate();
+            const auto firstDayOfMonth =
+                model.index(result.first, 0).data(InfiniteMerkuroCalendarViewModel::FirstDayOfMonthRole).value<Merkuro::KDateTime>().date();
             QCOMPARE(firstDayOfMonth, QDate(selectedDate.year(), selectedDate.month(), 1));
         };
 

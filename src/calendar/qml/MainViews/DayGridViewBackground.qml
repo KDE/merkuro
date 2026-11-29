@@ -40,19 +40,26 @@ Column {
 
     required property double weekHeaderWidth
 
-    Component.onCompleted: {
+    property bool completed: false
+
+    function updateHolidays(): void {
         if (Calendar.Config.showHolidaysInCalendarViews) {
-            Calendar.HolidayModel.loadDateRange(startDate, daysToShow)
+            Calendar.HolidayModel.loadDateRange(root.startDate, root.daysToShow);
         }
     }
+
+    Component.onCompleted: {
+        completed = true;
+        updateHolidays();
+    }
+    onStartDateChanged: if (completed) updateHolidays()
+    onDaysToShowChanged: if (completed) updateHolidays()
 
     Connections {
         target: Calendar.Config
 
         function onShowHolidaysInCalendarViewsChanged(): void {
-            if (Calendar.Config.showHolidaysInCalendarViews) {
-                Calendar.HolidayModel.loadDateRange(root.startDate, root.daysToShow)
-            }
+            root.updateHolidays();
         }
     }
 

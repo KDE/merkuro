@@ -75,7 +75,7 @@ void InfiniteMerkuroCalendarViewModel::setup()
 
 QVariant InfiniteMerkuroCalendarViewModel::data(const QModelIndex &idx, int role) const
 {
-    if (!hasIndex(idx.row(), idx.column())) {
+    if (!hasIndex(idx.row(), idx.column()) || (role != Qt::DisplayRole && role < Qt::UserRole)) {
         return {};
     }
 
@@ -102,6 +102,7 @@ QVariant InfiniteMerkuroCalendarViewModel::data(const QModelIndex &idx, int role
     switch (role) {
     case Qt::DisplayRole:
         return startDate;
+    case FirstDayOfMonthRole:
     case StartDateRole:
         return QVariant::fromValue(Merkuro::KDateTime(startDate.startOfDay()));
     case SelectedMonthRole:
@@ -236,6 +237,119 @@ int InfiniteMerkuroCalendarViewModel::moveToDate(const QDate &selectedDate, cons
 int InfiniteMerkuroCalendarViewModel::moveToDate(const Merkuro::KDateTime &selectedDate, const Merkuro::KDateTime &currentDate, const int currentIndex)
 {
     return moveToDate(selectedDate.date(), currentDate.date(), currentIndex);
+}
+
+Merkuro::KDateTime InfiniteMerkuroCalendarViewModel::dateAt(int row) const
+{
+    return data(index(row, 0), m_scale == MonthScale ? FirstDayOfMonthRole : StartDateRole).value<Merkuro::KDateTime>();
+}
+
+int InfiniteMerkuroCalendarViewModel::indexForDate(const Merkuro::KDateTime &date)
+{
+    if (!date.date().isValid() || m_startDates.isEmpty()) {
+        return -1;
+    }
+    QDate target = date.date();
+    switch (m_scale) {
+    case YearScale:
+        target = QDate(target.year(), m_startDates.first().month(), 1);
+        break;
+    case DecadeScale:
+        target = QDate(target.year() / 10 * 10 - 1, m_startDates.first().month(), 1);
+        break;
+    case MonthScale:
+        target.setDate(target.year(), target.month(), 1);
+        break;
+    case WorkWeekScale:
+        target = target.addDays(1 - target.dayOfWeek());
+        break;
+    case WeekScale:
+        target = CalendarUtils::startOfWeek(target, m_locale);
+        break;
+    case ThreeDayScale:
+        target = m_startDates.first().addDays(3 * static_cast<qint64>(std::floor(m_startDates.first().daysTo(target) / 3.0)));
+        break;
+    default:
+        break;
+    }
+    const auto &dates = m_scale == MonthScale ? m_firstDayOfMonthDates : m_startDates;
+    const int existing = dates.indexOf(target);
+    if (existing >= 0) {
+        return existing;
+    }
+
+    // A distant jump should not allocate all the intervening dates.
+    beginResetModel();
+    m_startDates.clear();
+    m_firstDayOfMonthDates.clear();
+    for (int offset = -m_datesToAdd / 2; offset < m_datesToAdd - m_datesToAdd / 2; ++offset) {
+        QDate pageDate;
+        switch (m_scale) {
+        case YearScale:
+            m_startDates.append(target.addYears(offset));
+            break;
+        case DecadeScale:
+            m_startDates.append(target.addYears(offset * 10));
+            break;
+        case MonthScale:
+            pageDate = target.addMonths(offset);
+            m_firstDayOfMonthDates.append(pageDate);
+            {
+                QDate start = CalendarUtils::startOfWeek(pageDate, m_locale);
+                if (start >= pageDate) {
+                    start = start.addDays(-7);
+                }
+                m_startDates.append(start);
+            }
+            break;
+        case WeekScale:
+        case WorkWeekScale:
+            m_startDates.append(target.addDays(offset * 7));
+            break;
+        case ThreeDayScale:
+            m_startDates.append(target.addDays(offset * 3));
+            break;
+        default:
+            m_startDates.append(target.addDays(offset));
+            break;
+        }
+    }
+    endResetModel();
+    return m_datesToAdd / 2;
+}
+
+int InfiniteMerkuroCalendarViewModel::maintainRange(int currentIndex)
+{
+    if (currentIndex < 0 || currentIndex >= rowCount()) {
+        return currentIndex;
+    }
+    if (currentIndex <= 2) {
+        addDates(false);
+        currentIndex += m_datesToAdd;
+    } else if (currentIndex >= rowCount() - 3) {
+        addDates(true);
+    }
+
+    // Keep a small window around the selected page, preserving its model identity.
+    const int first = std::max(0, currentIndex - m_datesToAdd / 2);
+    if (first > 0) {
+        beginRemoveRows({}, 0, first - 1);
+        m_startDates.remove(0, first);
+        if (m_scale == MonthScale) {
+            m_firstDayOfMonthDates.remove(0, first);
+        }
+        endRemoveRows();
+        currentIndex -= first;
+    }
+    if (rowCount() > m_datesToAdd) {
+        beginRemoveRows({}, m_datesToAdd, rowCount() - 1);
+        m_startDates.resize(m_datesToAdd);
+        if (m_scale == MonthScale) {
+            m_firstDayOfMonthDates.resize(m_datesToAdd);
+        }
+        endRemoveRows();
+    }
+    return currentIndex;
 }
 
 void InfiniteMerkuroCalendarViewModel::addDates(const bool atEnd, const QDate startFrom)
