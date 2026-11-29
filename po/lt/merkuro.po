@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kalendar\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-27 01:06+0000\n"
+"POT-Creation-Date: 2026-11-29 01:08+0000\n"
 "PO-Revision-Date: 2026-10-09 22:28+0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -1375,8 +1375,8 @@ msgid "Repeat:"
 msgstr "Kartoti:"
 
 #: calendar/qml/incidenceeditor/RecurrenceEditor.qml:70
-#: calendar/qml/incidenceeditor/RecurrenceEditor.qml:293
-#: calendar/recurrencedata.cpp:66
+#: calendar/qml/incidenceeditor/RecurrenceEditor.qml:294
+#: calendar/recurrencedata.cpp:76
 #, kde-format
 msgid "Never"
 msgstr "Niekada"
@@ -1470,23 +1470,23 @@ msgstr ""
 msgid "Ends:"
 msgstr "Pasibaigia:"
 
-#: calendar/qml/incidenceeditor/RecurrenceEditor.qml:297
+#: calendar/qml/incidenceeditor/RecurrenceEditor.qml:298
 #, kde-format
 msgid "On"
 msgstr ""
 
-#: calendar/qml/incidenceeditor/RecurrenceEditor.qml:301
+#: calendar/qml/incidenceeditor/RecurrenceEditor.qml:302
 #, kde-format
 msgid "After"
 msgstr "Po"
 
-#: calendar/qml/incidenceeditor/RecurrenceEditor.qml:324
+#: calendar/qml/incidenceeditor/RecurrenceEditor.qml:325
 #, kde-format
 msgctxt "@label:spinbox"
 msgid "Ends after:"
 msgstr "Pasibaigia po:"
 
-#: calendar/qml/incidenceeditor/RecurrenceEditor.qml:326
+#: calendar/qml/incidenceeditor/RecurrenceEditor.qml:327
 #, kde-format
 msgid "%1 occurrence"
 msgid_plural "%1 occurrences"
@@ -1495,12 +1495,12 @@ msgstr[1] ""
 msgstr[2] ""
 msgstr[3] ""
 
-#: calendar/qml/incidenceeditor/RecurrenceEditor.qml:335
+#: calendar/qml/incidenceeditor/RecurrenceEditor.qml:336
 #, kde-format
 msgid "Exceptions:"
 msgstr "Išimtys:"
 
-#: calendar/qml/incidenceeditor/RecurrenceEditor.qml:338
+#: calendar/qml/incidenceeditor/RecurrenceEditor.qml:339
 #, kde-format
 msgctxt "@action:button"
 msgid "Add"
@@ -2330,12 +2330,12 @@ msgstr "Tvarkaraščio rodinys"
 msgid "Month grid border width (pixels)"
 msgstr ""
 
-#: calendar/recurrencedata.cpp:31
+#: calendar/recurrencedata.cpp:40
 #, kde-format
 msgid "%1%2"
 msgstr ""
 
-#: calendar/recurrencedata.cpp:68
+#: calendar/recurrencedata.cpp:78
 #, kde-format
 msgid "Every minute"
 msgid_plural "Every %1 minutes"
@@ -2344,7 +2344,7 @@ msgstr[1] "Kas %1 minutes"
 msgstr[2] "Kas %1 minučių"
 msgstr[3] "Kas %1 minutę"
 
-#: calendar/recurrencedata.cpp:70
+#: calendar/recurrencedata.cpp:80
 #, kde-format
 msgid "Every hour"
 msgid_plural "Every %1 hours"
@@ -2353,7 +2353,7 @@ msgstr[1] "Kas %1 valandas"
 msgstr[2] "Kas %1 valandų"
 msgstr[3] "Kas %1 valandą"
 
-#: calendar/recurrencedata.cpp:72
+#: calendar/recurrencedata.cpp:82
 #, kde-format
 msgid "Every day"
 msgid_plural "Every %1 days"
@@ -2362,7 +2362,7 @@ msgstr[1] "Kas %1 dienas"
 msgstr[2] "Kas %1 dienų"
 msgstr[3] "Kas %1 dieną"
 
-#: calendar/recurrencedata.cpp:74
+#: calendar/recurrencedata.cpp:84
 #, kde-format
 msgid "Every week"
 msgid_plural "Every %1 weeks"
@@ -2371,7 +2371,7 @@ msgstr[1] "Kas %1 savaites"
 msgstr[2] "Kas %1 savaičių"
 msgstr[3] "Kas %1 savaitę"
 
-#: calendar/recurrencedata.cpp:82
+#: calendar/recurrencedata.cpp:92
 #, kde-format
 msgid "Every week on"
 msgid_plural "Every %1 weeks on"
@@ -2380,7 +2380,7 @@ msgstr[1] ""
 msgstr[2] ""
 msgstr[3] ""
 
-#: calendar/recurrencedata.cpp:91 calendar/recurrencedata.cpp:94
+#: calendar/recurrencedata.cpp:101 calendar/recurrencedata.cpp:104
 #, kde-format
 msgid "Every month on the %2"
 msgid_plural "Every %1 months on the %2"
@@ -2389,7 +2389,7 @@ msgstr[1] ""
 msgstr[2] ""
 msgstr[3] ""
 
-#: calendar/recurrencedata.cpp:96 calendar/recurrencedata.cpp:117
+#: calendar/recurrencedata.cpp:106 calendar/recurrencedata.cpp:127
 #, kde-format
 msgid "Every year on the %2 of %3"
 msgid_plural "Every %1 years on the %2 of %3"
@@ -2398,7 +2398,7 @@ msgstr[1] ""
 msgstr[2] ""
 msgstr[3] ""
 
-#: calendar/recurrencedata.cpp:106
+#: calendar/recurrencedata.cpp:116
 #, kde-format
 msgid "Every year on the %2 day of the year"
 msgid_plural "Every %1 years on the %2 day of the year"
@@ -2407,28 +2407,28 @@ msgstr[1] ""
 msgstr[2] ""
 msgstr[3] ""
 
-#: calendar/recurrencedata.cpp:120
+#: calendar/recurrencedata.cpp:130
 #, kde-format
 msgid "Complex recurrence rule"
 msgstr ""
 
-#: calendar/recurrencedata.cpp:122
+#: calendar/recurrencedata.cpp:132
 #: contacts/qml/private/contact_editor/EmailEditorCard.qml:40
 #, kde-format
 msgid "Unknown"
 msgstr "Nežinoma"
 
-#: calendar/recurrencedata.cpp:130
+#: calendar/recurrencedata.cpp:140
 #, kde-format
 msgid "Never ends"
 msgstr "Niekada nepasibaigia"
 
-#: calendar/recurrencedata.cpp:132
+#: calendar/recurrencedata.cpp:142
 #, kde-format
 msgid "Ends on %1"
 msgstr "Pasibaigia %1"
 
-#: calendar/recurrencedata.cpp:134
+#: calendar/recurrencedata.cpp:144
 #, kde-format
 msgid "Ends after %1 occurrences"
 msgstr ""
@@ -2937,7 +2937,7 @@ msgctxt "@info"
 msgid "Could not prepare the contact for sharing."
 msgstr ""
 
-#: contacts/contactlistproxymodel.cpp:83
+#: contacts/contactlistproxymodel.cpp:87
 #, kde-format
 msgctxt "@title:section"
 msgid "Today"

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kalendar\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-27 01:06+0000\n"
+"POT-Creation-Date: 2026-11-29 01:08+0000\n"
 "PO-Revision-Date: 2024-11-08 14:55+0000\n"
 "Last-Translator: Steve Allewell <steve.allewell@gmail.com>\n"
 "Language-Team: British English\n"
@@ -1423,8 +1423,8 @@ msgid "Repeat:"
 msgstr "Repeat:"
 
 #: calendar/qml/incidenceeditor/RecurrenceEditor.qml:70
-#: calendar/qml/incidenceeditor/RecurrenceEditor.qml:293
-#: calendar/recurrencedata.cpp:66
+#: calendar/qml/incidenceeditor/RecurrenceEditor.qml:294
+#: calendar/recurrencedata.cpp:76
 #, kde-format
 msgid "Never"
 msgstr "Never"
@@ -1510,24 +1510,24 @@ msgstr "The %1 %2 of each month"
 msgid "Ends:"
 msgstr "Ends:"
 
-#: calendar/qml/incidenceeditor/RecurrenceEditor.qml:297
+#: calendar/qml/incidenceeditor/RecurrenceEditor.qml:298
 #, kde-format
 msgid "On"
 msgstr "On"
 
-#: calendar/qml/incidenceeditor/RecurrenceEditor.qml:301
+#: calendar/qml/incidenceeditor/RecurrenceEditor.qml:302
 #, kde-format
 msgid "After"
 msgstr "After"
 
-#: calendar/qml/incidenceeditor/RecurrenceEditor.qml:324
+#: calendar/qml/incidenceeditor/RecurrenceEditor.qml:325
 #, fuzzy, kde-format
 #| msgid "Ends at %1"
 msgctxt "@label:spinbox"
 msgid "Ends after:"
 msgstr "Ends at %1"
 
-#: calendar/qml/incidenceeditor/RecurrenceEditor.qml:326
+#: calendar/qml/incidenceeditor/RecurrenceEditor.qml:327
 #, fuzzy, kde-format
 #| msgid "occurrence"
 #| msgid_plural "occurrences"
@@ -1536,12 +1536,12 @@ msgid_plural "%1 occurrences"
 msgstr[0] "occurrence"
 msgstr[1] "occurrences"
 
-#: calendar/qml/incidenceeditor/RecurrenceEditor.qml:335
+#: calendar/qml/incidenceeditor/RecurrenceEditor.qml:336
 #, kde-format
 msgid "Exceptions:"
 msgstr "Exceptions:"
 
-#: calendar/qml/incidenceeditor/RecurrenceEditor.qml:338
+#: calendar/qml/incidenceeditor/RecurrenceEditor.qml:339
 #, fuzzy, kde-format
 #| msgid "Add"
 msgctxt "@action:button"
@@ -2418,89 +2418,89 @@ msgstr "Schedule View"
 msgid "Month grid border width (pixels)"
 msgstr "Grid border width (pixels):"
 
-#: calendar/recurrencedata.cpp:31
+#: calendar/recurrencedata.cpp:40
 #, kde-format
 msgid "%1%2"
 msgstr ""
 
-#: calendar/recurrencedata.cpp:68
+#: calendar/recurrencedata.cpp:78
 #, kde-format
 msgid "Every minute"
 msgid_plural "Every %1 minutes"
 msgstr[0] "Every minute"
 msgstr[1] "Every %1 minutes"
 
-#: calendar/recurrencedata.cpp:70
+#: calendar/recurrencedata.cpp:80
 #, kde-format
 msgid "Every hour"
 msgid_plural "Every %1 hours"
 msgstr[0] "Every hour"
 msgstr[1] "Every %1 hours"
 
-#: calendar/recurrencedata.cpp:72
+#: calendar/recurrencedata.cpp:82
 #, kde-format
 msgid "Every day"
 msgid_plural "Every %1 days"
 msgstr[0] "Every day"
 msgstr[1] "Every %1 days"
 
-#: calendar/recurrencedata.cpp:74
+#: calendar/recurrencedata.cpp:84
 #, kde-format
 msgid "Every week"
 msgid_plural "Every %1 weeks"
 msgstr[0] "Every week"
 msgstr[1] "Every %1 weeks"
 
-#: calendar/recurrencedata.cpp:82
+#: calendar/recurrencedata.cpp:92
 #, kde-format
 msgid "Every week on"
 msgid_plural "Every %1 weeks on"
 msgstr[0] "Every week on"
 msgstr[1] "Every %1 weeks on"
 
-#: calendar/recurrencedata.cpp:91 calendar/recurrencedata.cpp:94
+#: calendar/recurrencedata.cpp:101 calendar/recurrencedata.cpp:104
 #, kde-format
 msgid "Every month on the %2"
 msgid_plural "Every %1 months on the %2"
 msgstr[0] "Every month on the %2"
 msgstr[1] "Every %1 months on the %2"
 
-#: calendar/recurrencedata.cpp:96 calendar/recurrencedata.cpp:117
+#: calendar/recurrencedata.cpp:106 calendar/recurrencedata.cpp:127
 #, kde-format
 msgid "Every year on the %2 of %3"
 msgid_plural "Every %1 years on the %2 of %3"
 msgstr[0] "Every year on the %2 of %3"
 msgstr[1] "Every %1 years on the %2 of %3"
 
-#: calendar/recurrencedata.cpp:106
+#: calendar/recurrencedata.cpp:116
 #, kde-format
 msgid "Every year on the %2 day of the year"
 msgid_plural "Every %1 years on the %2 day of the year"
 msgstr[0] "Every year on the %2 day of the year"
 msgstr[1] "Every %1 years on the %2 day of the year"
 
-#: calendar/recurrencedata.cpp:120
+#: calendar/recurrencedata.cpp:130
 #, kde-format
 msgid "Complex recurrence rule"
 msgstr "Complex recurrence rule"
 
-#: calendar/recurrencedata.cpp:122
+#: calendar/recurrencedata.cpp:132
 #: contacts/qml/private/contact_editor/EmailEditorCard.qml:40
 #, kde-format
 msgid "Unknown"
 msgstr "Unknown"
 
-#: calendar/recurrencedata.cpp:130
+#: calendar/recurrencedata.cpp:140
 #, kde-format
 msgid "Never ends"
 msgstr "Never ends"
 
-#: calendar/recurrencedata.cpp:132
+#: calendar/recurrencedata.cpp:142
 #, kde-format
 msgid "Ends on %1"
 msgstr "Ends on %1"
 
-#: calendar/recurrencedata.cpp:134
+#: calendar/recurrencedata.cpp:144
 #, kde-format
 msgid "Ends after %1 occurrences"
 msgstr "Ends after %1 occurrences"
@@ -3021,7 +3021,7 @@ msgctxt "@info"
 msgid "Could not prepare the contact for sharing."
 msgstr "Could not decrypt the data."
 
-#: contacts/contactlistproxymodel.cpp:83
+#: contacts/contactlistproxymodel.cpp:87
 #, fuzzy, kde-format
 #| msgid "Today"
 msgctxt "@title:section"
