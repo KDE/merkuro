@@ -65,19 +65,6 @@ Kirigami.OverlayDrawer {
 
                         actions: [
                             Kirigami.Action {
-                                icon.name: "list-add"
-                                text: i18n("Add Sub-Task")
-                                visible: incidenceInfoContents.incidenceWrapper.incidenceType === IncidenceWrapper.TypeTodo
-                                onTriggered: {
-                                    IncidenceEditorManager.openNewTodoEditorDialog(root.QQC2.ApplicationWindow.window, incidenceInfoContents.incidenceWrapper)
-
-
-                                    if (Kirigami.Settings.isMobile) {
-                                        root.close();
-                                    }
-                                }
-                            },
-                            Kirigami.Action {
                                 property bool todoCompleted: incidenceInfoContents.incidenceWrapper.todoCompleted
                                 icon.name: todoCompleted ? "edit-undo" : "checkmark"
                                 text: todoCompleted ? i18n("Mark Incomplete") : i18n("Mark Complete")
@@ -104,7 +91,20 @@ Kirigami.OverlayDrawer {
                                         root.close();
                                     }
                                 }
-                            }
+                            },
+                            Kirigami.Action {
+                                icon.name: "list-add"
+                                text: i18n("Add Sub-Task")
+                                visible: incidenceInfoContents.incidenceWrapper.incidenceType === IncidenceWrapper.TypeTodo
+                                onTriggered: {
+                                    IncidenceEditorManager.openNewTodoEditorDialog(root.QQC2.ApplicationWindow.window, incidenceInfoContents.incidenceWrapper)
+
+
+                                    if (Kirigami.Settings.isMobile) {
+                                        root.close();
+                                    }
+                                }
+                            },
                         ]
                     }
                 }
