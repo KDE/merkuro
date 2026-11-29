@@ -11,20 +11,27 @@
 
 using namespace Qt::Literals::StringLiterals;
 
+namespace
+{
+class AvatarAsyncImageProvider : public QQuickAsyncImageProvider
+{
+public:
+    QQuickImageResponse *requestImageResponse(const QString &id, const QSize &) override
+    {
+        return new AvatarResponse(id);
+    }
+};
+}
+
 AvatarImageProvider *AvatarImageProvider::create(QQmlEngine *engine, QJSEngine *)
 {
     const auto instance = new AvatarImageProvider();
-
     QQmlEngine::setObjectOwnership(instance, QQmlEngine::CppOwnership);
+    instance->setParent(engine);
 
-    engine->addImageProvider(u"avatar"_s, instance);
+    engine->addImageProvider(u"avatar"_s, new AvatarAsyncImageProvider);
     engine->addImageProvider(u"contact"_s, new ContactImageProvider);
     return instance;
-}
-
-QQuickImageResponse *AvatarImageProvider::requestImageResponse(const QString &id, const QSize &)
-{
-    return new AvatarResponse(id);
 }
 
 AvatarResponse::AvatarResponse(const QString &itemId)
