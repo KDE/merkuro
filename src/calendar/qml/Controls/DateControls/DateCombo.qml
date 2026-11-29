@@ -22,7 +22,8 @@ QQC2.ComboBox {
     onPressedChanged: if (pressed) {
         Calendar.DatePopupSingleton.value = root.dateTime.dateTime;
         Calendar.DatePopupSingleton.popupParent = root;
-        Calendar.DatePopupSingleton.y = y + height;
+        Calendar.DatePopupSingleton.x = 0;
+        Calendar.DatePopupSingleton.y = root.height;
         connect.enabled = true;
     }
 

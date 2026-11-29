@@ -27,7 +27,7 @@ RowLayout {
             Calendar.DatePopupSingleton.close();
             connect.enabled = false;
         } else {
-            Calendar.DatePopupSingleton.y = pageStack.globalToolBar.height - 1;
+            Calendar.DatePopupSingleton.y = titleDateButton.height;
             Calendar.DatePopupSingleton.x = 0;
             Calendar.DatePopupSingleton.value = Calendar.DateTimeState.selectedDate.dateTime
             Calendar.DatePopupSingleton.popupParent = titleDateButton;
