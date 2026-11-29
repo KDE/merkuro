@@ -8,19 +8,17 @@
 #include <QQuickAsyncImageProvider>
 #include <qqmlintegration.h>
 
-class AvatarImageProvider : public QQuickAsyncImageProvider
+class MERKURO_CONTACT_EXPORT AvatarImageProvider : public QObject
 {
     Q_OBJECT
     QML_ELEMENT
     QML_SINGLETON
 
 public:
-    using QQuickAsyncImageProvider::QQuickAsyncImageProvider;
     static AvatarImageProvider *create(QQmlEngine *engine, QJSEngine *);
     Q_INVOKABLE void init()
     {
     } // Hack for registering the image provider
-    QQuickImageResponse *requestImageResponse(const QString &id, const QSize &requestedSize) override;
 
 private:
     AvatarImageProvider() = default;
