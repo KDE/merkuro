@@ -37,6 +37,20 @@ FormCard.FormCardPage {
         }
     }
 
+    function defaultCalendarCollectionId(collectionCombo: Akonadi.FormCollectionComboBox, collectionId: int, lastUsedCollectionId: int): int {
+        if (collectionId !== -1) {
+            return collectionId;
+        }
+        if (lastUsedCollectionId !== -1) {
+            return lastUsedCollectionId;
+        }
+        if (collectionCombo.currentIndex < 0 || collectionCombo.currentIndex >= collectionCombo.count) {
+            return -1;
+        }
+        const currentCollectionIndex = collectionCombo.model.index(collectionCombo.currentIndex, 0);
+        return collectionCombo.model.data(currentCollectionIndex, Akonadi.EntityTreeModel.CollectionIdRole);
+    }
+
     Calendar.CalendarEditorBackend {
         id: editorBackend
         calendarManager: Calendar.CalendarManager
@@ -420,6 +434,7 @@ FormCard.FormCardPage {
 
                 Akonadi.FormCollectionComboBox {
                     id: calendarCombo
+                    objectName: "calendarCombo"
 
                     text: i18nc("@label", "Calendar")
 
@@ -430,16 +445,11 @@ FormCard.FormCardPage {
                     }
                     accessRightsFilter: Akonadi.Collection.CanCreateItem
 
-                    defaultCollectionId: {
-                        if (root.incidenceWrapper.collectionId === -1) {
-                            if ((incidenceForm.isTodo && Calendar.Config.lastUsedTodoCollection === -1) ||
-                                (!incidenceForm.isTodo && Calendar.Config.lastUsedEventCollection === -1)) {
-                                return calendarCombo.model.data(index(calendarCombo.currentIndex, 0), Akonadi.EntityTreeModel.CollectionIdRole);
-                            }
-                            return incidenceForm.isTodo ? Calendar.Config.lastUsedTodoCollection : Calendar.Config.lastUsedEventCollection;
-                        }
-                        return root.incidenceWrapper.collectionId;
-                    }
+                    defaultCollectionId: root.defaultCalendarCollectionId(
+                        calendarCombo,
+                        root.incidenceWrapper.collectionId,
+                        incidenceForm.isTodo ? Calendar.Config.lastUsedTodoCollection : Calendar.Config.lastUsedEventCollection
+                    )
 
                     onActivated: {
                         if (calendarCombo.model.rowCount() === 0) {
