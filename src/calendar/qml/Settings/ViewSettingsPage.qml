@@ -222,19 +222,6 @@ FormCard.FormCardPage {
     }
 
     FormCard.FormCard {
-        autoSeparators: true
-
-        FormCard.FormSwitchDelegate {
-            id: showWeekHeaders
-            text: i18n("Show week headers")
-            checked: Config.showWeekHeaders
-            enabled: !Config.isShowWeekHeadersImmutable
-            onToggled: {
-                Config.showWeekHeaders = showWeekHeaders.checked;
-                Config.save();
-            }
-        }
-
         FormCard.FormSwitchDelegate {
             id: hideEmptyDays
             text: i18n("Hide empty days")
@@ -288,25 +275,6 @@ FormCard.FormCardPage {
             currentIndex: Config.hourlyViewMode === Config.SwipeableInternalHourlyView ? 0 : 1
             onActivated: function(index: int): void {
                 Config.hourlyViewMode = weekViewMode.currentValue;
-                Config.save();
-            }
-        }
-
-        FormCard.FormComboBoxDelegate {
-            id: scheduleViewMode
-            objectName: "scheduleViewModeCombo"
-            text: i18n("Schedule view")
-            enabled: !Config.isMonthListModeImmutable
-            description: Config.monthListMode === Config.SwipeableMonthList ? i18n("Swipeable views require higher system performance.") : ""
-            textRole: "text"
-            valueRole: "value"
-            model: [
-                { text: i18n("Swipeable"), value: Config.SwipeableMonthList },
-                { text: i18n("Basic"), value: Config.BasicMonthList }
-            ]
-            currentIndex: Config.monthListMode === Config.SwipeableMonthList ? 0 : 1
-            onActivated: function(index: int): void {
-                Config.monthListMode = scheduleViewMode.currentValue;
                 Config.save();
             }
         }

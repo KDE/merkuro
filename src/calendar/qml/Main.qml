@@ -694,7 +694,7 @@ BaseApplication {
     Component {
         id: scheduleViewComponent
 
-        ScheduleView {
+        SchedulePage {
             id: scheduleView
             objectName: "scheduleView"
 

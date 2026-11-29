@@ -1,6 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Carl Schwan <carl@schwan.eu>
 // SPDX-License-Identifier: LGPL-2.1-or-later
 
+#include "calendarmanager.h"
 #include "incidencewrapper.h"
 #include <Akonadi/TagCreateJob>
 #include <KCalendarCore/Event>
@@ -63,6 +64,11 @@ class QmlTestSetup : public QObject
     }
 
 public Q_SLOTS:
+    void setAgendaCollectionFiltering(CalendarManager *manager, bool enabled)
+    {
+        manager->calendar()->setCollectionFilteringEnabled(enabled);
+    }
+
     void setEditorFixture(IncidenceWrapper *wrapper, const QString &kind)
     {
         auto item = wrapper->incidenceItem();
