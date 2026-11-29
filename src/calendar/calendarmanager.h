@@ -10,10 +10,10 @@
 #include <Akonadi/IncidenceChanger>
 
 #include "calendarconfig.h"
-#include <merkurokdatetime.h>
 #include <Akonadi/CollectionFilterProxyModel>
 #include <Akonadi/SearchCollectionHelper>
 #include <KConfigWatcher>
+#include <merkurokdatetime.h>
 
 #include <qqmlintegration.h>
 
@@ -104,6 +104,7 @@ public:
     Q_INVOKABLE bool hasChildren(KCalendarCore::Incidence::Ptr incidence);
     Q_INVOKABLE CalendarIncidenceJob *deleteIncidence(KCalendarCore::Incidence::Ptr incidence, bool deleteChildren = false);
     Q_INVOKABLE CalendarIncidenceJob *changeIncidenceCollection(KCalendarCore::Incidence::Ptr incidence, qint64 collectionId);
+    Q_INVOKABLE bool canMoveIncidenceToCollection(KCalendarCore::Incidence::Ptr incidence, const Akonadi::Collection &collection);
     CalendarIncidenceJob *changeIncidenceCollection(Akonadi::Item item, qint64 collectionId);
     Q_INVOKABLE QVariantMap getCollectionDetails(QVariant collectionId);
     Q_INVOKABLE void setCollectionColor(qint64 collectionId, const QColor &color);

@@ -21,6 +21,17 @@ MouseArea {
     property int collectionId
     property var collectionDetails
 
+    Connections {
+        target: mouseArea.drag
+        function onActiveChanged(): void {
+            if (mouseArea.drag.active) {
+                Calendar.CalendarUiUtils.dragSource = mouseArea;
+            } else if (Calendar.CalendarUiUtils.dragSource === mouseArea) {
+                Calendar.CalendarUiUtils.dragSource = null;
+            }
+        }
+    }
+
     anchors.fill: parent
     hoverEnabled: true
     acceptedButtons: Qt.LeftButton | Qt.RightButton

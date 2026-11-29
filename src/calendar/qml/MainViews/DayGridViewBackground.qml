@@ -14,6 +14,8 @@ import org.kde.merkuro.components as MerkuroComponents
 Column {
     id: root
 
+    required property Item dragOverlay
+
     readonly property alias dayLabelsBar: dayLabelsBarComponent
     required property Item parentGridView
 
@@ -189,7 +191,7 @@ Column {
                                                 if (gridItem.date.sameDay(drop.source.occurrenceDate)) {
                                                     return;
                                                 }
-                                                const pos = mapToItem(parentGridView, backgroundRectangle.x, backgroundRectangle.y);
+                                                const pos = mapToItem(root.dragOverlay, 0, 0);
                                                 drop.source.caughtX = pos.x + root.listViewSpacing;
                                                 drop.source.caughtY = root.showDayIndicator ?
                                                     pos.y + Kirigami.Units.gridUnit + Kirigami.Units.largeSpacing * 1.5 :

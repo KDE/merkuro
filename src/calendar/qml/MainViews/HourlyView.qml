@@ -13,6 +13,8 @@ import org.kde.merkuro.calendar as Calendar
 
 Kirigami.Page {
     id: root
+
+    readonly property Item dragOverlay: QQC2.Overlay.overlay
     objectName: switch(daysToShow) {
         case 1:
             return "dayView";
@@ -169,6 +171,7 @@ Kirigami.Page {
 
             daysToShow: root.daysToShow
             dragDropEnabled: root.dragDropEnabled
+            dragOverlay: root.dragOverlay
             openOccurrence: root.openOccurrence
         }
     }
@@ -188,6 +191,7 @@ Kirigami.Page {
                        : Calendar.DateTimeState.selectedDate
             daysToShow: root.daysToShow
             dragDropEnabled: root.dragDropEnabled
+            dragOverlay: root.dragOverlay
             openOccurrence: root.openOccurrence
         }
     }

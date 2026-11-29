@@ -12,6 +12,8 @@ import org.kde.merkuro.components as MerkuroComponents
 PathView {
     id: root
 
+    required property Item dragOverlay
+
     function updateCurrentView() {
         if (!root.currentItem) {
             return;
@@ -103,6 +105,7 @@ PathView {
             daysToShow: root.daysToShow
             startDate: viewLoader.startDate
             dragDropEnabled: root.dragDropEnabled
+            dragOverlay: root.dragOverlay
             isCurrentItem: viewLoader.isCurrentItem
         }
     }

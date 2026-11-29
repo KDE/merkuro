@@ -12,6 +12,8 @@ import org.kde.merkuro.components as MerkuroComponents
 Item {
     id: incidenceDelegate
 
+    required property Item dragOverlay
+
     required property int starts
     required property int duration
     required property var incidenceId
@@ -83,16 +85,15 @@ Item {
         },
         State {
             when: incidenceDelegate.mouseArea.drag.active
-            ParentChange { target: incidenceDelegate; parent: root }
+            ParentChange { target: incidenceDelegate; parent: incidenceDelegate.dragOverlay }
             PropertyChanges {
                 target: incidenceDelegate
                 isOpenOccurrence: true
-                y: 0
             }
         },
         State {
             when: incidenceDelegate.caught
-            ParentChange { target: incidenceDelegate; parent: root }
+            ParentChange { target: incidenceDelegate; parent: incidenceDelegate.dragOverlay }
             PropertyChanges {
                 target: incidenceDelegate
                 repositionAnimationEnabled: true

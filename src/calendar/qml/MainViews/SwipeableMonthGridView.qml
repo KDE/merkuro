@@ -11,6 +11,8 @@ import org.kde.merkuro.components as MerkuroComponents
 PathView {
     id: root
 
+    required property Item dragOverlay
+
     property bool dragDropEnabled: true
     property var openOccurrence: null
 
@@ -62,6 +64,7 @@ PathView {
 
             isCurrentView: viewLoader.isCurrentItem
             dragDropEnabled: root.dragDropEnabled
+            dragOverlay: root.dragOverlay
 
             startDate: viewLoader.startDate
             firstDayOfMonth: viewLoader.firstDayOfMonth

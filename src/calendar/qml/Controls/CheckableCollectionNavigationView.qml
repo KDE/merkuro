@@ -185,6 +185,9 @@ QQC2.ScrollView {
                     Delegates.RoundedItemDelegate {
                         id: collectionSourceItem
 
+                        readonly property bool acceptsDraggedIncidence: !CalendarUiUtils.dragSource
+                            || CalendarManager.canMoveIncidenceToCollection(CalendarUiUtils.dragSource.incidenceData.incidencePtr, collection)
+
                         required property int index
                         required property var model
                         required property var decoration
@@ -206,7 +209,7 @@ QQC2.ScrollView {
                         rightPadding: (Qt.application.layoutDirection === Qt.RightToLeft ? (kDescendantLevel - 1) * padding * 2 + horizontalPadding : 0) + Math.round(Kirigami.Units.smallSpacing * 2.5)
 
                         hoverEnabled: false
-                        enabled: !root.parentDrawerCollapsed
+                        enabled: !root.parentDrawerCollapsed && collectionSourceItem.acceptsDraggedIncidence
 
                         Layout.topMargin: 2 * Kirigami.Units.largeSpacing
                         Layout.fillWidth: true
@@ -337,14 +340,17 @@ QQC2.ScrollView {
                             id: incidenceDropArea
                             anchors.fill: parent
                             z: 9999
-                            enabled: collectionSourceItem.collection.rights & Akonadi.Collection.CanCreateCollection
-                            onDropped: if(drop.source.objectName === "taskDelegate") {
-                                CalendarManager.changeIncidenceCollection(drop.source.incidencePtr, model.collectionId);
+                            enabled: !!CalendarUiUtils.dragSource && collectionSourceItem.acceptsDraggedIncidence
+                            onDropped: function(drop: DragEvent): void {
+                                if (!drop.source || !CalendarManager.canMoveIncidenceToCollection(drop.source.incidencePtr, collectionSourceItem.collection))
+                                    return;
+                                CalendarManager.changeIncidenceCollection(drop.source.incidencePtr, collectionSourceItem.collectionId);
 
-                                const pos = mapToItem(applicationWindow().contentItem, x, y);
+                                const pos = mapToItem(drop.source.parent, 0, 0);
                                 drop.source.caughtX = pos.x;
                                 drop.source.caughtY = pos.y;
                                 drop.source.caught = true;
+                                drop.acceptProposedAction();
                             }
                         }
                     }
@@ -355,6 +361,9 @@ QQC2.ScrollView {
 
                     Delegates.RoundedItemDelegate {
                         id: collectionItem
+
+                        readonly property bool acceptsDraggedIncidence: !CalendarUiUtils.dragSource
+                            || CalendarManager.canMoveIncidenceToCollection(CalendarUiUtils.dragSource.incidenceData.incidencePtr, collection)
 
                         required property int index
                         required property var model
@@ -368,7 +377,7 @@ QQC2.ScrollView {
 
                         activeFocusOnTab: true
                         text: model.display
-                        enabled: !root.parentDrawerCollapsed
+                        enabled: !root.parentDrawerCollapsed && collectionItem.acceptsDraggedIncidence
                         highlighted: visualFocus || incidenceDropArea.containsDrag
 
                         leftInset: Qt.application.layoutDirection !== Qt.RightToLeft ? Math.max(0, kDescendantLevel - 2) * padding * 2 + Kirigami.Units.smallSpacing : 0
@@ -441,14 +450,17 @@ QQC2.ScrollView {
                             id: incidenceDropArea
                             anchors.fill: parent
                             z: 9999
-                            enabled: collectionItem.collection.rights & Akonadi.Collection.CanCreateCollection
-                            onDropped: if(drop.source.objectName === "taskDelegate") {
-                                CalendarManager.changeIncidenceCollection(drop.source.incidencePtr, model.collectionId);
+                            enabled: !!CalendarUiUtils.dragSource && collectionItem.acceptsDraggedIncidence
+                            onDropped: function(drop: DragEvent): void {
+                                if (!drop.source || !CalendarManager.canMoveIncidenceToCollection(drop.source.incidencePtr, collectionItem.collection))
+                                    return;
+                                CalendarManager.changeIncidenceCollection(drop.source.incidencePtr, collectionItem.collectionId);
 
-                                const pos = mapToItem(applicationWindow().contentItem, x, y);
+                                const pos = mapToItem(drop.source.parent, 0, 0);
                                 drop.source.caughtX = pos.x;
                                 drop.source.caughtY = pos.y;
                                 drop.source.caught = true;
+                                drop.acceptProposedAction();
                             }
                         }
                     }

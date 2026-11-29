@@ -12,6 +12,7 @@ import org.kde.merkuro.components as MerkuroComponents
 QtObject {
     id: utilsObject
     property var appMain
+    property Item dragSource
 
     readonly property bool darkMode: LabelUtils.isDarkColor(Kirigami.Theme.backgroundColor)
 

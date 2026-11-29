@@ -6,7 +6,7 @@ import org.kde.kirigami as Kirigami
 import org.kde.merkuro.calendar as Calendar
 
 Kirigami.ShadowedRectangle {
-    id: incidenceDelegateBackground
+    id: root
 
     property bool isInDayGridView: false
     property bool isOpenOccurrence: false

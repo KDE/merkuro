@@ -13,6 +13,8 @@ import org.kde.merkuro.components as MerkuroComponents
 Column {
     id: root
 
+    required property Item dragOverlay
+
     readonly property bool isDark: Calendar.CalendarUiUtils.darkMode
 
     required property MerkuroComponents.KDateTime startDate
@@ -115,6 +117,7 @@ Column {
                             horizontalSpacing: linesRepeater.spacing
                             openOccurrenceId: root.openOccurrence && root.openOccurrence.incidenceId ? root.openOccurrence.incidenceId : ""
                             dragDropEnabled: root.dragDropEnabled
+                            dragOverlay: root.dragOverlay
                         }
                     }
                 }
