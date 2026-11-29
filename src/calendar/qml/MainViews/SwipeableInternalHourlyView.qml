@@ -4,109 +4,50 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import org.kde.kirigami as Kirigami
 
 import org.kde.merkuro.calendar as Calendar
 import org.kde.merkuro.components as MerkuroComponents
 
-PathView {
+Calendar.DatePager {
     id: root
 
     required property Item dragOverlay
-
-    function updateCurrentView() {
-        if (!root.currentItem) {
-            return;
-        }
-
-        const position = root.currentItem.item.hourScrollView.currentPosition();
-        const newIndex = model.moveToDate(selectedDate, currentItem.startDate, currentIndex);
-        currentIndex = newIndex;
-
-        if (initialWeek) {
-            root.currentItem.item.hourScrollView.setToCurrentTime(true);
-            initialWeek = false;
-        } else {
-            root.currentItem.item.hourScrollView.setPosition(position);
-        }
-    }
-
     required property var openOccurrence
     required property int daysToShow
     required property bool dragDropEnabled
-    property real scrollPosition
+    property real firstVisibleMinute: Math.max(0, MerkuroComponents.KDateTimeFactory.now().hour - 1) * 60
 
-    readonly property MerkuroComponents.KDateTime selectedDate: if (daysToShow % 7 === 0) {
-        Calendar.DateTimeState.firstDayOfWeek
-    } else {
-        Calendar.DateTimeState.selectedDate
-    }
-    onSelectedDateChanged: updateCurrentView()
-
-    property bool initialWeek: true
-
-    flickDeceleration: Kirigami.Units.longDuration
-    preferredHighlightBegin: 0.5
-    preferredHighlightEnd: 0.5
-    highlightRangeMode: PathView.StrictlyEnforceRange
-    snapMode: PathView.SnapToItem
-    focus: true
-    interactive: Kirigami.Settings.tabletMode
-
-    pathItemCount: 3
-    path: Path {
-        startX: - root.width * root.pathItemCount / 2 + root.width / 2
-        startY: root.height / 2
-        PathLine {
-            x: root.width * root.pathItemCount / 2 + root.width / 2
-            y: root.height / 2
-        }
+    scale: switch (daysToShow) {
+    case 1:
+        return Calendar.InfiniteMerkuroCalendarViewModel.DayScale;
+    case 3:
+        return Calendar.InfiniteMerkuroCalendarViewModel.ThreeDayScale;
+    case 5:
+        return Calendar.InfiniteMerkuroCalendarViewModel.WorkWeekScale;
+    default:
+        return Calendar.InfiniteMerkuroCalendarViewModel.WeekScale;
     }
 
-    model: Calendar.InfiniteMerkuroCalendarViewModel {
-        scale: switch(root.daysToShow) {
-        case 1:
-            return Calendar.InfiniteMerkuroCalendarViewModel.DayScale;
-        case 3:
-            return Calendar.InfiniteMerkuroCalendarViewModel.ThreeDayScale;
-        case 5:
-            return Calendar.InfiniteMerkuroCalendarViewModel.WorkWeekScale;
-        case 7:
-        default:
-            return Calendar.InfiniteMerkuroCalendarViewModel.WeekScale;
-        }
+    onSavePageState: (page) => {
+        const hourlyPage = page as Calendar.BasicInternalHourlyView;
+        root.firstVisibleMinute = hourlyPage.hourScrollView.firstVisibleMinute;
+    }
+    onRestorePageState: (page) => {
+        const hourlyPage = page as Calendar.BasicInternalHourlyView;
+        hourlyPage.hourScrollView.scrollToMinute(root.firstVisibleMinute);
     }
 
-    onMovementStarted: scrollPosition = root.currentItem.item.hourScrollView.currentPosition();
-    onMovementEnded: root.currentItem.item.hourScrollView.setPosition(scrollPosition);
+    pageComponent: BasicInternalHourlyView {
+        readonly property Calendar.DatePagerLoader pageLoader: parent as Calendar.DatePagerLoader
 
-    Component.onCompleted: updateCurrentView()
-
-    delegate: Loader {
-        id: viewLoader
-
-        required property int index
-        required property MerkuroComponents.KDateTime startDate
-
-
-        readonly property bool isCurrentItem: PathView.isCurrentItem
-        readonly property bool isNextOrCurrentItem: index >= root.currentIndex -1 && index <= root.currentIndex + 1
-        property int multiDayLinesShown: 0
-
-        active: isNextOrCurrentItem
-        asynchronous: !isCurrentItem
-        visible: status === Loader.Ready
-
-        sourceComponent: BasicInternalHourlyView {
-            width: root.width
-            height: root.height
-
-            openOccurrence: root.openOccurrence
-            daysToShow: root.daysToShow
-            startDate: viewLoader.startDate
-            dragDropEnabled: root.dragDropEnabled
-            dragOverlay: root.dragOverlay
-            isCurrentItem: viewLoader.isCurrentItem
-        }
+        width: root.width
+        height: root.height
+        openOccurrence: root.openOccurrence
+        daysToShow: root.daysToShow
+        startDate: pageLoader.startDate
+        dragDropEnabled: root.dragDropEnabled
+        dragOverlay: root.dragOverlay
+        isCurrentItem: pageLoader.isCurrentPage
+        autoScrollToCurrentTime: false
     }
 }

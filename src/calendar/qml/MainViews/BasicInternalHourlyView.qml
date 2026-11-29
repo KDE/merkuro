@@ -43,7 +43,8 @@ Column {
     property int multiDayLinesShown: 0
     property bool isCurrentItem: true
 
-    property real scrollPosition: 0
+    property bool autoScrollToCurrentTime: true
+    property bool completed: false
 
     readonly property alias hourScrollView: hourlyView
     readonly property var hourLabels: Calendar.Utils.hourlyViewLocalisedHourLabels
@@ -53,26 +54,43 @@ Column {
     Connections {
         target: Calendar.DateTimeState
         function onSelectedDateChanged() {
-            hourScrollView.setToCurrentTime();
+            if (viewColumn.autoScrollToCurrentTime) {
+                viewColumn.hourScrollView.setToCurrentTime();
+            }
         }
     }
 
-    Component.onCompleted: {
+    function updateHolidays(): void {
         if (Calendar.Config.showHolidaysInCalendarViews) {
-            Calendar.HolidayModel.loadDateRange(startDate, daysToShow)
-            holidayRow.checkHolidays()
+            Calendar.HolidayModel.loadDateRange(viewColumn.startDate, viewColumn.daysToShow);
+            holidayRow.checkHolidays();
         }
-        hourScrollView.setToCurrentTime();
+    }
+
+    onStartDateChanged: if (completed) updateHolidays()
+    onDaysToShowChanged: if (completed) updateHolidays()
+
+    Component.onCompleted: {
+        completed = true;
+        updateHolidays();
+        if (viewColumn.autoScrollToCurrentTime) {
+            viewColumn.hourScrollView.setToCurrentTime();
+        }
     }
 
     Connections {
         target: Calendar.Config
         function onShowHolidaysInCalendarViewsChanged(): void {
-            if (Calendar.Config.showHolidaysInCalendarViews) {
-                Calendar.HolidayModel.loadDateRange(viewColumn.startDate, viewColumn.daysToShow)
-                holidayRow.checkHolidays()
-            }
+            viewColumn.updateHolidays();
         }
+    }
+
+    Calendar.IncidenceOccurrenceModel {
+        id: occurrences
+        start: viewColumn.startDate
+        length: viewColumn.daysToShow
+        calendar: Calendar.CalendarManager.calendar
+        filter: Calendar.Filter
     }
 
     FontMetrics {
@@ -303,12 +321,7 @@ Column {
                         showTodos: Calendar.Config.showTodosInCalendarViews
                         showSubTodos: Calendar.Config.showSubtodosInCalendarViews
                         active: viewColumn.isCurrentItem
-                        model: Calendar.IncidenceOccurrenceModel {
-                            start: viewColumn.startDate
-                            length: viewColumn.daysToShow
-                            calendar: Calendar.CalendarManager.calendar
-                            filter: Calendar.Filter
-                        }
+                        model: occurrences
                     }
 
                     Layout.topMargin: Kirigami.Units.largeSpacing
@@ -321,7 +334,7 @@ Column {
                         required property var incidences
                         required property MerkuroComponents.KDateTime periodStartDate
 
-                        width: parent.width
+                        width: allDayViewItem.width
                         implicitHeight: allDayHeader.actualHeight
                         clip: true
 
@@ -525,7 +538,6 @@ Column {
         readonly property real dayHeight: (daySections * viewColumn.periodHeight) + (viewColumn.gridLineWidth * 23)
         readonly property real hourHeight: periodsPerHour * viewColumn.periodHeight
         readonly property real minuteHeight: hourHeight / 60
-        readonly property Item vScrollBar: QQC2.ScrollBar.vertical
 
         property int actualHeight: {
             let h = viewColumn.height - headerBottomSeparator.height - headerTopSeparator.height - headingRow.height;
@@ -535,27 +547,17 @@ Column {
             return h;
         }
 
-        function setToCurrentTime(): void {
-            setPosition(Math.max(0, MerkuroComponents.KDateTimeFactory.now().hour - 1) / 23);
-        }
+        readonly property Flickable flickable: contentItem as Flickable
+        readonly property real firstVisibleMinute: flickable ? flickable.contentY / (dayHeight / 1440) : 0
 
-        function currentPosition(): real {
-            return vScrollBar.position;
-        }
-
-        function setPosition(position: real): void {
-            let offset = vScrollBar.visualSize + position - 1;
-            // Initially let's assume that we are still somewhere before bottom of the hourlyView
-            // so lets simply set vScrollBar position to what was given
-
-            let yPos = position;
-            if (offset > 0) {
-                // Ups, it seems that we are going lower than bottom of the hourlyView
-                // Lets set position to the bottom of the vScrollBar then
-                yPos = 1 - vScrollBar.visualSize;
+        function scrollToMinute(minute: real): void {
+            if (flickable) {
+                flickable.contentY = Math.max(0, Math.min(dayHeight - availableHeight, minute * dayHeight / 1440));
             }
+        }
 
-            vScrollBar.position = yPos;
+        function setToCurrentTime(): void {
+            scrollToMinute(Math.max(0, MerkuroComponents.KDateTimeFactory.now().hour - 1) * 60);
         }
 
         Component.onCompleted: {
@@ -563,15 +565,9 @@ Column {
                 viewColumn.scrollbarWidth = hourlyView.QQC2.ScrollBar.vertical.width;
             }
 
-            if(currentTimeMarkerLoader.active && viewColumn.initialWeek) {
+            if (viewColumn.autoScrollToCurrentTime) {
                 setToCurrentTime();
             }
-        }
-
-        NumberAnimation on QQC2.ScrollBar.vertical.position {
-            id: scrollAnimation
-            duration: Kirigami.Units.longDuration
-            easing.type: Easing.InOutQuad
         }
 
         Connections {
@@ -674,12 +670,7 @@ Column {
                            showTodos: Calendar.Config.showTodosInCalendarViews
                            showSubTodos: Calendar.Config.showSubtodosInCalendarViews
                            active: viewColumn.isCurrentItem
-                           model: Calendar.IncidenceOccurrenceModel {
-                               start: viewColumn.startDate
-                               length: viewColumn.daysToShow
-                               calendar: Calendar.CalendarManager.calendar
-                               filter: Calendar.Filter
-                           }
+                           model: occurrences
                         }
 
                         delegate: Item {

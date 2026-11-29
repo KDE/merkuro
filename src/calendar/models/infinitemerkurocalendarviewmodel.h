@@ -52,6 +52,9 @@ public:
     Q_INVOKABLE int moveToDate(const QDate &selectedDate, const QDate &currentDate, const int currentIndex);
     Q_INVOKABLE int moveToDate(const Merkuro::KDateTime &selectedDate, const Merkuro::KDateTime &currentDate, const int currentIndex);
     Q_INVOKABLE void addDates(const bool atEnd, const QDate startFrom = QDate());
+    Q_INVOKABLE int indexForDate(const Merkuro::KDateTime &date);
+    Q_INVOKABLE int maintainRange(int currentIndex);
+    Q_INVOKABLE Merkuro::KDateTime dateAt(int index) const;
     void addDayDates(const bool atEnd, const QDate &startFrom, int amount = 1);
     void addWeekDates(const bool atEnd, const QDate &startFrom);
     void addWorkWeekDates(const bool atEnd, const QDate &startFrom);

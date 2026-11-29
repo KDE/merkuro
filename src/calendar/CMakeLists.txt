@@ -136,6 +136,8 @@ ecm_add_qml_module(merkuro_calendar_static GENERATE_PLUGIN_SOURCE
         qml/MainViews/DayGridViewBackground.qml
         qml/MainViews/DayGridViewForeground.qml
         qml/MainViews/DayGridView.qml
+        qml/MainViews/DatePager.qml
+        qml/MainViews/DatePagerLoader.qml
         qml/MainViews/SwipeableMonthGridView.qml
         qml/MainViews/MonthView.qml
         qml/MainViews/SchedulePage.qml
