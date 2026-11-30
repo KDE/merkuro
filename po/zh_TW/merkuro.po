@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kalendar\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-29 03:05+0000\n"
+"POT-Creation-Date: 2026-11-30 03:13+0000\n"
 "PO-Revision-Date: 2026-11-03 21:50+0900\n"
 "Last-Translator: Kisaragi Hiu <mail@kisaragi-hiu.com>\n"
 "Language-Team: Traditional Chinese <zh-l10n@lists.slat.org>\n"
@@ -337,7 +337,7 @@ msgid "Default from locale"
 msgstr "地域的預設值"
 
 #: calendar/models/todosortfilterproxymodel.cpp:162
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:963
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:973
 #, kde-format
 msgctxt "List separator"
 msgid ", "
@@ -349,15 +349,15 @@ msgid "No set date"
 msgstr "未設定日期"
 
 #: calendar/models/todosortfilterproxymodel.cpp:184
-#: calendar/qml/MainViews/TodoTreeView.qml:67
+#: calendar/qml/MainViews/TodoTreeView.qml:69
 #, kde-format
 msgid "Overdue"
 msgstr "逾期"
 
 #: calendar/models/todosortfilterproxymodel.cpp:190
-#: calendar/qml/MainViews/MonthView.qml:44
-#: calendar/qml/MainViews/ScheduleView.qml:39
-#: calendar/qml/MainViews/TodoTreeView.qml:68
+#: calendar/qml/MainViews/MonthView.qml:46
+#: calendar/qml/MainViews/SchedulePage.qml:53
+#: calendar/qml/MainViews/TodoTreeView.qml:70
 #, kde-format
 msgid "Today"
 msgstr "今天"
@@ -612,18 +612,18 @@ msgid "Sub-task"
 msgid_plural "Sub-tasks"
 msgstr[0] "子工作"
 
-#: calendar/qml/Controls/IncidenceMouseArea.qml:60
+#: calendar/qml/Controls/IncidenceMouseArea.qml:71
 #, kde-format
 msgid "View"
 msgstr "檢視"
 
-#: calendar/qml/Controls/IncidenceMouseArea.qml:66
+#: calendar/qml/Controls/IncidenceMouseArea.qml:77
 #: calendar/qml/Drawers/IncidenceInfoDrawer.qml:92
 #, kde-format
 msgid "Edit"
 msgstr "編輯"
 
-#: calendar/qml/Controls/IncidenceMouseArea.qml:75
+#: calendar/qml/Controls/IncidenceMouseArea.qml:86
 #: calendar/qml/Dialogs/DeleteIncidenceDialog.qml:33
 #: calendar/qml/Dialogs/DeleteIncidenceDialog.qml:111
 #: calendar/qml/Drawers/IncidenceInfoDrawer.qml:98
@@ -631,99 +631,99 @@ msgstr "編輯"
 msgid "Delete"
 msgstr "刪除"
 
-#: calendar/qml/Controls/IncidenceMouseArea.qml:87
+#: calendar/qml/Controls/IncidenceMouseArea.qml:98
 #, kde-format
 msgid "Mark Task as Incomplete"
 msgstr "將工作標記為未完成"
 
-#: calendar/qml/Controls/IncidenceMouseArea.qml:87
+#: calendar/qml/Controls/IncidenceMouseArea.qml:98
 #, kde-format
 msgid "Mark Task as Complete"
 msgstr "將工作標記為已完成"
 
-#: calendar/qml/Controls/IncidenceMouseArea.qml:95
+#: calendar/qml/Controls/IncidenceMouseArea.qml:106
 #: calendar/qml/Drawers/IncidenceInfoDrawer.qml:69
 #, kde-format
 msgid "Add Sub-Task"
 msgstr "新增子工作"
 
-#: calendar/qml/Controls/IncidenceMouseArea.qml:108
+#: calendar/qml/Controls/IncidenceMouseArea.qml:119
 #, kde-format
 msgid "Set priority…"
 msgstr "設定優先權…"
 
-#: calendar/qml/Controls/IncidenceMouseArea.qml:120
-#: calendar/qml/Controls/IncidenceMouseArea.qml:201
+#: calendar/qml/Controls/IncidenceMouseArea.qml:131
+#: calendar/qml/Controls/IncidenceMouseArea.qml:212
 #, kde-format
 msgid "None"
 msgstr "無"
 
-#: calendar/qml/Controls/IncidenceMouseArea.qml:126
+#: calendar/qml/Controls/IncidenceMouseArea.qml:137
 #, kde-format
 msgid "1 (highest priority)"
 msgstr "1（最高優先權）"
 
-#: calendar/qml/Controls/IncidenceMouseArea.qml:132
+#: calendar/qml/Controls/IncidenceMouseArea.qml:143
 #, kde-format
 msgid "2 (mid-high priority)"
 msgstr "2（中高優先權）"
 
-#: calendar/qml/Controls/IncidenceMouseArea.qml:138
+#: calendar/qml/Controls/IncidenceMouseArea.qml:149
 #, kde-format
 msgid "3 (mid-high priority)"
 msgstr "3（中高優先權）"
 
-#: calendar/qml/Controls/IncidenceMouseArea.qml:144
+#: calendar/qml/Controls/IncidenceMouseArea.qml:155
 #, kde-format
 msgid "4 (mid-high priority)"
 msgstr "4（中高優先權）"
 
-#: calendar/qml/Controls/IncidenceMouseArea.qml:150
+#: calendar/qml/Controls/IncidenceMouseArea.qml:161
 #, kde-format
 msgid "5 (medium priority)"
 msgstr "5（中等優先權）"
 
-#: calendar/qml/Controls/IncidenceMouseArea.qml:156
+#: calendar/qml/Controls/IncidenceMouseArea.qml:167
 #, kde-format
 msgid "6 (mid-low priority)"
 msgstr "6（中低優先權）"
 
-#: calendar/qml/Controls/IncidenceMouseArea.qml:162
+#: calendar/qml/Controls/IncidenceMouseArea.qml:173
 #, kde-format
 msgid "7 (mid-low priority)"
 msgstr "7（中低優先權）"
 
-#: calendar/qml/Controls/IncidenceMouseArea.qml:168
+#: calendar/qml/Controls/IncidenceMouseArea.qml:179
 #, kde-format
 msgid "8 (mid-low priority)"
 msgstr "8（中低優先權）"
 
-#: calendar/qml/Controls/IncidenceMouseArea.qml:174
+#: calendar/qml/Controls/IncidenceMouseArea.qml:185
 #, kde-format
 msgid "9 (lowest priority)"
 msgstr "9（最低優先權）"
 
-#: calendar/qml/Controls/IncidenceMouseArea.qml:182
+#: calendar/qml/Controls/IncidenceMouseArea.qml:193
 #, kde-format
 msgid "Set due date…"
 msgstr "設定到期日…"
 
-#: calendar/qml/Controls/IncidenceMouseArea.qml:207
+#: calendar/qml/Controls/IncidenceMouseArea.qml:218
 #, kde-format
 msgid "Today (%1)"
 msgstr "今天 (%1)"
 
-#: calendar/qml/Controls/IncidenceMouseArea.qml:215
+#: calendar/qml/Controls/IncidenceMouseArea.qml:226
 #, kde-format
 msgid "Tomorrow (%1)"
 msgstr "明天 (%1)"
 
-#: calendar/qml/Controls/IncidenceMouseArea.qml:222
+#: calendar/qml/Controls/IncidenceMouseArea.qml:233
 #, kde-format
 msgid "In a week (%1)"
 msgstr "一週後 (%1)"
 
-#: calendar/qml/Controls/IncidenceMouseArea.qml:230
+#: calendar/qml/Controls/IncidenceMouseArea.qml:241
 #, kde-format
 msgid "In a month (%1)"
 msgstr "一週後 (%1)"
@@ -740,6 +740,7 @@ msgstr "收起側邊欄"
 
 #: calendar/qml/Controls/TitleDateButton.qml:31
 #: calendar/qml/Controls/TitleDateButton.qml:36
+#: calendar/qml/MainViews/SchedulePage.qml:270
 #, kde-format
 msgctxt "%1 is month name, %2 is year"
 msgid "<b>%1</b> %2"
@@ -758,40 +759,40 @@ msgctxt "%1 is month of range start, %2 is month + year of range end"
 msgid "<b>%1</b> – %2"
 msgstr "<b>%1</b> – %2"
 
-#: calendar/qml/Delegates/MonthListViewIncidenceDelegate.qml:124
+#: calendar/qml/Delegates/MonthListViewIncidenceDelegate.qml:135
 #, kde-format
 msgctxt "%1 is the name of the event"
 msgid "%1 (Day %2 of %3)"
 msgstr "%1（第 %2 天，共 %3 天）"
 
-#: calendar/qml/Delegates/MonthListViewIncidenceDelegate.qml:142
+#: calendar/qml/Delegates/MonthListViewIncidenceDelegate.qml:154
 #, kde-format
 msgid "Runs all day"
 msgstr "整天"
 
-#: calendar/qml/Delegates/MonthListViewIncidenceDelegate.qml:146
+#: calendar/qml/Delegates/MonthListViewIncidenceDelegate.qml:158
 #, kde-format
 msgctxt "Displays times between incidence start and end"
 msgid "%1 - %2"
 msgstr "%1 - %2"
 
-#: calendar/qml/Delegates/MonthListViewIncidenceDelegate.qml:149
+#: calendar/qml/Delegates/MonthListViewIncidenceDelegate.qml:161
 #, kde-format
 msgid "Starts at %1"
 msgstr "於 %1 開始"
 
-#: calendar/qml/Delegates/MonthListViewIncidenceDelegate.qml:151
+#: calendar/qml/Delegates/MonthListViewIncidenceDelegate.qml:163
 #, kde-format
 msgid "Ends at %1"
 msgstr "於 %1 結束"
 
-#: calendar/qml/Delegates/MonthListViewIncidenceDelegate.qml:153
+#: calendar/qml/Delegates/MonthListViewIncidenceDelegate.qml:165
 #, kde-format
 msgctxt "Label for incidence in between multiday start/finish"
 msgid "Runs All Day"
 msgstr "整天"
 
-#: calendar/qml/Delegates/MonthListViewIncidenceDelegate.qml:166
+#: calendar/qml/Delegates/MonthListViewIncidenceDelegate.qml:177
 #, kde-format
 msgctxt "Location indicator for incidence. %1 is the location"
 msgid "<b>Location</b>: %1"
@@ -913,36 +914,36 @@ msgstr "只刪除此項目"
 msgid "Delete All"
 msgstr "全部刪除"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:74
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:88
 #, kde-format
 msgctxt "@title:window"
 msgid "Reload Incidence"
 msgstr "重新載入事件"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:75
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:89
 #, kde-format
 msgid ""
 "Reloading will discard your unsaved changes and load the latest version."
 msgstr "重新載入時會捨棄未儲存的變更，並載入最新的版本。"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:92
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:106
 #, kde-format
 msgctxt "%1 is incidence type"
 msgid "Edit %1"
 msgstr "編輯 %1"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:93
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:107
 #, kde-format
 msgctxt "%1 is incidence type"
 msgid "Add %1"
 msgstr "新增 %1"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:107
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:121
 #, kde-format
 msgid "This incidence was deleted. Your unsaved changes have been kept."
 msgstr "此事件已刪除。您未儲存的變更已被保留。"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:108
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:122
 #, kde-format
 msgid ""
 "This incidence changed outside this editor. Your unsaved changes have been "
@@ -950,321 +951,321 @@ msgid ""
 msgstr ""
 "此事件已在此編輯器外變更。您未儲存的變更已被保留。儲存前請先將其重新載入。"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:110
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:124
 #, kde-format
 msgctxt "@action:button"
 msgid "Reload"
 msgstr "重新載入"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:137
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:140
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:151
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:154
 #, kde-format
 msgid "Invalid dates provided."
 msgstr "提供了無效日期。"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:142
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:156
 #, kde-format
 msgid "End date cannot be before start date."
 msgstr "結束日期不能早於開始日期。"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:164
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:178
 #: contacts/qml/private/contact_editor/ContactEditorPage.qml:212
 #: contacts/qml/private/contact_editor/ContactGroupEditorPage.qml:188
 #, kde-format
 msgid "Save"
 msgstr "儲存"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:164
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:178
 #: contacts/qml/private/contact_editor/ContactEditorPage.qml:212
 #: contacts/qml/private/contact_editor/ContactGroupEditorPage.qml:188
 #, kde-format
 msgid "Add"
 msgstr "新增"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:321
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:335
 #, kde-format
 msgid "Summary"
 msgstr "摘要"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:324
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:338
 #, kde-format
 msgid "Add a title for your task"
 msgstr "為您的工作新增標題"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:326
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:340
 #, kde-format
 msgid "Add a title for your event"
 msgstr "為您的事件新增標題"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:328
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:342
 #, kde-format
 msgid "Add a title for your journal entry"
 msgstr "為您的日誌項目新增標題"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:339
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:348
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:353
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:362
 #: mail/qml/mailpartview/ICalPart.qml:94
 #, kde-format
 msgctxt "@label"
 msgid "Location"
 msgstr "位置"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:424
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:439
 #, kde-format
 msgctxt "@label"
 msgid "Calendar"
 msgstr "行事曆"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:456
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:466
 #, kde-format
 msgctxt "@title:group"
 msgid "Task"
 msgstr "工作"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:474
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:484
 #, kde-format
 msgid "Completion"
 msgstr "完成度"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:484
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:494
 #, kde-format
 msgid "%1%"
 msgstr "%1%"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:503
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:513
 #, kde-format
 msgid "Priority"
 msgstr "優先度"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:505
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:515
 #: calendar/qml/incidenceeditor/PriorityComboBox.qml:21
 #, kde-format
 msgid "Unassigned"
 msgstr "未指定"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:506
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:516
 #: calendar/qml/incidenceeditor/PriorityComboBox.qml:22
 #, kde-format
 msgid "1 (Highest Priority)"
 msgstr "1（最高優先權）"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:507
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:517
 #: calendar/qml/incidenceeditor/PriorityComboBox.qml:23
 #, kde-format
 msgid "2"
 msgstr "2"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:508
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:518
 #: calendar/qml/incidenceeditor/PriorityComboBox.qml:24
 #, kde-format
 msgid "3"
 msgstr "3"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:509
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:519
 #: calendar/qml/incidenceeditor/PriorityComboBox.qml:25
 #, kde-format
 msgid "4"
 msgstr "4"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:510
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:520
 #: calendar/qml/incidenceeditor/PriorityComboBox.qml:26
 #, kde-format
 msgid "5 (Medium Priority)"
 msgstr "5（中等優先權）"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:511
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:521
 #: calendar/qml/incidenceeditor/PriorityComboBox.qml:27
 #, kde-format
 msgid "6"
 msgstr "6"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:512
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:522
 #: calendar/qml/incidenceeditor/PriorityComboBox.qml:28
 #, kde-format
 msgid "7"
 msgstr "7"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:513
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:523
 #: calendar/qml/incidenceeditor/PriorityComboBox.qml:29
 #, kde-format
 msgid "8"
 msgstr "8"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:514
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:524
 #: calendar/qml/incidenceeditor/PriorityComboBox.qml:30
 #, kde-format
 msgid "9 (Lowest Priority)"
 msgstr "9（最低優先權）"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:527
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:537
 #, kde-format
 msgctxt "@title:group"
 msgid "Start"
 msgstr "開始"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:532
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:542
 #, kde-format
 msgid "All day"
 msgstr "整天"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:619
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:629
 #, kde-format
 msgctxt "@title:group"
 msgid "Due"
 msgstr "到期"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:619
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:629
 #, kde-format
 msgctxt "@title:group"
 msgid "End"
 msgstr "結束"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:680
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:690
 #, kde-format
 msgctxt "@title"
 msgid "Timezone"
 msgstr "時區"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:688
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:698
 #, kde-format
 msgid "Timezone:"
 msgstr "時區："
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:701
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:711
 #, kde-format
 msgctxt "@title"
 msgid "Repeat"
 msgstr "重複"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:709
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:719
 #, kde-format
 msgctxt "@title:group"
 msgid "Attendees"
 msgstr "參加者"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:715
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:725
 #, kde-format
 msgid "Add Attendee"
 msgstr "新增參加者"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:742
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:752
 #, kde-format
 msgid "Choose from Contacts"
 msgstr "從聯絡人選取"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:747
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:757
 #, kde-format
 msgid "Fill in Manually"
 msgstr "手動填入"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:760
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:770
 #, fuzzy, kde-format
 #| msgid "<b>Organizer:</b>"
 msgctxt "@label:listbox"
 msgid "Organizer:"
 msgstr "<b>組織者：</b>"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:772
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:782
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "There are no attendees"
 msgstr "沒有參加者"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:816
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:826
 #: contacts/qml/private/contact_editor/ContactGroupEditorPage.qml:92
 #: contacts/qml/private/ContactPage.qml:191
 #, kde-format
 msgid "Name:"
 msgstr "名稱："
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:823
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:833
 #, kde-format
 msgid "Optional"
 msgstr "可選"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:842
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:852
 #, kde-format
 msgid "Email:"
 msgstr "電子郵件："
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:851
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:861
 #, fuzzy, kde-format
 #| msgid "Send email"
 msgctxt "@label"
 msgid "Attendee email"
 msgstr "傳送電子郵件"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:873
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:883
 #, kde-format
 msgid "Status:"
 msgstr "狀態："
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:898
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:908
 #, kde-format
 msgid "Request RSVP"
 msgstr "請求 RSVP"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:913
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:923
 #, kde-format
 msgctxt "@title:group"
 msgid "Reminders"
 msgstr "提醒"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:915
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:925
 #, kde-format
 msgid "Add Reminder"
 msgstr "新增提醒"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:925
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:935
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "There are no reminders"
 msgstr "沒有提醒"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:945
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:955
 #, kde-format
 msgctxt "@title:group"
 msgid "Tags"
 msgstr "標籤"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:947
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:957
 #, kde-format
 msgid "Manage tags…"
 msgstr "管理標籤…"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:964
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:974
 #, kde-format
 msgid "Tap to set tags…"
 msgstr "按一下設定標籤…"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:964
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:974
 #, kde-format
 msgid "Click to set tags…"
 msgstr "點擊以設定標籤…"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1011
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1021
 #, kde-format
 msgctxt "@title:group"
 msgid "Attachments"
 msgstr "附件"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1013
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1023
 #, kde-format
 msgid "Add Attachment"
 msgstr "新增附檔"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1020
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1030
 #, kde-format
 msgid "Add an attachment"
 msgstr "新增附檔"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1031
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1041
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "There are no attachments"
 msgstr "沒有附件"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1066
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1076
 #, kde-format
 msgctxt "@title:group"
 msgid "Note"
@@ -1491,7 +1492,7 @@ msgstr[0] "%1 次之後"
 msgid "Exceptions:"
 msgstr "例外："
 
-#: calendar/qml/incidenceeditor/RecurrenceEditor.qml:339
+#: calendar/qml/incidenceeditor/RecurrenceEditor.qml:341
 #, kde-format
 msgctxt "@action:button"
 msgid "Add"
@@ -1598,216 +1599,155 @@ msgctxt "@title"
 msgid "Tasks"
 msgstr "工作"
 
-#: calendar/qml/MainViews/BasicInternalHourlyView.qml:266
+#: calendar/qml/MainViews/BasicInternalHourlyView.qml:268
 #, kde-format
 msgctxt "@action:button"
 msgid "Reset"
 msgstr "重設"
 
-#: calendar/qml/MainViews/BasicInternalHourlyView.qml:279
+#: calendar/qml/MainViews/BasicInternalHourlyView.qml:281
 #, kde-format
 msgid "All day or Multi day"
 msgstr "整天或多日"
 
-#: calendar/qml/MainViews/BasicMonthListView.qml:167
-#, kde-format
-msgctxt ""
-"A date format, adapt formatting to locale conventions (see https://doc.qt.io/"
-"qt-6/qml-qtqml-qt.html#formatDate-method). The month & year are specified "
-"above this in the UI, and should be omitted."
-msgid "ddd d"
-msgstr "ddd d"
-
-#: calendar/qml/MainViews/BasicMonthListView.qml:170
-#, kde-format
-msgctxt ""
-"%1 & %2 are two localised short dates indicating the start & end of a week "
-"(e.g. Mon 2–Sun 9). %1 is the start, %2 the end."
-msgid "%1–%2"
-msgstr "%1–%2"
-
-#: calendar/qml/MainViews/BasicMonthListView.qml:180
-#, kde-format
-msgctxt ""
-"A date format, adapt formatting to locale conventions (see https://doc.qt.io/"
-"qt-6/qml-qtqml-qt.html#formatDate-method). The month & year are specified "
-"above this in the UI, and should be omitted. Will be read by a screen reader."
-msgid "dddd d"
-msgstr "dddd d"
-
-#: calendar/qml/MainViews/BasicMonthListView.qml:183
-#, kde-format
-msgctxt ""
-"%1 & %2 are two localised dates indicating the start & end of a week (e.g. "
-"From Monday 2 to Sunday 9). %1 is the start, %2 the end. This string is "
-"intended to be read by a screen reader."
-msgid "From %1 to %2"
-msgstr "從 %1 到 %2"
-
-#: calendar/qml/MainViews/BasicMonthListView.qml:267
-#, kde-format
-msgctxt ""
-"Short date format, adapt formatting to locale conventions (see https://doc."
-"qt.io/qt-6/qml-qtqml-qt.html#formatDate-method). Will be read by a screen "
-"reader."
-msgid "dddd d"
-msgstr "dddd d"
-
-#: calendar/qml/MainViews/BasicMonthListView.qml:287
-#, kde-format
-msgctxt ""
-"Short date format, adapt formatting to locale conventions (see https://doc."
-"qt.io/qt-6/qml-qtqml-qt.html#formatDate-method)."
-msgid "ddd <b>dd</b>"
-msgstr "<b>dd</b>日（ddd）"
-
-#: calendar/qml/MainViews/BasicMonthListView.qml:306
-#, kde-format
-msgctxt ""
-"Short date format, adapt formatting to locale conventions (see https://doc."
-"qt.io/qt-6/qml-qtqml-qt.html#formatDate-method). Name of month and year is "
-"shown in the section title."
-msgid "ddd<br><b>dd</b>"
-msgstr "ddd<br><b>dd</b>"
-
-#: calendar/qml/MainViews/BasicMonthListView.qml:330
-#, kde-format
-msgctxt "Date has no events or tasks set"
-msgid "Clear day."
-msgstr "沒有事情的一天。"
-
-#: calendar/qml/MainViews/BasicMonthListView.qml:350
-#, kde-format
-msgid "Nothing on the books today. Tap to add something."
-msgstr "今天沒有任何活動。輕點來新增。"
-
-#: calendar/qml/MainViews/BasicMonthListView.qml:351
-#, kde-format
-msgid "Nothing on the books today. Click to add something."
-msgstr "今天沒有任何活動。點擊來新增。"
-
-#: calendar/qml/MainViews/DayGridViewBackground.qml:239
+#: calendar/qml/MainViews/DayGridViewBackground.qml:241
 #, kde-format
 msgid "<b>Today</b>"
 msgstr "<b>今天</b>"
 
-#: calendar/qml/MainViews/HourlyView.qml:50
+#: calendar/qml/MainViews/HourlyView.qml:56
 #, kde-format
 msgid "Previous Day"
 msgstr "前一天"
 
-#: calendar/qml/MainViews/HourlyView.qml:52
+#: calendar/qml/MainViews/HourlyView.qml:58
 #, kde-format
 msgid "Previous Three Days"
 msgstr "前三天"
 
-#: calendar/qml/MainViews/HourlyView.qml:54
+#: calendar/qml/MainViews/HourlyView.qml:60
 #, kde-format
 msgid "Previous Work Week"
 msgstr "上一個工作週"
 
-#: calendar/qml/MainViews/HourlyView.qml:56
+#: calendar/qml/MainViews/HourlyView.qml:62
 #, kde-format
 msgid "Previous Week"
 msgstr "上一週"
 
-#: calendar/qml/MainViews/HourlyView.qml:66
+#: calendar/qml/MainViews/HourlyView.qml:72
 #, kde-format
 msgid "Next Day"
 msgstr "隔天"
 
-#: calendar/qml/MainViews/HourlyView.qml:68
+#: calendar/qml/MainViews/HourlyView.qml:74
 #, kde-format
 msgid "Next Three Days"
 msgstr "接下來三天"
 
-#: calendar/qml/MainViews/HourlyView.qml:70
+#: calendar/qml/MainViews/HourlyView.qml:76
 #, kde-format
 msgid "Next Work Week"
 msgstr "下一個工作週"
 
-#: calendar/qml/MainViews/HourlyView.qml:72
+#: calendar/qml/MainViews/HourlyView.qml:78
 #, kde-format
 msgid "Next Week"
 msgstr "下一週"
 
-#: calendar/qml/MainViews/HourlyView.qml:80
+#: calendar/qml/MainViews/HourlyView.qml:86
 #, kde-format
 msgid "Now"
 msgstr "現在"
 
-#: calendar/qml/MainViews/HourlyView.qml:118
+#: calendar/qml/MainViews/HourlyView.qml:124
 #, kde-format
 msgctxt "@action:inmenu open week view"
 msgid "Week"
 msgstr "單週"
 
-#: calendar/qml/MainViews/HourlyView.qml:126
+#: calendar/qml/MainViews/HourlyView.qml:132
 #, kde-format
 msgctxt "@action:inmenu open work week view"
 msgid "Work Week"
 msgstr "工作週"
 
-#: calendar/qml/MainViews/HourlyView.qml:134
+#: calendar/qml/MainViews/HourlyView.qml:140
 #, kde-format
 msgctxt "@action:inmenu open 3 days view"
 msgid "3 Days"
 msgstr "3 天"
 
-#: calendar/qml/MainViews/HourlyView.qml:141
+#: calendar/qml/MainViews/HourlyView.qml:147
 #, kde-format
 msgctxt "@action:inmenu open day view"
 msgid "Day"
 msgstr "單日"
 
-#: calendar/qml/MainViews/MonthView.qml:28
-#: calendar/qml/MainViews/ScheduleView.qml:25
+#: calendar/qml/MainViews/MonthView.qml:30
+#: calendar/qml/MainViews/SchedulePage.qml:39
 #, kde-format
 msgid "Previous Month"
 msgstr "前一個月"
 
-#: calendar/qml/MainViews/MonthView.qml:36
-#: calendar/qml/MainViews/ScheduleView.qml:32
+#: calendar/qml/MainViews/MonthView.qml:38
+#: calendar/qml/MainViews/SchedulePage.qml:46
 #, kde-format
 msgid "Next Month"
 msgstr "下一個月"
 
-#: calendar/qml/MainViews/TodoTreeView.qml:73
+#: calendar/qml/MainViews/SchedulePage.qml:365
+#, kde-format
+msgctxt "Date has no events or tasks set"
+msgid "Clear day."
+msgstr "沒有事情的一天。"
+
+#: calendar/qml/MainViews/SchedulePage.qml:367
+#, kde-format
+msgid "Nothing on the books today. Tap to add something."
+msgstr "今天沒有任何活動。輕點來新增。"
+
+#: calendar/qml/MainViews/SchedulePage.qml:368
+#, kde-format
+msgid "Nothing on the books today. Click to add something."
+msgstr "今天沒有任何活動。點擊來新增。"
+
+#: calendar/qml/MainViews/TodoTreeView.qml:75
 #, kde-format
 msgid "Priority %1"
 msgstr "優先權 %1"
 
-#: calendar/qml/MainViews/TodoTreeView.qml:73
+#: calendar/qml/MainViews/TodoTreeView.qml:75
 #, kde-format
 msgid "No set priority"
 msgstr "未設定優先權"
 
-#: calendar/qml/MainViews/TodoTreeView.qml:120
+#: calendar/qml/MainViews/TodoTreeView.qml:122
 #, kde-format
 msgid "No task sets enabled."
 msgstr "未啟用任何工作集。"
 
-#: calendar/qml/MainViews/TodoTreeView.qml:127
+#: calendar/qml/MainViews/TodoTreeView.qml:129
 #, kde-format
 msgid "Calendar is not enabled"
 msgstr "行事曆未啟用"
 
-#: calendar/qml/MainViews/TodoTreeView.qml:130
+#: calendar/qml/MainViews/TodoTreeView.qml:132
 #, kde-format
 msgid "Enable"
 msgstr "啟用"
 
-#: calendar/qml/MainViews/TodoTreeView.qml:139
+#: calendar/qml/MainViews/TodoTreeView.qml:141
 #, kde-format
 msgid "No tasks completed"
 msgstr "沒有已完成的工作"
 
-#: calendar/qml/MainViews/TodoTreeView.qml:139
+#: calendar/qml/MainViews/TodoTreeView.qml:141
 #, kde-format
 msgid "No tasks left to complete"
 msgstr "沒有還沒完成的工作"
 
-#: calendar/qml/MainViews/TodoTreeView.qml:141
+#: calendar/qml/MainViews/TodoTreeView.qml:143
 #: calendar/qml/MainViews/TodoView.qml:60
 #, kde-format
 msgid "Create"
@@ -2267,63 +2207,49 @@ msgstr "縮寫（週一）"
 msgid "Letter only (M)"
 msgstr "僅字母 (M)"
 
-#: calendar/qml/Settings/ViewSettingsPage.qml:229
-#, kde-format
-msgid "Show week headers"
-msgstr "顯示週標頭"
-
-#: calendar/qml/Settings/ViewSettingsPage.qml:240
+#: calendar/qml/Settings/ViewSettingsPage.qml:227
 #, kde-format
 msgid "Hide empty days"
 msgstr "隱藏沒有事件的天數"
 
-#: calendar/qml/Settings/ViewSettingsPage.qml:251
+#: calendar/qml/Settings/ViewSettingsPage.qml:238
 #, kde-format
 msgid "Advanced Presentation"
 msgstr ""
 
-#: calendar/qml/Settings/ViewSettingsPage.qml:260
+#: calendar/qml/Settings/ViewSettingsPage.qml:247
 #, fuzzy, kde-format
 #| msgid "Month View"
 msgid "Month view"
 msgstr "月份檢視"
 
-#: calendar/qml/Settings/ViewSettingsPage.qml:262
-#: calendar/qml/Settings/ViewSettingsPage.qml:281
-#: calendar/qml/Settings/ViewSettingsPage.qml:300
+#: calendar/qml/Settings/ViewSettingsPage.qml:249
+#: calendar/qml/Settings/ViewSettingsPage.qml:268
 #, fuzzy, kde-format
 #| msgid "Swipeable week view requires higher system performance."
 msgid "Swipeable views require higher system performance."
 msgstr "可滑動的單週檢視需要更多系統效能。"
 
-#: calendar/qml/Settings/ViewSettingsPage.qml:266
-#: calendar/qml/Settings/ViewSettingsPage.qml:285
-#: calendar/qml/Settings/ViewSettingsPage.qml:304
+#: calendar/qml/Settings/ViewSettingsPage.qml:253
+#: calendar/qml/Settings/ViewSettingsPage.qml:272
 #, fuzzy, kde-format
 #| msgid "Swipeable week view"
 msgid "Swipeable"
 msgstr "可滑動的單週檢視"
 
-#: calendar/qml/Settings/ViewSettingsPage.qml:267
-#: calendar/qml/Settings/ViewSettingsPage.qml:286
-#: calendar/qml/Settings/ViewSettingsPage.qml:305
+#: calendar/qml/Settings/ViewSettingsPage.qml:254
+#: calendar/qml/Settings/ViewSettingsPage.qml:273
 #, kde-format
 msgid "Basic"
 msgstr ""
 
-#: calendar/qml/Settings/ViewSettingsPage.qml:279
+#: calendar/qml/Settings/ViewSettingsPage.qml:266
 #, fuzzy, kde-format
 #| msgid "Week View"
 msgid "Week view"
 msgstr "單週檢視"
 
-#: calendar/qml/Settings/ViewSettingsPage.qml:298
-#, fuzzy, kde-format
-#| msgid "Schedule View"
-msgid "Schedule view"
-msgstr "行程檢視"
-
-#: calendar/qml/Settings/ViewSettingsPage.qml:316
+#: calendar/qml/Settings/ViewSettingsPage.qml:284
 #, fuzzy, kde-format
 #| msgid "Grid border width (pixels):"
 msgid "Month grid border width (pixels)"
@@ -4835,6 +4761,62 @@ msgctxt ""
 "etc.)"
 msgid "Select the account type"
 msgstr "選取帳號類型"
+
+#~ msgctxt ""
+#~ "A date format, adapt formatting to locale conventions (see https://doc.qt."
+#~ "io/qt-6/qml-qtqml-qt.html#formatDate-method). The month & year are "
+#~ "specified above this in the UI, and should be omitted."
+#~ msgid "ddd d"
+#~ msgstr "ddd d"
+
+#~ msgctxt ""
+#~ "%1 & %2 are two localised short dates indicating the start & end of a "
+#~ "week (e.g. Mon 2–Sun 9). %1 is the start, %2 the end."
+#~ msgid "%1–%2"
+#~ msgstr "%1–%2"
+
+#~ msgctxt ""
+#~ "A date format, adapt formatting to locale conventions (see https://doc.qt."
+#~ "io/qt-6/qml-qtqml-qt.html#formatDate-method). The month & year are "
+#~ "specified above this in the UI, and should be omitted. Will be read by a "
+#~ "screen reader."
+#~ msgid "dddd d"
+#~ msgstr "dddd d"
+
+#~ msgctxt ""
+#~ "%1 & %2 are two localised dates indicating the start & end of a week (e."
+#~ "g. From Monday 2 to Sunday 9). %1 is the start, %2 the end. This string "
+#~ "is intended to be read by a screen reader."
+#~ msgid "From %1 to %2"
+#~ msgstr "從 %1 到 %2"
+
+#~ msgctxt ""
+#~ "Short date format, adapt formatting to locale conventions (see https://"
+#~ "doc.qt.io/qt-6/qml-qtqml-qt.html#formatDate-method). Will be read by a "
+#~ "screen reader."
+#~ msgid "dddd d"
+#~ msgstr "dddd d"
+
+#~ msgctxt ""
+#~ "Short date format, adapt formatting to locale conventions (see https://"
+#~ "doc.qt.io/qt-6/qml-qtqml-qt.html#formatDate-method)."
+#~ msgid "ddd <b>dd</b>"
+#~ msgstr "<b>dd</b>日（ddd）"
+
+#~ msgctxt ""
+#~ "Short date format, adapt formatting to locale conventions (see https://"
+#~ "doc.qt.io/qt-6/qml-qtqml-qt.html#formatDate-method). Name of month and "
+#~ "year is shown in the section title."
+#~ msgid "ddd<br><b>dd</b>"
+#~ msgstr "ddd<br><b>dd</b>"
+
+#~ msgid "Show week headers"
+#~ msgstr "顯示週標頭"
+
+#, fuzzy
+#~| msgid "Schedule View"
+#~ msgid "Schedule view"
+#~ msgstr "行程檢視"
 
 #~ msgid "Required"
 #~ msgstr "必要"

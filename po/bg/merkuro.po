@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: merkuro\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-29 03:05+0000\n"
+"POT-Creation-Date: 2026-11-30 03:13+0000\n"
 "PO-Revision-Date: 2026-11-11 18:47+0100\n"
 "Last-Translator: Mincho Kondarev <mkondarev@yahoo.de>\n"
 "Language-Team: Bulgarian <kde-i18n-doc@kde.org>\n"
@@ -335,7 +335,7 @@ msgid "Default from locale"
 msgstr "По подразбиране от регионалните настройки"
 
 #: calendar/models/todosortfilterproxymodel.cpp:162
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:963
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:973
 #, kde-format
 msgctxt "List separator"
 msgid ", "
@@ -347,15 +347,15 @@ msgid "No set date"
 msgstr "Няма определена дата"
 
 #: calendar/models/todosortfilterproxymodel.cpp:184
-#: calendar/qml/MainViews/TodoTreeView.qml:67
+#: calendar/qml/MainViews/TodoTreeView.qml:69
 #, kde-format
 msgid "Overdue"
 msgstr "Просрочени"
 
 #: calendar/models/todosortfilterproxymodel.cpp:190
-#: calendar/qml/MainViews/MonthView.qml:44
-#: calendar/qml/MainViews/ScheduleView.qml:39
-#: calendar/qml/MainViews/TodoTreeView.qml:68
+#: calendar/qml/MainViews/MonthView.qml:46
+#: calendar/qml/MainViews/SchedulePage.qml:53
+#: calendar/qml/MainViews/TodoTreeView.qml:70
 #, kde-format
 msgid "Today"
 msgstr "Днес"
@@ -614,18 +614,18 @@ msgid_plural "Sub-tasks"
 msgstr[0] "Подзадача"
 msgstr[1] "Подзадачи"
 
-#: calendar/qml/Controls/IncidenceMouseArea.qml:60
+#: calendar/qml/Controls/IncidenceMouseArea.qml:71
 #, kde-format
 msgid "View"
 msgstr "Изглед"
 
-#: calendar/qml/Controls/IncidenceMouseArea.qml:66
+#: calendar/qml/Controls/IncidenceMouseArea.qml:77
 #: calendar/qml/Drawers/IncidenceInfoDrawer.qml:92
 #, kde-format
 msgid "Edit"
 msgstr "Редактиране"
 
-#: calendar/qml/Controls/IncidenceMouseArea.qml:75
+#: calendar/qml/Controls/IncidenceMouseArea.qml:86
 #: calendar/qml/Dialogs/DeleteIncidenceDialog.qml:33
 #: calendar/qml/Dialogs/DeleteIncidenceDialog.qml:111
 #: calendar/qml/Drawers/IncidenceInfoDrawer.qml:98
@@ -633,99 +633,99 @@ msgstr "Редактиране"
 msgid "Delete"
 msgstr "Изтриване"
 
-#: calendar/qml/Controls/IncidenceMouseArea.qml:87
+#: calendar/qml/Controls/IncidenceMouseArea.qml:98
 #, kde-format
 msgid "Mark Task as Incomplete"
 msgstr "Маркиране на задачата като незавършена"
 
-#: calendar/qml/Controls/IncidenceMouseArea.qml:87
+#: calendar/qml/Controls/IncidenceMouseArea.qml:98
 #, kde-format
 msgid "Mark Task as Complete"
 msgstr "Маркиране на задачата като завършена"
 
-#: calendar/qml/Controls/IncidenceMouseArea.qml:95
+#: calendar/qml/Controls/IncidenceMouseArea.qml:106
 #: calendar/qml/Drawers/IncidenceInfoDrawer.qml:69
 #, kde-format
 msgid "Add Sub-Task"
 msgstr "Добавяне на подзадача"
 
-#: calendar/qml/Controls/IncidenceMouseArea.qml:108
+#: calendar/qml/Controls/IncidenceMouseArea.qml:119
 #, kde-format
 msgid "Set priority…"
 msgstr "Задаване на приоритет…"
 
-#: calendar/qml/Controls/IncidenceMouseArea.qml:120
-#: calendar/qml/Controls/IncidenceMouseArea.qml:201
+#: calendar/qml/Controls/IncidenceMouseArea.qml:131
+#: calendar/qml/Controls/IncidenceMouseArea.qml:212
 #, kde-format
 msgid "None"
 msgstr "Без"
 
-#: calendar/qml/Controls/IncidenceMouseArea.qml:126
+#: calendar/qml/Controls/IncidenceMouseArea.qml:137
 #, kde-format
 msgid "1 (highest priority)"
 msgstr "1 (най-висок приоритет)"
 
-#: calendar/qml/Controls/IncidenceMouseArea.qml:132
+#: calendar/qml/Controls/IncidenceMouseArea.qml:143
 #, kde-format
 msgid "2 (mid-high priority)"
 msgstr "2 (средно висок приоритет)"
 
-#: calendar/qml/Controls/IncidenceMouseArea.qml:138
+#: calendar/qml/Controls/IncidenceMouseArea.qml:149
 #, kde-format
 msgid "3 (mid-high priority)"
 msgstr "3 (средно висок приоритет)"
 
-#: calendar/qml/Controls/IncidenceMouseArea.qml:144
+#: calendar/qml/Controls/IncidenceMouseArea.qml:155
 #, kde-format
 msgid "4 (mid-high priority)"
 msgstr "4 (средно висок приоритет)"
 
-#: calendar/qml/Controls/IncidenceMouseArea.qml:150
+#: calendar/qml/Controls/IncidenceMouseArea.qml:161
 #, kde-format
 msgid "5 (medium priority)"
 msgstr "5 (среден приоритет)"
 
-#: calendar/qml/Controls/IncidenceMouseArea.qml:156
+#: calendar/qml/Controls/IncidenceMouseArea.qml:167
 #, kde-format
 msgid "6 (mid-low priority)"
 msgstr "6 (средно нисък приоритет)"
 
-#: calendar/qml/Controls/IncidenceMouseArea.qml:162
+#: calendar/qml/Controls/IncidenceMouseArea.qml:173
 #, kde-format
 msgid "7 (mid-low priority)"
 msgstr "7 (средно нисък приоритет)"
 
-#: calendar/qml/Controls/IncidenceMouseArea.qml:168
+#: calendar/qml/Controls/IncidenceMouseArea.qml:179
 #, kde-format
 msgid "8 (mid-low priority)"
 msgstr "8 (средно нисък приоритет)"
 
-#: calendar/qml/Controls/IncidenceMouseArea.qml:174
+#: calendar/qml/Controls/IncidenceMouseArea.qml:185
 #, kde-format
 msgid "9 (lowest priority)"
 msgstr "9 (най-нисък приоритет)"
 
-#: calendar/qml/Controls/IncidenceMouseArea.qml:182
+#: calendar/qml/Controls/IncidenceMouseArea.qml:193
 #, kde-format
 msgid "Set due date…"
 msgstr "Задаване на краен срок…"
 
-#: calendar/qml/Controls/IncidenceMouseArea.qml:207
+#: calendar/qml/Controls/IncidenceMouseArea.qml:218
 #, kde-format
 msgid "Today (%1)"
 msgstr "Днес (%1)"
 
-#: calendar/qml/Controls/IncidenceMouseArea.qml:215
+#: calendar/qml/Controls/IncidenceMouseArea.qml:226
 #, kde-format
 msgid "Tomorrow (%1)"
 msgstr "Утре (%1)"
 
-#: calendar/qml/Controls/IncidenceMouseArea.qml:222
+#: calendar/qml/Controls/IncidenceMouseArea.qml:233
 #, kde-format
 msgid "In a week (%1)"
 msgstr "След една седмица (%1)"
 
-#: calendar/qml/Controls/IncidenceMouseArea.qml:230
+#: calendar/qml/Controls/IncidenceMouseArea.qml:241
 #, kde-format
 msgid "In a month (%1)"
 msgstr "След един месец (%1)"
@@ -742,6 +742,7 @@ msgstr "Затваряне на основното чекмедже"
 
 #: calendar/qml/Controls/TitleDateButton.qml:31
 #: calendar/qml/Controls/TitleDateButton.qml:36
+#: calendar/qml/MainViews/SchedulePage.qml:270
 #, kde-format
 msgctxt "%1 is month name, %2 is year"
 msgid "<b>%1</b> %2"
@@ -760,40 +761,40 @@ msgctxt "%1 is month of range start, %2 is month + year of range end"
 msgid "<b>%1</b> – %2"
 msgstr "<b>%1</b> – %2"
 
-#: calendar/qml/Delegates/MonthListViewIncidenceDelegate.qml:124
+#: calendar/qml/Delegates/MonthListViewIncidenceDelegate.qml:135
 #, kde-format
 msgctxt "%1 is the name of the event"
 msgid "%1 (Day %2 of %3)"
 msgstr "%1 (Ден %2 от %3)"
 
-#: calendar/qml/Delegates/MonthListViewIncidenceDelegate.qml:142
+#: calendar/qml/Delegates/MonthListViewIncidenceDelegate.qml:154
 #, kde-format
 msgid "Runs all day"
 msgstr "Протича през целия ден"
 
-#: calendar/qml/Delegates/MonthListViewIncidenceDelegate.qml:146
+#: calendar/qml/Delegates/MonthListViewIncidenceDelegate.qml:158
 #, kde-format
 msgctxt "Displays times between incidence start and end"
 msgid "%1 - %2"
 msgstr "%1 - %2"
 
-#: calendar/qml/Delegates/MonthListViewIncidenceDelegate.qml:149
+#: calendar/qml/Delegates/MonthListViewIncidenceDelegate.qml:161
 #, kde-format
 msgid "Starts at %1"
 msgstr "Започва от %1"
 
-#: calendar/qml/Delegates/MonthListViewIncidenceDelegate.qml:151
+#: calendar/qml/Delegates/MonthListViewIncidenceDelegate.qml:163
 #, kde-format
 msgid "Ends at %1"
 msgstr "Завършва в %1"
 
-#: calendar/qml/Delegates/MonthListViewIncidenceDelegate.qml:153
+#: calendar/qml/Delegates/MonthListViewIncidenceDelegate.qml:165
 #, kde-format
 msgctxt "Label for incidence in between multiday start/finish"
 msgid "Runs All Day"
 msgstr "Протича през целия ден"
 
-#: calendar/qml/Delegates/MonthListViewIncidenceDelegate.qml:166
+#: calendar/qml/Delegates/MonthListViewIncidenceDelegate.qml:177
 #, kde-format
 msgctxt "Location indicator for incidence. %1 is the location"
 msgid "<b>Location</b>: %1"
@@ -919,37 +920,37 @@ msgstr "Изтриване само това"
 msgid "Delete All"
 msgstr "Изтриване на всички"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:74
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:88
 #, kde-format
 msgctxt "@title:window"
 msgid "Reload Incidence"
 msgstr "Презареждане на събитието"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:75
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:89
 #, kde-format
 msgid ""
 "Reloading will discard your unsaved changes and load the latest version."
 msgstr ""
 "Презареждането ще изтрие незапазените промени и ще зареди последната версия."
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:92
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:106
 #, kde-format
 msgctxt "%1 is incidence type"
 msgid "Edit %1"
 msgstr "Редактиране %1"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:93
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:107
 #, kde-format
 msgctxt "%1 is incidence type"
 msgid "Add %1"
 msgstr "Добавяне %1"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:107
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:121
 #, kde-format
 msgid "This incidence was deleted. Your unsaved changes have been kept."
 msgstr "Това събитие беше изтрито. Незапазените ви промени бяха запазени."
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:108
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:122
 #, kde-format
 msgid ""
 "This incidence changed outside this editor. Your unsaved changes have been "
@@ -958,319 +959,319 @@ msgstr ""
 "Това събитие беше променено извън редактора. Незапазените промени бяха "
 "запазени. Презареждане на последната версия преди записване."
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:110
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:124
 #, kde-format
 msgctxt "@action:button"
 msgid "Reload"
 msgstr "Презареждане"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:137
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:140
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:151
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:154
 #, kde-format
 msgid "Invalid dates provided."
 msgstr "Предоставени са невалидни дати."
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:142
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:156
 #, kde-format
 msgid "End date cannot be before start date."
 msgstr "Крайната дата не може да бъде преди началната."
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:164
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:178
 #: contacts/qml/private/contact_editor/ContactEditorPage.qml:212
 #: contacts/qml/private/contact_editor/ContactGroupEditorPage.qml:188
 #, kde-format
 msgid "Save"
 msgstr "Запазване"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:164
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:178
 #: contacts/qml/private/contact_editor/ContactEditorPage.qml:212
 #: contacts/qml/private/contact_editor/ContactGroupEditorPage.qml:188
 #, kde-format
 msgid "Add"
 msgstr "Добавяне"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:321
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:335
 #, kde-format
 msgid "Summary"
 msgstr "Обобщение"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:324
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:338
 #, kde-format
 msgid "Add a title for your task"
 msgstr "Добавяне на заглавие за вашата задача"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:326
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:340
 #, kde-format
 msgid "Add a title for your event"
 msgstr "Добавяне на заглавие за вашето събитие"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:328
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:342
 #, kde-format
 msgid "Add a title for your journal entry"
 msgstr "Добавяне на заглавие към вашия запис в дневника"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:339
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:348
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:353
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:362
 #: mail/qml/mailpartview/ICalPart.qml:94
 #, kde-format
 msgctxt "@label"
 msgid "Location"
 msgstr "Местоположение"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:424
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:439
 #, kde-format
 msgctxt "@label"
 msgid "Calendar"
 msgstr "Календар"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:456
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:466
 #, kde-format
 msgctxt "@title:group"
 msgid "Task"
 msgstr "Задача"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:474
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:484
 #, kde-format
 msgid "Completion"
 msgstr "Завършване"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:484
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:494
 #, kde-format
 msgid "%1%"
 msgstr "%1%"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:503
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:513
 #, kde-format
 msgid "Priority"
 msgstr "Приоритет"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:505
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:515
 #: calendar/qml/incidenceeditor/PriorityComboBox.qml:21
 #, kde-format
 msgid "Unassigned"
 msgstr "Неприсвоен"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:506
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:516
 #: calendar/qml/incidenceeditor/PriorityComboBox.qml:22
 #, kde-format
 msgid "1 (Highest Priority)"
 msgstr "1 (най-висок приоритет)"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:507
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:517
 #: calendar/qml/incidenceeditor/PriorityComboBox.qml:23
 #, kde-format
 msgid "2"
 msgstr "2"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:508
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:518
 #: calendar/qml/incidenceeditor/PriorityComboBox.qml:24
 #, kde-format
 msgid "3"
 msgstr "3"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:509
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:519
 #: calendar/qml/incidenceeditor/PriorityComboBox.qml:25
 #, kde-format
 msgid "4"
 msgstr "4"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:510
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:520
 #: calendar/qml/incidenceeditor/PriorityComboBox.qml:26
 #, kde-format
 msgid "5 (Medium Priority)"
 msgstr "5 (среден приоритет)"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:511
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:521
 #: calendar/qml/incidenceeditor/PriorityComboBox.qml:27
 #, kde-format
 msgid "6"
 msgstr "6"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:512
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:522
 #: calendar/qml/incidenceeditor/PriorityComboBox.qml:28
 #, kde-format
 msgid "7"
 msgstr "7"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:513
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:523
 #: calendar/qml/incidenceeditor/PriorityComboBox.qml:29
 #, kde-format
 msgid "8"
 msgstr "8"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:514
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:524
 #: calendar/qml/incidenceeditor/PriorityComboBox.qml:30
 #, kde-format
 msgid "9 (Lowest Priority)"
 msgstr "9 (най-нисък приоритет)"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:527
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:537
 #, kde-format
 msgctxt "@title:group"
 msgid "Start"
 msgstr "Начало"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:532
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:542
 #, kde-format
 msgid "All day"
 msgstr "Цял ден"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:619
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:629
 #, kde-format
 msgctxt "@title:group"
 msgid "Due"
 msgstr "Срок"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:619
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:629
 #, kde-format
 msgctxt "@title:group"
 msgid "End"
 msgstr "Край"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:680
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:690
 #, kde-format
 msgctxt "@title"
 msgid "Timezone"
 msgstr "Часова зона"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:688
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:698
 #, kde-format
 msgid "Timezone:"
 msgstr "Часова зона:"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:701
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:711
 #, kde-format
 msgctxt "@title"
 msgid "Repeat"
 msgstr "Повтаряне"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:709
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:719
 #, kde-format
 msgctxt "@title:group"
 msgid "Attendees"
 msgstr "Участници"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:715
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:725
 #, kde-format
 msgid "Add Attendee"
 msgstr "Добавяне на участник"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:742
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:752
 #, kde-format
 msgid "Choose from Contacts"
 msgstr "Изберете от Контакти"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:747
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:757
 #, kde-format
 msgid "Fill in Manually"
 msgstr "Попълнете ръчно"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:760
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:770
 #, kde-format
 msgctxt "@label:listbox"
 msgid "Organizer:"
 msgstr "Организатор:"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:772
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:782
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "There are no attendees"
 msgstr "Няма участници"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:816
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:826
 #: contacts/qml/private/contact_editor/ContactGroupEditorPage.qml:92
 #: contacts/qml/private/ContactPage.qml:191
 #, kde-format
 msgid "Name:"
 msgstr "Име:"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:823
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:833
 #, kde-format
 msgid "Optional"
 msgstr "По избор"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:842
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:852
 #, kde-format
 msgid "Email:"
 msgstr "Е-поща:"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:851
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:861
 #, kde-format
 msgctxt "@label"
 msgid "Attendee email"
 msgstr "Имейл на участника"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:873
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:883
 #, kde-format
 msgid "Status:"
 msgstr "Състояние:"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:898
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:908
 #, kde-format
 msgid "Request RSVP"
 msgstr "Заявка за отговор"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:913
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:923
 #, kde-format
 msgctxt "@title:group"
 msgid "Reminders"
 msgstr "Напомняния"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:915
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:925
 #, kde-format
 msgid "Add Reminder"
 msgstr "Добавяне на напомняне"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:925
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:935
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "There are no reminders"
 msgstr "Няма напомняния"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:945
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:955
 #, kde-format
 msgctxt "@title:group"
 msgid "Tags"
 msgstr "Етикети"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:947
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:957
 #, kde-format
 msgid "Manage tags…"
 msgstr "Управление на тагове…"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:964
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:974
 #, kde-format
 msgid "Tap to set tags…"
 msgstr "Докоснете, за да зададете тагове…"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:964
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:974
 #, kde-format
 msgid "Click to set tags…"
 msgstr "Кликнете, за да зададете тагове…"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1011
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1021
 #, kde-format
 msgctxt "@title:group"
 msgid "Attachments"
 msgstr "Прикачени файлове"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1013
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1023
 #, kde-format
 msgid "Add Attachment"
 msgstr "Добавяне на прикачен файл"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1020
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1030
 #, kde-format
 msgid "Add an attachment"
 msgstr "Добавяне на прикачен файл"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1031
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1041
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "There are no attachments"
 msgstr "Няма прикачени файлове"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1066
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1076
 #, kde-format
 msgctxt "@title:group"
 msgid "Note"
@@ -1501,7 +1502,7 @@ msgstr[1] "%1 събития"
 msgid "Exceptions:"
 msgstr "Изключения:"
 
-#: calendar/qml/incidenceeditor/RecurrenceEditor.qml:339
+#: calendar/qml/incidenceeditor/RecurrenceEditor.qml:341
 #, kde-format
 msgctxt "@action:button"
 msgid "Add"
@@ -1608,216 +1609,155 @@ msgctxt "@title"
 msgid "Tasks"
 msgstr "Задачи"
 
-#: calendar/qml/MainViews/BasicInternalHourlyView.qml:266
+#: calendar/qml/MainViews/BasicInternalHourlyView.qml:268
 #, kde-format
 msgctxt "@action:button"
 msgid "Reset"
 msgstr "Възстановяване на мащаба"
 
-#: calendar/qml/MainViews/BasicInternalHourlyView.qml:279
+#: calendar/qml/MainViews/BasicInternalHourlyView.qml:281
 #, kde-format
 msgid "All day or Multi day"
 msgstr "Цял ден или няколко дни"
 
-#: calendar/qml/MainViews/BasicMonthListView.qml:167
-#, kde-format
-msgctxt ""
-"A date format, adapt formatting to locale conventions (see https://doc.qt.io/"
-"qt-6/qml-qtqml-qt.html#formatDate-method). The month & year are specified "
-"above this in the UI, and should be omitted."
-msgid "ddd d"
-msgstr "ddd d"
-
-#: calendar/qml/MainViews/BasicMonthListView.qml:170
-#, kde-format
-msgctxt ""
-"%1 & %2 are two localised short dates indicating the start & end of a week "
-"(e.g. Mon 2–Sun 9). %1 is the start, %2 the end."
-msgid "%1–%2"
-msgstr "%1–%2"
-
-#: calendar/qml/MainViews/BasicMonthListView.qml:180
-#, kde-format
-msgctxt ""
-"A date format, adapt formatting to locale conventions (see https://doc.qt.io/"
-"qt-6/qml-qtqml-qt.html#formatDate-method). The month & year are specified "
-"above this in the UI, and should be omitted. Will be read by a screen reader."
-msgid "dddd d"
-msgstr "dddd d"
-
-#: calendar/qml/MainViews/BasicMonthListView.qml:183
-#, kde-format
-msgctxt ""
-"%1 & %2 are two localised dates indicating the start & end of a week (e.g. "
-"From Monday 2 to Sunday 9). %1 is the start, %2 the end. This string is "
-"intended to be read by a screen reader."
-msgid "From %1 to %2"
-msgstr "От: %1 до: %2"
-
-#: calendar/qml/MainViews/BasicMonthListView.qml:267
-#, kde-format
-msgctxt ""
-"Short date format, adapt formatting to locale conventions (see https://doc."
-"qt.io/qt-6/qml-qtqml-qt.html#formatDate-method). Will be read by a screen "
-"reader."
-msgid "dddd d"
-msgstr "dddd d"
-
-#: calendar/qml/MainViews/BasicMonthListView.qml:287
-#, kde-format
-msgctxt ""
-"Short date format, adapt formatting to locale conventions (see https://doc."
-"qt.io/qt-6/qml-qtqml-qt.html#formatDate-method)."
-msgid "ddd <b>dd</b>"
-msgstr "ddd <b>dd</b>"
-
-#: calendar/qml/MainViews/BasicMonthListView.qml:306
-#, kde-format
-msgctxt ""
-"Short date format, adapt formatting to locale conventions (see https://doc."
-"qt.io/qt-6/qml-qtqml-qt.html#formatDate-method). Name of month and year is "
-"shown in the section title."
-msgid "ddd<br><b>dd</b>"
-msgstr "ddd<br><b>dd</b>"
-
-#: calendar/qml/MainViews/BasicMonthListView.qml:330
-#, kde-format
-msgctxt "Date has no events or tasks set"
-msgid "Clear day."
-msgstr "Изчистване на деня."
-
-#: calendar/qml/MainViews/BasicMonthListView.qml:350
-#, kde-format
-msgid "Nothing on the books today. Tap to add something."
-msgstr "Днес няма нищо по книгите. Докоснете, за да добавите нещо."
-
-#: calendar/qml/MainViews/BasicMonthListView.qml:351
-#, kde-format
-msgid "Nothing on the books today. Click to add something."
-msgstr "Днес няма нищо по книгите. Кликнете, за да добавите нещо."
-
-#: calendar/qml/MainViews/DayGridViewBackground.qml:239
+#: calendar/qml/MainViews/DayGridViewBackground.qml:241
 #, kde-format
 msgid "<b>Today</b>"
 msgstr "<b>Днес</b>"
 
-#: calendar/qml/MainViews/HourlyView.qml:50
+#: calendar/qml/MainViews/HourlyView.qml:56
 #, kde-format
 msgid "Previous Day"
 msgstr "Предишен ден"
 
-#: calendar/qml/MainViews/HourlyView.qml:52
+#: calendar/qml/MainViews/HourlyView.qml:58
 #, kde-format
 msgid "Previous Three Days"
 msgstr "Предишни три дни"
 
-#: calendar/qml/MainViews/HourlyView.qml:54
+#: calendar/qml/MainViews/HourlyView.qml:60
 #, kde-format
 msgid "Previous Work Week"
 msgstr "Предишна работна седмица"
 
-#: calendar/qml/MainViews/HourlyView.qml:56
+#: calendar/qml/MainViews/HourlyView.qml:62
 #, kde-format
 msgid "Previous Week"
 msgstr "Предишна седмица"
 
-#: calendar/qml/MainViews/HourlyView.qml:66
+#: calendar/qml/MainViews/HourlyView.qml:72
 #, kde-format
 msgid "Next Day"
 msgstr "Следващ ден"
 
-#: calendar/qml/MainViews/HourlyView.qml:68
+#: calendar/qml/MainViews/HourlyView.qml:74
 #, kde-format
 msgid "Next Three Days"
 msgstr "Следващи три дни"
 
-#: calendar/qml/MainViews/HourlyView.qml:70
+#: calendar/qml/MainViews/HourlyView.qml:76
 #, kde-format
 msgid "Next Work Week"
 msgstr "Следваща работна седмица"
 
-#: calendar/qml/MainViews/HourlyView.qml:72
+#: calendar/qml/MainViews/HourlyView.qml:78
 #, kde-format
 msgid "Next Week"
 msgstr "Следваща седмица"
 
-#: calendar/qml/MainViews/HourlyView.qml:80
+#: calendar/qml/MainViews/HourlyView.qml:86
 #, kde-format
 msgid "Now"
 msgstr "Сега"
 
-#: calendar/qml/MainViews/HourlyView.qml:118
+#: calendar/qml/MainViews/HourlyView.qml:124
 #, kde-format
 msgctxt "@action:inmenu open week view"
 msgid "Week"
 msgstr "Седмица"
 
-#: calendar/qml/MainViews/HourlyView.qml:126
+#: calendar/qml/MainViews/HourlyView.qml:132
 #, kde-format
 msgctxt "@action:inmenu open work week view"
 msgid "Work Week"
 msgstr "Работна седмица"
 
-#: calendar/qml/MainViews/HourlyView.qml:134
+#: calendar/qml/MainViews/HourlyView.qml:140
 #, kde-format
 msgctxt "@action:inmenu open 3 days view"
 msgid "3 Days"
 msgstr "3 дни"
 
-#: calendar/qml/MainViews/HourlyView.qml:141
+#: calendar/qml/MainViews/HourlyView.qml:147
 #, kde-format
 msgctxt "@action:inmenu open day view"
 msgid "Day"
 msgstr "Ден"
 
-#: calendar/qml/MainViews/MonthView.qml:28
-#: calendar/qml/MainViews/ScheduleView.qml:25
+#: calendar/qml/MainViews/MonthView.qml:30
+#: calendar/qml/MainViews/SchedulePage.qml:39
 #, kde-format
 msgid "Previous Month"
 msgstr "Предишен месец"
 
-#: calendar/qml/MainViews/MonthView.qml:36
-#: calendar/qml/MainViews/ScheduleView.qml:32
+#: calendar/qml/MainViews/MonthView.qml:38
+#: calendar/qml/MainViews/SchedulePage.qml:46
 #, kde-format
 msgid "Next Month"
 msgstr "Следващ месец"
 
-#: calendar/qml/MainViews/TodoTreeView.qml:73
+#: calendar/qml/MainViews/SchedulePage.qml:365
+#, kde-format
+msgctxt "Date has no events or tasks set"
+msgid "Clear day."
+msgstr "Изчистване на деня."
+
+#: calendar/qml/MainViews/SchedulePage.qml:367
+#, kde-format
+msgid "Nothing on the books today. Tap to add something."
+msgstr "Днес няма нищо по книгите. Докоснете, за да добавите нещо."
+
+#: calendar/qml/MainViews/SchedulePage.qml:368
+#, kde-format
+msgid "Nothing on the books today. Click to add something."
+msgstr "Днес няма нищо по книгите. Кликнете, за да добавите нещо."
+
+#: calendar/qml/MainViews/TodoTreeView.qml:75
 #, kde-format
 msgid "Priority %1"
 msgstr "Приоритет %1"
 
-#: calendar/qml/MainViews/TodoTreeView.qml:73
+#: calendar/qml/MainViews/TodoTreeView.qml:75
 #, kde-format
 msgid "No set priority"
 msgstr "Без зададен приоритет"
 
-#: calendar/qml/MainViews/TodoTreeView.qml:120
+#: calendar/qml/MainViews/TodoTreeView.qml:122
 #, kde-format
 msgid "No task sets enabled."
 msgstr "Няма активирани задачи."
 
-#: calendar/qml/MainViews/TodoTreeView.qml:127
+#: calendar/qml/MainViews/TodoTreeView.qml:129
 #, kde-format
 msgid "Calendar is not enabled"
 msgstr "Календарът не е активиран"
 
-#: calendar/qml/MainViews/TodoTreeView.qml:130
+#: calendar/qml/MainViews/TodoTreeView.qml:132
 #, kde-format
 msgid "Enable"
 msgstr "Включване"
 
-#: calendar/qml/MainViews/TodoTreeView.qml:139
+#: calendar/qml/MainViews/TodoTreeView.qml:141
 #, kde-format
 msgid "No tasks completed"
 msgstr "Няма завършени задачи"
 
-#: calendar/qml/MainViews/TodoTreeView.qml:139
+#: calendar/qml/MainViews/TodoTreeView.qml:141
 #, kde-format
 msgid "No tasks left to complete"
 msgstr "Няма останали задачи за изпълнение"
 
-#: calendar/qml/MainViews/TodoTreeView.qml:141
+#: calendar/qml/MainViews/TodoTreeView.qml:143
 #: calendar/qml/MainViews/TodoView.qml:60
 #, kde-format
 msgid "Create"
@@ -2256,58 +2196,45 @@ msgstr "Съкратено (пн)"
 msgid "Letter only (M)"
 msgstr "Само буква (П)"
 
-#: calendar/qml/Settings/ViewSettingsPage.qml:229
-#, kde-format
-msgid "Show week headers"
-msgstr "Показване на заглавки на седмицата"
-
-#: calendar/qml/Settings/ViewSettingsPage.qml:240
+#: calendar/qml/Settings/ViewSettingsPage.qml:227
 #, kde-format
 msgid "Hide empty days"
 msgstr "Скриване на празни дни"
 
-#: calendar/qml/Settings/ViewSettingsPage.qml:251
+#: calendar/qml/Settings/ViewSettingsPage.qml:238
 #, kde-format
 msgid "Advanced Presentation"
 msgstr "Разширено представяне"
 
-#: calendar/qml/Settings/ViewSettingsPage.qml:260
+#: calendar/qml/Settings/ViewSettingsPage.qml:247
 #, kde-format
 msgid "Month view"
 msgstr "Месечен изглед"
 
-#: calendar/qml/Settings/ViewSettingsPage.qml:262
-#: calendar/qml/Settings/ViewSettingsPage.qml:281
-#: calendar/qml/Settings/ViewSettingsPage.qml:300
+#: calendar/qml/Settings/ViewSettingsPage.qml:249
+#: calendar/qml/Settings/ViewSettingsPage.qml:268
 #, kde-format
 msgid "Swipeable views require higher system performance."
 msgstr "Плъзгащите се изгледи изискват по-висока системна производителност."
 
-#: calendar/qml/Settings/ViewSettingsPage.qml:266
-#: calendar/qml/Settings/ViewSettingsPage.qml:285
-#: calendar/qml/Settings/ViewSettingsPage.qml:304
+#: calendar/qml/Settings/ViewSettingsPage.qml:253
+#: calendar/qml/Settings/ViewSettingsPage.qml:272
 #, kde-format
 msgid "Swipeable"
 msgstr "Плъзгане"
 
-#: calendar/qml/Settings/ViewSettingsPage.qml:267
-#: calendar/qml/Settings/ViewSettingsPage.qml:286
-#: calendar/qml/Settings/ViewSettingsPage.qml:305
+#: calendar/qml/Settings/ViewSettingsPage.qml:254
+#: calendar/qml/Settings/ViewSettingsPage.qml:273
 #, kde-format
 msgid "Basic"
 msgstr "Основни"
 
-#: calendar/qml/Settings/ViewSettingsPage.qml:279
+#: calendar/qml/Settings/ViewSettingsPage.qml:266
 #, kde-format
 msgid "Week view"
 msgstr "Седмичен изглед"
 
-#: calendar/qml/Settings/ViewSettingsPage.qml:298
-#, kde-format
-msgid "Schedule view"
-msgstr "Изглед на график"
-
-#: calendar/qml/Settings/ViewSettingsPage.qml:316
+#: calendar/qml/Settings/ViewSettingsPage.qml:284
 #, kde-format
 msgid "Month grid border width (pixels)"
 msgstr "Ширина на рамката на месечната мрежа (пиксели)"
@@ -4828,3 +4755,57 @@ msgctxt ""
 "etc.)"
 msgid "Select the account type"
 msgstr "Избиране на вида на акаунта"
+
+#~ msgctxt ""
+#~ "A date format, adapt formatting to locale conventions (see https://doc.qt."
+#~ "io/qt-6/qml-qtqml-qt.html#formatDate-method). The month & year are "
+#~ "specified above this in the UI, and should be omitted."
+#~ msgid "ddd d"
+#~ msgstr "ddd d"
+
+#~ msgctxt ""
+#~ "%1 & %2 are two localised short dates indicating the start & end of a "
+#~ "week (e.g. Mon 2–Sun 9). %1 is the start, %2 the end."
+#~ msgid "%1–%2"
+#~ msgstr "%1–%2"
+
+#~ msgctxt ""
+#~ "A date format, adapt formatting to locale conventions (see https://doc.qt."
+#~ "io/qt-6/qml-qtqml-qt.html#formatDate-method). The month & year are "
+#~ "specified above this in the UI, and should be omitted. Will be read by a "
+#~ "screen reader."
+#~ msgid "dddd d"
+#~ msgstr "dddd d"
+
+#~ msgctxt ""
+#~ "%1 & %2 are two localised dates indicating the start & end of a week (e."
+#~ "g. From Monday 2 to Sunday 9). %1 is the start, %2 the end. This string "
+#~ "is intended to be read by a screen reader."
+#~ msgid "From %1 to %2"
+#~ msgstr "От: %1 до: %2"
+
+#~ msgctxt ""
+#~ "Short date format, adapt formatting to locale conventions (see https://"
+#~ "doc.qt.io/qt-6/qml-qtqml-qt.html#formatDate-method). Will be read by a "
+#~ "screen reader."
+#~ msgid "dddd d"
+#~ msgstr "dddd d"
+
+#~ msgctxt ""
+#~ "Short date format, adapt formatting to locale conventions (see https://"
+#~ "doc.qt.io/qt-6/qml-qtqml-qt.html#formatDate-method)."
+#~ msgid "ddd <b>dd</b>"
+#~ msgstr "ddd <b>dd</b>"
+
+#~ msgctxt ""
+#~ "Short date format, adapt formatting to locale conventions (see https://"
+#~ "doc.qt.io/qt-6/qml-qtqml-qt.html#formatDate-method). Name of month and "
+#~ "year is shown in the section title."
+#~ msgid "ddd<br><b>dd</b>"
+#~ msgstr "ddd<br><b>dd</b>"
+
+#~ msgid "Show week headers"
+#~ msgstr "Показване на заглавки на седмицата"
+
+#~ msgid "Schedule view"
+#~ msgstr "Изглед на график"
