@@ -79,16 +79,20 @@ ListView {
         restoreCurrentPage();
     }
 
-    Keys.onLeftPressed: {
+    function previousPage(): void {
         saveCurrentPage();
         decrementCurrentIndex();
         settle();
     }
-    Keys.onRightPressed: {
+
+    function nextPage(): void {
         saveCurrentPage();
         incrementCurrentIndex();
         settle();
     }
+
+    Keys.onLeftPressed: previousPage()
+    Keys.onRightPressed: nextPage()
 
     onMovementStarted: saveCurrentPage()
     onMovementEnded: settle()

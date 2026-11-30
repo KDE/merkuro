@@ -70,6 +70,21 @@ Item {
             verify(pager.count <= pager.model.datesToAdd);
         }
 
+        function test_nextAndPreviousPage(): void {
+            Calendar.DateTimeState.setSelectedDate(date(2040, 1, 17));
+            const pager = createTemporaryObject(pagerComponent, root) as Calendar.DatePager;
+            verify(!!pager);
+            tryVerify(() => !!pager.currentItem && pager.currentItem.status === Loader.Ready);
+
+            pager.nextPage();
+            tryVerify(() => Calendar.DateTimeState.selectedDate.sameDay(date(2040, 2, 1)));
+            pager.previousPage();
+            tryVerify(() => Calendar.DateTimeState.selectedDate.sameDay(date(2040, 1, 1)));
+            pager.previousPage();
+            tryVerify(() => Calendar.DateTimeState.selectedDate.sameDay(date(2039, 12, 1)));
+            tryVerify(() => pager.currentItem.firstDayOfMonth.sameDay(date(2039, 12, 1)));
+        }
+
         function test_hourlyTimeSurvivesNavigation_data(): var {
             return [1, 3, 5, 7].map(days => ({tag: String(days), days: days}));
         }
