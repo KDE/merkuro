@@ -335,6 +335,10 @@ void HourlyIncidenceModel::setModel(IncidenceOccurrenceModel *model)
         beginResetModel();
         endResetModel();
     });
+    connect(model, &IncidenceOccurrenceModel::startChanged, this, [this] {
+        mRefreshTimer.stop();
+        Q_EMIT dataChanged(index(0, 0), index(rowCount() - 1, 0));
+    });
 }
 
 void HourlyIncidenceModel::scheduleReset()
@@ -424,9 +428,9 @@ void HourlyIncidenceModel::setActive(const bool active)
     m_active = active;
     Q_EMIT activeChanged();
 
-    if (active && mRefreshTimer.isActive() && std::chrono::milliseconds(mRefreshTimer.remainingTime()) > 200ms) {
-        Q_EMIT dataChanged(index(0, 0), index(rowCount() - 1, 0));
+    if (active && mRefreshTimer.isActive()) {
         mRefreshTimer.stop();
+        Q_EMIT dataChanged(index(0, 0), index(rowCount() - 1, 0));
     }
     mRefreshTimer.setInterval(active ? 200ms : 1000ms);
 }

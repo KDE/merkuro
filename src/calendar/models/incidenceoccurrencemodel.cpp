@@ -39,9 +39,10 @@ void IncidenceOccurrenceModel::setStart(const Merkuro::KDateTime &start)
     }
 
     mStart = start.date();
+    mEnd = mStart.addDays(mLength);
+    clearOccurrences();
     Q_EMIT startChanged();
 
-    mEnd = mStart.addDays(mLength);
     scheduleReset();
 }
 
@@ -56,10 +57,22 @@ void IncidenceOccurrenceModel::setLength(int length)
         return;
     }
     mLength = length;
+    mEnd = mStart.addDays(mLength);
+    clearOccurrences();
     Q_EMIT lengthChanged();
 
-    mEnd = mStart.addDays(mLength);
     scheduleReset();
+}
+
+void IncidenceOccurrenceModel::clearOccurrences()
+{
+    // The occurrences of the previous range must not be shown until the new range is loaded
+    if (m_incidences.isEmpty()) {
+        return;
+    }
+    beginResetModel();
+    m_incidences.clear();
+    endResetModel();
 }
 
 int IncidenceOccurrenceModel::length() const

@@ -122,6 +122,7 @@ private Q_SLOTS:
     void setLoading(const bool loading);
 
 private:
+    void clearOccurrences();
     static std::pair<QDateTime, QDateTime> incidenceOccurrenceStartEnd(const QDateTime &ocStart, const KCalendarCore::Incidence::Ptr &incidence);
     [[nodiscard]] bool incidencePassesFilter(const KCalendarCore::Incidence::Ptr &incidence);
 

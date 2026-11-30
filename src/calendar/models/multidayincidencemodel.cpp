@@ -285,6 +285,10 @@ void MultiDayIncidenceModel::setModel(IncidenceOccurrenceModel *model)
         beginResetModel();
         endResetModel();
     });
+    connect(model, &IncidenceOccurrenceModel::startChanged, this, [this] {
+        m_refreshTimer.stop();
+        Q_EMIT dataChanged(index(0, 0), index(rowCount() - 1, 0));
+    });
 }
 
 void MultiDayIncidenceModel::slotSourceDataChanged(const QModelIndex &upperLeft, const QModelIndex &bottomRight)
@@ -469,9 +473,9 @@ void MultiDayIncidenceModel::setActive(const bool active)
     m_active = active;
     Q_EMIT activeChanged();
 
-    if (active && m_refreshTimer.isActive() && std::chrono::milliseconds(m_refreshTimer.remainingTime()) > 200ms) {
-        Q_EMIT dataChanged(index(0, 0), index(rowCount() - 1, 0));
+    if (active && m_refreshTimer.isActive()) {
         m_refreshTimer.stop();
+        Q_EMIT dataChanged(index(0, 0), index(rowCount() - 1, 0));
     }
     m_refreshTimer.setInterval(active ? 200ms : 1000ms);
 }

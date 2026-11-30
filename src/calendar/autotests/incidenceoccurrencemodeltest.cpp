@@ -203,6 +203,16 @@ private Q_SLOTS:
         QCOMPARE(model.rowCount(), m_expectedIncidenceCount);
     }
 
+    void testChangingStartClearsOccurrences()
+    {
+        IncidenceOccurrenceModel model;
+        QVERIFY(standardSetupModel(model));
+        QVERIFY(model.rowCount() > 0);
+
+        model.setStart(Merkuro::KDateTime(m_now.addDays(m_testModelLength)));
+        QCOMPARE(model.rowCount(), 0);
+    }
+
     void testData()
     {
         resetCalendar();
