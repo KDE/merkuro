@@ -5,8 +5,9 @@
 
 #include <KHolidays/HolidayRegion>
 #include <QDate>
-#include <QMap>
+#include <QHash>
 #include <QObject>
+#include <QSet>
 #include <merkurokdatetime.h>
 #include <qqmlintegration.h>
 
@@ -17,26 +18,31 @@ class HolidayModel : public QObject
     QML_SINGLETON
 
     Q_PROPERTY(QStringList holidayRegions READ holidayRegions WRITE setHolidayRegions NOTIFY holidayRegionsChanged)
-    Q_PROPERTY(QVariantMap holidays READ holidays NOTIFY holidaysChanged)
+
+    // Bindings calling isHoliday() or holidayNames() read it to update when holidays are loaded
+    Q_PROPERTY(int revision READ revision NOTIFY holidaysChanged)
 
 public:
     explicit HolidayModel(QObject *parent = nullptr);
 
     Q_INVOKABLE void loadDateRange(const Merkuro::KDateTime &start, int days);
+    Q_INVOKABLE bool isHoliday(const Merkuro::KDateTime &date) const;
+    Q_INVOKABLE QStringList holidayNames(const Merkuro::KDateTime &date) const;
 
     [[nodiscard]] QStringList holidayRegions() const;
     void setHolidayRegions(const QStringList &holidayRegions);
 
-    [[nodiscard]] QVariantMap holidays() const;
+    [[nodiscard]] int revision() const;
 
 Q_SIGNALS:
     void holidayRegionsChanged();
     void holidaysChanged();
 
 private:
-    QDate m_start;
-    int m_days = 0;
+    bool loadYear(int year);
+
     QStringList m_holidayRegions;
-    QVariantMap m_holidays;
-    std::vector<std::pair<QDate, int>> m_fetchedIntervals;
+    QHash<QDate, QStringList> m_holidays;
+    QSet<int> m_loadedYears;
+    int m_revision = 0;
 };

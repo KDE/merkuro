@@ -427,8 +427,7 @@ Column {
 
                                                 readonly property MerkuroComponents.KDateTime date: viewColumn.startDate.addDays(index)
                                                 readonly property bool isToday: date.sameDay(viewColumn.currentDate)
-                                                readonly property string formatedDate: date.toLocaleDateString("yyyy-MM-dd")
-                                                readonly property bool isHoliday: formatedDate in Calendar.HolidayModel.holidays
+                                                readonly property bool isHoliday: Calendar.HolidayModel.revision >= 0 && Calendar.HolidayModel.isHoliday(date)
                                                 readonly property color bgColor: {
                                                     if (Calendar.Config.showHolidaysInCalendarViews && isHoliday) {
                                                         return Kirigami.Theme.negativeBackgroundColor
@@ -681,8 +680,7 @@ Column {
                             required property MerkuroComponents.KDateTime periodStartDateTime
 
                             readonly property MerkuroComponents.KDateTime columnDate: viewColumn.startDate.addDays(index)
-                            readonly property string formatedDate: columnDate.toLocaleDateString("yyyy-MM-dd")
-                            readonly property bool isHoliday: formatedDate in Calendar.HolidayModel.holidays
+                            readonly property bool isHoliday: Calendar.HolidayModel.revision >= 0 && Calendar.HolidayModel.isHoliday(columnDate)
                             readonly property bool isToday: columnDate.sameDay(viewColumn.currentDate)
 
                             width: viewColumn.dayWidth

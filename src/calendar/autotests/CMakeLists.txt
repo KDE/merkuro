@@ -34,6 +34,12 @@ ecm_add_test(infinitemerkurocalendarviewmodeltest.cpp
     NAME_PREFIX "merkuro-calendar-"
 )
 
+ecm_add_test(holidaymodeltest.cpp
+    TEST_NAME holidaymodeltest
+    LINK_LIBRARIES merkuro_calendar_static Qt::Test
+    NAME_PREFIX "merkuro-calendar-"
+)
+
 ecm_add_test(agendamodeltest.cpp
     TEST_NAME agendamodeltest
     LINK_LIBRARIES merkuro_calendar_static Qt::Test
