@@ -19,10 +19,17 @@ TimeZoneListModel::TimeZoneListModel(QObject *parent)
     std::copy(lstTimeZoneIds.begin(), lstTimeZoneIds.end(), std::back_inserter(m_timeZones));
     std::sort(m_timeZones.begin(), m_timeZones.end()); // clazy:exclude=detaching-member
 
-    // Prepend Local, UTC and Floating, for convenience
-    m_timeZones.prepend("UTC"); // do not use i18n here  index=2
-    m_timeZones.prepend("Floating"); // do not use i18n here  index=1
-    m_timeZones.prepend(QTimeZone::systemTimeZoneId()); // index=0
+    // The system zone ID can be empty in containers.
+    const auto systemZoneId = QTimeZone::systemTimeZoneId();
+    const auto localTimeZoneId = systemZoneId.isEmpty() ? QTimeZone::systemTimeZone().id() : systemZoneId;
+
+    m_timeZones.removeAll(localTimeZoneId);
+    m_timeZones.removeAll("UTC");
+    if (localTimeZoneId != "UTC") {
+        m_timeZones.prepend("UTC");
+    }
+    m_timeZones.prepend("Floating");
+    m_timeZones.prepend(localTimeZoneId);
 }
 
 QVariant TimeZoneListModel::data(const QModelIndex &idx, int role) const
@@ -66,6 +73,18 @@ int TimeZoneListModel::getTimeZoneRow(const QByteArray &timeZone)
     }
 
     return 0;
+}
+
+QByteArray TimeZoneListModel::zoneIdAtRow(int row) const
+{
+    const QModelIndex idx = index(row, 0);
+    return idx.isValid() ? idx.data(IdRole).toByteArray() : QByteArray();
+}
+
+QString TimeZoneListModel::displayNameForZone(const QByteArray &timeZone)
+{
+    // Show the local zone for floating dates.
+    return index(getTimeZoneRow(timeZone), 0).data(Qt::DisplayRole).toString();
 }
 
 #include "moc_timezonelistmodel.cpp"

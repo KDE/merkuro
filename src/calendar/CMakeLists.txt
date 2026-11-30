@@ -55,6 +55,8 @@ set(merkuro_calendar_SRCS
     models/recurrenceexceptionsmodel.h
     models/timezonelistmodel.cpp
     models/timezonelistmodel.h
+    models/timezonefilterproxymodel.cpp
+    models/timezonefilterproxymodel.h
     models/todosortfilterproxymodel.cpp
     models/todosortfilterproxymodel.h
 
@@ -154,6 +156,7 @@ ecm_add_qml_module(merkuro_calendar_static GENERATE_PLUGIN_SOURCE
 
         qml/IncidenceEditorManager.qml
         qml/Dialogs/IncidenceEditorPage.qml
+        qml/Dialogs/TimeZonePickerDialog.qml
         qml/Dialogs/IncidenceEditorDialog.qml
         qml/Dialogs/DeleteIncidenceDialog.qml
         qml/Dialogs/DeleteCalendarDialog.qml
