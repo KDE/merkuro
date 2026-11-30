@@ -167,6 +167,16 @@ QString KDateTime::toLocaleTimeString(QLocale::FormatType format) const
     return QLocale().toString(m_dateTime.toLocalTime().time(), format);
 }
 
+QString KDateTime::toLocaleDateStringInZone(QLocale::FormatType format) const
+{
+    return QLocale().toString(m_dateTime.date(), format);
+}
+
+QString KDateTime::toLocaleTimeStringInZone(QLocale::FormatType format) const
+{
+    return QLocale().toString(m_dateTime.time(), format);
+}
+
 KDateTime KDateTime::toLocalTime() const
 {
     return KDateTime(m_dateTime.toLocalTime());

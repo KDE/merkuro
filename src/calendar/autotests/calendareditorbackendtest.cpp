@@ -256,6 +256,57 @@ private Q_SLOTS:
         }
     }
 
+    void splitTimeZones()
+    {
+        auto event = KCalendarCore::Event::Ptr::create();
+        event->setDtStart(QDateTime(QDate(2026, 12, 4), QTime(8, 45), QTimeZone("Europe/Dublin")));
+        event->setDtEnd(QDateTime(QDate(2026, 12, 4), QTime(10, 15), QTimeZone("America/New_York")));
+        IncidenceWrapper wrapper(nullptr);
+        Akonadi::Item item;
+        item.setPayload<KCalendarCore::Incidence::Ptr>(event);
+        wrapper.setIncidenceItem(item);
+
+        QCOMPARE(wrapper.startTimeZone(), QByteArray("Europe/Dublin"));
+        QCOMPARE(wrapper.endTimeZone(), QByteArray("America/New_York"));
+
+        wrapper.setStartTimeZone("Asia/Tokyo");
+        QCOMPARE(wrapper.incidenceStart().dateTime(), QDateTime(QDate(2026, 12, 4), QTime(8, 45), QTimeZone("Asia/Tokyo")));
+        QCOMPARE(wrapper.incidenceEnd().dateTime(), QDateTime(QDate(2026, 12, 4), QTime(10, 15), QTimeZone("America/New_York")));
+        QCOMPARE(wrapper.startTimeZoneUTCOffsetMins(), 540);
+
+        wrapper.setEndTimeZone("Australia/Sydney");
+        QCOMPARE(wrapper.incidenceStart().dateTime(), QDateTime(QDate(2026, 12, 4), QTime(8, 45), QTimeZone("Asia/Tokyo")));
+        QCOMPARE(wrapper.incidenceEnd().dateTime(), QDateTime(QDate(2026, 12, 4), QTime(10, 15), QTimeZone("Australia/Sydney")));
+        QCOMPARE(wrapper.endTimeZoneUTCOffsetMins(), 660);
+
+        wrapper.setIncidenceStart(Merkuro::KDateTime(QDateTime(QDate(2026, 12, 5), QTime(8, 45), QTimeZone("Asia/Tokyo"))), true);
+        QCOMPARE(wrapper.incidenceStart().dateTime().date(), QDate(2026, 12, 5));
+        QCOMPARE(wrapper.startTimeZone(), QByteArray("Asia/Tokyo"));
+        QCOMPARE(wrapper.endTimeZone(), QByteArray("Australia/Sydney"));
+    }
+
+    void editTimesInOwnTimeZone()
+    {
+        auto event = KCalendarCore::Event::Ptr::create();
+        event->setDtStart(QDateTime(QDate(2026, 12, 4), QTime(9, 0), QTimeZone("America/New_York")));
+        event->setDtEnd(QDateTime(QDate(2026, 12, 4), QTime(10, 0), QTimeZone("America/Los_Angeles")));
+        IncidenceWrapper wrapper(nullptr);
+        Akonadi::Item item;
+        item.setPayload<KCalendarCore::Incidence::Ptr>(event);
+        wrapper.setIncidenceItem(item);
+
+        wrapper.setIncidenceEndTime(13, 0);
+        QCOMPARE(wrapper.incidenceEnd().dateTime(), QDateTime(QDate(2026, 12, 4), QTime(13, 0), QTimeZone("America/Los_Angeles")));
+        QCOMPARE(wrapper.incidenceEnd().dateTime().toUTC(), QDateTime(QDate(2026, 12, 4), QTime(21, 0), QTimeZone("UTC")));
+
+        wrapper.setIncidenceEndDate(6, 12, 2026);
+        QCOMPARE(wrapper.incidenceEnd().dateTime(), QDateTime(QDate(2026, 12, 6), QTime(13, 0), QTimeZone("America/Los_Angeles")));
+
+        wrapper.setIncidenceStartTime(13, 0);
+        QCOMPARE(wrapper.incidenceStart().dateTime(), QDateTime(QDate(2026, 12, 4), QTime(13, 0), QTimeZone("America/New_York")));
+        QCOMPARE(wrapper.incidenceStart().dateTime().toUTC(), QDateTime(QDate(2026, 12, 4), QTime(18, 0), QTimeZone("UTC")));
+    }
+
     void newIncidenceOrganizer_data()
     {
         QTest::addColumn<bool>("todo");

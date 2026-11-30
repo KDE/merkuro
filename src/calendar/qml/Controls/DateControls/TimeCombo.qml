@@ -46,15 +46,21 @@ QQC2.ComboBox {
         TimePicker {
             id: popupTimePicker
 
+            // Suppress edit signals while syncing the picker.
+            property bool syncing: false
+
             Component.onCompleted: {
                 minuteMultiples = 5;
                 timeChangeHandler();
             }
 
             function timeChangeHandler() {
-                const localDateTime = root.dateTime.toLocalTime();
-                popupTimePicker.hours = localDateTime.hour;
-                popupTimePicker.minutes = localDateTime.minute;
+                syncing = true;
+                popupTimePicker.hours = root.dateTime.hour;
+                popupTimePicker.minutes = root.dateTime.minute;
+                Qt.callLater(() => {
+                    syncing = false;
+                });
             }
 
             Connections {
@@ -69,7 +75,7 @@ QQC2.ComboBox {
             }
 
             function valuesChangedHandler() {
-                if(visible) {
+                if (timePopup.visible && !syncing) {
                     root.newTimeChosen(hours, minutes);
                 }
             }

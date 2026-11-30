@@ -63,7 +63,8 @@ class IncidenceWrapper : public QObject, public Akonadi::ItemMonitor
 
     Q_PROPERTY(Merkuro::KDateTime incidenceStart READ incidenceStart WRITE setIncidenceStart NOTIFY incidenceStartChanged)
     Q_PROPERTY(Merkuro::KDateTime incidenceEnd READ incidenceEnd WRITE setIncidenceEnd NOTIFY incidenceEndChanged)
-    Q_PROPERTY(QByteArray timeZone READ timeZone WRITE setTimeZone NOTIFY timeZoneChanged)
+    Q_PROPERTY(QByteArray startTimeZone READ startTimeZone WRITE setStartTimeZone NOTIFY startTimeZoneChanged)
+    Q_PROPERTY(QByteArray endTimeZone READ endTimeZone WRITE setEndTimeZone NOTIFY endTimeZoneChanged)
     Q_PROPERTY(int startTimeZoneUTCOffsetMins READ startTimeZoneUTCOffsetMins NOTIFY startTimeZoneUTCOffsetMinsChanged)
     Q_PROPERTY(int endTimeZoneUTCOffsetMins READ endTimeZoneUTCOffsetMins NOTIFY endTimeZoneUTCOffsetMinsChanged)
     Q_PROPERTY(KCalendarCore::Duration duration READ duration NOTIFY durationChanged)
@@ -162,8 +163,10 @@ public:
     Q_INVOKABLE void setIncidenceEndDate(const Merkuro::KDateTime &date);
     Q_INVOKABLE void setIncidenceEndTime(int hours, int minutes);
     Q_INVOKABLE void setIncidenceTimeToNearestQuarterHour(bool setStartTime = true, bool setEndTime = true);
-    [[nodiscard]] QByteArray timeZone() const;
-    void setTimeZone(const QByteArray &timeZone);
+    [[nodiscard]] QByteArray startTimeZone() const;
+    void setStartTimeZone(const QByteArray &timeZone);
+    [[nodiscard]] QByteArray endTimeZone() const;
+    void setEndTimeZone(const QByteArray &timeZone);
     [[nodiscard]] int startTimeZoneUTCOffsetMins();
     [[nodiscard]] int endTimeZoneUTCOffsetMins();
     [[nodiscard]] KCalendarCore::Duration duration() const;
@@ -227,7 +230,8 @@ Q_SIGNALS:
 
     void incidenceStartChanged();
     void incidenceEndChanged();
-    void timeZoneChanged();
+    void startTimeZoneChanged();
+    void endTimeZoneChanged();
     void startTimeZoneUTCOffsetMinsChanged();
     void endTimeZoneUTCOffsetMinsChanged();
     void durationChanged();
