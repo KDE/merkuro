@@ -168,15 +168,10 @@ Column {
 
                                 readonly property bool isToday: day === root.currentDay && month === root.currentMonth && year === root.currentYear
                                 readonly property bool isCurrentMonth: month === root.month
-                                readonly property string formatedDate: gridItem.date.toLocaleDateString("yyyy-MM-dd")
-                                readonly property bool isHoliday: Calendar.Config.showHolidaysInCalendarViews && formatedDate in Calendar.HolidayModel.holidays
-                                readonly property string holidayText: {
-                                    if (!isHoliday) {
-                                        return '';
-                                    }
-                                    const holidays = Calendar.HolidayModel.holidays[formatedDate];
-                                    return holidays.join("\n");
-                                }
+                                readonly property bool isHoliday: Calendar.Config.showHolidaysInCalendarViews
+                                    && Calendar.HolidayModel.revision >= 0
+                                    && Calendar.HolidayModel.isHoliday(gridItem.date)
+                                readonly property string holidayText: isHoliday ? Calendar.HolidayModel.holidayNames(gridItem.date).join("\n") : ""
 
                                 height: root.dayHeight
                                 width: root.dayWidth

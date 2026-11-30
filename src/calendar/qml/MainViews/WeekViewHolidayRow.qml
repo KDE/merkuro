@@ -28,8 +28,7 @@ Row {
     function checkHolidays(): void {
         let hasHoliday = false;
         for (let i = 0; i < root.daysToShow; ++i) {
-            const formatedDate = root.startDate.addDays(i).toLocaleDateString("yyyy-MM-dd")
-            if (formatedDate in Calendar.HolidayModel.holidays) {
+            if (Calendar.HolidayModel.isHoliday(root.startDate.addDays(i))) {
                 hasHoliday = true
                 break;
             }
@@ -59,8 +58,7 @@ Row {
 
             required property int index
             readonly property MerkuroComponents.KDateTime date: root.startDate.addDays(index)
-            readonly property string formatedDate: date.toLocaleDateString("yyyy-MM-dd")
-            readonly property var holidays: Calendar.HolidayModel.holidays[formatedDate] ?? []
+            readonly property list<string> holidays: Calendar.HolidayModel.revision >= 0 ? Calendar.HolidayModel.holidayNames(date) : []
 
             width: root.dayWidth
             implicitHeight: holidayLabel.implicitHeight
