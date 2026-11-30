@@ -177,6 +177,16 @@ public:
     Q_INVOKABLE QString toLocaleTimeString(QLocale::FormatType format) const;
 
     /*!
+     * \brief Returns date formatted using the locale's short format, in this value's own timezone.
+     */
+    Q_INVOKABLE QString toLocaleDateStringInZone(QLocale::FormatType format) const;
+
+    /*!
+     * \brief Returns time formatted using the locale's short format, in this value's own timezone.
+     */
+    Q_INVOKABLE QString toLocaleTimeStringInZone(QLocale::FormatType format) const;
+
+    /*!
      * \brief Returns whether this date and right fall on the same local day.
      */
     Q_INVOKABLE bool sameDay(const KDateTime &right) const;

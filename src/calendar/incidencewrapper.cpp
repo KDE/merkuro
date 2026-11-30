@@ -15,6 +15,20 @@
 using namespace Qt::StringLiterals;
 using namespace Qt::Literals::StringLiterals;
 
+namespace
+{
+QTimeZone wallTimeZone(const QTimeZone &own, const QTimeZone &other)
+{
+    if (own.isValid()) {
+        return own;
+    }
+    if (other.isValid()) {
+        return other;
+    }
+    return QTimeZone::systemTimeZone();
+}
+}
+
 IncidenceWrapper::IncidenceWrapper(CalendarManager *calendarManager, QObject *parent)
     : QObject(parent)
     , m_calendarManager(calendarManager)
@@ -63,7 +77,8 @@ void IncidenceWrapper::notifyDataChanged()
     Q_EMIT locationChanged();
     Q_EMIT incidenceStartChanged();
     Q_EMIT incidenceEndChanged();
-    Q_EMIT timeZoneChanged();
+    Q_EMIT startTimeZoneChanged();
+    Q_EMIT endTimeZoneChanged();
     Q_EMIT startTimeZoneUTCOffsetMinsChanged();
     Q_EMIT endTimeZoneUTCOffsetMinsChanged();
     Q_EMIT durationChanged();
@@ -314,22 +329,14 @@ Merkuro::KDateTime IncidenceWrapper::incidenceStart() const
 
 void IncidenceWrapper::setIncidenceStart(const Merkuro::KDateTime &incidenceStart, bool respectTimeZone)
 {
-    // When we receive dates from QML, these are all set to the local system timezone but
-    // have the dates and times we want. We need to preserve date and time but set the new
-    // QDateTime to have the correct timezone.
-
-    // When we set the timeZone property, however, we invariably also set the incidence start and end.
-    // This object needs no change. We therefore need to make sure to preserve the entire QDateTime object here.
+    // Interpret wall times from QML in the start timezone unless the caller supplies the zone.
     const auto oldStart = this->incidenceStart().dateTime();
 
     if (respectTimeZone) {
         m_incidence->setDtStart(incidenceStart.dateTime());
-        auto newTzEnd = incidenceEnd();
-        newTzEnd.setTimeZone(incidenceStart.timeZone());
-        setIncidenceEnd(newTzEnd, true);
     } else {
         QDateTime start;
-        start.setTimeZone(QTimeZone(timeZone()));
+        start.setTimeZone(wallTimeZone(this->incidenceStart().dateTime().timeZone(), this->incidenceEnd().dateTime().timeZone()));
         start.setDate(incidenceStart.date());
         start.setTime(incidenceStart.time());
         m_incidence->setDtStart(start);
@@ -340,8 +347,11 @@ void IncidenceWrapper::setIncidenceStart(const Merkuro::KDateTime &incidenceStar
     //  - or if it is set, but we are unsetting the start
     if (incidenceEnd().isValid() && incidenceStart.isValid()) {
         const auto oldStartEndDifference = oldStart.secsTo(incidenceEnd().dateTime());
-        const auto newEnd = this->incidenceStart().dateTime().addSecs(oldStartEndDifference);
-        setIncidenceEnd(Merkuro::KDateTime(newEnd));
+        auto newEnd = this->incidenceStart().dateTime().addSecs(oldStartEndDifference);
+        if (const auto endZone = incidenceEnd().timeZone(); endZone.isValid()) {
+            newEnd = newEnd.toTimeZone(endZone);
+        }
+        setIncidenceEnd(Merkuro::KDateTime(newEnd), true);
     }
 
     Q_EMIT incidenceStartChanged();
@@ -355,9 +365,9 @@ void IncidenceWrapper::setIncidenceStartDate(int day, int month, int year)
     date.setDate(year, month, day);
 
     auto newStart = incidenceStart();
-    QDateTime localStart = newStart.dateTime().toLocalTime();
-    localStart.setDate(date);
-    newStart.setDateTime(localStart.toTimeZone(newStart.dateTime().timeZone()));
+    QDateTime start = newStart.dateTime();
+    start.setDate(date);
+    newStart.setDateTime(start);
 
     setIncidenceStart(newStart, true);
 }
@@ -373,9 +383,9 @@ void IncidenceWrapper::setIncidenceStartTime(int hours, int minutes)
     time.setHMS(hours, minutes, 0);
 
     auto newStart = incidenceStart();
-    QDateTime localStart = newStart.dateTime().toLocalTime();
-    localStart.setTime(time);
-    newStart.setDateTime(localStart.toTimeZone(newStart.dateTime().timeZone()));
+    QDateTime start = newStart.dateTime();
+    start.setTime(time);
+    newStart.setDateTime(start);
 
     setIncidenceStart(newStart, true);
 }
@@ -400,7 +410,7 @@ void IncidenceWrapper::setIncidenceEnd(const Merkuro::KDateTime &incidenceEnd, b
     } else {
         const auto date = incidenceEnd.date();
         const auto time = incidenceEnd.time();
-        end.setTimeZone(QTimeZone(timeZone()));
+        end.setTimeZone(wallTimeZone(this->incidenceEnd().dateTime().timeZone(), this->incidenceStart().dateTime().timeZone()));
         end.setDate(date);
         end.setTime(time);
     }
@@ -425,9 +435,9 @@ void IncidenceWrapper::setIncidenceEndDate(int day, int month, int year)
     date.setDate(year, month, day);
 
     auto newEnd = incidenceEnd();
-    QDateTime localEnd = newEnd.dateTime().toLocalTime();
-    localEnd.setDate(date);
-    newEnd.setDateTime(localEnd.toTimeZone(newEnd.dateTime().timeZone()));
+    QDateTime end = newEnd.dateTime();
+    end.setDate(date);
+    newEnd.setDateTime(end);
 
     setIncidenceEnd(newEnd, true);
 }
@@ -443,9 +453,9 @@ void IncidenceWrapper::setIncidenceEndTime(int hours, int minutes)
     time.setHMS(hours, minutes, 0);
 
     auto newEnd = incidenceEnd();
-    QDateTime localEnd = newEnd.dateTime().toLocalTime();
-    localEnd.setTime(time);
-    newEnd.setDateTime(localEnd.toTimeZone(newEnd.dateTime().timeZone()));
+    QDateTime end = newEnd.dateTime();
+    end.setTime(time);
+    newEnd.setDateTime(end);
 
     setIncidenceEnd(newEnd, true);
 }
@@ -466,12 +476,14 @@ void IncidenceWrapper::setIncidenceTimeToNearestQuarterHour(bool setStartTime, b
     }
 }
 
-QByteArray IncidenceWrapper::timeZone() const
+QByteArray IncidenceWrapper::startTimeZone() const
 {
-    return incidenceEnd().timeZone().id();
+    const auto start = incidenceStart().dateTime();
+    // A floating datetime carries no timezone of its own to report.
+    return start.timeSpec() == Qt::LocalTime ? QByteArray{} : start.timeZone().id();
 }
 
-void IncidenceWrapper::setTimeZone(const QByteArray &timeZone)
+void IncidenceWrapper::setStartTimeZone(const QByteArray &timeZone)
 {
     const auto zone = QTimeZone(timeZone);
     if (!zone.isValid()) {
@@ -479,10 +491,33 @@ void IncidenceWrapper::setTimeZone(const QByteArray &timeZone)
         return;
     }
 
+    // Changing the start zone keeps both wall times.
     auto start = incidenceStart();
     if (start.isValid()) {
         start.setTimeZone(zone);
-        setIncidenceStart(start, true);
+        m_incidence->setDtStart(start.dateTime());
+        Q_EMIT incidenceStartChanged();
+        Q_EMIT durationChanged();
+        Q_EMIT durationDisplayStringChanged();
+    }
+
+    Q_EMIT startTimeZoneChanged();
+    Q_EMIT startTimeZoneUTCOffsetMinsChanged();
+}
+
+QByteArray IncidenceWrapper::endTimeZone() const
+{
+    const auto end = incidenceEnd().dateTime();
+    // A floating datetime carries no timezone of its own to report.
+    return end.timeSpec() == Qt::LocalTime ? QByteArray{} : end.timeZone().id();
+}
+
+void IncidenceWrapper::setEndTimeZone(const QByteArray &timeZone)
+{
+    const auto zone = QTimeZone(timeZone);
+    if (!zone.isValid()) {
+        qCWarning(MERKURO_CALENDAR_LOG) << "Ignoring invalid timezone:" << timeZone;
+        return;
     }
 
     auto end = incidenceEnd();
@@ -491,19 +526,18 @@ void IncidenceWrapper::setTimeZone(const QByteArray &timeZone)
         setIncidenceEnd(end, true);
     }
 
-    Q_EMIT timeZoneChanged();
-    Q_EMIT startTimeZoneUTCOffsetMinsChanged();
+    Q_EMIT endTimeZoneChanged();
     Q_EMIT endTimeZoneUTCOffsetMinsChanged();
 }
 
 int IncidenceWrapper::startTimeZoneUTCOffsetMins()
 {
-    return QTimeZone(timeZone()).offsetFromUtc(incidenceStart().dateTime());
+    return incidenceStart().dateTime().offsetFromUtc() / 60;
 }
 
 int IncidenceWrapper::endTimeZoneUTCOffsetMins()
 {
-    return QTimeZone(timeZone()).offsetFromUtc(incidenceEnd().dateTime());
+    return incidenceEnd().dateTime().offsetFromUtc() / 60;
 }
 
 KCalendarCore::Duration IncidenceWrapper::duration() const

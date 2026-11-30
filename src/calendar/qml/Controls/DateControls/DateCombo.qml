@@ -13,6 +13,7 @@ QQC2.ComboBox {
 
     property string display: dateTime.toLocaleDateString(Locale.NarrowFormat) // Can override for better C++ time strings
     property MerkuroComponents.KDateTime dateTime: MerkuroComponents.KDateTimeFactory.now()
+    property date popupDate: dateTime.dateTime
     property MerkuroComponents.KDateTime dateFromText: Calendar.Utils.parseDateString(editText)
     property bool validDate: dateFromText.isValid
 
@@ -20,7 +21,7 @@ QQC2.ComboBox {
     editText: activeFocus ? editText : display
 
     onPressedChanged: if (pressed) {
-        Calendar.DatePopupSingleton.value = root.dateTime.dateTime;
+        Calendar.DatePopupSingleton.value = root.popupDate;
         Calendar.DatePopupSingleton.popupParent = root;
         Calendar.DatePopupSingleton.x = 0;
         Calendar.DatePopupSingleton.y = root.height;

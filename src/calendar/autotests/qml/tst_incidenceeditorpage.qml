@@ -170,6 +170,45 @@ Item {
             verify(!!page, "Component exists");
         }
 
+        function test_dueOnlyTodoCanChangeTimezone(): void {
+            root.wrapper.setNewTodo();
+            root.wrapper.setIncidenceTimeToNearestQuarterHour(false, true);
+            root.wrapper.endTimeZone = "Asia/Tokyo";
+            const page = createPage(false);
+            const start = findChild(page, "startTimeZoneDelegate");
+            const end = findChild(page, "endTimeZoneDelegate");
+            const picker = findChild(page, "timeZonePicker");
+            compare(start.visible, false);
+            compare(end.visible, true);
+            end.clicked();
+            compare(picker.currentZone, "Asia/Tokyo");
+            picker.picked("Europe/Dublin");
+            picker.close();
+            compare(String(root.wrapper.endTimeZone), "Europe/Dublin");
+            compare(root.wrapper.incidenceStart.isValid, false);
+        }
+
+        function test_splitTimezoneKeepsEndZone(): void {
+            root.wrapper.startTimeZone = "Asia/Tokyo";
+            root.wrapper.endTimeZone = "Asia/Tokyo";
+            const page = createPage(false);
+            page.splitTimeZones = true;
+            page.applyStartTimeZone("Europe/Dublin");
+            compare(String(root.wrapper.startTimeZone), "Europe/Dublin");
+            compare(String(root.wrapper.endTimeZone), "Asia/Tokyo");
+        }
+
+        function test_datePopupUsesWallDate(): void {
+            root.wrapper.startTimeZone = "Pacific/Kiritimati";
+            root.wrapper.setIncidenceStartDate(1, 2, 2026);
+            root.wrapper.setIncidenceStartTime(0, 30);
+            const page = createPage(false);
+            const dateCombo = findChild(page, "incidenceStartDateCombo");
+            compare(dateCombo.popupDate.getFullYear(), 2026);
+            compare(dateCombo.popupDate.getMonth(), 1);
+            compare(dateCombo.popupDate.getDate(), 1);
+        }
+
         function test_removingLastTodoDateClearsAllDay(): void {
             root.wrapper.setNewTodo();
             root.wrapper.setIncidenceTimeToNearestQuarterHour(true, false);

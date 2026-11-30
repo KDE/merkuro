@@ -29,6 +29,9 @@ FormCard.FormCardPage {
     // Set it after this component has already been instantiated.
     property Calendar.IncidenceWrapper incidenceWrapper
     property bool editMode: false
+    property bool splitTimeZones: false
+
+    onIncidenceWrapperChanged: root.updateSplitTimeZones()
     readonly property bool saving: editorBackend.saving
 
     onBackRequested: event => {
@@ -65,6 +68,63 @@ FormCard.FormCardPage {
                 Calendar.Config.save();
             }
             root.cancel();
+        }
+    }
+
+    function updateSplitTimeZones(): void {
+        if (!root.incidenceWrapper) {
+            root.splitTimeZones = false;
+            return;
+        }
+        // Compare QByteArray contents as strings.
+        const startZone = String(incidenceWrapper.startTimeZone);
+        const endZone = String(incidenceWrapper.endTimeZone);
+        splitTimeZones = startZone !== "" && endZone !== "" && startZone !== endZone;
+    }
+
+    function applyStartTimeZone(newZone: string): void {
+        root.incidenceWrapper.startTimeZone = newZone;
+        if (!root.splitTimeZones && root.incidenceWrapper.incidenceEnd.isValid) {
+            root.incidenceWrapper.endTimeZone = newZone;
+        }
+    }
+
+    function wallDate(dateTime: MerkuroComponents.KDateTime): date {
+        if (!dateTime.isValid) {
+            return dateTime.dateTime;
+        }
+        const date = new Date(2000, 0, 1, 12);
+        date.setFullYear(dateTime.year, dateTime.month - 1, dateTime.day);
+        return date;
+    }
+
+    function timeZoneDisplayName(zone): string {
+        return timeZonesModel.displayNameForZone(zone);
+    }
+
+    function openTimeZonePicker(target: string): void {
+        timeZonePicker.target = target;
+        timeZonePicker.currentZone = String(target === "start" ? root.incidenceWrapper.startTimeZone : root.incidenceWrapper.endTimeZone);
+        timeZonePicker.title = target === "start" ? i18n("Timezone") : i18n("End timezone");
+        timeZonePicker.open();
+    }
+
+    Calendar.TimeZoneListModel {
+        id: timeZonesModel
+    }
+
+    Calendar.TimeZonePickerDialog {
+        id: timeZonePicker
+        objectName: "timeZonePicker"
+
+        property string target: "start"
+
+        onPicked: zoneId => {
+            if (target === "start") {
+                root.applyStartTimeZone(zoneId);
+            } else {
+                root.incidenceWrapper.endTimeZone = zoneId;
+            }
         }
     }
 
@@ -556,16 +616,20 @@ FormCard.FormCardPage {
 
             Connections {
                 target: root.incidenceWrapper
+                function onIncidenceItemChanged(): void {
+                    root.updateSplitTimeZones();
+                }
+
                 function onIncidenceStartChanged(): void {
                     incidenceStartDateCombo.dateTime = root.incidenceWrapper.incidenceStart;
                             incidenceStartTimeCombo.dateTime = root.incidenceWrapper.incidenceStart;
-                    incidenceStartTimeCombo.display = root.incidenceWrapper.incidenceStart.toLocaleTimeString(Locale.NarrowFormat);
+                    incidenceStartTimeCombo.display = root.incidenceWrapper.incidenceStart.toLocaleTimeStringInZone(Locale.NarrowFormat);
                 }
 
                 function onIncidenceEndChanged() {
                     incidenceEndDateCombo.dateTime = root.incidenceWrapper.incidenceEnd;
                             incidenceEndTimeCombo.dateTime = root.incidenceWrapper.incidenceEnd;
-                    incidenceEndTimeCombo.display = root.incidenceWrapper.incidenceEnd.toLocaleTimeString(Locale.NarrowFormat);
+                    incidenceEndTimeCombo.display = root.incidenceWrapper.incidenceEnd.toLocaleTimeStringInZone(Locale.NarrowFormat);
                 }
             }
 
@@ -600,10 +664,12 @@ FormCard.FormCardPage {
 
                         Calendar.DateCombo {
                             id: incidenceStartDateCombo
+                            objectName: "incidenceStartDateCombo"
 
                             Layout.fillWidth: true
-                            display: root.incidenceWrapper.incidenceStart.toLocaleDateString(Locale.NarrowFormat)
+                            display: root.incidenceWrapper.incidenceStart.toLocaleDateStringInZone(Locale.NarrowFormat)
                             dateTime: root.incidenceWrapper.incidenceStart
+                            popupDate: root.wallDate(dateTime)
                             onNewDateChosen: (day, month, year) => {
                                 root.incidenceWrapper.setIncidenceStartDate(day, month, year)
                             }
@@ -615,13 +681,23 @@ FormCard.FormCardPage {
                             id: incidenceStartTimeCombo
 
                             Layout.fillWidth: true
-                            display: root.incidenceWrapper.incidenceStart.toLocaleTimeString(Locale.NarrowFormat)
+                            display: root.incidenceWrapper.incidenceStart.toLocaleTimeStringInZone(Locale.NarrowFormat)
                             dateTime: root.incidenceWrapper.incidenceStart
                             onNewTimeChosen: (hours, minutes) => root.incidenceWrapper.setIncidenceStartTime(hours, minutes)
                             enabled: !allDayCheckBox.checked && incidenceStartDateCombo.enabled
                             visible: !allDayCheckBox.checked
                         }
                     }
+                }
+
+                FormCard.FormButtonDelegate {
+                    id: startTimeZoneDelegate
+                    objectName: "startTimeZoneDelegate"
+                    text: i18n("Timezone")
+                    description: root.timeZoneDisplayName(root.incidenceWrapper.startTimeZone)
+                    onClicked: root.openTimeZonePicker("start")
+                    visible: incidenceStartCheckBox.checked
+                    enabled: !allDayCheckBox.checked
                 }
             }
 
@@ -665,8 +741,9 @@ FormCard.FormCardPage {
                             id: incidenceEndDateCombo
 
                             Layout.fillWidth: true
-                            display: root.incidenceWrapper.incidenceEnd.toLocaleDateString(Locale.NarrowFormat)
+                            display: root.incidenceWrapper.incidenceEnd.toLocaleDateStringInZone(Locale.NarrowFormat)
                             dateTime: root.incidenceWrapper.incidenceEnd
+                            popupDate: root.wallDate(dateTime)
                             onNewDateChosen: (day, month, year) => {
                                 root.incidenceWrapper.setIncidenceEndDate(day, month, year)
                             }
@@ -676,7 +753,7 @@ FormCard.FormCardPage {
                             id: incidenceEndTimeCombo
 
                             Layout.fillWidth: true
-                            display: root.incidenceWrapper.incidenceEnd.toLocaleTimeString(Locale.NarrowFormat)
+                            display: root.incidenceWrapper.incidenceEnd.toLocaleTimeStringInZone(Locale.NarrowFormat)
                             dateTime: root.incidenceWrapper.incidenceEnd
                             onNewTimeChosen: (hours, minutes) => root.incidenceWrapper.setIncidenceEndTime(hours, minutes)
                             enabled: !allDayCheckBox.checked && incidenceEndDateCombo.enabled
@@ -684,26 +761,32 @@ FormCard.FormCardPage {
                         }
                     }
                 }
-            }
 
-            FormCard.FormHeader {
-                title: i18nc("@title", "Timezone")
-            }
-
-            FormCard.FormCard {
-                autoSeparators: true
-
-                FormCard.FormComboBoxDelegate {
-                    id: timeZoneComboBox
-                    text: i18n("Timezone:")
-
-                    model: Calendar.TimeZoneListModel {
-                        id: timeZonesModel
+                FormCard.FormSwitchDelegate {
+                    id: splitTimeZonesSwitch
+                    text: i18n("Different end timezone")
+                    checked: root.splitTimeZones
+                    visible: incidenceStartCheckBox.checked && incidenceEndCheckBox.checked
+                    onCheckedChanged: {
+                        if (checked === root.splitTimeZones) {
+                            return;
+                        }
+                        root.splitTimeZones = checked;
+                        if (!checked) {
+                            root.incidenceWrapper.endTimeZone = root.incidenceWrapper.startTimeZone;
+                        }
                     }
-                    textRole: "displayName"
-                    valueRole: "id"
-                    currentIndex: model ? timeZonesModel.getTimeZoneRow(root.incidenceWrapper.timeZone) : -1
-                    onActivated: root.incidenceWrapper.timeZone = currentValue
+                    enabled: !allDayCheckBox.checked
+                }
+
+                FormCard.FormButtonDelegate {
+                    id: endTimeZoneDelegate
+                    objectName: "endTimeZoneDelegate"
+                    text: incidenceStartCheckBox.checked ? i18n("End timezone") : i18n("Timezone")
+                    description: root.timeZoneDisplayName(root.incidenceWrapper.endTimeZone)
+                    onClicked: root.openTimeZonePicker("end")
+                    visible: incidenceEndCheckBox.checked && (!incidenceStartCheckBox.checked || root.splitTimeZones)
+                    enabled: !allDayCheckBox.checked
                 }
             }
 
