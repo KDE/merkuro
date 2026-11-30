@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: merkuro\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-29 01:08+0000\n"
+"POT-Creation-Date: 2026-11-30 01:02+0000\n"
 "PO-Revision-Date: 2024-12-25 19:45+0530\n"
 "Last-Translator: kali <shreekantkalwar@gmail.com>\n"
 "Language-Team: Sanskrit <kde-i18n-doc@kde.org>\n"
@@ -343,7 +343,7 @@ msgid "Default from locale"
 msgstr ""
 
 #: calendar/models/todosortfilterproxymodel.cpp:162
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:963
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:973
 #, kde-format
 msgctxt "List separator"
 msgid ", "
@@ -355,15 +355,15 @@ msgid "No set date"
 msgstr "न निर्धारिततिथिः"
 
 #: calendar/models/todosortfilterproxymodel.cpp:184
-#: calendar/qml/MainViews/TodoTreeView.qml:67
+#: calendar/qml/MainViews/TodoTreeView.qml:69
 #, kde-format
 msgid "Overdue"
 msgstr "अतिदेयम्"
 
 #: calendar/models/todosortfilterproxymodel.cpp:190
-#: calendar/qml/MainViews/MonthView.qml:44
-#: calendar/qml/MainViews/ScheduleView.qml:39
-#: calendar/qml/MainViews/TodoTreeView.qml:68
+#: calendar/qml/MainViews/MonthView.qml:46
+#: calendar/qml/MainViews/SchedulePage.qml:53
+#: calendar/qml/MainViews/TodoTreeView.qml:70
 #, kde-format
 msgid "Today"
 msgstr "अद्य"
@@ -621,120 +621,120 @@ msgid_plural "Sub-tasks"
 msgstr[0] "उपकार्यम्"
 msgstr[1] "उपकार्यम्"
 
-#: calendar/qml/Controls/IncidenceMouseArea.qml:60
+#: calendar/qml/Controls/IncidenceMouseArea.qml:71
 #, kde-format
 msgid "View"
 msgstr "दृश्यं"
 
-#: calendar/qml/Controls/IncidenceMouseArea.qml:66
-#: calendar/qml/Drawers/IncidenceInfoDrawer.qml:92
+#: calendar/qml/Controls/IncidenceMouseArea.qml:77
+#: calendar/qml/Drawers/IncidenceInfoDrawer.qml:79
 #, kde-format
 msgid "Edit"
 msgstr "सम्पादन"
 
-#: calendar/qml/Controls/IncidenceMouseArea.qml:75
+#: calendar/qml/Controls/IncidenceMouseArea.qml:86
 #: calendar/qml/Dialogs/DeleteIncidenceDialog.qml:33
 #: calendar/qml/Dialogs/DeleteIncidenceDialog.qml:111
-#: calendar/qml/Drawers/IncidenceInfoDrawer.qml:98
+#: calendar/qml/Drawers/IncidenceInfoDrawer.qml:85
 #, kde-format
 msgid "Delete"
 msgstr "लुप्"
 
-#: calendar/qml/Controls/IncidenceMouseArea.qml:87
+#: calendar/qml/Controls/IncidenceMouseArea.qml:98
 #, kde-format
 msgid "Mark Task as Incomplete"
 msgstr "कार्यम् अपूर्णम् इति चिह्नं कुर्वन्तु"
 
-#: calendar/qml/Controls/IncidenceMouseArea.qml:87
+#: calendar/qml/Controls/IncidenceMouseArea.qml:98
 #, kde-format
 msgid "Mark Task as Complete"
 msgstr "Task इत्येतत् Complete इति चिह्नं कुर्वन्तु"
 
-#: calendar/qml/Controls/IncidenceMouseArea.qml:95
-#: calendar/qml/Drawers/IncidenceInfoDrawer.qml:69
+#: calendar/qml/Controls/IncidenceMouseArea.qml:106
+#: calendar/qml/Drawers/IncidenceInfoDrawer.qml:97
 #, kde-format
 msgid "Add Sub-Task"
 msgstr "उपकार्यं योजयतु"
 
-#: calendar/qml/Controls/IncidenceMouseArea.qml:108
+#: calendar/qml/Controls/IncidenceMouseArea.qml:119
 #, fuzzy, kde-format
 #| msgid "Set priority..."
 msgid "Set priority…"
 msgstr "प्राथमिकता निर्धारयतु..."
 
-#: calendar/qml/Controls/IncidenceMouseArea.qml:120
-#: calendar/qml/Controls/IncidenceMouseArea.qml:201
+#: calendar/qml/Controls/IncidenceMouseArea.qml:131
+#: calendar/qml/Controls/IncidenceMouseArea.qml:212
 #, kde-format
 msgid "None"
 msgstr "न कश्चित्"
 
-#: calendar/qml/Controls/IncidenceMouseArea.qml:126
+#: calendar/qml/Controls/IncidenceMouseArea.qml:137
 #, kde-format
 msgid "1 (highest priority)"
 msgstr "१ (उच्चप्राथमिकता)"
 
-#: calendar/qml/Controls/IncidenceMouseArea.qml:132
+#: calendar/qml/Controls/IncidenceMouseArea.qml:143
 #, kde-format
 msgid "2 (mid-high priority)"
 msgstr "२ (मध्य-उच्चप्राथमिकता)"
 
-#: calendar/qml/Controls/IncidenceMouseArea.qml:138
+#: calendar/qml/Controls/IncidenceMouseArea.qml:149
 #, kde-format
 msgid "3 (mid-high priority)"
 msgstr "३ (मध्य-उच्चप्राथमिकता)"
 
-#: calendar/qml/Controls/IncidenceMouseArea.qml:144
+#: calendar/qml/Controls/IncidenceMouseArea.qml:155
 #, kde-format
 msgid "4 (mid-high priority)"
 msgstr "४ (मध्य-उच्चप्राथमिकता)"
 
-#: calendar/qml/Controls/IncidenceMouseArea.qml:150
+#: calendar/qml/Controls/IncidenceMouseArea.qml:161
 #, kde-format
 msgid "5 (medium priority)"
 msgstr "५ (मध्यमप्राथमिकता)"
 
-#: calendar/qml/Controls/IncidenceMouseArea.qml:156
+#: calendar/qml/Controls/IncidenceMouseArea.qml:167
 #, kde-format
 msgid "6 (mid-low priority)"
 msgstr "६ (मध्यनिम्नप्राथमिकता)"
 
-#: calendar/qml/Controls/IncidenceMouseArea.qml:162
+#: calendar/qml/Controls/IncidenceMouseArea.qml:173
 #, kde-format
 msgid "7 (mid-low priority)"
 msgstr "७ (मध्यनिम्नप्राथमिकता)"
 
-#: calendar/qml/Controls/IncidenceMouseArea.qml:168
+#: calendar/qml/Controls/IncidenceMouseArea.qml:179
 #, kde-format
 msgid "8 (mid-low priority)"
 msgstr "८ (मध्यनिम्नप्राथमिकता)"
 
-#: calendar/qml/Controls/IncidenceMouseArea.qml:174
+#: calendar/qml/Controls/IncidenceMouseArea.qml:185
 #, kde-format
 msgid "9 (lowest priority)"
 msgstr "९ (अधमप्राथमिकता)"
 
-#: calendar/qml/Controls/IncidenceMouseArea.qml:182
+#: calendar/qml/Controls/IncidenceMouseArea.qml:193
 #, fuzzy, kde-format
 #| msgid "Set due date..."
 msgid "Set due date…"
 msgstr "नियततिथिं निर्धारयन्तु..."
 
-#: calendar/qml/Controls/IncidenceMouseArea.qml:207
+#: calendar/qml/Controls/IncidenceMouseArea.qml:218
 #, kde-format
 msgid "Today (%1)"
 msgstr "अद्य (%1) ."
 
-#: calendar/qml/Controls/IncidenceMouseArea.qml:215
+#: calendar/qml/Controls/IncidenceMouseArea.qml:226
 #, kde-format
 msgid "Tomorrow (%1)"
 msgstr "श्वः (%1)"
 
-#: calendar/qml/Controls/IncidenceMouseArea.qml:222
+#: calendar/qml/Controls/IncidenceMouseArea.qml:233
 #, kde-format
 msgid "In a week (%1)"
 msgstr "सप्ताहे (%1) "
 
-#: calendar/qml/Controls/IncidenceMouseArea.qml:230
+#: calendar/qml/Controls/IncidenceMouseArea.qml:241
 #, kde-format
 msgid "In a month (%1)"
 msgstr "एकस्मिन् मासे (%1)"
@@ -751,6 +751,7 @@ msgstr "मुख्य दराज ढहना"
 
 #: calendar/qml/Controls/TitleDateButton.qml:31
 #: calendar/qml/Controls/TitleDateButton.qml:36
+#: calendar/qml/MainViews/SchedulePage.qml:264
 #, kde-format
 msgctxt "%1 is month name, %2 is year"
 msgid "<b>%1</b> %2"
@@ -771,41 +772,41 @@ msgctxt "%1 is month of range start, %2 is month + year of range end"
 msgid "<b>%1</b> – %2"
 msgstr "<b>%1</b> - %2"
 
-#: calendar/qml/Delegates/MonthListViewIncidenceDelegate.qml:124
+#: calendar/qml/Delegates/MonthListViewIncidenceDelegate.qml:135
 #, kde-format
 msgctxt "%1 is the name of the event"
 msgid "%1 (Day %2 of %3)"
 msgstr "%1 (%3 इत्यस्य %2 दिवसः)"
 
-#: calendar/qml/Delegates/MonthListViewIncidenceDelegate.qml:142
+#: calendar/qml/Delegates/MonthListViewIncidenceDelegate.qml:154
 #, kde-format
 msgid "Runs all day"
 msgstr "सर्वं दिवसं धावति"
 
-#: calendar/qml/Delegates/MonthListViewIncidenceDelegate.qml:146
+#: calendar/qml/Delegates/MonthListViewIncidenceDelegate.qml:158
 #, kde-format
 msgctxt "Displays times between incidence start and end"
 msgid "%1 - %2"
 msgstr "%1 - %2"
 
-#: calendar/qml/Delegates/MonthListViewIncidenceDelegate.qml:149
+#: calendar/qml/Delegates/MonthListViewIncidenceDelegate.qml:161
 #, kde-format
 msgid "Starts at %1"
 msgstr "%1 तः आरभ्यते"
 
-#: calendar/qml/Delegates/MonthListViewIncidenceDelegate.qml:151
+#: calendar/qml/Delegates/MonthListViewIncidenceDelegate.qml:163
 #, kde-format
 msgid "Ends at %1"
 msgstr "%1 इत्यत्र समाप्तं भवति"
 
-#: calendar/qml/Delegates/MonthListViewIncidenceDelegate.qml:153
+#: calendar/qml/Delegates/MonthListViewIncidenceDelegate.qml:165
 #, fuzzy, kde-format
 #| msgid "Runs All Day"
 msgctxt "Label for incidence in between multiday start/finish"
 msgid "Runs All Day"
 msgstr "सर्वं दिवसं चालयति"
 
-#: calendar/qml/Delegates/MonthListViewIncidenceDelegate.qml:166
+#: calendar/qml/Delegates/MonthListViewIncidenceDelegate.qml:177
 #, fuzzy, kde-format
 #| msgid "<b>Location:</b>"
 msgctxt "Location indicator for incidence. %1 is the location"
@@ -931,96 +932,96 @@ msgstr "केवलं एतत् विलोपयतु"
 msgid "Delete All"
 msgstr "सर्वं विलोपयतु"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:74
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:88
 #, kde-format
 msgctxt "@title:window"
 msgid "Reload Incidence"
 msgstr ""
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:75
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:89
 #, kde-format
 msgid ""
 "Reloading will discard your unsaved changes and load the latest version."
 msgstr ""
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:92
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:106
 #, kde-format
 msgctxt "%1 is incidence type"
 msgid "Edit %1"
 msgstr "%1 सम्पादयतु"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:93
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:107
 #, kde-format
 msgctxt "%1 is incidence type"
 msgid "Add %1"
 msgstr "%1 योजयन्तु"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:107
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:121
 #, kde-format
 msgid "This incidence was deleted. Your unsaved changes have been kept."
 msgstr ""
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:108
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:122
 #, kde-format
 msgid ""
 "This incidence changed outside this editor. Your unsaved changes have been "
 "kept. Reload the latest version before saving."
 msgstr ""
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:110
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:124
 #, kde-format
 msgctxt "@action:button"
 msgid "Reload"
 msgstr ""
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:137
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:140
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:151
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:154
 #, kde-format
 msgid "Invalid dates provided."
 msgstr "अमान्य तिथयः प्रदत्ताः।"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:142
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:156
 #, kde-format
 msgid "End date cannot be before start date."
 msgstr "समाप्तितिथिः आरम्भतिथितः पूर्वं न भवितुम् अर्हति ।"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:164
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:178
 #: contacts/qml/private/contact_editor/ContactEditorPage.qml:212
 #: contacts/qml/private/contact_editor/ContactGroupEditorPage.qml:188
 #, kde-format
 msgid "Save"
 msgstr "रक्ष्"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:164
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:178
 #: contacts/qml/private/contact_editor/ContactEditorPage.qml:212
 #: contacts/qml/private/contact_editor/ContactGroupEditorPage.qml:188
 #, kde-format
 msgid "Add"
 msgstr "संयोजयति"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:321
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:335
 #, fuzzy, kde-format
 #| msgid "Summary:"
 msgid "Summary"
 msgstr "संक्षेपः:"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:324
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:338
 #, kde-format
 msgid "Add a title for your task"
 msgstr "स्वकार्यस्य कृते शीर्षकं योजयन्तु"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:326
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:340
 #, kde-format
 msgid "Add a title for your event"
 msgstr "स्वस्य आयोजनस्य शीर्षकं योजयन्तु"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:328
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:342
 #, kde-format
 msgid "Add a title for your journal entry"
 msgstr "स्वस्य पत्रिकाप्रविष्ट्यर्थं शीर्षकं योजयन्तु"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:339
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:348
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:353
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:362
 #: mail/qml/mailpartview/ICalPart.qml:94
 #, fuzzy, kde-format
 #| msgid "Location:"
@@ -1028,227 +1029,227 @@ msgctxt "@label"
 msgid "Location"
 msgstr "स्थानीय:"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:424
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:439
 #, fuzzy, kde-format
 #| msgid "Calendar"
 msgctxt "@label"
 msgid "Calendar"
 msgstr "पञ्चाङ्गम्"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:456
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:466
 #, fuzzy, kde-format
 #| msgid "Task"
 msgctxt "@title:group"
 msgid "Task"
 msgstr "कार्य"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:474
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:484
 #, fuzzy, kde-format
 #| msgid "Completion:"
 msgid "Completion"
 msgstr "समापनम् :"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:484
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:494
 #, fuzzy, kde-format
 #| msgctxt "Label for a phone number type"
 #| msgid "%1:"
 msgid "%1%"
 msgstr "%1:"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:503
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:513
 #, fuzzy, kde-format
 #| msgid "Priority:"
 msgid "Priority"
 msgstr "पूर्ववर्तिता:"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:505
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:515
 #: calendar/qml/incidenceeditor/PriorityComboBox.qml:21
 #, kde-format
 msgid "Unassigned"
 msgstr "अनिर्दिष्टः"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:506
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:516
 #: calendar/qml/incidenceeditor/PriorityComboBox.qml:22
 #, kde-format
 msgid "1 (Highest Priority)"
 msgstr "१ (उच्चप्राथमिकता)"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:507
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:517
 #: calendar/qml/incidenceeditor/PriorityComboBox.qml:23
 #, kde-format
 msgid "2"
 msgstr "२"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:508
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:518
 #: calendar/qml/incidenceeditor/PriorityComboBox.qml:24
 #, kde-format
 msgid "3"
 msgstr "३"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:509
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:519
 #: calendar/qml/incidenceeditor/PriorityComboBox.qml:25
 #, kde-format
 msgid "4"
 msgstr "४"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:510
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:520
 #: calendar/qml/incidenceeditor/PriorityComboBox.qml:26
 #, kde-format
 msgid "5 (Medium Priority)"
 msgstr "५ (मध्यमप्राथमिकता)"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:511
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:521
 #: calendar/qml/incidenceeditor/PriorityComboBox.qml:27
 #, kde-format
 msgid "6"
 msgstr "६"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:512
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:522
 #: calendar/qml/incidenceeditor/PriorityComboBox.qml:28
 #, kde-format
 msgid "7"
 msgstr "७"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:513
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:523
 #: calendar/qml/incidenceeditor/PriorityComboBox.qml:29
 #, kde-format
 msgid "8"
 msgstr "८"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:514
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:524
 #: calendar/qml/incidenceeditor/PriorityComboBox.qml:30
 #, kde-format
 msgid "9 (Lowest Priority)"
 msgstr "९ (अल्पप्राथमिकता)"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:527
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:537
 #, fuzzy, kde-format
 #| msgid "Start:"
 msgctxt "@title:group"
 msgid "Start"
 msgstr "प्रारंभः:"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:532
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:542
 #, kde-format
 msgid "All day"
 msgstr "सर्वं दिवसम्"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:619
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:629
 #, fuzzy, kde-format
 #| msgid "Due:"
 msgctxt "@title:group"
 msgid "Due"
 msgstr "देय:"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:619
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:629
 #, fuzzy, kde-format
 #| msgid "End:"
 msgctxt "@title:group"
 msgid "End"
 msgstr "अंत:"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:680
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:690
 #, fuzzy, kde-format
 #| msgid "Timezone:"
 msgctxt "@title"
 msgid "Timezone"
 msgstr "समयक्षेत्रम् :"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:688
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:698
 #, fuzzy, kde-format
 #| msgid "Timezone:"
 msgid "Timezone:"
 msgstr "समयक्षेत्रम् :"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:701
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:711
 #, fuzzy, kde-format
 #| msgid "Repeat:"
 msgctxt "@title"
 msgid "Repeat"
 msgstr "परिहरन:"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:709
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:719
 #, fuzzy, kde-format
 #| msgid "Attendees:"
 msgctxt "@title:group"
 msgid "Attendees"
 msgstr "उपस्थिताः :"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:715
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:725
 #, kde-format
 msgid "Add Attendee"
 msgstr "Attendee इति योजयतु"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:742
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:752
 #, kde-format
 msgid "Choose from Contacts"
 msgstr "सम्पर्कात् चयनं कुर्वन्तु"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:747
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:757
 #, kde-format
 msgid "Fill in Manually"
 msgstr "Manually पूरयन्तु"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:760
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:770
 #, fuzzy, kde-format
 #| msgid "<b>Organizer:</b>"
 msgctxt "@label:listbox"
 msgid "Organizer:"
 msgstr "<b>आयोजकः : १.</b>"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:772
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:782
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "There are no attendees"
 msgstr ""
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:816
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:826
 #: contacts/qml/private/contact_editor/ContactGroupEditorPage.qml:92
 #: contacts/qml/private/ContactPage.qml:191
 #, kde-format
 msgid "Name:"
 msgstr "नामः:"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:823
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:833
 #, kde-format
 msgid "Optional"
 msgstr "वैकल्पिक"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:842
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:852
 #, kde-format
 msgid "Email:"
 msgstr "ईमेल :"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:851
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:861
 #, fuzzy, kde-format
 #| msgid "Send email"
 msgctxt "@label"
 msgid "Attendee email"
 msgstr "ईमेल प्रेषयन्तु"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:873
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:883
 #, kde-format
 msgid "Status:"
 msgstr "स्थितिः:"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:898
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:908
 #, kde-format
 msgid "Request RSVP"
 msgstr "RSVP अनुरोध करें"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:913
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:923
 #, fuzzy, kde-format
 #| msgid "Reminders:"
 msgctxt "@title:group"
 msgid "Reminders"
 msgstr "स्मरणम् :"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:915
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:925
 #, kde-format
 msgid "Add Reminder"
 msgstr "स्मरणं योजयतु"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:925
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:935
 #, fuzzy, kde-format
 #| msgid "This event has reminder"
 #| msgid_plural "This event has reminders"
@@ -1256,53 +1257,53 @@ msgctxt "@info:placeholder"
 msgid "There are no reminders"
 msgstr "अस्मिन् आयोजने स्मारकं वर्तते"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:945
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:955
 #, fuzzy, kde-format
 #| msgid "Tags"
 msgctxt "@title:group"
 msgid "Tags"
 msgstr "टैग्स"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:947
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:957
 #, kde-format
 msgid "Manage tags…"
 msgstr "टैग्स् प्रबन्धयन्तु..."
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:964
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:974
 #, kde-format
 msgid "Tap to set tags…"
 msgstr "टैग्स् सेट् कर्तुं ट्याप् कुर्वन्तु..."
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:964
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:974
 #, kde-format
 msgid "Click to set tags…"
 msgstr "टैग्स् सेट् कर्तुं क्लिक् कुर्वन्तु..."
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1011
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1021
 #, fuzzy, kde-format
 #| msgid "Attachments:"
 msgctxt "@title:group"
 msgid "Attachments"
 msgstr "संलग्नकाः :"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1013
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1023
 #, kde-format
 msgid "Add Attachment"
 msgstr "संलग्नकं योजयतु"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1020
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1030
 #, kde-format
 msgid "Add an attachment"
 msgstr "एकं आसक्तिं योजयन्तु"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1031
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1041
 #, fuzzy, kde-format
 #| msgid "Add an attachment"
 msgctxt "@info:placeholder"
 msgid "There are no attachments"
 msgstr "एकं आसक्तिं योजयन्तु"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1066
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1076
 #, kde-format
 msgctxt "@title:group"
 msgid "Note"
@@ -1338,12 +1339,12 @@ msgstr "अपि च भविष्यस्य वस्तूनि"
 msgid "All Occurrences"
 msgstr "सर्वाणि वृत्तयः"
 
-#: calendar/qml/Drawers/IncidenceInfoDrawer.qml:83
+#: calendar/qml/Drawers/IncidenceInfoDrawer.qml:70
 #, kde-format
 msgid "Mark Incomplete"
 msgstr "मार्क अपूर्ण"
 
-#: calendar/qml/Drawers/IncidenceInfoDrawer.qml:83
+#: calendar/qml/Drawers/IncidenceInfoDrawer.qml:70
 #, kde-format
 msgid "Mark Complete"
 msgstr "मार्क सम्पूर्ण"
@@ -1535,7 +1536,7 @@ msgstr[1] "घटनाः"
 msgid "Exceptions:"
 msgstr "अपवादाः :"
 
-#: calendar/qml/incidenceeditor/RecurrenceEditor.qml:339
+#: calendar/qml/incidenceeditor/RecurrenceEditor.qml:341
 #, fuzzy, kde-format
 #| msgid "Add"
 msgctxt "@action:button"
@@ -1653,224 +1654,161 @@ msgctxt "@title"
 msgid "Tasks"
 msgstr "कार्याणि"
 
-#: calendar/qml/MainViews/BasicInternalHourlyView.qml:266
+#: calendar/qml/MainViews/BasicInternalHourlyView.qml:268
 #, kde-format
 msgctxt "@action:button"
 msgid "Reset"
 msgstr "पुनः सेट् करें"
 
-#: calendar/qml/MainViews/BasicInternalHourlyView.qml:279
+#: calendar/qml/MainViews/BasicInternalHourlyView.qml:281
 #, kde-format
 msgid "All day or Multi day"
 msgstr "सर्वं दिवसं बहु दिवसं वा"
 
-#: calendar/qml/MainViews/BasicMonthListView.qml:167
-#, kde-format
-msgctxt ""
-"A date format, adapt formatting to locale conventions (see https://doc.qt.io/"
-"qt-6/qml-qtqml-qt.html#formatDate-method). The month & year are specified "
-"above this in the UI, and should be omitted."
-msgid "ddd d"
-msgstr ""
-
-#: calendar/qml/MainViews/BasicMonthListView.qml:170
-#, kde-format
-msgctxt ""
-"%1 & %2 are two localised short dates indicating the start & end of a week "
-"(e.g. Mon 2–Sun 9). %1 is the start, %2 the end."
-msgid "%1–%2"
-msgstr ""
-
-#: calendar/qml/MainViews/BasicMonthListView.qml:180
-#, kde-format
-msgctxt ""
-"A date format, adapt formatting to locale conventions (see https://doc.qt.io/"
-"qt-6/qml-qtqml-qt.html#formatDate-method). The month & year are specified "
-"above this in the UI, and should be omitted. Will be read by a screen reader."
-msgid "dddd d"
-msgstr ""
-
-#: calendar/qml/MainViews/BasicMonthListView.qml:183
-#, kde-format
-msgctxt ""
-"%1 & %2 are two localised dates indicating the start & end of a week (e.g. "
-"From Monday 2 to Sunday 9). %1 is the start, %2 the end. This string is "
-"intended to be read by a screen reader."
-msgid "From %1 to %2"
-msgstr ""
-
-#: calendar/qml/MainViews/BasicMonthListView.qml:267
-#, kde-format
-msgctxt ""
-"Short date format, adapt formatting to locale conventions (see https://doc."
-"qt.io/qt-6/qml-qtqml-qt.html#formatDate-method). Will be read by a screen "
-"reader."
-msgid "dddd d"
-msgstr ""
-
-#: calendar/qml/MainViews/BasicMonthListView.qml:287
-#, fuzzy, kde-format
-#| msgid "<b>Today</b>"
-msgctxt ""
-"Short date format, adapt formatting to locale conventions (see https://doc."
-"qt.io/qt-6/qml-qtqml-qt.html#formatDate-method)."
-msgid "ddd <b>dd</b>"
-msgstr "<b>अद्य</b>"
-
-#: calendar/qml/MainViews/BasicMonthListView.qml:306
-#, fuzzy, kde-format
-#| msgid "<b>Today</b>"
-msgctxt ""
-"Short date format, adapt formatting to locale conventions (see https://doc."
-"qt.io/qt-6/qml-qtqml-qt.html#formatDate-method). Name of month and year is "
-"shown in the section title."
-msgid "ddd<br><b>dd</b>"
-msgstr "<b>अद्य</b>"
-
-#: calendar/qml/MainViews/BasicMonthListView.qml:330
-#, kde-format
-msgctxt "Date has no events or tasks set"
-msgid "Clear day."
-msgstr "स्पष्टः दिवसः।"
-
-#: calendar/qml/MainViews/BasicMonthListView.qml:350
-#, fuzzy, kde-format
-#| msgid "Nothing on the books today. %1 to add something."
-msgid "Nothing on the books today. Tap to add something."
-msgstr "अद्य पुस्तकेषु किमपि नास्ति। %1 किमपि योजयितुं ।"
-
-#: calendar/qml/MainViews/BasicMonthListView.qml:351
-#, fuzzy, kde-format
-#| msgid "Nothing on the books today. %1 to add something."
-msgid "Nothing on the books today. Click to add something."
-msgstr "अद्य पुस्तकेषु किमपि नास्ति। %1 किमपि योजयितुं ।"
-
-#: calendar/qml/MainViews/DayGridViewBackground.qml:239
+#: calendar/qml/MainViews/DayGridViewBackground.qml:241
 #, kde-format
 msgid "<b>Today</b>"
 msgstr "<b>अद्य</b>"
 
-#: calendar/qml/MainViews/HourlyView.qml:50
+#: calendar/qml/MainViews/HourlyView.qml:56
 #, kde-format
 msgid "Previous Day"
 msgstr "पूर्वदिवसः"
 
-#: calendar/qml/MainViews/HourlyView.qml:52
+#: calendar/qml/MainViews/HourlyView.qml:58
 #, kde-format
 msgid "Previous Three Days"
 msgstr "पूर्वत्रिदिनम्"
 
-#: calendar/qml/MainViews/HourlyView.qml:54
+#: calendar/qml/MainViews/HourlyView.qml:60
 #, fuzzy, kde-format
 #| msgid "Previous Week"
 msgid "Previous Work Week"
 msgstr "पूर्वसप्ताहः"
 
-#: calendar/qml/MainViews/HourlyView.qml:56
+#: calendar/qml/MainViews/HourlyView.qml:62
 #, kde-format
 msgid "Previous Week"
 msgstr "पूर्वसप्ताहः"
 
-#: calendar/qml/MainViews/HourlyView.qml:66
+#: calendar/qml/MainViews/HourlyView.qml:72
 #, kde-format
 msgid "Next Day"
 msgstr "अग्रिमदिने"
 
-#: calendar/qml/MainViews/HourlyView.qml:68
+#: calendar/qml/MainViews/HourlyView.qml:74
 #, kde-format
 msgid "Next Three Days"
 msgstr "अग्रिमाः त्रयः दिवसाः"
 
-#: calendar/qml/MainViews/HourlyView.qml:70
+#: calendar/qml/MainViews/HourlyView.qml:76
 #, fuzzy, kde-format
 #| msgid "Next Week"
 msgid "Next Work Week"
 msgstr "अग्रिमे सप्ताहे"
 
-#: calendar/qml/MainViews/HourlyView.qml:72
+#: calendar/qml/MainViews/HourlyView.qml:78
 #, kde-format
 msgid "Next Week"
 msgstr "अग्रिमे सप्ताहे"
 
-#: calendar/qml/MainViews/HourlyView.qml:80
+#: calendar/qml/MainViews/HourlyView.qml:86
 #, kde-format
 msgid "Now"
 msgstr "अधुना"
 
-#: calendar/qml/MainViews/HourlyView.qml:118
+#: calendar/qml/MainViews/HourlyView.qml:124
 #, kde-format
 msgctxt "@action:inmenu open week view"
 msgid "Week"
 msgstr "सप्ताहः"
 
-#: calendar/qml/MainViews/HourlyView.qml:126
+#: calendar/qml/MainViews/HourlyView.qml:132
 #, fuzzy, kde-format
 #| msgid "Work"
 msgctxt "@action:inmenu open work week view"
 msgid "Work Week"
 msgstr "कार्यम्‌"
 
-#: calendar/qml/MainViews/HourlyView.qml:134
+#: calendar/qml/MainViews/HourlyView.qml:140
 #, kde-format
 msgctxt "@action:inmenu open 3 days view"
 msgid "3 Days"
 msgstr "३ दिवसाः"
 
-#: calendar/qml/MainViews/HourlyView.qml:141
+#: calendar/qml/MainViews/HourlyView.qml:147
 #, kde-format
 msgctxt "@action:inmenu open day view"
 msgid "Day"
 msgstr "दिनं"
 
-#: calendar/qml/MainViews/MonthView.qml:28
-#: calendar/qml/MainViews/ScheduleView.qml:25
+#: calendar/qml/MainViews/MonthView.qml:30
+#: calendar/qml/MainViews/SchedulePage.qml:39
 #, kde-format
 msgid "Previous Month"
 msgstr "पूर्वमासः"
 
-#: calendar/qml/MainViews/MonthView.qml:36
-#: calendar/qml/MainViews/ScheduleView.qml:32
+#: calendar/qml/MainViews/MonthView.qml:38
+#: calendar/qml/MainViews/SchedulePage.qml:46
 #, kde-format
 msgid "Next Month"
 msgstr "अग्रिमे मासे"
 
-#: calendar/qml/MainViews/TodoTreeView.qml:73
+#: calendar/qml/MainViews/SchedulePage.qml:359
+#, fuzzy, kde-format
+#| msgid "On event start"
+msgid "No events"
+msgstr "इवेण्ट् आरम्भे"
+
+#: calendar/qml/MainViews/SchedulePage.qml:361
+#, fuzzy, kde-format
+#| msgid "Nothing on the books today. %1 to add something."
+msgid "Nothing on the books today. Tap to add something."
+msgstr "अद्य पुस्तकेषु किमपि नास्ति। %1 किमपि योजयितुं ।"
+
+#: calendar/qml/MainViews/SchedulePage.qml:362
+#, fuzzy, kde-format
+#| msgid "Nothing on the books today. %1 to add something."
+msgid "Nothing on the books today. Click to add something."
+msgstr "अद्य पुस्तकेषु किमपि नास्ति। %1 किमपि योजयितुं ।"
+
+#: calendar/qml/MainViews/TodoTreeView.qml:75
 #, kde-format
 msgid "Priority %1"
 msgstr "प्राथमिकता %1"
 
-#: calendar/qml/MainViews/TodoTreeView.qml:73
+#: calendar/qml/MainViews/TodoTreeView.qml:75
 #, kde-format
 msgid "No set priority"
 msgstr "न निर्धारितप्राथमिकता"
 
-#: calendar/qml/MainViews/TodoTreeView.qml:120
+#: calendar/qml/MainViews/TodoTreeView.qml:122
 #, fuzzy, kde-format
 #| msgid "No task calendars enabled."
 msgid "No task sets enabled."
 msgstr "कार्यपञ्चाङ्गाः सक्षमाः न सन्ति।"
 
-#: calendar/qml/MainViews/TodoTreeView.qml:127
+#: calendar/qml/MainViews/TodoTreeView.qml:129
 #, kde-format
 msgid "Calendar is not enabled"
 msgstr "पञ्चाङ्गं सक्षमं न भवति"
 
-#: calendar/qml/MainViews/TodoTreeView.qml:130
+#: calendar/qml/MainViews/TodoTreeView.qml:132
 #, kde-format
 msgid "Enable"
 msgstr "सक्रियं करोतु"
 
-#: calendar/qml/MainViews/TodoTreeView.qml:139
+#: calendar/qml/MainViews/TodoTreeView.qml:141
 #, kde-format
 msgid "No tasks completed"
 msgstr "न कार्याणि सम्पन्नानि"
 
-#: calendar/qml/MainViews/TodoTreeView.qml:139
+#: calendar/qml/MainViews/TodoTreeView.qml:141
 #, kde-format
 msgid "No tasks left to complete"
 msgstr "न कार्याणि पूर्णानि कर्तुं अवशिष्टानि"
 
-#: calendar/qml/MainViews/TodoTreeView.qml:141
+#: calendar/qml/MainViews/TodoTreeView.qml:143
 #: calendar/qml/MainViews/TodoView.qml:60
 #, kde-format
 msgid "Create"
@@ -2350,63 +2288,49 @@ msgstr "संक्षिप्त (सोम)"
 msgid "Letter only (M)"
 msgstr "अक्षरमात्र (म)"
 
-#: calendar/qml/Settings/ViewSettingsPage.qml:229
-#, kde-format
-msgid "Show week headers"
-msgstr "सप्ताहस्य शीर्षकं दर्शयतु"
-
-#: calendar/qml/Settings/ViewSettingsPage.qml:240
+#: calendar/qml/Settings/ViewSettingsPage.qml:227
 #, kde-format
 msgid "Hide empty days"
 msgstr ""
 
-#: calendar/qml/Settings/ViewSettingsPage.qml:251
+#: calendar/qml/Settings/ViewSettingsPage.qml:238
 #, kde-format
 msgid "Advanced Presentation"
 msgstr ""
 
-#: calendar/qml/Settings/ViewSettingsPage.qml:260
+#: calendar/qml/Settings/ViewSettingsPage.qml:247
 #, fuzzy, kde-format
 #| msgid "Month View"
 msgid "Month view"
 msgstr "मासदृश्यम्"
 
-#: calendar/qml/Settings/ViewSettingsPage.qml:262
-#: calendar/qml/Settings/ViewSettingsPage.qml:281
-#: calendar/qml/Settings/ViewSettingsPage.qml:300
+#: calendar/qml/Settings/ViewSettingsPage.qml:249
+#: calendar/qml/Settings/ViewSettingsPage.qml:268
 #, fuzzy, kde-format
 #| msgid "Swipeable week view requires higher system performance."
 msgid "Swipeable views require higher system performance."
 msgstr "स्वाइप-करणीय-सप्ताह-दृश्यस्य कृते उच्चतर-प्रणाली-प्रदर्शनस्य आवश्यकता भवति ।"
 
-#: calendar/qml/Settings/ViewSettingsPage.qml:266
-#: calendar/qml/Settings/ViewSettingsPage.qml:285
-#: calendar/qml/Settings/ViewSettingsPage.qml:304
+#: calendar/qml/Settings/ViewSettingsPage.qml:253
+#: calendar/qml/Settings/ViewSettingsPage.qml:272
 #, fuzzy, kde-format
 #| msgid "Swipeable week view"
 msgid "Swipeable"
 msgstr "स्वाइप् कर्तुं शक्यते सप्ताहदृश्यम्"
 
-#: calendar/qml/Settings/ViewSettingsPage.qml:267
-#: calendar/qml/Settings/ViewSettingsPage.qml:286
-#: calendar/qml/Settings/ViewSettingsPage.qml:305
+#: calendar/qml/Settings/ViewSettingsPage.qml:254
+#: calendar/qml/Settings/ViewSettingsPage.qml:273
 #, kde-format
 msgid "Basic"
 msgstr ""
 
-#: calendar/qml/Settings/ViewSettingsPage.qml:279
+#: calendar/qml/Settings/ViewSettingsPage.qml:266
 #, fuzzy, kde-format
 #| msgid "Week View"
 msgid "Week view"
 msgstr "सप्ताहदृश्यम्"
 
-#: calendar/qml/Settings/ViewSettingsPage.qml:298
-#, fuzzy, kde-format
-#| msgid "Schedule View"
-msgid "Schedule view"
-msgstr "अनुसूची दृश्यम्"
-
-#: calendar/qml/Settings/ViewSettingsPage.qml:316
+#: calendar/qml/Settings/ViewSettingsPage.qml:284
 #, fuzzy, kde-format
 #| msgid "Grid border width (pixels):"
 msgid "Month grid border width (pixels)"
@@ -5063,6 +4987,35 @@ msgctxt ""
 "etc.)"
 msgid "Select the account type"
 msgstr ""
+
+#, fuzzy
+#~| msgid "<b>Today</b>"
+#~ msgctxt ""
+#~ "Short date format, adapt formatting to locale conventions (see https://"
+#~ "doc.qt.io/qt-6/qml-qtqml-qt.html#formatDate-method)."
+#~ msgid "ddd <b>dd</b>"
+#~ msgstr "<b>अद्य</b>"
+
+#, fuzzy
+#~| msgid "<b>Today</b>"
+#~ msgctxt ""
+#~ "Short date format, adapt formatting to locale conventions (see https://"
+#~ "doc.qt.io/qt-6/qml-qtqml-qt.html#formatDate-method). Name of month and "
+#~ "year is shown in the section title."
+#~ msgid "ddd<br><b>dd</b>"
+#~ msgstr "<b>अद्य</b>"
+
+#~ msgctxt "Date has no events or tasks set"
+#~ msgid "Clear day."
+#~ msgstr "स्पष्टः दिवसः।"
+
+#~ msgid "Show week headers"
+#~ msgstr "सप्ताहस्य शीर्षकं दर्शयतु"
+
+#, fuzzy
+#~| msgid "Schedule View"
+#~ msgid "Schedule view"
+#~ msgstr "अनुसूची दृश्यम्"
 
 #~ msgid "Required"
 #~ msgstr "आवश्यकः"

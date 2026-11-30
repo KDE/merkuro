@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kalendar\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-29 01:08+0000\n"
+"POT-Creation-Date: 2026-11-30 01:02+0000\n"
 "PO-Revision-Date: 2026-11-23 18:16+0300\n"
 "Last-Translator: Emir SARI <emir_sari@icloud.com>\n"
 "Language-Team: Turkish <kde-l10n-tr@kde.org>\n"
@@ -334,7 +334,7 @@ msgid "Default from locale"
 msgstr "Yerel ayardan varsayılan"
 
 #: calendar/models/todosortfilterproxymodel.cpp:162
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:963
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:973
 #, kde-format
 msgctxt "List separator"
 msgid ", "
@@ -346,15 +346,15 @@ msgid "No set date"
 msgstr "Tarih ayarlanmamış"
 
 #: calendar/models/todosortfilterproxymodel.cpp:184
-#: calendar/qml/MainViews/TodoTreeView.qml:67
+#: calendar/qml/MainViews/TodoTreeView.qml:69
 #, kde-format
 msgid "Overdue"
 msgstr "Süresi geçmiş"
 
 #: calendar/models/todosortfilterproxymodel.cpp:190
-#: calendar/qml/MainViews/MonthView.qml:44
-#: calendar/qml/MainViews/ScheduleView.qml:39
-#: calendar/qml/MainViews/TodoTreeView.qml:68
+#: calendar/qml/MainViews/MonthView.qml:46
+#: calendar/qml/MainViews/SchedulePage.qml:53
+#: calendar/qml/MainViews/TodoTreeView.qml:70
 #, kde-format
 msgid "Today"
 msgstr "Bugün"
@@ -613,118 +613,118 @@ msgid_plural "Sub-tasks"
 msgstr[0] "Alt Görev"
 msgstr[1] "Alt Görevler"
 
-#: calendar/qml/Controls/IncidenceMouseArea.qml:60
+#: calendar/qml/Controls/IncidenceMouseArea.qml:71
 #, kde-format
 msgid "View"
 msgstr "Görünüm"
 
-#: calendar/qml/Controls/IncidenceMouseArea.qml:66
-#: calendar/qml/Drawers/IncidenceInfoDrawer.qml:92
+#: calendar/qml/Controls/IncidenceMouseArea.qml:77
+#: calendar/qml/Drawers/IncidenceInfoDrawer.qml:79
 #, kde-format
 msgid "Edit"
 msgstr "Düzenle"
 
-#: calendar/qml/Controls/IncidenceMouseArea.qml:75
+#: calendar/qml/Controls/IncidenceMouseArea.qml:86
 #: calendar/qml/Dialogs/DeleteIncidenceDialog.qml:33
 #: calendar/qml/Dialogs/DeleteIncidenceDialog.qml:111
-#: calendar/qml/Drawers/IncidenceInfoDrawer.qml:98
+#: calendar/qml/Drawers/IncidenceInfoDrawer.qml:85
 #, kde-format
 msgid "Delete"
 msgstr "Sil"
 
-#: calendar/qml/Controls/IncidenceMouseArea.qml:87
+#: calendar/qml/Controls/IncidenceMouseArea.qml:98
 #, kde-format
 msgid "Mark Task as Incomplete"
 msgstr "Görevi Tamamlanmadı Olarak İmle"
 
-#: calendar/qml/Controls/IncidenceMouseArea.qml:87
+#: calendar/qml/Controls/IncidenceMouseArea.qml:98
 #, kde-format
 msgid "Mark Task as Complete"
 msgstr "Görevi Tamamlandı Olarak İmle"
 
-#: calendar/qml/Controls/IncidenceMouseArea.qml:95
-#: calendar/qml/Drawers/IncidenceInfoDrawer.qml:69
+#: calendar/qml/Controls/IncidenceMouseArea.qml:106
+#: calendar/qml/Drawers/IncidenceInfoDrawer.qml:97
 #, kde-format
 msgid "Add Sub-Task"
 msgstr "Alt Görev Ekle"
 
-#: calendar/qml/Controls/IncidenceMouseArea.qml:108
+#: calendar/qml/Controls/IncidenceMouseArea.qml:119
 #, kde-format
 msgid "Set priority…"
 msgstr "Öncelik ayarla…"
 
-#: calendar/qml/Controls/IncidenceMouseArea.qml:120
-#: calendar/qml/Controls/IncidenceMouseArea.qml:201
+#: calendar/qml/Controls/IncidenceMouseArea.qml:131
+#: calendar/qml/Controls/IncidenceMouseArea.qml:212
 #, kde-format
 msgid "None"
 msgstr "Hiçbiri"
 
-#: calendar/qml/Controls/IncidenceMouseArea.qml:126
+#: calendar/qml/Controls/IncidenceMouseArea.qml:137
 #, kde-format
 msgid "1 (highest priority)"
 msgstr "1 (en yüksek öncelik)"
 
-#: calendar/qml/Controls/IncidenceMouseArea.qml:132
+#: calendar/qml/Controls/IncidenceMouseArea.qml:143
 #, kde-format
 msgid "2 (mid-high priority)"
 msgstr "2 (orta–yüksek öncelik)"
 
-#: calendar/qml/Controls/IncidenceMouseArea.qml:138
+#: calendar/qml/Controls/IncidenceMouseArea.qml:149
 #, kde-format
 msgid "3 (mid-high priority)"
 msgstr "3 (orta–yüksek öncelik)"
 
-#: calendar/qml/Controls/IncidenceMouseArea.qml:144
+#: calendar/qml/Controls/IncidenceMouseArea.qml:155
 #, kde-format
 msgid "4 (mid-high priority)"
 msgstr "4 (orta–yüksek öncelik)"
 
-#: calendar/qml/Controls/IncidenceMouseArea.qml:150
+#: calendar/qml/Controls/IncidenceMouseArea.qml:161
 #, kde-format
 msgid "5 (medium priority)"
 msgstr "5 (orta öncelik)"
 
-#: calendar/qml/Controls/IncidenceMouseArea.qml:156
+#: calendar/qml/Controls/IncidenceMouseArea.qml:167
 #, kde-format
 msgid "6 (mid-low priority)"
 msgstr "6 (orta–düşük öncelik)"
 
-#: calendar/qml/Controls/IncidenceMouseArea.qml:162
+#: calendar/qml/Controls/IncidenceMouseArea.qml:173
 #, kde-format
 msgid "7 (mid-low priority)"
 msgstr "7 (orta–düşük öncelik)"
 
-#: calendar/qml/Controls/IncidenceMouseArea.qml:168
+#: calendar/qml/Controls/IncidenceMouseArea.qml:179
 #, kde-format
 msgid "8 (mid-low priority)"
 msgstr "8 (orta–düşük öncelik)"
 
-#: calendar/qml/Controls/IncidenceMouseArea.qml:174
+#: calendar/qml/Controls/IncidenceMouseArea.qml:185
 #, kde-format
 msgid "9 (lowest priority)"
 msgstr "9 (en düşük öncelik)"
 
-#: calendar/qml/Controls/IncidenceMouseArea.qml:182
+#: calendar/qml/Controls/IncidenceMouseArea.qml:193
 #, kde-format
 msgid "Set due date…"
 msgstr "Bitiş tarihi ayarla…"
 
-#: calendar/qml/Controls/IncidenceMouseArea.qml:207
+#: calendar/qml/Controls/IncidenceMouseArea.qml:218
 #, kde-format
 msgid "Today (%1)"
 msgstr "Bugün (%1)"
 
-#: calendar/qml/Controls/IncidenceMouseArea.qml:215
+#: calendar/qml/Controls/IncidenceMouseArea.qml:226
 #, kde-format
 msgid "Tomorrow (%1)"
 msgstr "Yarın (%1)"
 
-#: calendar/qml/Controls/IncidenceMouseArea.qml:222
+#: calendar/qml/Controls/IncidenceMouseArea.qml:233
 #, kde-format
 msgid "In a week (%1)"
 msgstr "Bir hafta içinde (%1)"
 
-#: calendar/qml/Controls/IncidenceMouseArea.qml:230
+#: calendar/qml/Controls/IncidenceMouseArea.qml:241
 #, kde-format
 msgid "In a month (%1)"
 msgstr "Bir ay içinde (%1)"
@@ -741,6 +741,7 @@ msgstr "Ana Çekmeceyi Daralt"
 
 #: calendar/qml/Controls/TitleDateButton.qml:31
 #: calendar/qml/Controls/TitleDateButton.qml:36
+#: calendar/qml/MainViews/SchedulePage.qml:264
 #, kde-format
 msgctxt "%1 is month name, %2 is year"
 msgid "<b>%1</b> %2"
@@ -759,40 +760,40 @@ msgctxt "%1 is month of range start, %2 is month + year of range end"
 msgid "<b>%1</b> – %2"
 msgstr "<b>%1</b>–%2"
 
-#: calendar/qml/Delegates/MonthListViewIncidenceDelegate.qml:124
+#: calendar/qml/Delegates/MonthListViewIncidenceDelegate.qml:135
 #, kde-format
 msgctxt "%1 is the name of the event"
 msgid "%1 (Day %2 of %3)"
 msgstr "%1 (%2/%3 Gün)"
 
-#: calendar/qml/Delegates/MonthListViewIncidenceDelegate.qml:142
+#: calendar/qml/Delegates/MonthListViewIncidenceDelegate.qml:154
 #, kde-format
 msgid "Runs all day"
 msgstr "Tüm gün için"
 
-#: calendar/qml/Delegates/MonthListViewIncidenceDelegate.qml:146
+#: calendar/qml/Delegates/MonthListViewIncidenceDelegate.qml:158
 #, kde-format
 msgctxt "Displays times between incidence start and end"
 msgid "%1 - %2"
 msgstr "%1–%2"
 
-#: calendar/qml/Delegates/MonthListViewIncidenceDelegate.qml:149
+#: calendar/qml/Delegates/MonthListViewIncidenceDelegate.qml:161
 #, kde-format
 msgid "Starts at %1"
 msgstr "%1 tarihinde başlar"
 
-#: calendar/qml/Delegates/MonthListViewIncidenceDelegate.qml:151
+#: calendar/qml/Delegates/MonthListViewIncidenceDelegate.qml:163
 #, kde-format
 msgid "Ends at %1"
 msgstr "%1 tarihinde biter"
 
-#: calendar/qml/Delegates/MonthListViewIncidenceDelegate.qml:153
+#: calendar/qml/Delegates/MonthListViewIncidenceDelegate.qml:165
 #, kde-format
 msgctxt "Label for incidence in between multiday start/finish"
 msgid "Runs All Day"
 msgstr "Tüm günü kapsar"
 
-#: calendar/qml/Delegates/MonthListViewIncidenceDelegate.qml:166
+#: calendar/qml/Delegates/MonthListViewIncidenceDelegate.qml:177
 #, kde-format
 msgctxt "Location indicator for incidence. %1 is the location"
 msgid "<b>Location</b>: %1"
@@ -919,13 +920,13 @@ msgstr "Yalnızca Bunu Sil"
 msgid "Delete All"
 msgstr "Tümünü Sil"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:74
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:88
 #, kde-format
 msgctxt "@title:window"
 msgid "Reload Incidence"
 msgstr "Olayı Yeniden Yükle"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:75
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:89
 #, kde-format
 msgid ""
 "Reloading will discard your unsaved changes and load the latest version."
@@ -933,24 +934,24 @@ msgstr ""
 "Yeniden yüklemek, kaydedilmemiş değişikliklerinizi atacak ve güncel sürümü "
 "yükleyecek."
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:92
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:106
 #, kde-format
 msgctxt "%1 is incidence type"
 msgid "Edit %1"
 msgstr "Düzenle: %1"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:93
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:107
 #, kde-format
 msgctxt "%1 is incidence type"
 msgid "Add %1"
 msgstr "Ekle: %1"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:107
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:121
 #, kde-format
 msgid "This incidence was deleted. Your unsaved changes have been kept."
 msgstr "Olay silinmiş. Kaydedilmemiş değişiklikleriniz korundu."
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:108
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:122
 #, kde-format
 msgid ""
 "This incidence changed outside this editor. Your unsaved changes have been "
@@ -959,319 +960,319 @@ msgstr ""
 "Olay, bu düzenleyicinin dışında değiştirildi. Kaydedilmemiş "
 "değişiklikleriniz korundu. Kaydetmeden önce güncel sürümü yeniden yükleyin."
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:110
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:124
 #, kde-format
 msgctxt "@action:button"
 msgid "Reload"
 msgstr "Yeniden Yükle"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:137
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:140
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:151
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:154
 #, kde-format
 msgid "Invalid dates provided."
 msgstr "Geçersiz tarih verildi."
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:142
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:156
 #, kde-format
 msgid "End date cannot be before start date."
 msgstr "Bitiş tarihi başlangıç tarihinden önce olamaz."
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:164
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:178
 #: contacts/qml/private/contact_editor/ContactEditorPage.qml:212
 #: contacts/qml/private/contact_editor/ContactGroupEditorPage.qml:188
 #, kde-format
 msgid "Save"
 msgstr "Kaydet"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:164
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:178
 #: contacts/qml/private/contact_editor/ContactEditorPage.qml:212
 #: contacts/qml/private/contact_editor/ContactGroupEditorPage.qml:188
 #, kde-format
 msgid "Add"
 msgstr "Ekle"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:321
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:335
 #, kde-format
 msgid "Summary"
 msgstr "Özet"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:324
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:338
 #, kde-format
 msgid "Add a title for your task"
 msgstr "Görev için bir başlık ekle"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:326
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:340
 #, kde-format
 msgid "Add a title for your event"
 msgstr "Etkinlik için bir başlık ekle"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:328
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:342
 #, kde-format
 msgid "Add a title for your journal entry"
 msgstr "Günce girdisi için bir başlık ekle"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:339
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:348
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:353
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:362
 #: mail/qml/mailpartview/ICalPart.qml:94
 #, kde-format
 msgctxt "@label"
 msgid "Location"
 msgstr "Konum"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:424
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:439
 #, kde-format
 msgctxt "@label"
 msgid "Calendar"
 msgstr "Takvim"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:456
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:466
 #, kde-format
 msgctxt "@title:group"
 msgid "Task"
 msgstr "Görev"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:474
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:484
 #, kde-format
 msgid "Completion"
 msgstr "Tamamlama"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:484
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:494
 #, kde-format
 msgid "%1%"
 msgstr "%%1"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:503
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:513
 #, kde-format
 msgid "Priority"
 msgstr "Öncelik"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:505
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:515
 #: calendar/qml/incidenceeditor/PriorityComboBox.qml:21
 #, kde-format
 msgid "Unassigned"
 msgstr "Atanmamış"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:506
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:516
 #: calendar/qml/incidenceeditor/PriorityComboBox.qml:22
 #, kde-format
 msgid "1 (Highest Priority)"
 msgstr "1 (En Yüksek Öncelik)"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:507
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:517
 #: calendar/qml/incidenceeditor/PriorityComboBox.qml:23
 #, kde-format
 msgid "2"
 msgstr "2"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:508
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:518
 #: calendar/qml/incidenceeditor/PriorityComboBox.qml:24
 #, kde-format
 msgid "3"
 msgstr "3"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:509
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:519
 #: calendar/qml/incidenceeditor/PriorityComboBox.qml:25
 #, kde-format
 msgid "4"
 msgstr "4"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:510
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:520
 #: calendar/qml/incidenceeditor/PriorityComboBox.qml:26
 #, kde-format
 msgid "5 (Medium Priority)"
 msgstr "5 (Orta Öncelik)"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:511
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:521
 #: calendar/qml/incidenceeditor/PriorityComboBox.qml:27
 #, kde-format
 msgid "6"
 msgstr "6"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:512
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:522
 #: calendar/qml/incidenceeditor/PriorityComboBox.qml:28
 #, kde-format
 msgid "7"
 msgstr "7"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:513
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:523
 #: calendar/qml/incidenceeditor/PriorityComboBox.qml:29
 #, kde-format
 msgid "8"
 msgstr "8"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:514
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:524
 #: calendar/qml/incidenceeditor/PriorityComboBox.qml:30
 #, kde-format
 msgid "9 (Lowest Priority)"
 msgstr "9 (En Düşük Öncelik)"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:527
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:537
 #, kde-format
 msgctxt "@title:group"
 msgid "Start"
 msgstr "Başlangıç"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:532
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:542
 #, kde-format
 msgid "All day"
 msgstr "Tüm gün"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:619
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:629
 #, kde-format
 msgctxt "@title:group"
 msgid "Due"
 msgstr "Son Tarih"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:619
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:629
 #, kde-format
 msgctxt "@title:group"
 msgid "End"
 msgstr "Bitiş"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:680
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:690
 #, kde-format
 msgctxt "@title"
 msgid "Timezone"
 msgstr "Zaman Dilimi"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:688
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:698
 #, kde-format
 msgid "Timezone:"
 msgstr "Zaman dilimi:"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:701
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:711
 #, kde-format
 msgctxt "@title"
 msgid "Repeat"
 msgstr "Yineleme"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:709
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:719
 #, kde-format
 msgctxt "@title:group"
 msgid "Attendees"
 msgstr "Katılımcılar"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:715
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:725
 #, kde-format
 msgid "Add Attendee"
 msgstr "Katılımcı Ekle"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:742
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:752
 #, kde-format
 msgid "Choose from Contacts"
 msgstr "Kişilerden Seç"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:747
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:757
 #, kde-format
 msgid "Fill in Manually"
 msgstr "El ile Doldur"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:760
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:770
 #, kde-format
 msgctxt "@label:listbox"
 msgid "Organizer:"
 msgstr "Organizatör:"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:772
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:782
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "There are no attendees"
 msgstr "Katılımcı yok"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:816
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:826
 #: contacts/qml/private/contact_editor/ContactGroupEditorPage.qml:92
 #: contacts/qml/private/ContactPage.qml:191
 #, kde-format
 msgid "Name:"
 msgstr "Ad:"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:823
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:833
 #, kde-format
 msgid "Optional"
 msgstr "İsteğe bağlı"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:842
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:852
 #, kde-format
 msgid "Email:"
 msgstr "E-posta:"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:851
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:861
 #, kde-format
 msgctxt "@label"
 msgid "Attendee email"
 msgstr "Katılımcı e-postası"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:873
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:883
 #, kde-format
 msgid "Status:"
 msgstr "Durum:"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:898
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:908
 #, kde-format
 msgid "Request RSVP"
 msgstr "Davet Yanıtı İste"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:913
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:923
 #, kde-format
 msgctxt "@title:group"
 msgid "Reminders"
 msgstr "Anımsatıcılar"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:915
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:925
 #, kde-format
 msgid "Add Reminder"
 msgstr "Anımsatıcı Ekle"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:925
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:935
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "There are no reminders"
 msgstr "Anımsatıcı yok"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:945
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:955
 #, kde-format
 msgctxt "@title:group"
 msgid "Tags"
 msgstr "Künyeler"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:947
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:957
 #, kde-format
 msgid "Manage tags…"
 msgstr "Künyeleri Yönet…"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:964
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:974
 #, kde-format
 msgid "Tap to set tags…"
 msgstr "Ayarlamak için dokun…"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:964
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:974
 #, kde-format
 msgid "Click to set tags…"
 msgstr "Ayarlamak için tıkla…"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1011
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1021
 #, kde-format
 msgctxt "@title:group"
 msgid "Attachments"
 msgstr "Ekler"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1013
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1023
 #, kde-format
 msgid "Add Attachment"
 msgstr "Ek Ekle"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1020
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1030
 #, kde-format
 msgid "Add an attachment"
 msgstr "Bir ek ekle"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1031
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1041
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "There are no attachments"
 msgstr "Ek yok"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1066
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1076
 #, kde-format
 msgctxt "@title:group"
 msgid "Note"
@@ -1308,12 +1309,12 @@ msgstr "Ayrıca Gelecekteki Ögeler"
 msgid "All Occurrences"
 msgstr "Tüm Oluşlar"
 
-#: calendar/qml/Drawers/IncidenceInfoDrawer.qml:83
+#: calendar/qml/Drawers/IncidenceInfoDrawer.qml:70
 #, kde-format
 msgid "Mark Incomplete"
 msgstr "Tamamlanmadı Olarak İmle"
 
-#: calendar/qml/Drawers/IncidenceInfoDrawer.qml:83
+#: calendar/qml/Drawers/IncidenceInfoDrawer.qml:70
 #, kde-format
 msgid "Mark Complete"
 msgstr "Tamamlandı Olarak İmle"
@@ -1502,7 +1503,7 @@ msgstr[1] "%1 oluş"
 msgid "Exceptions:"
 msgstr "İstisnalar:"
 
-#: calendar/qml/incidenceeditor/RecurrenceEditor.qml:339
+#: calendar/qml/incidenceeditor/RecurrenceEditor.qml:341
 #, kde-format
 msgctxt "@action:button"
 msgid "Add"
@@ -1609,216 +1610,156 @@ msgctxt "@title"
 msgid "Tasks"
 msgstr "Görevler"
 
-#: calendar/qml/MainViews/BasicInternalHourlyView.qml:266
+#: calendar/qml/MainViews/BasicInternalHourlyView.qml:268
 #, kde-format
 msgctxt "@action:button"
 msgid "Reset"
 msgstr "Sıfırla"
 
-#: calendar/qml/MainViews/BasicInternalHourlyView.qml:279
+#: calendar/qml/MainViews/BasicInternalHourlyView.qml:281
 #, kde-format
 msgid "All day or Multi day"
 msgstr "Tam gün veya çoklu gün"
 
-#: calendar/qml/MainViews/BasicMonthListView.qml:167
-#, kde-format
-msgctxt ""
-"A date format, adapt formatting to locale conventions (see https://doc.qt.io/"
-"qt-6/qml-qtqml-qt.html#formatDate-method). The month & year are specified "
-"above this in the UI, and should be omitted."
-msgid "ddd d"
-msgstr "d ddd"
-
-#: calendar/qml/MainViews/BasicMonthListView.qml:170
-#, kde-format
-msgctxt ""
-"%1 & %2 are two localised short dates indicating the start & end of a week "
-"(e.g. Mon 2–Sun 9). %1 is the start, %2 the end."
-msgid "%1–%2"
-msgstr "%1–%2"
-
-#: calendar/qml/MainViews/BasicMonthListView.qml:180
-#, kde-format
-msgctxt ""
-"A date format, adapt formatting to locale conventions (see https://doc.qt.io/"
-"qt-6/qml-qtqml-qt.html#formatDate-method). The month & year are specified "
-"above this in the UI, and should be omitted. Will be read by a screen reader."
-msgid "dddd d"
-msgstr "d dddd"
-
-#: calendar/qml/MainViews/BasicMonthListView.qml:183
-#, kde-format
-msgctxt ""
-"%1 & %2 are two localised dates indicating the start & end of a week (e.g. "
-"From Monday 2 to Sunday 9). %1 is the start, %2 the end. This string is "
-"intended to be read by a screen reader."
-msgid "From %1 to %2"
-msgstr "%1–%2 arası"
-
-#: calendar/qml/MainViews/BasicMonthListView.qml:267
-#, kde-format
-msgctxt ""
-"Short date format, adapt formatting to locale conventions (see https://doc."
-"qt.io/qt-6/qml-qtqml-qt.html#formatDate-method). Will be read by a screen "
-"reader."
-msgid "dddd d"
-msgstr "d dddd"
-
-#: calendar/qml/MainViews/BasicMonthListView.qml:287
-#, kde-format
-msgctxt ""
-"Short date format, adapt formatting to locale conventions (see https://doc."
-"qt.io/qt-6/qml-qtqml-qt.html#formatDate-method)."
-msgid "ddd <b>dd</b>"
-msgstr "<b>d</b> ddd"
-
-#: calendar/qml/MainViews/BasicMonthListView.qml:306
-#, kde-format
-msgctxt ""
-"Short date format, adapt formatting to locale conventions (see https://doc."
-"qt.io/qt-6/qml-qtqml-qt.html#formatDate-method). Name of month and year is "
-"shown in the section title."
-msgid "ddd<br><b>dd</b>"
-msgstr "ddd<br><b>d</b>"
-
-#: calendar/qml/MainViews/BasicMonthListView.qml:330
-#, kde-format
-msgctxt "Date has no events or tasks set"
-msgid "Clear day."
-msgstr "Boş gün."
-
-#: calendar/qml/MainViews/BasicMonthListView.qml:350
-#, kde-format
-msgid "Nothing on the books today. Tap to add something."
-msgstr "Programınızda bir şey görünmüyor. Eklemek için dokunun."
-
-#: calendar/qml/MainViews/BasicMonthListView.qml:351
-#, kde-format
-msgid "Nothing on the books today. Click to add something."
-msgstr "Programınızda bir şey görünmüyor. Eklemek için tıklayın."
-
-#: calendar/qml/MainViews/DayGridViewBackground.qml:239
+#: calendar/qml/MainViews/DayGridViewBackground.qml:241
 #, kde-format
 msgid "<b>Today</b>"
 msgstr "<b>Bugün</b>"
 
-#: calendar/qml/MainViews/HourlyView.qml:50
+#: calendar/qml/MainViews/HourlyView.qml:56
 #, kde-format
 msgid "Previous Day"
 msgstr "Önceki Gün"
 
-#: calendar/qml/MainViews/HourlyView.qml:52
+#: calendar/qml/MainViews/HourlyView.qml:58
 #, kde-format
 msgid "Previous Three Days"
 msgstr "Önceki 3 Gün"
 
-#: calendar/qml/MainViews/HourlyView.qml:54
+#: calendar/qml/MainViews/HourlyView.qml:60
 #, kde-format
 msgid "Previous Work Week"
 msgstr "Önceki Çalışma Haftası"
 
-#: calendar/qml/MainViews/HourlyView.qml:56
+#: calendar/qml/MainViews/HourlyView.qml:62
 #, kde-format
 msgid "Previous Week"
 msgstr "Önceki Hafta"
 
-#: calendar/qml/MainViews/HourlyView.qml:66
+#: calendar/qml/MainViews/HourlyView.qml:72
 #, kde-format
 msgid "Next Day"
 msgstr "Sonraki Gün"
 
-#: calendar/qml/MainViews/HourlyView.qml:68
+#: calendar/qml/MainViews/HourlyView.qml:74
 #, kde-format
 msgid "Next Three Days"
 msgstr "Sonraki 3 Gün"
 
-#: calendar/qml/MainViews/HourlyView.qml:70
+#: calendar/qml/MainViews/HourlyView.qml:76
 #, kde-format
 msgid "Next Work Week"
 msgstr "Sonraki Çalışma Haftası"
 
-#: calendar/qml/MainViews/HourlyView.qml:72
+#: calendar/qml/MainViews/HourlyView.qml:78
 #, kde-format
 msgid "Next Week"
 msgstr "Sonraki Hafta"
 
-#: calendar/qml/MainViews/HourlyView.qml:80
+#: calendar/qml/MainViews/HourlyView.qml:86
 #, kde-format
 msgid "Now"
 msgstr "Şimdi"
 
-#: calendar/qml/MainViews/HourlyView.qml:118
+#: calendar/qml/MainViews/HourlyView.qml:124
 #, kde-format
 msgctxt "@action:inmenu open week view"
 msgid "Week"
 msgstr "Hafta"
 
-#: calendar/qml/MainViews/HourlyView.qml:126
+#: calendar/qml/MainViews/HourlyView.qml:132
 #, kde-format
 msgctxt "@action:inmenu open work week view"
 msgid "Work Week"
 msgstr "Çalışma Haftası"
 
-#: calendar/qml/MainViews/HourlyView.qml:134
+#: calendar/qml/MainViews/HourlyView.qml:140
 #, kde-format
 msgctxt "@action:inmenu open 3 days view"
 msgid "3 Days"
 msgstr "3 Gün"
 
-#: calendar/qml/MainViews/HourlyView.qml:141
+#: calendar/qml/MainViews/HourlyView.qml:147
 #, kde-format
 msgctxt "@action:inmenu open day view"
 msgid "Day"
 msgstr "Gün"
 
-#: calendar/qml/MainViews/MonthView.qml:28
-#: calendar/qml/MainViews/ScheduleView.qml:25
+#: calendar/qml/MainViews/MonthView.qml:30
+#: calendar/qml/MainViews/SchedulePage.qml:39
 #, kde-format
 msgid "Previous Month"
 msgstr "Önceki Ay"
 
-#: calendar/qml/MainViews/MonthView.qml:36
-#: calendar/qml/MainViews/ScheduleView.qml:32
+#: calendar/qml/MainViews/MonthView.qml:38
+#: calendar/qml/MainViews/SchedulePage.qml:46
 #, kde-format
 msgid "Next Month"
 msgstr "Sonraki Ay"
 
-#: calendar/qml/MainViews/TodoTreeView.qml:73
+#: calendar/qml/MainViews/SchedulePage.qml:359
+#, fuzzy, kde-format
+#| msgctxt "@title:group"
+#| msgid "Recent events"
+msgid "No events"
+msgstr "Son Etkinlikler"
+
+#: calendar/qml/MainViews/SchedulePage.qml:361
+#, kde-format
+msgid "Nothing on the books today. Tap to add something."
+msgstr "Programınızda bir şey görünmüyor. Eklemek için dokunun."
+
+#: calendar/qml/MainViews/SchedulePage.qml:362
+#, kde-format
+msgid "Nothing on the books today. Click to add something."
+msgstr "Programınızda bir şey görünmüyor. Eklemek için tıklayın."
+
+#: calendar/qml/MainViews/TodoTreeView.qml:75
 #, kde-format
 msgid "Priority %1"
 msgstr "Öncelik %1"
 
-#: calendar/qml/MainViews/TodoTreeView.qml:73
+#: calendar/qml/MainViews/TodoTreeView.qml:75
 #, kde-format
 msgid "No set priority"
 msgstr "Öncelik ayarlanmamış"
 
-#: calendar/qml/MainViews/TodoTreeView.qml:120
+#: calendar/qml/MainViews/TodoTreeView.qml:122
 #, kde-format
 msgid "No task sets enabled."
 msgstr "Etkinleştirilmiş görev kümesi yok."
 
-#: calendar/qml/MainViews/TodoTreeView.qml:127
+#: calendar/qml/MainViews/TodoTreeView.qml:129
 #, kde-format
 msgid "Calendar is not enabled"
 msgstr "Takvim etkinleştirilmemiş"
 
-#: calendar/qml/MainViews/TodoTreeView.qml:130
+#: calendar/qml/MainViews/TodoTreeView.qml:132
 #, kde-format
 msgid "Enable"
 msgstr "Etkinleştir"
 
-#: calendar/qml/MainViews/TodoTreeView.qml:139
+#: calendar/qml/MainViews/TodoTreeView.qml:141
 #, kde-format
 msgid "No tasks completed"
 msgstr "Tamamlanan görev yok"
 
-#: calendar/qml/MainViews/TodoTreeView.qml:139
+#: calendar/qml/MainViews/TodoTreeView.qml:141
 #, kde-format
 msgid "No tasks left to complete"
 msgstr "Tamamlanacak görev yok"
 
-#: calendar/qml/MainViews/TodoTreeView.qml:141
+#: calendar/qml/MainViews/TodoTreeView.qml:143
 #: calendar/qml/MainViews/TodoView.qml:60
 #, kde-format
 msgid "Create"
@@ -2257,58 +2198,45 @@ msgstr "Kısaltılmış (Pzt)"
 msgid "Letter only (M)"
 msgstr "Yalnızca harf (P)"
 
-#: calendar/qml/Settings/ViewSettingsPage.qml:229
-#, kde-format
-msgid "Show week headers"
-msgstr "Hafta üst bilgisini göster"
-
-#: calendar/qml/Settings/ViewSettingsPage.qml:240
+#: calendar/qml/Settings/ViewSettingsPage.qml:227
 #, kde-format
 msgid "Hide empty days"
 msgstr "Boş günleri gizle"
 
-#: calendar/qml/Settings/ViewSettingsPage.qml:251
+#: calendar/qml/Settings/ViewSettingsPage.qml:238
 #, kde-format
 msgid "Advanced Presentation"
 msgstr "Gelişmiş Sunular"
 
-#: calendar/qml/Settings/ViewSettingsPage.qml:260
+#: calendar/qml/Settings/ViewSettingsPage.qml:247
 #, kde-format
 msgid "Month view"
 msgstr "Ay görünümü"
 
-#: calendar/qml/Settings/ViewSettingsPage.qml:262
-#: calendar/qml/Settings/ViewSettingsPage.qml:281
-#: calendar/qml/Settings/ViewSettingsPage.qml:300
+#: calendar/qml/Settings/ViewSettingsPage.qml:249
+#: calendar/qml/Settings/ViewSettingsPage.qml:268
 #, kde-format
 msgid "Swipeable views require higher system performance."
 msgstr "Kaydırılabilir görünümler, daha yüksek sistem başarımı gerektirir."
 
-#: calendar/qml/Settings/ViewSettingsPage.qml:266
-#: calendar/qml/Settings/ViewSettingsPage.qml:285
-#: calendar/qml/Settings/ViewSettingsPage.qml:304
+#: calendar/qml/Settings/ViewSettingsPage.qml:253
+#: calendar/qml/Settings/ViewSettingsPage.qml:272
 #, kde-format
 msgid "Swipeable"
 msgstr "Kaydırılabilir"
 
-#: calendar/qml/Settings/ViewSettingsPage.qml:267
-#: calendar/qml/Settings/ViewSettingsPage.qml:286
-#: calendar/qml/Settings/ViewSettingsPage.qml:305
+#: calendar/qml/Settings/ViewSettingsPage.qml:254
+#: calendar/qml/Settings/ViewSettingsPage.qml:273
 #, kde-format
 msgid "Basic"
 msgstr "Temel"
 
-#: calendar/qml/Settings/ViewSettingsPage.qml:279
+#: calendar/qml/Settings/ViewSettingsPage.qml:266
 #, kde-format
 msgid "Week view"
 msgstr "Hafta görünümü"
 
-#: calendar/qml/Settings/ViewSettingsPage.qml:298
-#, kde-format
-msgid "Schedule view"
-msgstr "Program görünümü"
-
-#: calendar/qml/Settings/ViewSettingsPage.qml:316
+#: calendar/qml/Settings/ViewSettingsPage.qml:284
 #, kde-format
 msgid "Month grid border width (pixels)"
 msgstr "Ay ızgarası kenarlığı genişliği (piksel)"
@@ -4827,6 +4755,64 @@ msgctxt ""
 "etc.)"
 msgid "Select the account type"
 msgstr "Hesap Türünü Seç"
+
+#~ msgctxt ""
+#~ "A date format, adapt formatting to locale conventions (see https://doc.qt."
+#~ "io/qt-6/qml-qtqml-qt.html#formatDate-method). The month & year are "
+#~ "specified above this in the UI, and should be omitted."
+#~ msgid "ddd d"
+#~ msgstr "d ddd"
+
+#~ msgctxt ""
+#~ "%1 & %2 are two localised short dates indicating the start & end of a "
+#~ "week (e.g. Mon 2–Sun 9). %1 is the start, %2 the end."
+#~ msgid "%1–%2"
+#~ msgstr "%1–%2"
+
+#~ msgctxt ""
+#~ "A date format, adapt formatting to locale conventions (see https://doc.qt."
+#~ "io/qt-6/qml-qtqml-qt.html#formatDate-method). The month & year are "
+#~ "specified above this in the UI, and should be omitted. Will be read by a "
+#~ "screen reader."
+#~ msgid "dddd d"
+#~ msgstr "d dddd"
+
+#~ msgctxt ""
+#~ "%1 & %2 are two localised dates indicating the start & end of a week (e."
+#~ "g. From Monday 2 to Sunday 9). %1 is the start, %2 the end. This string "
+#~ "is intended to be read by a screen reader."
+#~ msgid "From %1 to %2"
+#~ msgstr "%1–%2 arası"
+
+#~ msgctxt ""
+#~ "Short date format, adapt formatting to locale conventions (see https://"
+#~ "doc.qt.io/qt-6/qml-qtqml-qt.html#formatDate-method). Will be read by a "
+#~ "screen reader."
+#~ msgid "dddd d"
+#~ msgstr "d dddd"
+
+#~ msgctxt ""
+#~ "Short date format, adapt formatting to locale conventions (see https://"
+#~ "doc.qt.io/qt-6/qml-qtqml-qt.html#formatDate-method)."
+#~ msgid "ddd <b>dd</b>"
+#~ msgstr "<b>d</b> ddd"
+
+#~ msgctxt ""
+#~ "Short date format, adapt formatting to locale conventions (see https://"
+#~ "doc.qt.io/qt-6/qml-qtqml-qt.html#formatDate-method). Name of month and "
+#~ "year is shown in the section title."
+#~ msgid "ddd<br><b>dd</b>"
+#~ msgstr "ddd<br><b>d</b>"
+
+#~ msgctxt "Date has no events or tasks set"
+#~ msgid "Clear day."
+#~ msgstr "Boş gün."
+
+#~ msgid "Show week headers"
+#~ msgstr "Hafta üst bilgisini göster"
+
+#~ msgid "Schedule view"
+#~ msgstr "Program görünümü"
 
 #~ msgid "Required"
 #~ msgstr "Gerekli"
