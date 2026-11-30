@@ -3,7 +3,6 @@
 
 import QtQuick
 import QtQuick.Layouts
-import QtQuick.Controls as QQC2
 import org.kde.kirigami as Kirigami
 
 import org.kde.merkuro.calendar as Calendar
@@ -33,9 +32,10 @@ Item {
         openOccurrenceId === incidenceDelegate.incidenceId : false
     property bool reactToCurrentMonth: true
     readonly property bool isInCurrentMonth: reactToCurrentMonth ?
-        incidenceDelegate.occurrenceEndDate.month - 1 === root.month || incidenceDelegate.occurrenceDate.month - 1 === root.month :
+        incidenceDelegate.occurrenceEndDate.month - 1 === incidenceDelegate.month || incidenceDelegate.occurrenceDate.month - 1 === incidenceDelegate.month :
         true
     readonly property bool isMultiDay: !occurrenceDate.sameDay(occurrenceEndDate)
+    readonly property bool backgroundShown: isOpenOccurrence || (isInCurrentMonth && allDay)
 
     property alias mouseArea: mouseArea
     property bool repositionAnimationEnabled: false
@@ -104,14 +104,17 @@ Item {
         }
     ]
 
-    IncidenceDelegateBackground {
-        id: incidenceDelegateBackground
-        isInDayGridView: true
-        isOpenOccurrence: incidenceDelegate.isOpenOccurrence
-        reactToCurrentMonth: incidenceDelegate.reactToCurrentMonth
-        isInCurrentMonth: incidenceDelegate.isInCurrentMonth
-        isDark: incidenceDelegate.isDark
-        allDay: incidenceDelegate.allDay
+    Loader {
+        anchors.fill: parent
+        active: incidenceDelegate.backgroundShown
+        sourceComponent: IncidenceDelegateBackground {
+            isInDayGridView: true
+            isOpenOccurrence: incidenceDelegate.isOpenOccurrence
+            reactToCurrentMonth: incidenceDelegate.reactToCurrentMonth
+            isInCurrentMonth: incidenceDelegate.isInCurrentMonth
+            isDark: incidenceDelegate.isDark
+            allDay: incidenceDelegate.allDay
+        }
     }
 
     RowLayout {
@@ -120,10 +123,10 @@ Item {
 
         readonly property bool spaceRestricted: parent.width < Kirigami.Units.gridUnit * 5
 
-        readonly property color textColor: incidenceDelegateBackground.opacity > 0 ?
+        readonly property color textColor: incidenceDelegate.backgroundShown ?
             Calendar.LabelUtils.getIncidenceLabelColor(modelData.color, incidenceDelegate.isDark) : Kirigami.Theme.textColor
         readonly property color otherMonthTextColor: {
-            if(incidenceDelegateBackground.visible && incidenceDelegateBackground.opacity > 0) {
+            if (incidenceDelegate.backgroundShown) {
                 if (incidenceDelegate.isDark) {
                     return Calendar.LabelUtils.getDarkness(modelData.color) >= 0.5 ?
                         Qt.lighter(modelData.color, 2) : Qt.lighter(modelData.color, 1.5);
@@ -161,7 +164,7 @@ Item {
             Behavior on color { ColorAnimation { duration: Kirigami.Units.shortDuration; easing.type: Easing.OutCubic } }
         }
 
-        QQC2.Label {
+        Text {
             id: incidenceSubjectLabel
 
             // Make sure to fill width on non-multiday incidences
@@ -169,6 +172,7 @@ Item {
             text: modelData.text
             clip: true
             elide: parent.spaceRestricted ? Text.ElideNone : Text.ElideRight // Eliding takes up space
+            font.family: Kirigami.Theme.defaultFont.family
             font.weight: Font.Medium
             font.pointSize: parent.spaceRestricted ? Kirigami.Theme.smallFont.pointSize :
                 Kirigami.Theme.defaultFont.pointSize
@@ -190,10 +194,11 @@ Item {
             Behavior on color { ColorAnimation { duration: Kirigami.Units.shortDuration; easing.type: Easing.OutCubic } }
         }
 
-        QQC2.Label {
+        Text {
             text: modelData.incidenceType === Calendar.IncidenceWrapper.TypeTodo ?
                 incidenceDelegate.occurrenceEndDate.toLocaleTimeString(Locale.NarrowFormat) :
                 incidenceDelegate.occurrenceDate.toLocaleTimeString(Locale.NarrowFormat)
+            font.family: Kirigami.Theme.defaultFont.family
             font.pointSize: parent.spaceRestricted ? Kirigami.Theme.smallFont.pointSize :
                 Kirigami.Theme.defaultFont.pointSize
             renderType: Text.QtRendering
