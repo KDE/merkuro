@@ -2,13 +2,16 @@
 // SPDX-License-Identifier: LGPL-2.1-or-later
 
 #include "../models/timezonelistmodel.h"
+#include "../models/timezonefilterproxymodel.h"
 
 #include <QAbstractItemModelTester>
 #include <QGuiApplication>
+#include <QLocale>
 #include <QQmlComponent>
 #include <QQmlContext>
 #include <QQmlEngine>
 #include <QTest>
+#include <QTimeZone>
 #include <QUrl>
 
 #include <memory>
@@ -62,6 +65,79 @@ private Q_SLOTS:
             QVERIFY(matchingRow >= 0 && matchingRow < model.rowCount());
             QCOMPARE(model.index(matchingRow, 0).data(TimeZoneListModel::IdRole).toString(), id);
         }
+    }
+
+    void testNoDuplicateZones()
+    {
+        TimeZoneListModel model;
+        QAbstractItemModelTester tester(&model);
+        QList<QByteArray> seen;
+        for (int row = 0; row < model.rowCount(); ++row) {
+            const auto id = model.zoneIdAtRow(row);
+            QVERIFY2(!seen.contains(id), qPrintable(QString::fromUtf8(id)));
+            seen.append(id);
+        }
+    }
+
+    void testFirstRowIsLocalTimeZone()
+    {
+        TimeZoneListModel model;
+        QCOMPARE(model.index(0, 0).data(TimeZoneListModel::IdRole).toByteArray(), QTimeZone::systemTimeZone().id());
+    }
+
+    void testProxyFilter()
+    {
+        TimeZoneListModel model;
+        TimeZoneFilterProxyModel proxy;
+        proxy.setSourceModel(&model);
+        QAbstractItemModelTester proxyTester(&proxy);
+        const auto fullCount = model.rowCount();
+        QVERIFY(fullCount > 0);
+        QCOMPARE(proxy.rowCount(), fullCount);
+
+        proxy.setFilterText(u"Dublin"_s);
+        QVERIFY(proxy.rowCount() < fullCount);
+        QVERIFY(proxy.rowCount() >= 1);
+        for (int row = 0; row < proxy.rowCount(); ++row) {
+            QVERIFY(proxy.index(row, 0).data(Qt::DisplayRole).toString().contains(u"Dublin"_s, Qt::CaseInsensitive));
+        }
+        QCOMPARE(proxy.zoneIdAtRow(proxy.getTimeZoneRow("Europe/Dublin")), QByteArray("Europe/Dublin"));
+
+        proxy.setFilterText(u"est"_s);
+        QCOMPARE(proxy.rowCount(), 1);
+        QCOMPARE(proxy.zoneIdAtRow(0), QByteArray("EST"));
+
+        proxy.setFilterText(u"No such place"_s);
+        QCOMPARE(proxy.rowCount(), 0);
+
+        proxy.setFilterText(QString());
+        QCOMPARE(proxy.rowCount(), fullCount);
+    }
+
+    void testProxyCountryMatching()
+    {
+        TimeZoneListModel model;
+        TimeZoneFilterProxyModel proxy;
+        proxy.setSourceModel(&model);
+
+        proxy.setFilterText(u"Ireland"_s);
+        QVERIFY(proxy.rowCount() >= 1);
+        QCOMPARE(proxy.zoneIdAtRow(proxy.getTimeZoneRow("Europe/Dublin")), QByteArray("Europe/Dublin"));
+        for (int row = 0; row < proxy.rowCount(); ++row) {
+            QCOMPARE(QTimeZone(proxy.zoneIdAtRow(row)).territory(), QLocale::Ireland);
+        }
+
+        proxy.setFilterText(u"Eastern"_s);
+        QCOMPARE(proxy.zoneIdAtRow(proxy.getTimeZoneRow("America/New_York")), QByteArray("America/New_York"));
+    }
+
+    void testDisplayNameForZone()
+    {
+        TimeZoneListModel model;
+        QCOMPARE(model.displayNameForZone("Europe/Dublin"), u"Europe/Dublin"_s);
+        QCOMPARE(model.displayNameForZone(QByteArray()), model.index(0, 0).data(Qt::DisplayRole).toString());
+        QCOMPARE(model.zoneIdAtRow(model.getTimeZoneRow("Europe/Dublin")), QByteArray("Europe/Dublin"));
+        QVERIFY(model.zoneIdAtRow(model.rowCount()).isEmpty());
     }
 
     void testComboBoxCurrentValueForEveryTimezone()

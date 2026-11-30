@@ -26,6 +26,8 @@ public:
     int rowCount(const QModelIndex &parent = {}) const override;
 
     Q_INVOKABLE int getTimeZoneRow(const QByteArray &timeZone);
+    Q_INVOKABLE QByteArray zoneIdAtRow(int row) const;
+    Q_INVOKABLE QString displayNameForZone(const QByteArray &timeZone);
 
 private:
     QList<QByteArray> m_timeZones;
