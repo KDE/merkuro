@@ -122,6 +122,7 @@ Item {
         clip: true
 
         readonly property bool spaceRestricted: parent.width < Kirigami.Units.gridUnit * 5
+        readonly property font font: spaceRestricted ? Kirigami.Theme.smallFont : Kirigami.Theme.defaultFont
 
         readonly property color textColor: incidenceDelegate.backgroundShown ?
             Calendar.LabelUtils.getIncidenceLabelColor(modelData.color, incidenceDelegate.isDark) : Kirigami.Theme.textColor
@@ -172,10 +173,9 @@ Item {
             text: modelData.text
             clip: true
             elide: parent.spaceRestricted ? Text.ElideNone : Text.ElideRight // Eliding takes up space
-            font.family: Kirigami.Theme.defaultFont.family
+            font.family: incidenceContents.font.family
             font.weight: Font.Medium
-            font.pointSize: parent.spaceRestricted ? Kirigami.Theme.smallFont.pointSize :
-                Kirigami.Theme.defaultFont.pointSize
+            font.pointSize: incidenceContents.font.pointSize
             font.strikeout: modelData.todoCompleted
             renderType: Text.QtRendering
             color: incidenceContents.contentColor
@@ -198,9 +198,8 @@ Item {
             text: modelData.incidenceType === Calendar.IncidenceWrapper.TypeTodo ?
                 incidenceDelegate.occurrenceEndDate.toLocaleTimeString(Locale.NarrowFormat) :
                 incidenceDelegate.occurrenceDate.toLocaleTimeString(Locale.NarrowFormat)
-            font.family: Kirigami.Theme.defaultFont.family
-            font.pointSize: parent.spaceRestricted ? Kirigami.Theme.smallFont.pointSize :
-                Kirigami.Theme.defaultFont.pointSize
+            font.family: incidenceContents.font.family
+            font.pointSize: incidenceContents.font.pointSize
             renderType: Text.QtRendering
             color: incidenceContents.contentColor
             Behavior on color { ColorAnimation { duration: Kirigami.Units.shortDuration; easing.type: Easing.OutCubic } }
