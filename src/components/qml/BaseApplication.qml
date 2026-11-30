@@ -55,6 +55,7 @@ StatefulApp.StatefulWindow {
     QQC2.Action {
         id: closeOverlayAction
         shortcut: "Escape"
+        enabled: root.pageStack.layers.depth > 1 || (root.contextDrawer?.visible ?? false)
         onTriggered: {
             if(root.pageStack.layers.depth > 1) {
                 root.pageStack.layers.pop();
