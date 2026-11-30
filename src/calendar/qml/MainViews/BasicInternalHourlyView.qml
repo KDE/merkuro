@@ -693,136 +693,78 @@ Column {
                                 anchors.fill: parent
                                 asynchronous: !viewColumn.isCurrentItem
 
-                                ListView {
+                                Calendar.HourlyDayGrid {
+                                    id: dayGrid
+
                                     anchors.fill: parent
-                                    spacing: viewColumn.gridLineWidth
-                                    boundsBehavior: Flickable.StopAtBounds
-                                    interactive: false
+                                    date: dayColumn.columnDate
+                                    hourHeight: hourlyView.hourHeight
+                                    gridLineWidth: viewColumn.gridLineWidth
+                                    color: {
+                                        if (Calendar.Config.showHolidaysInCalendarViews && dayColumn.isHoliday) {
+                                            return Kirigami.Theme.negativeBackgroundColor;
+                                        } else if (dayColumn.isToday) {
+                                            return Kirigami.Theme.activeBackgroundColor;
+                                        }
+                                        return Kirigami.Theme.backgroundColor;
+                                    }
 
-                                    model: 24
+                                    onDeselect: Calendar.CalendarUiUtils.appMain.incidenceInfoViewer.close()
 
-                                    delegate: Rectangle {
-                                        id: backgroundRectangle
-
-                                        required property int index
-                                        readonly property color bgColor: {
-                                            if (Calendar.Config.showHolidaysInCalendarViews && dayColumn.isHoliday) {
-                                                return Kirigami.Theme.negativeBackgroundColor
-                                            } else if (dayColumn.isToday) {
-                                                return Kirigami.Theme.activeBackgroundColor
-                                            }
-                                            return Kirigami.Theme.backgroundColor
+                                    onDropped: function(drop: DragEvent, slotStart: MerkuroComponents.KDateTime, slotRect: rect): void {
+                                        if (!viewColumn.isCurrentItem) {
+                                            return;
                                         }
 
-                                        width: parent.width
-                                        height: hourlyView.hourHeight
-                                        color: backgroundRectangle.bgColor
+                                        let incidenceWrapper = Calendar.CalendarManager.createIncidenceWrapper();
+                                        /* So when we drop the entire incidence card somewhere, we are dropping the delegate with object name "hourlyIncidenceDelegateBackgroundBackground" or "multiDayIncidenceDelegateBackgroundBackground" in case when all day event is converted to the hour incidence.
+                                         * However, when we are simply resizing, we are actually dropping the specific mouseArea within the delegate that handles
+                                         * the dragging for the incidence's bottom edge which has name "endDtResizeMouseArea". Hence why we check the object names
+                                         */
+                                        if (drop.source.objectName === "hourlyIncidenceDelegateBackgroundBackground") {
+                                            incidenceWrapper.incidenceItem = Calendar.CalendarManager.incidenceItem(drop.source.incidencePtr);
 
-                                        ColumnLayout {
-                                            anchors.fill: parent
-                                            spacing: 0
-                                            z: 9999
+                                            const pos = dayGrid.mapToItem(viewColumn.dragOverlay, slotRect.x, slotRect.y);
+                                            drop.source.caughtX = pos.x + viewColumn.incidenceSpacing;
+                                            drop.source.caughtY = pos.y + viewColumn.incidenceSpacing;
+                                            drop.source.caught = true;
 
-                                            Repeater {
-                                                id: dropAreaRepeater
-
-                                                readonly property int minutes: 60 / model
-
-                                                model: 4
-
-                                                DropArea {
-                                                    id: hourlyViewIncidenceDropArea
-                                                    Layout.fillWidth: true
-                                                    Layout.fillHeight: true
-                                                    z: 9999
-                                                    onDropped: (drop) => {
-                                                        if(viewColumn.isCurrentItem) {
-                                                            let incidenceWrapper = Calendar.CalendarManager.createIncidenceWrapper();
-                                                            /* So when we drop the entire incidence card somewhere, we are dropping the delegate with object name "hourlyIncidenceDelegateBackgroundBackground" or "multiDayIncidenceDelegateBackgroundBackground" in case when all day event is converted to the hour incidence.
-                                                             * However, when we are simply resizing, we are actually dropping the specific mouseArea within the delegate that handles
-                                                             * the dragging for the incidence's bottom edge which has name "endDtResizeMouseArea". Hence why we check the object names
-                                                             */
-                                                            if(drop.source.objectName === "hourlyIncidenceDelegateBackgroundBackground") {
-                                                                incidenceWrapper.incidenceItem = Calendar.CalendarManager.incidenceItem(drop.source.incidencePtr);
-
-                                                                const pos = mapToItem(viewColumn.dragOverlay, dropAreaHighlightRectangle.x, dropAreaHighlightRectangle.y);
-                                                                drop.source.caughtX = pos.x + incidenceSpacing;
-                                                                drop.source.caughtY = pos.y + incidenceSpacing;
-                                                                drop.source.caught = true;
-
-                                                                // We want the date as if it were "from the top" of the droparea
-                                                                const posDate = backgroundDayTapHandler.addDate;
-                                                                posDate.hour = backgroundRectangle.index;
-                                                                posDate.minute = dropAreaRepeater.minutes * index;
-
-                                                                const startOffset = drop.source.occurrenceDate.msecsTo(posDate);
-
-                                                                if (drop.source.occurrenceDate.sameDay(posDate)
-                                                                    && drop.source.occurrenceDate.sameTime(posDate)) {
-                                                                    return;
-                                                                }
-
-                                                                Calendar.CalendarUiUtils.setUpIncidenceDateChange(incidenceWrapper, startOffset, startOffset, drop.source.occurrenceDate, drop.source);
-                                                            } else if(drop.source.objectName === "multiDayIncidenceDelegateBackgroundBackground") {
-                                                                incidenceWrapper.incidenceItem = Calendar.CalendarManager.incidenceItem(drop.source.incidencePtr);
-
-                                                                const pos = mapToItem(viewColumn.dragOverlay, dropAreaHighlightRectangle.x, dropAreaHighlightRectangle.y);
-                                                                drop.source.caughtX = pos.x + incidenceSpacing;
-                                                                drop.source.caughtY = pos.y + incidenceSpacing;
-                                                                drop.source.caught = true;
-
-                                                                // We want the date as if it were "from the top" of the droparea
-                                                                const startPosDate = backgroundDayTapHandler.addDate;
-                                                                startPosDate.hour = backgroundRectangle.index;
-                                                                startPosDate.minute = dropAreaRepeater.minutes * index;
-                                                                // In case when incidence is converted to not be all day anymore, lets set it as 1h long
-                                                                const endPosDate = backgroundDayTapHandler.addDate;
-                                                                endPosDate.hour = backgroundRectangle.index + 1;
-                                                                endPosDate.minute = dropAreaRepeater.minutes * index;
-
-                                                                const startOffset = drop.source.occurrenceDate.msecsTo(startPosDate);
-                                                                const endOffset = drop.source.occurrenceEndDate.msecsTo(endPosDate);
-
-                                                                Calendar.CalendarUiUtils.setUpIncidenceDateChange(incidenceWrapper, startOffset, endOffset, drop.source.occurrenceDate, drop.source);
-
-                                                            } else { // The resize affects the end time
-                                                                incidenceWrapper.incidenceItem = Calendar.CalendarManager.incidenceItem(drop.source.resizerSeparator.parent.incidencePtr);
-
-                                                                const pos = mapToItem(drop.source.resizerSeparator.parent, dropAreaHighlightRectangle.x, dropAreaHighlightRectangle.y);
-                                                                drop.source.resizerSeparator.parent.caughtHeight = (pos.y + dropAreaHighlightRectangle.height - incidenceSpacing)
-                                                                drop.source.resizerSeparator.parent.caught = true;
-
-                                                                // We want the date as if it were "from the bottom" of the droparea
-                                                                const minute = (dropAreaRepeater.minutes * (index + 1)) % 60;
-                                                                const isNextHour = minute === 0 && index !== 0;
-                                                                const hour = isNextHour ? backgroundRectangle.index + 1 : backgroundRectangle.index;
-
-                                                                const posDate = backgroundDayTapHandler.addDate;
-                                                                posDate.hour = hour;
-                                                                posDate.minute = minute;
-
-                                                                const endOffset = drop.source.resizerSeparator.parent.occurrenceEndDate.msecsTo(posDate);
-
-                                                                Calendar.CalendarUiUtils.setUpIncidenceDateChange(incidenceWrapper, 0, endOffset, drop.source.resizerSeparator.parent.occurrenceDate, drop.source.resizerSeparator.parent);
-                                                            }
-                                                        }
-                                                    }
-
-                                                    Rectangle {
-                                                        id: dropAreaHighlightRectangle
-                                                        anchors.fill: parent
-                                                        color: Kirigami.Theme.positiveBackgroundColor
-                                                        visible: hourlyViewIncidenceDropArea.containsDrag
-                                                    }
-                                                }
+                                            // We want the date as if it were "from the top" of the slot
+                                            if (drop.source.occurrenceDate.sameDay(slotStart)
+                                                && drop.source.occurrenceDate.sameTime(slotStart)) {
+                                                return;
                                             }
-                                        }
 
-                                        Calendar.DayTapHandler {
-                                            id: backgroundDayTapHandler
-                                            includeTime: true
-                                            addDate: dayColumn.columnDate.addSecs(backgroundRectangle.index * 60 * 60)
-                                            onDeselect: Calendar.CalendarUiUtils.appMain.incidenceInfoViewer.close()
+                                            const startOffset = drop.source.occurrenceDate.msecsTo(slotStart);
+                                            Calendar.CalendarUiUtils.setUpIncidenceDateChange(incidenceWrapper, startOffset, startOffset, drop.source.occurrenceDate, drop.source);
+                                        } else if (drop.source.objectName === "multiDayIncidenceDelegateBackgroundBackground") {
+                                            incidenceWrapper.incidenceItem = Calendar.CalendarManager.incidenceItem(drop.source.incidencePtr);
+
+                                            const pos = dayGrid.mapToItem(viewColumn.dragOverlay, slotRect.x, slotRect.y);
+                                            drop.source.caughtX = pos.x + viewColumn.incidenceSpacing;
+                                            drop.source.caughtY = pos.y + viewColumn.incidenceSpacing;
+                                            drop.source.caught = true;
+
+                                            // In case when incidence is converted to not be all day anymore, lets set it as 1h long
+                                            const endPosDate = slotStart.addSecs(60 * 60);
+
+                                            const startOffset = drop.source.occurrenceDate.msecsTo(slotStart);
+                                            const endOffset = drop.source.occurrenceEndDate.msecsTo(endPosDate);
+
+                                            Calendar.CalendarUiUtils.setUpIncidenceDateChange(incidenceWrapper, startOffset, endOffset, drop.source.occurrenceDate, drop.source);
+                                        } else { // The resize affects the end time
+                                            const resizedDelegate = drop.source.resizerSeparator.parent;
+                                            incidenceWrapper.incidenceItem = Calendar.CalendarManager.incidenceItem(resizedDelegate.incidencePtr);
+
+                                            const pos = dayGrid.mapToItem(resizedDelegate, slotRect.x, slotRect.y);
+                                            resizedDelegate.caughtHeight = (pos.y + slotRect.height - viewColumn.incidenceSpacing);
+                                            resizedDelegate.caught = true;
+
+                                            // We want the date as if it were "from the bottom" of the slot
+                                            const posDate = slotStart.addSecs(dayGrid.slotMinutes * 60);
+                                            const endOffset = resizedDelegate.occurrenceEndDate.msecsTo(posDate);
+
+                                            Calendar.CalendarUiUtils.setUpIncidenceDateChange(incidenceWrapper, 0, endOffset, resizedDelegate.occurrenceDate, resizedDelegate);
                                         }
                                     }
                                 }

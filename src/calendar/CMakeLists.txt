@@ -145,6 +145,7 @@ ecm_add_qml_module(merkuro_calendar_static GENERATE_PLUGIN_SOURCE
         qml/MainViews/TodoView.qml
         qml/MainViews/SwipeableInternalHourlyView.qml
         qml/MainViews/BasicInternalHourlyView.qml
+        qml/MainViews/HourlyDayGrid.qml
         qml/MainViews/WeekViewHolidayRow.qml
         qml/MainViews/HourlyView.qml
 
