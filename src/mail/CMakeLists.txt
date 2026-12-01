@@ -6,6 +6,8 @@ add_subdirectory(settings)
 set(merkuro_mail_SRCS
     agentutil.cpp
     agentutil.h
+    entitycollectionorderproxymodel.cpp
+    entitycollectionorderproxymodel.h
     calendarinvitation.cpp
     calendarinvitation.h
     invitationresponsejob.cpp
@@ -82,8 +84,6 @@ set_target_properties(merkuro_mail_static PROPERTIES POSITION_INDEPENDENT_CODE O
 target_link_libraries(merkuro_mail_static
     PUBLIC
         KPim6::MessageCore
-        KPim6::MessageComposer
-        KPim6::MailCommon
         KPim6::MailTransport
         KPim6::AkonadiMime
         KPim6::AkonadiCalendar
@@ -124,7 +124,6 @@ ecm_add_qml_module(merkuro_mail_static
         org.kde.merkuro.components
         org.kde.kidentitymanagement
         org.kde.pim.mimetreeparser
-        org.kde.mailcommon
         org.kde.mailtransport
 )
 
