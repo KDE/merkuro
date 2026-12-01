@@ -17,9 +17,9 @@
 #include <Akonadi/ItemMoveJob>
 #include <Akonadi/MessageFlags>
 #include <Akonadi/MessageStatus>
+#include <Akonadi/SpecialMailCollections>
 #include <KIdentityManagementCore/IdentityManager>
 #include <KMime/Message>
-#include <MailCommon/MailKernel>
 
 #include <KAuthorized>
 #include <KLocalizedString>
@@ -228,8 +228,8 @@ void MailActions::setActionState()
         allUnread = allUnread && !state.isRead();
         allImportant = allImportant && state.isImportant();
         allUnimportant = allUnimportant && !state.isImportant();
-        allInTrash = allInTrash && CommonKernel->folderIsTrash(item.parentCollection());
-        allInDraftOrOutbox = allInDraftOrOutbox && CommonKernel->folderIsDraftOrOutbox(item.parentCollection());
+        allInTrash = allInTrash && MailKernel::self().isTrashCollection(item.parentCollection());
+        allInDraftOrOutbox = allInDraftOrOutbox && MailKernel::self().isDraftOrOutboxCollection(item.parentCollection());
     }
     m_markReadAction->setEnabled(!allRead);
     m_markUnreadAction->setEnabled(!allUnread);
@@ -292,9 +292,9 @@ void MailActions::slotTrash()
     QHash<Akonadi::Collection, Akonadi::Item::List> itemCollections;
     for (const auto &item : items) {
         const auto collection = item.parentCollection();
-        auto trash = CommonKernel->trashCollectionFromResource(collection);
+        auto trash = MailKernel::self().trashCollectionFor(collection);
         if (!trash.isValid()) {
-            trash = CommonKernel->trashCollectionFolder();
+            trash = Akonadi::SpecialMailCollections::self()->defaultCollection(Akonadi::SpecialMailCollections::Trash);
         }
 
         // we might be in a search model and have results in multiple resources

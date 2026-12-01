@@ -27,11 +27,11 @@
 #include <Akonadi/SelectionProxyModel>
 #include <Akonadi/ServerManager>
 #include <Akonadi/Session>
+#include <Akonadi/SpecialMailCollections>
 #include <KConfigGroup>
 #include <KLocalizedString>
 #include <KMbox/MBox>
 #include <KMime/Message>
-#include <MailCommon/MailKernel>
 #include <QApplication>
 #include <QLoggingCategory>
 #include <QPointer>
@@ -63,11 +63,10 @@ MailManager::MailManager(QObject *parent)
     foldersModel->setSourceModel(kernel.entityTreeModel());
     foldersModel->addMimeTypeFilter(KMime::Message::mimeType());
 
-    m_foldersModel = new MailCommon::EntityCollectionOrderProxyModel(this);
+    m_foldersModel = new EntityCollectionOrderProxyModel(this);
+    m_foldersModel->setIdentityManager(kernel.identityManager());
     m_foldersModel->setSourceModel(foldersModel);
     m_foldersModel->setFilterCaseSensitivity(Qt::CaseInsensitive);
-    KConfigGroup grp(KernelIf->config(), u"CollectionTreeOrder"_s);
-    m_foldersModel->setOrderConfig(grp);
     m_foldersModel->sort(0, Qt::AscendingOrder);
 
     // Setup selection model
@@ -90,14 +89,14 @@ MailManager::MailManager(QObject *parent)
             disconnect(Akonadi::ServerManager::self(), &Akonadi::ServerManager::stateChanged, this, nullptr);
         });
     }
-    CommonKernel->initFolders();
+    kernel.initializeSpecialMailCollections();
 
     loadConfig();
 }
 
 void MailManager::loadConfig()
 {
-    KConfigGroup readerConfig(KernelIf->config(), u"AccountOrder"_s);
+    KConfigGroup readerConfig(MailKernel::self().config(), u"AccountOrder"_s);
     QStringList listOrder;
     if (readerConfig.readEntry("EnableAccountOrder", true)) {
         listOrder = readerConfig.readEntry("order", QStringList());
@@ -133,23 +132,23 @@ bool MailManager::loading() const
     return m_loading;
 }
 
-MailCommon::EntityCollectionOrderProxyModel *MailManager::foldersModel() const
+EntityCollectionOrderProxyModel *MailManager::foldersModel() const
 {
     return m_foldersModel;
 }
 
 Akonadi::Session *MailManager::session() const
 {
-    return MailKernel::self().folderCollectionMonitor()->session();
+    return MailKernel::self().changeRecorder()->session();
 }
 
 void MailManager::moveToTrash(const Akonadi::Item &item)
 {
     auto collection = qvariant_cast<Akonadi::Collection>(
         foldersModel()->data(m_collectionSelectionModel->selection().indexes()[0], Akonadi::EntityTreeModel::CollectionRole));
-    auto trash = CommonKernel->trashCollectionFromResource(collection);
+    auto trash = MailKernel::self().trashCollectionFor(collection);
     if (!trash.isValid()) {
-        trash = CommonKernel->trashCollectionFolder();
+        trash = Akonadi::SpecialMailCollections::self()->defaultCollection(Akonadi::SpecialMailCollections::Trash);
     }
     new Akonadi::ItemMoveJob(item, trash);
 }

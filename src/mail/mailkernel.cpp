@@ -8,26 +8,29 @@
 
 #include <Akonadi/AgentManager>
 #include <Akonadi/ChangeRecorder>
+#include <Akonadi/Collection>
 #include <Akonadi/DispatchModeAttribute>
-#include <Akonadi/EntityMimeTypeFilterModel>
 #include <Akonadi/EntityTreeModel>
 #include <Akonadi/ItemFetchScope>
+#include <Akonadi/MessageParts>
 #include <Akonadi/Session>
+#include <Akonadi/SpecialMailCollections>
+#include <Akonadi/SpecialMailCollectionsDiscoveryJob>
+#include <Akonadi/SpecialMailCollectionsRequestJob>
 
+#include <KIdentityManagementCore/Identity>
 #include <KIdentityManagementCore/IdentityManager>
 
 #include <KLocalizedString>
+#include <KMime/Message>
 #include <KNotification>
 #include <KSharedConfig>
 
 #include <Libkdepim/ProgressManager>
 
-#include <MailCommon/FolderCollectionMonitor>
-#include <MailCommon/MailKernel>
-
-#include <MessageComposer/AkonadiSender>
-
 #include <PimCommonAkonadi/ProgressManagerAkonadi>
+#include <QString>
+#include <array>
 using namespace Qt::Literals::StringLiterals;
 MailKernel &MailKernel::self()
 {
@@ -39,134 +42,138 @@ MailKernel::MailKernel(QObject *parent)
     : QObject(parent)
     , mConfig(KSharedConfig::openConfig(u"merkuromailrc"_s))
     , mIdentityManager(new KIdentityManagementCore::IdentityManager(true, this))
-    , mMessageSender(new MessageComposer::AkonadiSender(this))
 {
     auto session = new Akonadi::Session("Merkuro Mail Kernel ETM", this);
 
-    mFolderCollectionMonitor = new MailCommon::FolderCollectionMonitor(session, this);
-    folderCollectionMonitor()->itemFetchScope().fetchAttribute<Akonadi::DispatchModeAttribute>(true);
+    mChangeRecorder = new Akonadi::ChangeRecorder(this);
+    mChangeRecorder->setSession(session);
+    mChangeRecorder->setCollectionMonitored(Akonadi::Collection::root());
+    mChangeRecorder->fetchCollectionStatistics(true);
+    mChangeRecorder->collectionFetchScope().setIncludeStatistics(true);
+    mChangeRecorder->fetchCollection(true);
+    mChangeRecorder->setAllMonitored(true);
+    mChangeRecorder->setMimeTypeMonitored(KMime::Message::mimeType());
+    mChangeRecorder->setResourceMonitored("akonadi_search_resource", true);
+    mChangeRecorder->itemFetchScope().fetchPayloadPart(Akonadi::MessagePart::Envelope);
+    mChangeRecorder->itemFetchScope().setFetchModificationTime(false);
+    mChangeRecorder->itemFetchScope().setFetchRemoteIdentification(false);
+    mChangeRecorder->itemFetchScope().setFetchTags(true);
+    mChangeRecorder->itemFetchScope().fetchAttribute<Akonadi::DispatchModeAttribute>(true);
 
-    mEntityTreeModel = new Akonadi::EntityTreeModel(folderCollectionMonitor(), this);
+    mEntityTreeModel = new Akonadi::EntityTreeModel(mChangeRecorder, this);
     mEntityTreeModel->setListFilter(Akonadi::CollectionFetchScope::Enabled);
     mEntityTreeModel->setItemPopulationStrategy(Akonadi::EntityTreeModel::LazyPopulation);
     connect(mEntityTreeModel, &Akonadi::EntityTreeModel::errorOccurred, this, &MailKernel::errorOccurred);
 
-    mCollectionModel = new Akonadi::EntityMimeTypeFilterModel(this);
-    mCollectionModel->setSourceModel(mEntityTreeModel);
-    mCollectionModel->addMimeTypeInclusionFilter(Akonadi::Collection::mimeType());
-    mCollectionModel->setHeaderGroup(Akonadi::EntityTreeModel::CollectionTreeHeaders);
-    mCollectionModel->setSortCaseSensitivity(Qt::CaseInsensitive);
-
-    CommonKernel->registerKernelIf(this);
-    CommonKernel->registerSettingsIf(this);
-    CommonKernel->registerFilterIf(this);
-
     connect(Akonadi::AgentManager::self(), &Akonadi::AgentManager::instanceStatusChanged, this, &MailKernel::slotInstanceStatusChanged);
 }
 
-MailKernel::~MailKernel()
-{
-    CommonKernel->registerKernelIf(nullptr);
-    CommonKernel->registerSettingsIf(nullptr);
-    CommonKernel->registerFilterIf(nullptr);
-}
+MailKernel::~MailKernel() = default;
 
 Akonadi::EntityTreeModel *MailKernel::entityTreeModel() const
 {
     return mEntityTreeModel;
 }
 
-KIdentityManagementCore::IdentityManager *MailKernel::identityManager()
+void MailKernel::initializeSpecialMailCollections()
+{
+    constexpr auto types = std::array{Akonadi::SpecialMailCollections::Inbox,
+                                      Akonadi::SpecialMailCollections::Outbox,
+                                      Akonadi::SpecialMailCollections::SentMail,
+                                      Akonadi::SpecialMailCollections::Drafts,
+                                      Akonadi::SpecialMailCollections::Trash,
+                                      Akonadi::SpecialMailCollections::Templates};
+    auto job = new Akonadi::SpecialMailCollectionsRequestJob(this);
+    for (const auto type : types) {
+        if (!Akonadi::SpecialMailCollections::self()->hasDefaultCollection(type)) {
+            job->requestDefaultCollection(type);
+        }
+    }
+    connect(job, &KJob::result, this, [this, types](KJob *job) {
+        if (job->error()) {
+            Q_EMIT errorOccurred(job->errorString());
+            return;
+        }
+        for (const auto type : types) {
+            const auto collection = Akonadi::SpecialMailCollections::self()->defaultCollection(type);
+            if (collection.isValid() && !(collection.rights() & Akonadi::Collection::AllRights)) {
+                Q_EMIT errorOccurred(i18n("You do not have read/write permission to your mail folders."));
+                return;
+            }
+            Akonadi::SpecialMailCollections::self()->verifyI18nDefaultCollection(type);
+        }
+        auto discoveryJob = new Akonadi::SpecialMailCollectionsDiscoveryJob(this);
+        discoveryJob->start();
+    });
+    job->start();
+}
+
+Akonadi::Collection MailKernel::trashCollectionFor(const Akonadi::Collection &collection) const
+{
+    if (!collection.isValid()) {
+        return {};
+    }
+    const auto instance = Akonadi::AgentManager::self()->instance(collection.resource());
+    return Akonadi::SpecialMailCollections::self()->collection(Akonadi::SpecialMailCollections::Trash, instance);
+}
+
+bool MailKernel::isTrashCollection(const Akonadi::Collection &collection) const
+{
+    if (Akonadi::SpecialMailCollections::specialCollectionType(collection) == Akonadi::SpecialMailCollections::Trash) {
+        return true;
+    }
+    for (const auto &agent : AgentUtil::mailAgents()) {
+        if (Akonadi::SpecialMailCollections::self()->collection(Akonadi::SpecialMailCollections::Trash, agent) == collection) {
+            return true;
+        }
+    }
+    return false;
+}
+
+bool MailKernel::isDraftOrOutboxCollection(const Akonadi::Collection &collection) const
+{
+    const auto type = Akonadi::SpecialMailCollections::specialCollectionType(collection);
+    if (type == Akonadi::SpecialMailCollections::Outbox || type == Akonadi::SpecialMailCollections::Drafts) {
+        return true;
+    }
+    if (!collection.isValid()) {
+        return false;
+    }
+    const auto specialCollections = Akonadi::SpecialMailCollections::self();
+    if (collection == specialCollections->defaultCollection(Akonadi::SpecialMailCollections::Outbox)
+        || collection == specialCollections->defaultCollection(Akonadi::SpecialMailCollections::Drafts)) {
+        return true;
+    }
+    for (const auto &agent : AgentUtil::mailAgents()) {
+        if (collection == specialCollections->collection(Akonadi::SpecialMailCollections::Drafts, agent)) {
+            return true;
+        }
+    }
+    const auto id = QString::number(collection.id());
+    if (mIdentityManager) {
+        const auto end = mIdentityManager->end();
+        for (auto it = mIdentityManager->begin(); it != end; ++it) {
+            if (it->drafts() == id) {
+                return true;
+            }
+        }
+    }
+    return false;
+}
+
+KIdentityManagementCore::IdentityManager *MailKernel::identityManager() const
 {
     return mIdentityManager;
 }
 
-MessageComposer::MessageSender *MailKernel::msgSender()
-{
-    return mMessageSender;
-}
-
-Akonadi::EntityMimeTypeFilterModel *MailKernel::collectionModel() const
-{
-    return mCollectionModel;
-}
-
-KSharedConfig::Ptr MailKernel::config()
+KSharedConfig::Ptr MailKernel::config() const
 {
     return mConfig;
 }
 
-void MailKernel::syncConfig()
+Akonadi::ChangeRecorder *MailKernel::changeRecorder() const
 {
-    Q_ASSERT(false);
-}
-
-MailCommon::JobScheduler *MailKernel::jobScheduler() const
-{
-    Q_ASSERT(false);
-    return nullptr;
-}
-
-Akonadi::ChangeRecorder *MailKernel::folderCollectionMonitor() const
-{
-    return mFolderCollectionMonitor->monitor();
-}
-
-void MailKernel::updateSystemTray()
-{
-    Q_ASSERT(false);
-}
-
-bool MailKernel::showPopupAfterDnD()
-{
-    return false;
-}
-
-qreal MailKernel::closeToQuotaThreshold()
-{
-    return 80;
-}
-
-QStringList MailKernel::customTemplates()
-{
-    Q_ASSERT(false);
-    return {};
-}
-
-bool MailKernel::excludeImportantMailFromExpiry()
-{
-    Q_ASSERT(false);
-    return true;
-}
-
-Akonadi::Collection::Id MailKernel::lastSelectedFolder()
-{
-    Q_ASSERT(false);
-    return Akonadi::Collection::Id();
-}
-
-void MailKernel::setLastSelectedFolder(Akonadi::Collection::Id col)
-{
-    Q_UNUSED(col)
-}
-
-void MailKernel::expunge(Akonadi::Collection::Id id, bool sync)
-{
-    Akonadi::Collection col(id);
-    if (col.isValid()) {
-        mFolderCollectionMonitor->expunge(Akonadi::Collection(col), sync);
-    }
-}
-
-void MailKernel::openFilterDialog(bool createDummyFilter)
-{
-    Q_UNUSED(createDummyFilter)
-}
-
-void MailKernel::createFilter(const QByteArray &field, const QString &value)
-{
-    Q_UNUSED(field)
-    Q_UNUSED(value)
+    return mChangeRecorder;
 }
 
 void MailKernel::slotInstanceStatusChanged(const Akonadi::AgentInstance &instance)

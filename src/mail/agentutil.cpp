@@ -20,9 +20,9 @@ bool isMailAgent(const Akonadi::AgentInstance &instance, bool excludeMailTranspo
     }
 
     const auto capabilities = type.capabilities();
-    const bool isResource = capabilities.contains(u"Resource"_s) && !capabilities.contains(u"Virtual"_s) && !capabilities.contains(u"MailTransport"_s)
-        && !capabilities.contains(u"Autostart"_s);
-    return isResource || (!excludeMailTransport && instance.identifier() == u"akonadi_maildispatcher_agent"_s);
+    const bool isResource = capabilities.contains("Resource"_L1) && !capabilities.contains("Virtual"_L1) && !capabilities.contains("MailTransport"_L1)
+        && !capabilities.contains("Autostart"_L1);
+    return isResource || (!excludeMailTransport && instance.identifier() == "akonadi_maildispatcher_agent"_L1);
 }
 }
 

@@ -3,9 +3,9 @@
 
 #pragma once
 
+#include "entitycollectionorderproxymodel.h"
 #include "mailmodel.h"
 #include <Akonadi/CollectionFilterProxyModel>
-#include <MailCommon/EntityCollectionOrderProxyModel>
 #include <QObject>
 #include <qqmlregistration.h>
 
@@ -13,11 +13,6 @@ namespace Akonadi
 {
 class CollectionFilterProxyModel;
 class Session;
-}
-
-namespace MailCommon
-{
-class EntityCollectionOrderProxyModel;
 }
 
 class QItemSelectionModel;
@@ -30,7 +25,7 @@ class MailManager : public QObject
     QML_SINGLETON
 
     Q_PROPERTY(bool loading READ loading NOTIFY loadingChanged)
-    Q_PROPERTY(MailCommon::EntityCollectionOrderProxyModel *foldersModel READ foldersModel CONSTANT)
+    Q_PROPERTY(EntityCollectionOrderProxyModel *foldersModel READ foldersModel CONSTANT)
     Q_PROPERTY(QItemSelectionModel *collectionSelectionModel READ collectionSelectionModel CONSTANT)
     Q_PROPERTY(Akonadi::EntityTreeModel *entryTreeModel READ entryTreeModel CONSTANT)
 
@@ -45,7 +40,7 @@ public:
     Akonadi::EntityTreeModel *entryTreeModel() const;
 
     [[nodiscard]] bool loading() const;
-    MailCommon::EntityCollectionOrderProxyModel *foldersModel() const;
+    EntityCollectionOrderProxyModel *foldersModel() const;
     Akonadi::Session *session() const;
 
     Q_INVOKABLE void loadMailCollection(const QModelIndex &index);
@@ -69,7 +64,7 @@ Q_SIGNALS:
 
 private:
     bool m_loading;
-    MailCommon::EntityCollectionOrderProxyModel *m_foldersModel;
+    EntityCollectionOrderProxyModel *m_foldersModel;
 
     // folders
     QItemSelectionModel *m_collectionSelectionModel;
