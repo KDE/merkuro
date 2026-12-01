@@ -72,33 +72,24 @@ Kirigami.ScrollablePage {
             Layout.leftMargin: Kirigami.Units.largeSpacing
         }
 
-        QQC2.TextField {
-            id: from
-            readOnly: true
-            Layout.fillWidth: true
-            Layout.rightMargin: Kirigami.Units.largeSpacing
-        }
-
-        QQC2.Label {
-            text: KI18n.i18n("Identity:")
-            Layout.leftMargin: Kirigami.Units.largeSpacing
-        }
-
         QQC2.ComboBox {
             id: identity
             // qmllint disable import
             model: KIdentityManagement.IdentityModel {}
             // qmllint enable import
-            textRole: "display"
+            textRole: "fullEmailAddress"
             valueRole: "uoid"
-            onActivated: {
-                from.text = model.email(currentValue);
-                mailComposition.updateSignature();
+            delegate: QQC2.ItemDelegate {
+                id: identityDelegate
+                required property int index
+                required property var model
+                width: identity.width
+                text: identityDelegate.model.display
+                highlighted: identity.highlightedIndex === identityDelegate.index
             }
+            onActivated: mailComposition.updateSignature()
             Layout.rightMargin: Kirigami.Units.largeSpacing
             Layout.fillWidth: true
-
-            Component.onCompleted: from.text = model.email(currentValue)
         }
 
         Repeater {
@@ -106,7 +97,7 @@ Kirigami.ScrollablePage {
             QQC2.ComboBox {
                 id: control
                 required property int index
-                Layout.row: control.index + 2
+                Layout.row: control.index + 1
                 Layout.column: 0
                 Layout.leftMargin: Kirigami.Units.largeSpacing
                 textRole: "text"
@@ -126,7 +117,7 @@ Kirigami.ScrollablePage {
             MerkuroComponents.RecipientField {
                 id: controlsText
                 required property int index
-                Layout.row: controlsText.index + 2
+                Layout.row: controlsText.index + 1
                 Layout.column: 1
                 Layout.fillWidth: true
                 Layout.rightMargin: Kirigami.Units.largeSpacing
@@ -156,6 +147,45 @@ Kirigami.ScrollablePage {
             KeyNavigation.tab: mailContent
         }
 
+        QQC2.Label {
+            text: KI18n.i18nc("@label", "Security:")
+            Layout.leftMargin: Kirigami.Units.largeSpacing
+        }
+
+        RowLayout {
+            Layout.fillWidth: true
+            Layout.rightMargin: Kirigami.Units.largeSpacing
+
+            QQC2.CheckBox {
+                text: KI18n.i18nc("@option:check", "Sign message")
+                checked: mailClient.state.sign
+                onToggled: mailClient.state.sign = checked
+            }
+
+            QQC2.CheckBox {
+                text: KI18n.i18nc("@option:check", "Encrypt message")
+                checked: mailClient.state.encrypt
+                onToggled: mailClient.state.encrypt = checked
+            }
+
+            QQC2.ComboBox {
+                visible: mailClient.state.sign || mailClient.state.encrypt
+                Accessible.name: KI18n.i18nc("@label", "Cryptography protocol")
+                textRole: "text"
+                valueRole: "value"
+                model: [
+                    { value: ComposerState.OpenPGP, text: KI18n.i18nc("@item:inlistbox", "OpenPGP") },
+                    { value: ComposerState.SMime, text: KI18n.i18nc("@item:inlistbox", "S/MIME") },
+                ]
+                currentIndex: mailClient.state.cryptoProtocol === ComposerState.SMime ? 1 : 0
+                onActivated: mailClient.state.cryptoProtocol = currentValue
+            }
+
+            Item {
+                Layout.fillWidth: true
+            }
+        }
+
         QQC2.TextArea {
             id: mailContent
             text: mailComposition.initialBody
@@ -170,7 +200,8 @@ Kirigami.ScrollablePage {
             Kirigami.Theme.inherit: false
 
             textFormat: TextEdit.PlainText
-            textMargin: 10
+            textMargin: 0
+            padding: Kirigami.Units.largeSpacing
             wrapMode: TextEdit.Wrap
             KeyNavigation.priority: KeyNavigation.BeforeItem
             KeyNavigation.tab: attachment
@@ -243,8 +274,9 @@ Kirigami.ScrollablePage {
                 Item {
                     Layout.fillWidth: true
                 }
-                QQC2.ToolButton {
+                QQC2.Button {
                     id: sendButton
+                    highlighted: true
                     enabled: !mailClient.busy
                     text: KI18n.i18n("Send")
                     icon.name: 'document-send'
