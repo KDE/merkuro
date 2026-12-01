@@ -1,0 +1,14 @@
+SPDX-FileCopyrightText: 2026 Carl Schwan <carlschwan@kde.org>
+SPDX-License-Identifier: CC0-1.0
+
+This keyring contains unprotected keys for Composer Test <sender@example.org>.
+They are public test fixtures and must never be used for real mail.
+
+OpenPGP: F50DBB1B1BAA4F9687806B9DDF787815486F6153
+S/MIME:  9EEEC4980168250C920DCFEFEF6D34E1D70C848F
+
+The OpenPGP identity has an Ed25519 signing key and a cv25519 encryption subkey.
+The S/MIME identity uses a self-signed RSA certificate with emailProtection usage.
+The configs fix the GnuPG clock at 2026-12-02, within the certificate's validity.
+Libkleo's add_gpg_crypto_test wrapper copies this keyring for each test run and
+manages GNUPGHOME and the test agent.

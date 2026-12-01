@@ -69,6 +69,7 @@ ComposerState::Snapshot ComposerState::snapshot() const
     result.subject = m_subject;
     result.body = m_body;
     result.attachments = m_attachmentModel->attachments();
+    result.cryptography = m_cryptography;
     for (int row = 0; row < m_headerModel->rowCount(); ++row) {
         const auto index = m_headerModel->index(row, 0);
         const auto address = index.data(MailHeaderModel::ValueRole).toString().trimmed();
@@ -93,6 +94,56 @@ ComposerState::Snapshot ComposerState::snapshot() const
         }
     }
     return result;
+}
+
+bool ComposerState::sign() const
+{
+    return m_cryptography.sign;
+}
+
+void ComposerState::setSign(bool sign)
+{
+    auto options = m_cryptography;
+    options.sign = sign;
+    setCryptography(options);
+}
+
+bool ComposerState::encrypt() const
+{
+    return m_cryptography.encrypt;
+}
+
+void ComposerState::setEncrypt(bool encrypt)
+{
+    auto options = m_cryptography;
+    options.encrypt = encrypt;
+    setCryptography(options);
+}
+
+ComposerState::CryptoProtocol ComposerState::cryptoProtocol() const
+{
+    return m_cryptography.protocol;
+}
+
+void ComposerState::setCryptoProtocol(CryptoProtocol protocol)
+{
+    auto options = m_cryptography;
+    options.protocol = protocol;
+    setCryptography(options);
+}
+
+ComposerState::Cryptography ComposerState::cryptography() const
+{
+    return m_cryptography;
+}
+
+void ComposerState::setCryptography(const Cryptography &cryptography)
+{
+    if (m_cryptography == cryptography) {
+        return;
+    }
+    m_cryptography = cryptography;
+    Q_EMIT cryptographyChanged();
 }
 
 #include "moc_composerstate.cpp"
