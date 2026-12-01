@@ -6,7 +6,6 @@
 #include "mailapplication.h"
 
 #include <Akonadi/Item>
-#include <MessageComposer/MessageFactoryNG>
 
 #include <QItemSelectionModel>
 #include <QObject>
@@ -59,13 +58,13 @@ Q_SIGNALS:
     void mailRescheduleRequested(const Akonadi::Item &item);
     void moveToRequested(const QList<Akonadi::Item> &items);
     void copyToRequested(const QList<Akonadi::Item> &items);
-    void composerRequested(const QString &to, const QString &subject, const QString &body);
+    void composerRequested(const QString &to, const QString &cc, const QString &subject, const QString &body);
 
 private:
     void modifyStatus(const std::function<Akonadi::MessageStatus(Akonadi::MessageStatus)> &f);
     void slotTrash();
     void slotDelete();
-    void replyTo(const Akonadi::Item &item, MessageComposer::ReplyStrategy strategy);
+    void prepareComposer(const Akonadi::Item &item, bool forward, bool replyAll = false);
     void slotSendNow();
 
     QItemSelectionModel *m_selectionModel = nullptr;

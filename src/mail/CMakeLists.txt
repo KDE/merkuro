@@ -58,6 +58,8 @@ set(merkuro_mail_SRCS
     composerattachment.h
     composerstate.cpp
     composerstate.h
+    composerhelper.cpp
+    composerhelper.h
     mimemessagebuilder.cpp
     mimemessagebuilder.h
     foreigntypes.h

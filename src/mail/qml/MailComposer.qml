@@ -27,6 +27,7 @@ Kirigami.ScrollablePage {
     topPadding: Kirigami.Units.largeSpacing
 
     property string initialTo: ""
+    property string initialCc: ""
     property string initialSubject: ""
     property string initialBody: ""
     property string insertedSignature: ""
@@ -127,6 +128,8 @@ Kirigami.ScrollablePage {
                 Component.onCompleted: {
                     if (controlsText.index === 0 && mailComposition.initialTo.length > 0) {
                         text = mailComposition.initialTo;
+                    } else if (controlsText.index === 1 && mailComposition.initialCc.length > 0) {
+                        text = mailComposition.initialCc;
                     }
                 }
             }
