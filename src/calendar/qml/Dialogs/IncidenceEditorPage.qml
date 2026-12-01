@@ -1079,30 +1079,45 @@ FormCard.FormCardPage {
             FormCard.FormCard {
                 autoSeparators: true
 
-                QQC2.TextArea {
-                    objectName: "descriptionField"
-                    text: root.incidenceWrapper.description
-                    wrapMode: TextEdit.Wrap
-                    onTextEdited: root.incidenceWrapper.description = text
-                    background.visible: activeFocus
+                QQC2.ScrollView {
+                    // Sized to fit six lines: the paddings, six line
+                    // heights and the text document's own margins,
+                    // plus a few pixels of slack, so the scrollbar
+                    // only appears once there is something to scroll.
+                    Layout.preferredHeight: noteTextArea.topPadding + noteTextArea.bottomPadding + noteFontMetrics.lineSpacing * 6 + 14
+                    Layout.fillWidth: true
 
-                    leftPadding: Kirigami.Units.largeSpacing + Kirigami.Units.smallSpacing
-                    rightPadding: Kirigami.Units.largeSpacing + Kirigami.Units.smallSpacing
-                    topPadding: Kirigami.Units.largeSpacing + Kirigami.Units.smallSpacing
-                    bottomPadding: Kirigami.Units.largeSpacing + Kirigami.Units.smallSpacing
+                    FontMetrics {
+                        id: noteFontMetrics
+                        font: noteTextArea.font
+                    }
 
-                    Layout.preferredHeight: Kirigami.Units.gridUnit * 6
+                    // A bare TextArea does not scroll inside the page's
+                    // own flickable; the ScrollView's flickable does, and
+                    // it brings the scrollbar with it.
+                    QQC2.TextArea {
+                        id: noteTextArea
+                        objectName: "descriptionField"
+                        text: root.incidenceWrapper.description
+                        wrapMode: TextEdit.Wrap
+                        onTextEdited: root.incidenceWrapper.description = text
+                        background.visible: activeFocus
 
-                    Keys.onTabPressed: nextItemInFocusChain().forceActiveFocus()
+                        leftPadding: Kirigami.Units.largeSpacing + Kirigami.Units.smallSpacing
+                        rightPadding: Kirigami.Units.largeSpacing + Kirigami.Units.smallSpacing
+                        topPadding: Kirigami.Units.largeSpacing + Kirigami.Units.smallSpacing
+                        bottomPadding: Kirigami.Units.largeSpacing + Kirigami.Units.smallSpacing
 
-                    Keys.onReturnPressed: event => {
-                        if (event.modifiers & Qt.ShiftModifier) {
-                            submitAction.trigger();
-                        } else {
-                            event.accepted = false;
+                        Keys.onTabPressed: nextItemInFocusChain().forceActiveFocus()
+
+                        Keys.onReturnPressed: event => {
+                            if (event.modifiers & Qt.ShiftModifier) {
+                                submitAction.trigger();
+                            } else {
+                                event.accepted = false;
+                            }
                         }
                     }
-                    Layout.fillWidth: true
                 }
             }
         }
