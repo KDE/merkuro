@@ -55,6 +55,9 @@ set(merkuro_mail_SRCS
 
     attachmentmodel.cpp
     attachmentmodel.h
+    composerattachment.h
+    composerstate.cpp
+    composerstate.h
     foreigntypes.h
 )
 

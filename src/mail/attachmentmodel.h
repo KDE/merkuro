@@ -3,10 +3,11 @@
 
 #pragma once
 
-#include <QAbstractListModel>
-#include <qqmlintegration.h>
+#include "composerattachment.h"
 
-#include <MessageCore/AttachmentPart>
+#include <QAbstractListModel>
+#include <QList>
+#include <qqmlintegration.h>
 
 class AttachmentModel : public QAbstractListModel
 {
@@ -21,15 +22,15 @@ public:
     };
     Q_ENUM(RoleNames)
     explicit AttachmentModel(QObject *parent);
-    MessageCore::AttachmentPart::List attachments() const;
+    [[nodiscard]] QList<ComposerAttachment> attachments() const;
 
     QHash<int, QByteArray> roleNames() const override;
     QVariant data(const QModelIndex &index, int role) const override;
     int rowCount(const QModelIndex &parent = {}) const override;
 
-    Q_INVOKABLE void addAttachment(const QUrl &path);
+    Q_INVOKABLE bool addAttachment(const QUrl &path);
     Q_INVOKABLE void remove(int index);
 
 private:
-    MessageCore::AttachmentPart::List m_attachments;
+    QList<ComposerAttachment> m_attachments;
 };

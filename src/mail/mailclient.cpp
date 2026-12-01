@@ -218,7 +218,18 @@ MailClient::populateComposer(const MessageData &msg, KIdentityManagementCore::Id
     infoPart->setUrgent(true);
     infoPart->setUserAgent(u"Merkuro-Mail"_s);
 
-    composer->addAttachmentParts(m_attachmentModel->attachments());
+    // Bridge the new composer state to the existing sender until MIME building is replaced.
+    MessageCore::AttachmentPart::List attachmentParts;
+    for (const auto &attachment : m_attachmentModel->attachments()) {
+        auto part = MessageCore::AttachmentPart::Ptr::create();
+        part->setName(attachment.fileName);
+        part->setFileName(attachment.fileName);
+        part->setUrl(attachment.url);
+        part->setMimeType(attachment.mimeType);
+        part->setData(attachment.data);
+        attachmentParts.append(part);
+    }
+    composer->addAttachmentParts(attachmentParts);
 
     // Setting Headers
     QList<KMime::Headers::Base *> extras;
