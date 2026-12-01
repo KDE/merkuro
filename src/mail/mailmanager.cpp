@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: LGPL-2.0-or-later
 
 #include "mailmanager.h"
+#include "agentutil.h"
 
 // Akonadi
 #include "merkuro_mail_debug.h"
@@ -31,7 +32,6 @@
 #include <KMbox/MBox>
 #include <KMime/Message>
 #include <MailCommon/MailKernel>
-#include <MailCommon/MailUtil>
 #include <QApplication>
 #include <QLoggingCategory>
 #include <QPointer>
@@ -257,7 +257,7 @@ void MailManager::rescheduleMail(Akonadi::Item item, const QDateTime &dateTime)
 
 void MailManager::checkMail()
 {
-    auto agents = MailCommon::Util::agentInstances();
+    auto agents = AgentUtil::mailAgents();
     for (auto &agent : agents) {
         if (!agent.isOnline()) {
             agent.setIsOnline(true);

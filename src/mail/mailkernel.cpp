@@ -4,6 +4,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 
 #include "mailkernel.h"
+#include "agentutil.h"
 
 #include <Akonadi/AgentManager>
 #include <Akonadi/ChangeRecorder>
@@ -23,7 +24,6 @@
 
 #include <MailCommon/FolderCollectionMonitor>
 #include <MailCommon/MailKernel>
-#include <MailCommon/MailUtil>
 
 #include <MessageComposer/AkonadiSender>
 
@@ -171,8 +171,7 @@ void MailKernel::createFilter(const QByteArray &field, const QString &value)
 
 void MailKernel::slotInstanceStatusChanged(const Akonadi::AgentInstance &instance)
 {
-    const auto isMailInstance =
-        instance.identifier() == QLatin1StringView("akonadi_mailfilter_agent") || MailCommon::Util::agentInstances(true).contains(instance);
+    const auto isMailInstance = instance.identifier() == QLatin1StringView("akonadi_mailfilter_agent") || AgentUtil::mailAgents().contains(instance);
 
     if (!isMailInstance) {
         return;
