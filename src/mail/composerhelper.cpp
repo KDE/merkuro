@@ -2,9 +2,9 @@
 // SPDX-License-Identifier: LGPL-2.0-or-later
 
 #include "composerhelper.h"
+#include "subjectutil.h"
 
 #include <KLocalizedString>
-#include <MessageCore/StringUtil>
 #include <MimeTreeParserCore/ObjectTreeParser>
 #include <QRegularExpression>
 #include <QSet>
@@ -65,7 +65,7 @@ QString bodyText(KMime::Message &message, QString &error)
 ComposerHelper::Message ComposerHelper::reply(KMime::Message &message, const QStringList &ownAddresses, bool replyAll)
 {
     Message result;
-    result.subject = MessageCore::StringUtil::replySubject(&message);
+    result.subject = SubjectUtil::replySubject(message);
     const auto text = bodyText(message, result.error);
     if (!result.error.isEmpty()) {
         return result;
@@ -138,7 +138,7 @@ ComposerHelper::Message ComposerHelper::reply(KMime::Message &message, const QSt
 ComposerHelper::Message ComposerHelper::forward(KMime::Message &message)
 {
     Message result;
-    result.subject = MessageCore::StringUtil::forwardSubject(&message);
+    result.subject = SubjectUtil::forwardSubject(message);
     const auto text = bodyText(message, result.error);
     const auto &original = std::as_const(message);
     result.body = i18n("---------- Forwarded message ----------\n") + i18n("From: %1\n", headerText(original.from()))

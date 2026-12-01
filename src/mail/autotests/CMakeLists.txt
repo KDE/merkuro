@@ -5,9 +5,9 @@ set(GNUPGHOME "${CMAKE_CURRENT_BINARY_DIR}/gnupg_home")
 file(COPY "${CMAKE_CURRENT_SOURCE_DIR}/gnupg_home/" DESTINATION "${GNUPGHOME}")
 include(${LIBKLEO_TEST_MODULE_PATH}/KleoAddGpgCryptoTest.cmake)
 
-ecm_add_test(composerhelpertest.cpp ../composerhelper.cpp
+ecm_add_test(composerhelpertest.cpp ../composerhelper.cpp ../subjectutil.cpp
     TEST_NAME composerhelpertest
-    LINK_LIBRARIES KPim6::MimeTreeParserCore KPim6::MessageCore KF6::I18n Qt::Gui Qt::Test
+    LINK_LIBRARIES KPim6::MimeTreeParserCore KF6::Mime KF6::I18n Qt::Gui Qt::Test
     NAME_PREFIX "merkuro-mail-"
 )
 set_tests_properties(merkuro-mail-composerhelpertest PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
@@ -24,9 +24,9 @@ ecm_add_test(composerstatetest.cpp ../composerstate.cpp ../attachmentmodel.cpp .
     NAME_PREFIX "merkuro-mail-"
 )
 
-ecm_add_test(dkimverifiertest.cpp ../dkimverifier.cpp
-    TEST_NAME dkimverifiertest
-    LINK_LIBRARIES KPim6::MessageCore Qt::Test Qt::Qml
+ecm_add_test(subjectutiltest.cpp ../subjectutil.cpp
+    TEST_NAME subjectutiltest
+    LINK_LIBRARIES KF6::Mime Qt::Test
     NAME_PREFIX "merkuro-mail-"
 )
 

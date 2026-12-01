@@ -29,9 +29,6 @@ set(merkuro_mail_SRCS
     progressmodel.cpp
     progressmodel.h
 
-    dkimverifier.h
-    dkimverifier.cpp
-
     messageloader.h
     messageloader.cpp
 
@@ -64,6 +61,8 @@ set(merkuro_mail_SRCS
     composerstate.h
     composerhelper.cpp
     composerhelper.h
+    subjectutil.cpp
+    subjectutil.h
     mimemessagebuilder.cpp
     mimemessagebuilder.h
     foreigntypes.h
@@ -83,7 +82,6 @@ kconfig_add_kcfg_files(merkuro_mail_static GENERATE_MOC mailconfig.kcfgc)
 set_target_properties(merkuro_mail_static PROPERTIES POSITION_INDEPENDENT_CODE ON)
 target_link_libraries(merkuro_mail_static
     PUBLIC
-        KPim6::MessageCore
         KPim6::MailTransport
         KPim6::AkonadiMime
         KPim6::AkonadiCalendar

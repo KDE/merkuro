@@ -77,62 +77,6 @@ MimeTreeParser.MailViewer {
         }
     ]
 
-    component AddressRow: RowLayout {
-        id: addressRow
-
-        required property string address
-        required property bool showDkim
-
-        readonly property bool hasDkimStatus: addressRow.showDkim && dkimVerifier.status !== DkimVerifier.Unknown
-        readonly property string dkimText: hasDkimStatus ? KI18n.i18nc("@info", "Domain authentication (DKIM): %1", statusText()) : ""
-
-        visible: addressRow.address.length > 0
-        spacing: Kirigami.Units.smallSpacing
-
-        Layout.fillWidth: true
-
-        QQC2.ToolTip.visible: hasDkimStatus && addressHover.hovered
-        QQC2.ToolTip.text: dkimText
-	QQC2.ToolTip.delay: Kirigami.Units.toolTipDelay
-
-        HoverHandler {
-            id: addressHover
-        }
-
-        Kirigami.Icon {
-            visible: addressRow.hasDkimStatus
-            source: "emblem-information"
-            color: Kirigami.Theme.textColor
-            Layout.preferredWidth: Kirigami.Units.iconSizes.small
-            Layout.preferredHeight: Kirigami.Units.iconSizes.small
-            Accessible.ignored: true
-        }
-
-        QQC2.Label {
-            text: addressRow.address
-            elide: Text.ElideRight
-            Layout.fillWidth: true
-            Accessible.description: addressRow.dkimText
-        }
-
-        function statusText(): string {
-            switch (dkimVerifier.status) {
-            case DkimVerifier.Valid:
-                return dkimVerifier.hasWarning
-                    ? KI18n.i18nc("@info", "Valid signature with warnings from domain %1", dkimVerifier.signingDomain)
-                    : KI18n.i18nc("@info", "Valid signature from domain %1", dkimVerifier.signingDomain);
-            case DkimVerifier.Invalid:
-                return KI18n.i18nc("@info", "Invalid domain signature");
-            case DkimVerifier.EmailNotSigned:
-                return KI18n.i18nc("@info", "No domain signature");
-            case DkimVerifier.NeedToBeSigned:
-                return KI18n.i18nc("@info", "Expected signature from domain %1", dkimVerifier.signingDomain);
-            default:
-                return "";
-            }
-        }
-    }
-
     header: ColumnLayout {
         width: parent.width
         spacing: 0
@@ -210,9 +154,12 @@ MimeTreeParser.MailViewer {
                     Layout.rightMargin: Kirigami.Units.largeSpacing
                 }
 
-                AddressRow {
-                    address: root.from
-                    showDkim: !root.hasDistinctSender
+                QQC2.Label {
+                    text: root.from
+                    elide: Text.ElideRight
+                    visible: root.from.length > 0
+
+                    Layout.fillWidth: true
                 }
 
                 QQC2.Label {
@@ -223,10 +170,12 @@ MimeTreeParser.MailViewer {
                     Layout.rightMargin: Kirigami.Units.largeSpacing
                 }
 
-                AddressRow {
+                QQC2.Label {
+                    text: root.sender
+                    elide: Text.ElideRight
                     visible: root.hasDistinctSender
-                    address: root.sender
-                    showDkim: true
+
+                    Layout.fillWidth: true
                 }
 
                 QQC2.Label {
@@ -246,11 +195,6 @@ MimeTreeParser.MailViewer {
                 }
             }
         }
-    }
-
-    DkimVerifier {
-        id: dkimVerifier
-        message: root.message
     }
 
     MessageLoader {
