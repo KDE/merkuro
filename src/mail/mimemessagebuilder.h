@@ -61,6 +61,7 @@ private:
     void encryptContent();
     void finishMessage();
     void fail(Error error, const QString &message);
+    bool reportActivity(const QString &message);
 
     const ComposerState::Snapshot m_snapshot;
     const QString m_from;

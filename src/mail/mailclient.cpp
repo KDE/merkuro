@@ -11,7 +11,6 @@
 #include "merkuro_mail_debug.h"
 #include "mimemessagebuilder.h"
 
-#include <KEmailAddress>
 #include <KIdentityManagementCore/Identity>
 #include <KIdentityManagementCore/IdentityManager>
 
@@ -23,23 +22,65 @@
 #include <Akonadi/SentBehaviourAttribute>
 #include <Akonadi/TransportAttribute>
 
+#include <KMime/HeaderParsing>
 #include <KMime/Headers>
 
 #include <KJob>
 #include <KLocalizedString>
 #include <QTextDocument>
+#include <QUrl>
+
+#include <utility>
 
 using namespace Akonadi;
 using namespace Qt::Literals::StringLiterals;
 
 namespace
 {
-QStringList normalizedAddresses(const QStringList &addresses)
+std::optional<QStringList> normalizedAddresses(const QStringList &addresses, QString *invalidAddress = nullptr)
 {
     QStringList result;
-    result.reserve(addresses.size());
     for (const auto &address : addresses) {
-        result.append(KEmailAddress::normalizeAddressesAndEncodeIdn(address));
+        const auto invalid = [&]() -> std::optional<QStringList> {
+            if (invalidAddress) {
+                *invalidAddress = address;
+            }
+            return std::nullopt;
+        };
+        for (const auto character : address) {
+            if ((character.unicode() < 0x20 && character != u'\t') || character.unicode() == 0x7f) {
+                return invalid();
+            }
+        }
+        const auto encoded = address.toUtf8();
+        const char *cursor = encoded.constData();
+        const char *end = cursor + encoded.size();
+        QList<KMime::Types::Address> parsed;
+        if (!KMime::HeaderParsing::parseAddressList(cursor, end, parsed) || cursor != end) {
+            return invalid();
+        }
+        bool hasMailbox = false;
+        for (const auto &entry : std::as_const(parsed)) {
+            for (auto mailbox : entry.mailboxList) {
+                auto spec = mailbox.addrSpec();
+                if (spec.localPart.isEmpty() || spec.domain.isEmpty()) {
+                    return invalid();
+                }
+                if (!spec.domain.startsWith(u'[')) {
+                    const auto domain = QUrl::toAce(spec.domain);
+                    if (domain.isEmpty()) {
+                        return invalid();
+                    }
+                    spec.domain = QString::fromLatin1(domain);
+                    mailbox.setAddress(spec);
+                }
+                result.append(mailbox.prettyAddress(KMime::Types::Mailbox::QuoteWhenNecessary));
+                hasMailbox = true;
+            }
+        }
+        if (!hasMailbox) {
+            return invalid();
+        }
     }
     return result;
 }
@@ -93,9 +134,7 @@ QString MailClient::signature(uint senderUoid) const
 
 void MailClient::send(uint uoid, const QString &subject, const QString &body)
 {
-    if (!headerModel()->rowCount()) {
-        qCWarning(MERKURO_MAIL_LOG) << "There are no recipients to e-mail";
-        Q_EMIT finished(ResultNoRecipients, i18n("There are no recipients to e-mail"));
+    if (busy()) {
         return;
     }
 
@@ -103,22 +142,45 @@ void MailClient::send(uint uoid, const QString &subject, const QString &body)
     m_state->setSubject(subject);
     m_state->setBody(body);
     auto snapshot = m_state->snapshot();
-    snapshot.to = normalizedAddresses(snapshot.to);
-    snapshot.cc = normalizedAddresses(snapshot.cc);
-    snapshot.bcc = normalizedAddresses(snapshot.bcc);
-    snapshot.replyTo = normalizedAddresses(snapshot.replyTo);
-    if (envelopeAddresses(snapshot.to).isEmpty() && envelopeAddresses(snapshot.cc).isEmpty() && envelopeAddresses(snapshot.bcc).isEmpty()) {
-        Q_EMIT finished(ResultReallyNoRecipients, i18n("There are no recipients to e-mail"));
+    for (auto addresses : {&snapshot.to, &snapshot.cc, &snapshot.bcc, &snapshot.replyTo}) {
+        QString invalidAddress;
+        const auto normalized = normalizedAddresses(*addresses, &invalidAddress);
+        if (!normalized.has_value()) {
+            complete(ResultInvalidRecipients, i18n("The email address is not valid: %1", invalidAddress));
+            return;
+        }
+        *addresses = *normalized;
+    }
+    if (snapshot.to.isEmpty() && snapshot.cc.isEmpty() && snapshot.bcc.isEmpty()) {
+        complete(ResultNoRecipients, i18n("There are no recipients to e-mail."));
         return;
     }
 
     const auto identity = KIdentityManagementCore::IdentityManager::self()->identityForUoid(snapshot.identityUoid);
-    const auto transportId = fetchTransportId(identity);
-    if (!transportId.has_value()) {
-        qCWarning(MERKURO_MAIL_LOG) << "No transport found";
-        Q_EMIT finished(ResultErrorFetchingTransport, i18n("No transport found"));
+    const auto from = normalizedAddresses({identity.fullEmailAddr()});
+    if (identity.isNull() || !from.has_value() || from->size() != 1) {
+        complete(ResultInvalidIdentity, i18n("Select a valid sender identity before sending."));
         return;
     }
+    const auto mode = m_deliveryMode;
+    const auto sendAfter = m_sendAfter;
+    if (mode == DeliveryMode::Scheduled && (!sendAfter.isValid() || sendAfter <= QDateTime::currentDateTime())) {
+        complete(ResultNoSendDate, i18n("Choose a send date and time in the future."));
+        return;
+    }
+    const auto transportId = fetchTransportId(identity);
+    if (!transportId.has_value()) {
+        complete(ResultErrorFetchingTransport, i18n("Configure a valid outgoing mail account for this identity before sending."));
+        return;
+    }
+    const auto transport = MailTransport::TransportManager::self()->transportById(*transportId, false);
+    const auto envelope =
+        normalizedAddresses({transport->specifySenderOverwriteAddress() ? transport->senderOverwriteAddress() : identity.primaryEmailAddress()});
+    if (!envelope.has_value() || envelope->size() != 1) {
+        complete(ResultErrorFetchingTransport, i18n("The outgoing mail account's sender address is not valid."));
+        return;
+    }
+    const auto envelopeFrom = envelopeAddresses(*envelope).constFirst();
 
     auto &crypto = snapshot.cryptography;
     const bool openPgp = crypto.protocol == ComposerState::OpenPGP;
@@ -130,40 +192,60 @@ void MailClient::send(uint uoid, const QString &subject, const QString &body)
         crypto.encryptionKeys.insert(identity.primaryEmailAddress(), {QString::fromLatin1(encryptionKey)});
     }
 
-    auto builder = new MimeMessageBuilder(snapshot, KEmailAddress::normalizeAddressesAndEncodeIdn(identity.fullEmailAddr()), this);
-    connect(builder,
-            &KJob::result,
-            this,
-            [this, builder, identity, transportId = transportId.value(), mode = m_deliveryMode, sendAfter = m_sendAfter](KJob *job) {
-                if (job->error()) {
-                    Q_EMIT finished(ResultMessageBuildError, job->errorText());
-                    return;
-                }
-                auto queueJob = new Akonadi::MessageQueueBatchJob(this);
-                if (!configureQueueBatch(queueJob, transportId, identity) || !setDeliveryInfo(queueJob->dispatchModeAttribute(), mode, sendAfter)) {
-                    queueJob->deleteLater();
-                    return;
-                }
-                Akonadi::Item::List items;
-                for (const auto &message : builder->messages()) {
-                    Akonadi::Item item;
-                    item.setPayload<std::shared_ptr<KMime::Message>>(message.message);
-                    auto address = queueJob->addressAttribute().clone();
-                    address->setTo(message.to);
-                    address->setCc(message.cc);
-                    address->setBcc(message.bcc);
-                    item.addAttribute(address);
-                    // Keep one Sent copy for this logical message, including on Bcc-only sends.
-                    if (!items.isEmpty()) {
-                        item.addAttribute(new Akonadi::SentBehaviourAttribute(Akonadi::SentBehaviourAttribute::Delete));
-                    }
-                    items.append(item);
-                }
-                queueJob->setMessages(items);
-                connect(queueJob, &KJob::result, this, &MailClient::handleQueueJobFinished);
-                queueJob->start();
-            });
-    builder->start();
+    auto builder = new MimeMessageBuilder(snapshot, from->constFirst(), this);
+    m_builder = builder;
+    connect(builder, &KJob::description, this, [this](KJob *, const QString &message) {
+        setStatusMessage(message);
+    });
+    connect(builder, &KJob::result, this, [this, builder, identity, envelopeFrom, transportId = transportId.value(), mode, sendAfter](KJob *job) {
+        if (job->error()) {
+            complete(job->error() == KJob::KilledJobError ? ResultCancelled : ResultMessageBuildError,
+                     job->error() == KJob::KilledJobError ? QString() : job->errorText());
+            return;
+        }
+        auto queueJob = new Akonadi::MessageQueueBatchJob(this);
+        if (!configureQueueBatch(queueJob, transportId, identity, envelopeFrom)) {
+            queueJob->deleteLater();
+            complete(ResultErrorFetchingTransport, i18n("The outgoing mail account is no longer available."));
+            return;
+        }
+        setDeliveryInfo(queueJob->dispatchModeAttribute(), mode, sendAfter);
+        Akonadi::Item::List items;
+        for (const auto &message : builder->messages()) {
+            Akonadi::Item item;
+            item.setPayload<std::shared_ptr<KMime::Message>>(message.message);
+            auto address = queueJob->addressAttribute().clone();
+            address->setTo(message.to);
+            address->setCc(message.cc);
+            address->setBcc(message.bcc);
+            item.addAttribute(address);
+            // Keep one Sent copy for this logical message, including on Bcc-only sends.
+            if (!items.isEmpty()) {
+                item.addAttribute(new Akonadi::SentBehaviourAttribute(Akonadi::SentBehaviourAttribute::Delete));
+            }
+            items.append(item);
+        }
+        queueJob->setMessages(items);
+        connect(queueJob, &KJob::result, this, &MailClient::handleQueueJobFinished);
+        m_builder = nullptr;
+        setSendState(Queueing);
+        setStatusMessage(i18n("Queueing message…"));
+        queueJob->start();
+    });
+    setSendState(Preparing);
+    if (m_builder == builder) {
+        setStatusMessage(i18n("Preparing message…"));
+        if (m_builder == builder) {
+            builder->start();
+        }
+    }
+}
+
+void MailClient::cancel()
+{
+    if (canCancel()) {
+        m_builder->kill(KJob::EmitResult);
+    }
 }
 
 void MailClient::setDeliveryMode(const DeliveryMode mode, const QDateTime &sendAfter)
@@ -176,54 +258,32 @@ std::optional<int> MailClient::fetchTransportId(const KIdentityManagementCore::I
 {
     const auto transportMgr = MailTransport::TransportManager::self();
 
-    if (!identity.transport().isEmpty()) {
-        return identity.transport().toInt();
-    }
-
-    qWarning(MERKURO_MAIL_LOG) << "Error while loading transport, using default transport instead";
-    int transportId = transportMgr->defaultTransportId();
-    if (transportId != -1) {
-        return transportId;
-    }
-
-    if (!transportMgr->showTransportCreationDialog(nullptr, MailTransport::TransportManager::IfNoTransportExists)) {
-        qCritical() << "Error creating transport";
-        Q_EMIT finished(ResultErrorCreatingTransport, i18n("Error creating transport"));
+    bool valid = true;
+    const auto id = identity.transport().isEmpty() ? transportMgr->defaultTransportId() : identity.transport().toInt(&valid);
+    const auto transport = valid ? transportMgr->transportById(id, false) : nullptr;
+    if (!transport || !transport->isValid()) {
         return std::nullopt;
     }
-
-    // If a bug encountered during creation of the transport and not reported by the dialog
-    transportId = transportMgr->defaultTransportId();
-    return transportId != -1 ? std::make_optional(transportId) : std::nullopt;
+    return id;
 }
 
-bool MailClient::setDeliveryInfo(Akonadi::DispatchModeAttribute &attribute, const DeliveryMode mode, const QDateTime &sendAfter)
+void MailClient::setDeliveryInfo(Akonadi::DispatchModeAttribute &attribute, const DeliveryMode mode, const QDateTime &sendAfter)
 {
-    if (mode == DeliveryMode::Now) {
-        return true;
-    }
-
-    if (mode == DeliveryMode::Scheduled && !sendAfter.isValid()) {
-        qCWarning(MERKURO_MAIL_LOG) << "sendAfter is not valid.";
-        Q_EMIT finished(ResultNoSendDate, i18n("Send date is not valid."));
-        return false;
-    }
-
-    auto dispatchMode = mode == DeliveryMode::Scheduled ? DispatchModeAttribute::Automatic : DispatchModeAttribute::Manual;
+    const auto dispatchMode = mode == DeliveryMode::Manual ? DispatchModeAttribute::Manual : DispatchModeAttribute::Automatic;
     attribute.setDispatchMode(dispatchMode);
 
-    if (sendAfter.isValid()) {
+    if (mode == DeliveryMode::Scheduled) {
         attribute.setSendAfter(sendAfter);
     }
-
-    return true;
 }
 
-bool MailClient::configureQueueBatch(Akonadi::MessageQueueBatchJob *job, int transportId, const KIdentityManagementCore::Identity &identity)
+bool MailClient::configureQueueBatch(Akonadi::MessageQueueBatchJob *job,
+                                     int transportId,
+                                     const KIdentityManagementCore::Identity &identity,
+                                     const QString &envelopeFrom)
 {
     const auto transport = MailTransport::TransportManager::self()->transportById(transportId, false);
-    if (!transport) {
-        Q_EMIT finished(ResultErrorFetchingTransport, i18n("Error loading transport"));
+    if (!transport || !transport->isValid()) {
         return false;
     }
 
@@ -242,12 +302,7 @@ bool MailClient::configureQueueBatch(Akonadi::MessageQueueBatchJob *job, int tra
     }
 
     job->transportAttribute().setTransportId(transportId);
-    auto &address = job->addressAttribute();
-    if (transport->specifySenderOverwriteAddress()) {
-        address.setFrom(KEmailAddress::extractEmailAddress(KEmailAddress::normalizeAddressesAndEncodeIdn(transport->senderOverwriteAddress())));
-    } else {
-        address.setFrom(KEmailAddress::extractEmailAddress(KEmailAddress::normalizeAddressesAndEncodeIdn(identity.primaryEmailAddress())));
-    }
+    job->addressAttribute().setFrom(envelopeFrom);
 
     return true;
 }
@@ -256,10 +311,56 @@ void MailClient::handleQueueJobFinished(KJob *job)
 {
     if (job->error()) {
         qCritical() << "Error queueing message:" << job->errorText();
-        Q_EMIT finished(ResultQueueJobError, i18n("Error queuing message in outbox: %1", job->errorText()));
+        complete(ResultQueueJobError, i18n("Error queuing message in outbox: %1", job->errorText()));
     } else {
-        Q_EMIT finished(ResultSuccess, QString());
+        complete(ResultSuccess);
     }
+}
+
+void MailClient::complete(Result result, const QString &errorString)
+{
+    m_builder = nullptr;
+    setSendState(Idle);
+    setStatusMessage({});
+    Q_EMIT finished(result, errorString);
+}
+
+MailClient::SendState MailClient::sendState() const
+{
+    return m_sendState;
+}
+
+bool MailClient::busy() const
+{
+    return m_sendState != Idle;
+}
+
+bool MailClient::canCancel() const
+{
+    return m_sendState == Preparing && m_builder;
+}
+
+QString MailClient::statusMessage() const
+{
+    return m_statusMessage;
+}
+
+void MailClient::setSendState(SendState state)
+{
+    if (m_sendState == state) {
+        return;
+    }
+    m_sendState = state;
+    Q_EMIT sendStateChanged();
+}
+
+void MailClient::setStatusMessage(const QString &message)
+{
+    if (m_statusMessage == message) {
+        return;
+    }
+    m_statusMessage = message;
+    Q_EMIT statusMessageChanged();
 }
 
 MailHeaderModel *MailClient::headerModel() const

@@ -154,7 +154,7 @@ void MimeMessageBuilder::fail(Error error, const QString &message)
 
 void MimeMessageBuilder::prepare()
 {
-    if (isFinished()) {
+    if (!reportActivity(i18n("Preparing message…"))) {
         return;
     }
     const auto &crypto = m_snapshot.cryptography;
@@ -217,6 +217,9 @@ bool MimeMessageBuilder::prepareVariants()
 
 void MimeMessageBuilder::resolveKeys()
 {
+    if (!reportActivity(i18n("Finding signing and encryption keys…"))) {
+        return;
+    }
     const auto &crypto = m_snapshot.cryptography;
     const auto protocol = crypto.protocol == ComposerState::OpenPGP ? GpgME::OpenPGP : GpgME::CMS;
     Kleo::KeyResolverCore resolver(crypto.encrypt, crypto.sign, protocol);
@@ -270,6 +273,9 @@ void MimeMessageBuilder::resolveKeys()
 
 void MimeMessageBuilder::signContent()
 {
+    if (!reportActivity(i18n("Signing message…"))) {
+        return;
+    }
     const bool openPgp = m_snapshot.cryptography.protocol == ComposerState::OpenPGP;
     const auto protocol = openPgp ? QGpgME::openpgp() : QGpgME::smime();
     if (!protocol) {
@@ -329,6 +335,9 @@ void MimeMessageBuilder::signContent()
 
 void MimeMessageBuilder::encryptContent()
 {
+    if (!reportActivity(i18n("Encrypting message…"))) {
+        return;
+    }
     if (m_encryptionInput.isEmpty()) {
         m_encryptionInput = m_content->encodedContent(KMime::NewlineType::CRLF);
     }
@@ -429,6 +438,15 @@ void MimeMessageBuilder::finishMessage()
     } else {
         emitResult();
     }
+}
+
+bool MimeMessageBuilder::reportActivity(const QString &message)
+{
+    if (isFinished()) {
+        return false;
+    }
+    Q_EMIT description(this, message);
+    return !isFinished();
 }
 
 #include "moc_mimemessagebuilder.cpp"

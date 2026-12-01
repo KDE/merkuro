@@ -28,3 +28,9 @@ ecm_add_test(mailclientsignaturetest.cpp
     LINK_LIBRARIES merkuro_mail_static Qt::Test
     NAME_PREFIX "merkuro-mail-"
 )
+
+ecm_add_test(mailclienttest.cpp
+    TEST_NAME mailclienttest
+    LINK_LIBRARIES merkuro_mail_static Qt::Test
+    NAME_PREFIX "merkuro-mail-"
+)
