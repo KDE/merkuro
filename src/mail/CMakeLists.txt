@@ -4,6 +4,8 @@
 add_subdirectory(settings)
 
 set(merkuro_mail_SRCS
+    agentutil.cpp
+    agentutil.h
     calendarinvitation.cpp
     calendarinvitation.h
     invitationresponsejob.cpp
