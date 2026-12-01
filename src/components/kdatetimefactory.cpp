@@ -20,7 +20,25 @@ Merkuro::KDateTime KDateTimeFactory::fromDateTime(const QDateTime &dateTime) con
 
 Merkuro::KDateTime KDateTimeFactory::fromLocaleTimeString(const QString &value, QLocale::FormatType format) const
 {
-    const auto time = QLocale().toTime(value, format);
+    const QLocale locale;
+    QTime time = locale.toTime(value, format);
+    // The strict parse drops a time typed without the locale's
+    // AM/PM marker; try its other formats, then a 24-hour clock.
+    for (const auto fallback : {QLocale::LongFormat, QLocale::ShortFormat, QLocale::NarrowFormat}) {
+        if (!time.isValid() && fallback != format) {
+            time = locale.toTime(value, fallback);
+        }
+    }
+    if (!time.isValid()) {
+        time = QTime::fromString(value, QStringLiteral("HH:mm"));
+    }
+    if (!time.isValid()) {
+        time = QTime::fromString(value, QStringLiteral("H:mm"));
+    }
+    if (!time.isValid()) {
+        // "05:00am": marker typed against the minutes.
+        time = QTime::fromString(value.simplified().remove(u' '), QStringLiteral("h:mmap"));
+    }
     return time.isValid() ? Merkuro::KDateTime(QDateTime(QDate::currentDate(), time)) : Merkuro::KDateTime();
 }
 
