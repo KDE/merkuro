@@ -6,6 +6,7 @@
 #include "attachmentmodel.h"
 #include "mailheadermodel.h"
 
+#include <QMap>
 #include <QObject>
 #include <QStringList>
 #include <qqmlregistration.h>
@@ -20,8 +21,28 @@ class ComposerState : public QObject
     Q_PROPERTY(QString body READ body WRITE setBody NOTIFY bodyChanged)
     Q_PROPERTY(MailHeaderModel *headerModel READ headerModel CONSTANT)
     Q_PROPERTY(AttachmentModel *attachmentModel READ attachmentModel CONSTANT)
+    Q_PROPERTY(bool sign READ sign WRITE setSign NOTIFY cryptographyChanged)
+    Q_PROPERTY(bool encrypt READ encrypt WRITE setEncrypt NOTIFY cryptographyChanged)
+    Q_PROPERTY(CryptoProtocol cryptoProtocol READ cryptoProtocol WRITE setCryptoProtocol NOTIFY cryptographyChanged)
 
 public:
+    enum CryptoProtocol {
+        OpenPGP,
+        SMime,
+    };
+    Q_ENUM(CryptoProtocol)
+
+    struct Cryptography {
+        bool sign = false;
+        bool encrypt = false;
+        CryptoProtocol protocol = OpenPGP;
+        QString signingKey;
+        // Optional per-address fingerprint overrides, including the sender's encryption key.
+        QMap<QString, QStringList> encryptionKeys;
+
+        bool operator==(const Cryptography &) const = default;
+    };
+
     struct Snapshot {
         uint identityUoid = 0;
         QString subject;
@@ -31,6 +52,7 @@ public:
         QStringList bcc;
         QStringList replyTo;
         QList<ComposerAttachment> attachments;
+        Cryptography cryptography;
     };
 
     explicit ComposerState(QObject *parent = nullptr);
@@ -44,16 +66,26 @@ public:
     [[nodiscard]] MailHeaderModel *headerModel() const;
     [[nodiscard]] AttachmentModel *attachmentModel() const;
     [[nodiscard]] Snapshot snapshot() const;
+    [[nodiscard]] bool sign() const;
+    void setSign(bool sign);
+    [[nodiscard]] bool encrypt() const;
+    void setEncrypt(bool encrypt);
+    [[nodiscard]] CryptoProtocol cryptoProtocol() const;
+    void setCryptoProtocol(CryptoProtocol protocol);
+    [[nodiscard]] Cryptography cryptography() const;
+    void setCryptography(const Cryptography &cryptography);
 
 Q_SIGNALS:
     void identityUoidChanged();
     void subjectChanged();
     void bodyChanged();
+    void cryptographyChanged();
 
 private:
     uint m_identityUoid = 0;
     QString m_subject;
     QString m_body;
+    Cryptography m_cryptography;
     MailHeaderModel *const m_headerModel;
     AttachmentModel *const m_attachmentModel;
 };

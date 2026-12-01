@@ -58,6 +58,8 @@ set(merkuro_mail_SRCS
     composerattachment.h
     composerstate.cpp
     composerstate.h
+    mimemessagebuilder.cpp
+    mimemessagebuilder.h
     foreigntypes.h
 )
 
@@ -86,6 +88,8 @@ target_link_libraries(merkuro_mail_static
         KPim6::IdentityManagementQuick
         KPim6::Mbox
         KF6::Mime
+        KPim6::Libkleo
+        QGpgmeQt6
         KF6::CalendarCore
         KPim6::Libkdepim
         KPim6::PimCommonAkonadi

@@ -27,6 +27,9 @@ private Q_SLOTS:
         state.setIdentityUoid(42);
         state.setSubject(u"Subject"_s);
         state.setBody(u"Body"_s);
+        state.setSign(true);
+        state.setEncrypt(true);
+        state.setCryptoProtocol(ComposerState::SMime);
         state.headerModel()->setValue(0, u"Alice <alice@example.org>"_s);
         state.headerModel()->setType(1, MailHeaderModel::BCC);
         state.headerModel()->setValue(1, u"hidden@example.org"_s);
@@ -38,12 +41,16 @@ private Q_SLOTS:
         QVERIFY(file.remove());
         state.setSubject(u"Changed"_s);
         state.setBody(u"Changed"_s);
+        state.setSign(false);
         state.headerModel()->setValue(0, u"bob@example.org"_s);
         state.attachmentModel()->remove(0);
 
         QCOMPARE(snapshot.identityUoid, 42U);
         QCOMPARE(snapshot.subject, u"Subject"_s);
         QCOMPARE(snapshot.body, u"Body"_s);
+        QVERIFY(snapshot.cryptography.sign);
+        QVERIFY(snapshot.cryptography.encrypt);
+        QCOMPARE(snapshot.cryptography.protocol, ComposerState::SMime);
         QCOMPARE(snapshot.to, QStringList{u"Alice <alice@example.org>"_s});
         QCOMPARE(snapshot.bcc, QStringList{u"hidden@example.org"_s});
         QCOMPARE(snapshot.replyTo, QStringList{u"reply@example.org"_s});

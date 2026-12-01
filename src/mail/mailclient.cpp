@@ -8,38 +8,53 @@
 */
 
 #include "mailclient.h"
-#include "../config-merkuro.h"
 #include "merkuro_mail_debug.h"
+#include "mimemessagebuilder.h"
 
 #include <KEmailAddress>
 #include <KIdentityManagementCore/Identity>
-#include <KIdentityManagementCore/IdentityModel>
+#include <KIdentityManagementCore/IdentityManager>
 
 #include <MailTransport/Transport>
 #include <MailTransport/TransportManager>
 
 #include <KMime/Headers>
 
-#include <MessageComposer/AttachmentControllerBase>
-#include <MessageComposer/AttachmentModel>
-#include <MessageComposer/ComposerJob>
-#include <MessageComposer/GlobalPart>
-#include <MessageComposer/InfoPart>
-#include <MessageComposer/ItipPart>
-#include <MessageComposer/TextPart>
-#include <MessageComposer/Util>
-
 #include <KJob>
 #include <KLocalizedString>
 #include <QTextDocument>
-#include <messagecore/attachmentpart.h>
 
 using namespace Akonadi;
 using namespace Qt::Literals::StringLiterals;
+
+namespace
+{
+QStringList normalizedAddresses(const QStringList &addresses)
+{
+    QStringList result;
+    result.reserve(addresses.size());
+    for (const auto &address : addresses) {
+        result.append(KEmailAddress::normalizeAddressesAndEncodeIdn(address));
+    }
+    return result;
+}
+
+QStringList envelopeAddresses(const QStringList &addresses)
+{
+    QStringList result;
+    for (const auto &address : addresses) {
+        const auto mailboxes = KMime::Types::Mailbox::listFromUnicodeString(address);
+        for (const auto &mailbox : mailboxes) {
+            result.append(QString::fromUtf8(mailbox.address()));
+        }
+    }
+    return result;
+}
+}
+
 MailClient::MailClient(QObject *parent)
     : QObject(parent)
-    , m_headerModel(std::make_unique<MailHeaderModel>())
-    , m_attachmentModel(new AttachmentModel(this))
+    , m_state(new ComposerState(this))
     , m_deliveryMode(DeliveryMode::Now)
 {
 }
@@ -73,46 +88,63 @@ QString MailClient::signature(uint senderUoid) const
 
 void MailClient::send(uint uoid, const QString &subject, const QString &body)
 {
-    if (!m_headerModel->rowCount()) {
+    if (!headerModel()->rowCount()) {
         qCWarning(MERKURO_MAIL_LOG) << "There are no recipients to e-mail";
         Q_EMIT finished(ResultNoRecipients, i18n("There are no recipients to e-mail"));
         return;
     }
 
-    auto const &identity = KIdentityManagementCore::IdentityManager::self()->identityForUoid(uoid);
-
-    auto msg = populateMessageData(identity, subject, body);
-    if (!msg.has_value()) {
-        // Errors emitted by the populateMessageData
+    m_state->setIdentityUoid(uoid);
+    m_state->setSubject(subject);
+    m_state->setBody(body);
+    auto snapshot = m_state->snapshot();
+    snapshot.to = normalizedAddresses(snapshot.to);
+    snapshot.cc = normalizedAddresses(snapshot.cc);
+    snapshot.bcc = normalizedAddresses(snapshot.bcc);
+    snapshot.replyTo = normalizedAddresses(snapshot.replyTo);
+    if (envelopeAddresses(snapshot.to).isEmpty() && envelopeAddresses(snapshot.cc).isEmpty() && envelopeAddresses(snapshot.bcc).isEmpty()) {
+        Q_EMIT finished(ResultReallyNoRecipients, i18n("There are no recipients to e-mail"));
         return;
     }
 
-    auto transportId = fetchTransportId(identity);
+    const auto identity = KIdentityManagementCore::IdentityManager::self()->identityForUoid(snapshot.identityUoid);
+    const auto transportId = fetchTransportId(identity);
     if (!transportId.has_value()) {
         qCWarning(MERKURO_MAIL_LOG) << "No transport found";
         Q_EMIT finished(ResultErrorFetchingTransport, i18n("No transport found"));
         return;
     }
 
-    auto composerPtr = populateComposer(msg.value(), identity, &transportId.value());
-    auto *composer = composerPtr.release();
-    QObject::connect(composer, &MessageComposer::ComposerJob::result, this, [this, transportId, composer, identity, msg]() {
-        for (const auto &message : composer->resultMessages()) {
-            auto messageQueueJob = prepareMessageQueueJob(transportId.value(), composer, identity, message);
-            if (!messageQueueJob.has_value()) {
-                return;
-            }
+    auto &crypto = snapshot.cryptography;
+    const bool openPgp = crypto.protocol == ComposerState::OpenPGP;
+    if (crypto.sign && crypto.signingKey.isEmpty()) {
+        crypto.signingKey = QString::fromLatin1(openPgp ? identity.pgpSigningKey() : identity.smimeSigningKey());
+    }
+    const auto encryptionKey = openPgp ? identity.pgpEncryptionKey() : identity.smimeEncryptionKey();
+    if (crypto.encrypt && !encryptionKey.isEmpty() && !crypto.encryptionKeys.contains(identity.primaryEmailAddress())) {
+        crypto.encryptionKeys.insert(identity.primaryEmailAddress(), {QString::fromLatin1(encryptionKey)});
+    }
 
-            auto deliveryInfoValid = populateMessageQueueJobWithDeliveryInfo(messageQueueJob.value(), m_deliveryMode, m_sendAfter);
-            if (!deliveryInfoValid) {
-                return;
-            }
-
-            messageQueueJob.value()->start();
-        }
-        composer->deleteLater();
-    });
-    composer->start();
+    auto builder = new MimeMessageBuilder(snapshot, KEmailAddress::normalizeAddressesAndEncodeIdn(identity.fullEmailAddr()), this);
+    connect(builder,
+            &KJob::result,
+            this,
+            [this, builder, snapshot, identity, transportId = transportId.value(), mode = m_deliveryMode, sendAfter = m_sendAfter](KJob *job) {
+                if (job->error()) {
+                    Q_EMIT finished(ResultMessageBuildError, job->errorText());
+                    return;
+                }
+                const auto queueJob = prepareMessageQueueJob(transportId, snapshot, identity, builder->message());
+                if (!queueJob.has_value()) {
+                    return;
+                }
+                if (!populateMessageQueueJobWithDeliveryInfo(queueJob.value(), mode, sendAfter)) {
+                    queueJob.value()->deleteLater();
+                    return;
+                }
+                queueJob.value()->start();
+            });
+    builder->start();
 }
 
 void MailClient::setDeliveryMode(const DeliveryMode mode, const QDateTime &sendAfter)
@@ -146,38 +178,6 @@ std::optional<int> MailClient::fetchTransportId(const KIdentityManagementCore::I
     return transportId != -1 ? std::make_optional(transportId) : std::nullopt;
 }
 
-std::optional<MailClient::MessageData>
-MailClient::populateMessageData(const KIdentityManagementCore::Identity &identity, const QString &subject, const QString &body)
-{
-    MessageData msg;
-    msg.from = identity.primaryEmailAddress();
-    msg.subject = subject;
-    msg.body = body;
-
-    const int numberOfRecipients = m_headerModel->rowCount();
-    for (int recipient = 0; recipient < numberOfRecipients; recipient++) {
-        const auto email = m_headerModel->data(m_headerModel->index(recipient, 0), MailHeaderModel::ValueRole).toString();
-        const auto headerRecipient = m_headerModel->data(m_headerModel->index(recipient, 0), MailHeaderModel::TypeRole).value<MailHeaderModel::Header>();
-        if (email.isEmpty()) {
-            continue;
-        } else if (headerRecipient == MailHeaderModel::To) {
-            msg.to.push_back(email);
-        } else if (headerRecipient == MailHeaderModel::CC) {
-            msg.cc.push_back(email);
-        } else if (headerRecipient == MailHeaderModel::BCC) {
-            msg.bcc.push_back(email);
-        }
-    }
-
-    if (msg.cc.isEmpty() && msg.to.isEmpty() && msg.bcc.isEmpty()) {
-        qCWarning(MERKURO_MAIL_LOG) << "There are really no recipients to e-mail";
-        Q_EMIT finished(ResultReallyNoRecipients, i18n("There are no recipients to e-mail"));
-        return std::nullopt;
-    }
-
-    return msg;
-}
-
 bool MailClient::populateMessageQueueJobWithDeliveryInfo(Akonadi::MessageQueueJob *job, const DeliveryMode mode, const QDateTime &sendAfter)
 {
     if (mode == DeliveryMode::Now) {
@@ -200,75 +200,18 @@ bool MailClient::populateMessageQueueJobWithDeliveryInfo(Akonadi::MessageQueueJo
     return true;
 }
 
-std::unique_ptr<MessageComposer::ComposerJob>
-MailClient::populateComposer(const MessageData &msg, KIdentityManagementCore::Identity const &identity, int *transportId)
-{
-    auto composer = std::make_unique<MessageComposer::ComposerJob>();
-    auto *globalPart = composer->globalPart();
-    globalPart->setMDNRequested(false);
-    globalPart->setRequestDeleveryConfirmation(false);
-
-    auto *infoPart = composer->infoPart();
-    infoPart->setCc(msg.cc);
-    infoPart->setTo(msg.to);
-    infoPart->setFrom(msg.from);
-    infoPart->setBcc(msg.bcc);
-    infoPart->setSubject(msg.subject);
-    infoPart->setTransportId(*transportId);
-    infoPart->setUrgent(true);
-    infoPart->setUserAgent(u"Merkuro-Mail"_s);
-
-    // Bridge the new composer state to the existing sender until MIME building is replaced.
-    MessageCore::AttachmentPart::List attachmentParts;
-    for (const auto &attachment : m_attachmentModel->attachments()) {
-        auto part = MessageCore::AttachmentPart::Ptr::create();
-        part->setName(attachment.fileName);
-        part->setFileName(attachment.fileName);
-        part->setUrl(attachment.url);
-        part->setMimeType(attachment.mimeType);
-        part->setData(attachment.data);
-        attachmentParts.append(part);
-    }
-    composer->addAttachmentParts(attachmentParts);
-
-    // Setting Headers
-    QList<KMime::Headers::Base *> extras;
-
-    auto *header = new KMime::Headers::Generic("X-Merkuro-Mail-Transport");
-    header->fromUnicodeString(QString::number(*transportId));
-    extras.push_back(header);
-
-    header = new KMime::Headers::Generic("X-Merkuro-Mail-Transport-Name");
-    // Taken from KIdentityManagement, src/core/identitymodel.cpp
-    auto transportName = QString(identity.identityName() + i18nc("Separator between identity name and email address", " — ") + identity.fullEmailAddr());
-    header->fromUnicodeString(transportName);
-    infoPart->setExtraHeaders(extras);
-
-    header = new KMime::Headers::Generic("X-Merkuro-Mail-Identity");
-    auto uoid = QString::number(identity.uoid());
-    header->fromUnicodeString(uoid);
-    infoPart->setExtraHeaders(extras);
-
-    header = new KMime::Headers::Generic("X-Merkuro-Mail-Identity-Name");
-    auto identityName = identity.identityName();
-    header->fromUnicodeString(identityName);
-    infoPart->setExtraHeaders(extras);
-
-    // Setting Message Body
-    auto *textPart = composer->textPart();
-    textPart->setCleanPlainText(msg.body);
-    textPart->setWordWrappingEnabled(false);
-
-    return composer;
-}
-
 std::optional<Akonadi::MessageQueueJob *> MailClient::prepareMessageQueueJob(const int transportId,
-                                                                             const MessageComposer::ComposerJob *composer,
+                                                                             const ComposerState::Snapshot &snapshot,
                                                                              const KIdentityManagementCore::Identity &identity,
                                                                              const std::shared_ptr<KMime::Message> &message)
 {
-    Akonadi::MessageQueueJob *qjob = new Akonadi::MessageQueueJob(this);
-    message->assemble();
+    const auto transport = MailTransport::TransportManager::self()->transportById(transportId, false);
+    if (!transport) {
+        Q_EMIT finished(ResultErrorFetchingTransport, i18n("Error loading transport"));
+        return std::nullopt;
+    }
+
+    auto qjob = new Akonadi::MessageQueueJob(this);
     qjob->setMessage(message);
 
     if (identity.disabledFcc()) {
@@ -284,21 +227,16 @@ std::optional<Akonadi::MessageQueueJob *> MailClient::prepareMessageQueueJob(con
     }
 
     qjob->transportAttribute().setTransportId(transportId);
-    const auto transport = MailTransport::TransportManager::self()->transportById(transportId);
-    if (transport && transport->specifySenderOverwriteAddress()) {
+    if (transport->specifySenderOverwriteAddress()) {
         qjob->addressAttribute().setFrom(
             KEmailAddress::extractEmailAddress(KEmailAddress::normalizeAddressesAndEncodeIdn(transport->senderOverwriteAddress())));
-    } else if (!transport) {
-        qCritical() << "Error loading transport";
-        Q_EMIT finished(ResultErrorFetchingTransport, i18n("Error loading transport"));
-        return std::nullopt;
     } else {
-        qjob->addressAttribute().setFrom(KEmailAddress::extractEmailAddress(KEmailAddress::normalizeAddressesAndEncodeIdn(composer->infoPart()->from())));
+        qjob->addressAttribute().setFrom(KEmailAddress::extractEmailAddress(KEmailAddress::normalizeAddressesAndEncodeIdn(identity.primaryEmailAddress())));
     }
 
-    qjob->addressAttribute().setTo(MessageComposer::Util::cleanUpEmailListAndEncoding(composer->infoPart()->to()));
-    qjob->addressAttribute().setCc(MessageComposer::Util::cleanUpEmailListAndEncoding(composer->infoPart()->cc()));
-    qjob->addressAttribute().setBcc(MessageComposer::Util::cleanUpEmailListAndEncoding(composer->infoPart()->bcc()));
+    qjob->addressAttribute().setTo(envelopeAddresses(snapshot.to));
+    qjob->addressAttribute().setCc(envelopeAddresses(snapshot.cc));
+    qjob->addressAttribute().setBcc(envelopeAddresses(snapshot.bcc));
 
     connect(qjob, &KJob::finished, this, &MailClient::handleQueueJobFinished);
 
@@ -317,12 +255,17 @@ void MailClient::handleQueueJobFinished(KJob *job)
 
 MailHeaderModel *MailClient::headerModel() const
 {
-    return m_headerModel.get();
+    return m_state->headerModel();
 }
 
 AttachmentModel *MailClient::attachmentModel() const
 {
-    return m_attachmentModel;
+    return m_state->attachmentModel();
+}
+
+ComposerState *MailClient::state() const
+{
+    return m_state;
 }
 
 #include "moc_mailclient.cpp"

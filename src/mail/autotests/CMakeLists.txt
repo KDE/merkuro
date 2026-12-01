@@ -1,6 +1,16 @@
 # SPDX-FileCopyrightText: 2026 Carl Schwan <carlschwan@kde.org>
 # SPDX-License-Identifier: BSD-2-Clause
 
+set(GNUPGHOME "${CMAKE_CURRENT_BINARY_DIR}/gnupg_home")
+file(COPY "${CMAKE_CURRENT_SOURCE_DIR}/gnupg_home/" DESTINATION "${GNUPGHOME}")
+include(${LIBKLEO_TEST_MODULE_PATH}/KleoAddGpgCryptoTest.cmake)
+
+add_executable(mimemessagebuildertest mimemessagebuildertest.cpp ../mimemessagebuilder.cpp)
+target_link_libraries(mimemessagebuildertest PRIVATE
+    KF6::Mime KF6::Codecs KF6::CoreAddons KF6::I18n KPim6::Libkleo QGpgmeQt6 Qt::Test Qt::Qml
+)
+add_gpg_crypto_test(mimemessagebuildertest merkuro-mail-mimemessagebuildertest)
+
 ecm_add_test(composerstatetest.cpp ../composerstate.cpp ../attachmentmodel.cpp ../mailheadermodel.cpp
     TEST_NAME composerstatetest
     LINK_LIBRARIES Qt::Test Qt::Qml
