@@ -18,6 +18,11 @@
 #include <MailTransport/Transport>
 #include <MailTransport/TransportManager>
 
+#include <Akonadi/AddressAttribute>
+#include <Akonadi/DispatchModeAttribute>
+#include <Akonadi/SentBehaviourAttribute>
+#include <Akonadi/TransportAttribute>
+
 #include <KMime/Headers>
 
 #include <KJob>
@@ -129,20 +134,34 @@ void MailClient::send(uint uoid, const QString &subject, const QString &body)
     connect(builder,
             &KJob::result,
             this,
-            [this, builder, snapshot, identity, transportId = transportId.value(), mode = m_deliveryMode, sendAfter = m_sendAfter](KJob *job) {
+            [this, builder, identity, transportId = transportId.value(), mode = m_deliveryMode, sendAfter = m_sendAfter](KJob *job) {
                 if (job->error()) {
                     Q_EMIT finished(ResultMessageBuildError, job->errorText());
                     return;
                 }
-                const auto queueJob = prepareMessageQueueJob(transportId, snapshot, identity, builder->message());
-                if (!queueJob.has_value()) {
+                auto queueJob = new Akonadi::MessageQueueBatchJob(this);
+                if (!configureQueueBatch(queueJob, transportId, identity) || !setDeliveryInfo(queueJob->dispatchModeAttribute(), mode, sendAfter)) {
+                    queueJob->deleteLater();
                     return;
                 }
-                if (!populateMessageQueueJobWithDeliveryInfo(queueJob.value(), mode, sendAfter)) {
-                    queueJob.value()->deleteLater();
-                    return;
+                Akonadi::Item::List items;
+                for (const auto &message : builder->messages()) {
+                    Akonadi::Item item;
+                    item.setPayload<std::shared_ptr<KMime::Message>>(message.message);
+                    auto address = queueJob->addressAttribute().clone();
+                    address->setTo(message.to);
+                    address->setCc(message.cc);
+                    address->setBcc(message.bcc);
+                    item.addAttribute(address);
+                    // Keep one Sent copy for this logical message, including on Bcc-only sends.
+                    if (!items.isEmpty()) {
+                        item.addAttribute(new Akonadi::SentBehaviourAttribute(Akonadi::SentBehaviourAttribute::Delete));
+                    }
+                    items.append(item);
                 }
-                queueJob.value()->start();
+                queueJob->setMessages(items);
+                connect(queueJob, &KJob::result, this, &MailClient::handleQueueJobFinished);
+                queueJob->start();
             });
     builder->start();
 }
@@ -178,7 +197,7 @@ std::optional<int> MailClient::fetchTransportId(const KIdentityManagementCore::I
     return transportId != -1 ? std::make_optional(transportId) : std::nullopt;
 }
 
-bool MailClient::populateMessageQueueJobWithDeliveryInfo(Akonadi::MessageQueueJob *job, const DeliveryMode mode, const QDateTime &sendAfter)
+bool MailClient::setDeliveryInfo(Akonadi::DispatchModeAttribute &attribute, const DeliveryMode mode, const QDateTime &sendAfter)
 {
     if (mode == DeliveryMode::Now) {
         return true;
@@ -191,56 +210,46 @@ bool MailClient::populateMessageQueueJobWithDeliveryInfo(Akonadi::MessageQueueJo
     }
 
     auto dispatchMode = mode == DeliveryMode::Scheduled ? DispatchModeAttribute::Automatic : DispatchModeAttribute::Manual;
-    job->dispatchModeAttribute().setDispatchMode(dispatchMode);
+    attribute.setDispatchMode(dispatchMode);
 
     if (sendAfter.isValid()) {
-        job->dispatchModeAttribute().setSendAfter(sendAfter);
+        attribute.setSendAfter(sendAfter);
     }
 
     return true;
 }
 
-std::optional<Akonadi::MessageQueueJob *> MailClient::prepareMessageQueueJob(const int transportId,
-                                                                             const ComposerState::Snapshot &snapshot,
-                                                                             const KIdentityManagementCore::Identity &identity,
-                                                                             const std::shared_ptr<KMime::Message> &message)
+bool MailClient::configureQueueBatch(Akonadi::MessageQueueBatchJob *job, int transportId, const KIdentityManagementCore::Identity &identity)
 {
     const auto transport = MailTransport::TransportManager::self()->transportById(transportId, false);
     if (!transport) {
         Q_EMIT finished(ResultErrorFetchingTransport, i18n("Error loading transport"));
-        return std::nullopt;
+        return false;
     }
 
-    auto qjob = new Akonadi::MessageQueueJob(this);
-    qjob->setMessage(message);
+    auto &sent = job->sentBehaviourAttribute();
 
     if (identity.disabledFcc()) {
-        qjob->sentBehaviourAttribute().setSentBehaviour(Akonadi::SentBehaviourAttribute::Delete);
+        sent.setSentBehaviour(Akonadi::SentBehaviourAttribute::Delete);
     } else {
         const Akonadi::Collection sentCollection(identity.fcc().toLongLong());
         if (sentCollection.isValid()) {
-            qjob->sentBehaviourAttribute().setSentBehaviour(Akonadi::SentBehaviourAttribute::MoveToCollection);
-            qjob->sentBehaviourAttribute().setMoveToCollection(sentCollection);
+            sent.setSentBehaviour(Akonadi::SentBehaviourAttribute::MoveToCollection);
+            sent.setMoveToCollection(sentCollection);
         } else {
-            qjob->sentBehaviourAttribute().setSentBehaviour(Akonadi::SentBehaviourAttribute::MoveToDefaultSentCollection);
+            sent.setSentBehaviour(Akonadi::SentBehaviourAttribute::MoveToDefaultSentCollection);
         }
     }
 
-    qjob->transportAttribute().setTransportId(transportId);
+    job->transportAttribute().setTransportId(transportId);
+    auto &address = job->addressAttribute();
     if (transport->specifySenderOverwriteAddress()) {
-        qjob->addressAttribute().setFrom(
-            KEmailAddress::extractEmailAddress(KEmailAddress::normalizeAddressesAndEncodeIdn(transport->senderOverwriteAddress())));
+        address.setFrom(KEmailAddress::extractEmailAddress(KEmailAddress::normalizeAddressesAndEncodeIdn(transport->senderOverwriteAddress())));
     } else {
-        qjob->addressAttribute().setFrom(KEmailAddress::extractEmailAddress(KEmailAddress::normalizeAddressesAndEncodeIdn(identity.primaryEmailAddress())));
+        address.setFrom(KEmailAddress::extractEmailAddress(KEmailAddress::normalizeAddressesAndEncodeIdn(identity.primaryEmailAddress())));
     }
 
-    qjob->addressAttribute().setTo(envelopeAddresses(snapshot.to));
-    qjob->addressAttribute().setCc(envelopeAddresses(snapshot.cc));
-    qjob->addressAttribute().setBcc(envelopeAddresses(snapshot.bcc));
-
-    connect(qjob, &KJob::finished, this, &MailClient::handleQueueJobFinished);
-
-    return qjob;
+    return true;
 }
 
 void MailClient::handleQueueJobFinished(KJob *job)

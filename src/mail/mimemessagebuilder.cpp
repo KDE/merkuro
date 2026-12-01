@@ -18,12 +18,35 @@
 #include <gpgme++/signingresult.h>
 
 #include <QDateTime>
+#include <QSet>
 #include <QTimer>
 
 using namespace Qt::Literals::StringLiterals;
 
 namespace
 {
+QString normalizedAddress(const QString &address)
+{
+    return QString::fromStdString(GpgME::UserID::addrSpecFromString(address.toUtf8().constData()));
+}
+
+QStringList envelopeAddresses(const QStringList &addresses, QSet<QString> &seen)
+{
+    QStringList result;
+    for (const auto &address : addresses) {
+        const auto mailboxes = KMime::Types::Mailbox::listFromUnicodeString(address);
+        for (const auto &mailbox : mailboxes) {
+            const auto email = QString::fromUtf8(mailbox.address());
+            const auto normalized = normalizedAddress(email);
+            if (!seen.contains(normalized)) {
+                seen.insert(normalized);
+                result.append(email);
+            }
+        }
+    }
+    return result;
+}
+
 void setPlainText(KMime::Content &content, const QString &body)
 {
     content.contentType()->setMimeType("text/plain");
@@ -105,9 +128,9 @@ void MimeMessageBuilder::start()
     QTimer::singleShot(0, this, &MimeMessageBuilder::prepare);
 }
 
-std::shared_ptr<KMime::Message> MimeMessageBuilder::message() const
+QList<MimeMessageBuilder::PreparedMessage> MimeMessageBuilder::messages() const
 {
-    return m_message;
+    return isFinished() && !error() ? m_messages : QList<PreparedMessage>();
 }
 
 bool MimeMessageBuilder::doKill()
@@ -123,6 +146,7 @@ bool MimeMessageBuilder::doKill()
 
 void MimeMessageBuilder::fail(Error error, const QString &message)
 {
+    m_messages.clear();
     setError(error);
     setErrorText(message);
     emitResult();
@@ -134,10 +158,10 @@ void MimeMessageBuilder::prepare()
         return;
     }
     const auto &crypto = m_snapshot.cryptography;
-    if (crypto.encrypt && !m_snapshot.bcc.isEmpty()) {
-        fail(UnsupportedConfiguration, i18n("Encrypting messages with Bcc recipients is not supported yet."));
+    if (!prepareVariants()) {
         return;
     }
+    m_date = QDateTime::currentDateTime();
     m_content = makeBody(m_snapshot);
     if (!crypto.sign && !crypto.encrypt) {
         finishMessage();
@@ -164,6 +188,33 @@ void MimeMessageBuilder::prepare()
     m_keyCache->startKeyListing();
 }
 
+bool MimeMessageBuilder::prepareVariants()
+{
+    QSet<QString> seen;
+    PreparedMessage visible;
+    visible.to = envelopeAddresses(m_snapshot.to, seen);
+    visible.cc = envelopeAddresses(m_snapshot.cc, seen);
+    const auto bcc = envelopeAddresses(m_snapshot.bcc, seen);
+    if (!m_snapshot.cryptography.encrypt) {
+        visible.bcc = bcc;
+        m_variants.append({visible, {}});
+    } else {
+        if (!visible.to.isEmpty() || !visible.cc.isEmpty()) {
+            m_variants.append({visible, {}});
+        }
+        for (const auto &address : bcc) {
+            PreparedMessage hidden;
+            hidden.bcc = {address};
+            m_variants.append({hidden, {}});
+        }
+        if (m_variants.isEmpty()) {
+            fail(KeyResolutionError, i18n("There are no recipients to e-mail."));
+            return false;
+        }
+    }
+    return true;
+}
+
 void MimeMessageBuilder::resolveKeys()
 {
     const auto &crypto = m_snapshot.cryptography;
@@ -171,7 +222,11 @@ void MimeMessageBuilder::resolveKeys()
     Kleo::KeyResolverCore resolver(crypto.encrypt, crypto.sign, protocol);
     resolver.setAllowMixedProtocols(false);
     resolver.setSender(m_from); // Includes encryption to self.
-    resolver.setRecipients(m_snapshot.to + m_snapshot.cc);
+    QStringList recipients;
+    for (const auto &variant : std::as_const(m_variants)) {
+        recipients += variant.message.to + variant.message.cc + variant.message.bcc;
+    }
+    resolver.setRecipients(recipients);
     if (!crypto.signingKey.isEmpty()) {
         resolver.setSigningKeys({crypto.signingKey});
     }
@@ -182,12 +237,29 @@ void MimeMessageBuilder::resolveKeys()
         return;
     }
     m_signingKeys = resolved.solution.signingKeys;
-    for (const auto &keys : resolved.solution.encryptionKeys) {
-        m_encryptionKeys.insert(m_encryptionKeys.end(), keys.begin(), keys.end());
-    }
-    if ((crypto.sign && m_signingKeys.empty()) || (crypto.encrypt && m_encryptionKeys.empty())) {
+    if (crypto.sign && m_signingKeys.empty()) {
         fail(KeyResolutionError, i18n("No suitable signing or encryption keys are available."));
         return;
+    }
+    if (crypto.encrypt) {
+        for (auto &variant : m_variants) {
+            const auto addresses = QStringList{resolver.normalizedSender()} + variant.message.to + variant.message.cc + variant.message.bcc;
+            QSet<QByteArray> seenKeys;
+            for (const auto &address : addresses) {
+                const auto keys = resolved.solution.encryptionKeys.value(normalizedAddress(address));
+                if (keys.empty()) {
+                    fail(KeyResolutionError, i18n("No suitable encryption key is available for %1.", address));
+                    return;
+                }
+                for (const auto &key : keys) {
+                    const QByteArray fingerprint(key.primaryFingerprint());
+                    if (!seenKeys.contains(fingerprint)) {
+                        seenKeys.insert(fingerprint);
+                        variant.encryptionKeys.push_back(key);
+                    }
+                }
+            }
+        }
     }
     if (crypto.sign) {
         signContent();
@@ -257,6 +329,9 @@ void MimeMessageBuilder::signContent()
 
 void MimeMessageBuilder::encryptContent()
 {
+    if (m_encryptionInput.isEmpty()) {
+        m_encryptionInput = m_content->encodedContent(KMime::NewlineType::CRLF);
+    }
     const bool openPgp = m_snapshot.cryptography.protocol == ComposerState::OpenPGP;
     const auto protocol = openPgp ? QGpgME::openpgp() : QGpgME::smime();
     if (!protocol) {
@@ -304,7 +379,7 @@ void MimeMessageBuilder::encryptContent()
         m_content->assemble();
         finishMessage();
     });
-    const auto error = job->start(m_encryptionKeys, m_content->encodedContent(KMime::NewlineType::CRLF), false);
+    const auto error = job->start(m_variants.at(m_currentVariant).encryptionKeys, m_encryptionInput, false);
     if (error) {
         job->deleteLater();
         m_cryptoJob = nullptr;
@@ -314,34 +389,46 @@ void MimeMessageBuilder::encryptContent()
 
 void MimeMessageBuilder::finishMessage()
 {
-    m_message = std::make_shared<KMime::Message>();
-    m_message->setContent(m_content->encodedContent());
+    auto message = std::make_shared<KMime::Message>();
+    message->setContent(m_content->encodedContent());
     // Keep MIME children immutable, particularly the signed entity, while adding outer headers.
-    m_message->setFrozen(true);
-    m_message->parse();
-    m_message->setFrozen(false);
-    m_message->from()->fromUnicodeString(m_from);
+    message->setFrozen(true);
+    message->parse();
+    message->setFrozen(false);
+    message->from()->fromUnicodeString(m_from);
     if (!m_snapshot.to.isEmpty()) {
-        m_message->to()->fromUnicodeString(m_snapshot.to.join(u", "_s));
+        message->to()->fromUnicodeString(m_snapshot.to.join(u", "_s));
     }
     if (!m_snapshot.cc.isEmpty()) {
-        m_message->cc()->fromUnicodeString(m_snapshot.cc.join(u", "_s));
+        message->cc()->fromUnicodeString(m_snapshot.cc.join(u", "_s));
     }
     if (!m_snapshot.replyTo.isEmpty()) {
-        m_message->replyTo()->fromUnicodeString(m_snapshot.replyTo.join(u", "_s));
+        message->replyTo()->fromUnicodeString(m_snapshot.replyTo.join(u", "_s));
     }
     // Bcc and local identity/transport settings belong to delivery, never to the wire headers.
     auto subject = m_snapshot.subject;
     subject.replace(u'\r', u' ');
     subject.replace(u'\n', u' ');
-    m_message->subject()->fromUnicodeString(subject);
-    m_message->date()->setDateTime(QDateTime::currentDateTime());
-    const auto senders = m_message->from()->mailboxes();
-    m_message->messageID()->generate(senders.isEmpty() ? QByteArray() : senders.constFirst().addrSpec().domain.toLatin1());
-    m_message->header<KMime::Headers::MIMEVersion>()->from7BitString("1.0");
-    m_message->userAgent()->fromUnicodeString(u"Merkuro-Mail"_s);
-    m_message->assemble();
-    emitResult();
+    message->subject()->fromUnicodeString(subject);
+    message->date()->setDateTime(m_date);
+    if (m_messageId.isEmpty()) {
+        const auto senders = message->from()->mailboxes();
+        message->messageID()->generate(senders.isEmpty() ? QByteArray() : senders.constFirst().addrSpec().domain.toLatin1());
+        m_messageId = message->messageID()->identifier();
+    } else {
+        message->messageID()->setIdentifier(m_messageId);
+    }
+    message->header<KMime::Headers::MIMEVersion>()->from7BitString("1.0");
+    message->userAgent()->fromUnicodeString(u"Merkuro-Mail"_s);
+    message->assemble();
+    auto prepared = m_variants.at(m_currentVariant).message;
+    prepared.message = std::move(message);
+    m_messages.append(prepared);
+    if (++m_currentVariant < m_variants.size()) {
+        encryptContent();
+    } else {
+        emitResult();
+    }
 }
 
 #include "moc_mimemessagebuilder.cpp"
