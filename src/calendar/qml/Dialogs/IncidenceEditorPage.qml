@@ -1080,11 +1080,7 @@ FormCard.FormCardPage {
                 autoSeparators: true
 
                 QQC2.ScrollView {
-                    // Sized to fit six lines: the paddings, six line
-                    // heights and the text document's own margins,
-                    // plus a few pixels of slack, so the scrollbar
-                    // only appears once there is something to scroll.
-                    Layout.preferredHeight: noteTextArea.topPadding + noteTextArea.bottomPadding + noteFontMetrics.lineSpacing * 6 + 14
+                    Layout.preferredHeight: noteTextArea.topPadding + noteTextArea.bottomPadding + noteFontMetrics.lineSpacing * 6 + Kirigami.Units.gridUnit
                     Layout.fillWidth: true
 
                     FontMetrics {
@@ -1092,9 +1088,6 @@ FormCard.FormCardPage {
                         font: noteTextArea.font
                     }
 
-                    // A bare TextArea does not scroll inside the page's
-                    // own flickable; the ScrollView's flickable does, and
-                    // it brings the scrollbar with it.
                     QQC2.TextArea {
                         id: noteTextArea
                         objectName: "descriptionField"
