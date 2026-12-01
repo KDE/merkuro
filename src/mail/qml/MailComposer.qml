@@ -192,12 +192,11 @@ Kirigami.ScrollablePage {
                     KeyNavigation.tab: sendButton
 
                     text: KI18n.i18nc("@action:button", "Attach Document")
-                    onClicked: {
-                        let dialog = Qt.createComponent("QtQuick.Dialogs", "FileDialog").createObject() as FileDialog;
-                        dialog.accepted.connect(() => {
-                            mailClient.attachmentModel.addAttachment(dialog.selectedFile)
-                        });
-                        (dialog as QQC2.Dialog).open();
+                    onClicked: attachmentFileDialog.open()
+
+                    FileDialog {
+                        id: attachmentFileDialog
+                        onAccepted: mailClient.attachmentModel.addAttachment(attachmentFileDialog.selectedFile)
                     }
                 }
                 Item {
