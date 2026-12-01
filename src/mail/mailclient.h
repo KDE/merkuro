@@ -10,7 +10,8 @@
 #pragma once
 
 #include "composerstate.h"
-#include <Akonadi/MessageQueueJob>
+#include "mimemessagebuilder.h"
+#include <Akonadi/MessageQueueBatchJob>
 #include <KMime/Message>
 #include <QObject>
 
@@ -25,6 +26,7 @@ class KJob;
 
 namespace Akonadi
 {
+class DispatchModeAttribute;
 
 class MailClient : public QObject
 {
@@ -65,14 +67,11 @@ public:
     Q_INVOKABLE void setDeliveryMode(const DeliveryMode mode, const QDateTime &sendAfter = QDateTime());
 
 private:
-    bool populateMessageQueueJobWithDeliveryInfo(Akonadi::MessageQueueJob *job, const DeliveryMode mode, const QDateTime &sendAfter);
+    bool setDeliveryInfo(Akonadi::DispatchModeAttribute &attribute, DeliveryMode mode, const QDateTime &sendAfter);
 
     std::optional<int> fetchTransportId(const KIdentityManagementCore::Identity &identity);
 
-    std::optional<Akonadi::MessageQueueJob *> prepareMessageQueueJob(const int transportId,
-                                                                     const ComposerState::Snapshot &snapshot,
-                                                                     const KIdentityManagementCore::Identity &identity,
-                                                                     const std::shared_ptr<KMime::Message> &message);
+    bool configureQueueBatch(Akonadi::MessageQueueBatchJob *job, int transportId, const KIdentityManagementCore::Identity &identity);
 
     void handleQueueJobFinished(KJob *job);
 

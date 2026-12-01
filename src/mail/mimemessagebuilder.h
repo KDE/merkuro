@@ -7,6 +7,7 @@
 
 #include <KJob>
 #include <KMime/Message>
+#include <QDateTime>
 #include <QPointer>
 
 #include <gpgme++/key.h>
@@ -30,6 +31,13 @@ class MimeMessageBuilder : public KJob
     Q_OBJECT
 
 public:
+    struct PreparedMessage {
+        std::shared_ptr<KMime::Message> message;
+        QStringList to;
+        QStringList cc;
+        QStringList bcc;
+    };
+
     enum Error {
         KeyResolutionError = KJob::UserDefinedError,
         CryptographyError,
@@ -40,13 +48,14 @@ public:
     ~MimeMessageBuilder() override;
 
     void start() override;
-    [[nodiscard]] std::shared_ptr<KMime::Message> message() const;
+    [[nodiscard]] QList<PreparedMessage> messages() const;
 
 protected:
     bool doKill() override;
 
 private:
     void prepare();
+    bool prepareVariants();
     void resolveKeys();
     void signContent();
     void encryptContent();
@@ -57,10 +66,18 @@ private:
     const QString m_from;
     bool m_started = false;
     std::unique_ptr<KMime::Content> m_content;
-    std::shared_ptr<KMime::Message> m_message;
+    struct Variant {
+        PreparedMessage message;
+        std::vector<GpgME::Key> encryptionKeys;
+    };
+    QList<Variant> m_variants;
+    qsizetype m_currentVariant = 0;
+    QList<PreparedMessage> m_messages;
+    QByteArray m_encryptionInput;
+    QByteArray m_messageId;
+    QDateTime m_date;
     std::shared_ptr<Kleo::KeyCache> m_keyCache;
     QMetaObject::Connection m_keyListingConnection;
     QPointer<QGpgME::Job> m_cryptoJob;
     std::vector<GpgME::Key> m_signingKeys;
-    std::vector<GpgME::Key> m_encryptionKeys;
 };

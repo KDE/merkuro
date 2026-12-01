@@ -22,6 +22,10 @@ namespace
 {
 constexpr auto pgpFingerprint = "F50DBB1B1BAA4F9687806B9DDF787815486F6153";
 constexpr auto smimeFingerprint = "9EEEC4980168250C920DCFEFEF6D34E1D70C848F";
+constexpr auto pgpHiddenOne = "D3B89AE9D5DB4E722F218EABB7D6F6626907AB57";
+constexpr auto pgpHiddenTwo = "E48A2DCF5EE95D4C182B954C9EFEDB24A8BD1E72";
+constexpr auto smimeHiddenOne = "3899CDBD00054C7247358D9EFD1AC0AE1A924EB3";
+constexpr auto smimeHiddenTwo = "24AF9E945C7AED7CAAAA3D4B3721838C86BA2DA1";
 }
 
 class MimeMessageBuilderTest : public QObject
@@ -41,11 +45,16 @@ private Q_SLOTS:
             std::unique_ptr<GpgME::Context> context(GpgME::Context::createForProtocol(openPgp ? GpgME::OpenPGP : GpgME::CMS));
             QVERIFY(context);
             context->setKeyListMode(GpgME::Local | GpgME::Validate | GpgME::WithSecret);
-            GpgME::Error error;
-            const auto key = context->key(openPgp ? pgpFingerprint : smimeFingerprint, error, true);
-            QVERIFY2(!error, error.asStdString().c_str());
-            QVERIFY(!key.isNull());
-            keys.push_back(key);
+            const auto fingerprints = openPgp
+                ? QStringList{QString::fromLatin1(pgpFingerprint), QString::fromLatin1(pgpHiddenOne), QString::fromLatin1(pgpHiddenTwo)}
+                : QStringList{QString::fromLatin1(smimeFingerprint), QString::fromLatin1(smimeHiddenOne), QString::fromLatin1(smimeHiddenTwo)};
+            for (const auto &fingerprint : fingerprints) {
+                GpgME::Error error;
+                const auto key = context->key(fingerprint.toLatin1().constData(), error, true);
+                QVERIFY2(!error, error.asStdString().c_str());
+                QVERIFY(!key.isNull());
+                keys.push_back(key);
+            }
         }
         m_keyCache = Kleo::KeyCache::mutableInstance();
         m_keyCache->setKeys(keys);
@@ -85,7 +94,8 @@ private Q_SLOTS:
         QCOMPARE(finished.count(), 0);
         QVERIFY(finished.wait());
         QCOMPARE(builder.error(), 0);
-        const auto message = builder.message();
+        QCOMPARE(builder.messages().size(), 1);
+        const auto message = builder.messages().constFirst().message;
         QVERIFY(message);
         KMime::Message parsed;
         parsed.setContent(KMime::CRLFtoLF(message->encodedContent(KMime::NewlineType::CRLF)));
@@ -140,7 +150,8 @@ private Q_SLOTS:
         builder.start();
         QVERIFY(finished.wait());
         QCOMPARE(builder.error(), 0);
-        const auto message = builder.message();
+        QCOMPARE(builder.messages().size(), 1);
+        const auto message = builder.messages().constFirst().message;
         QVERIFY(message);
         KMime::Message parsed;
         parsed.setContent(KMime::CRLFtoLF(message->encodedContent(KMime::NewlineType::CRLF)));
@@ -204,7 +215,8 @@ private Q_SLOTS:
         QCOMPARE(finished.count(), 0);
         QVERIFY(finished.wait(30000));
         QVERIFY2(!builder.error(), qPrintable(builder.errorText()));
-        const auto message = builder.message();
+        QCOMPARE(builder.messages().size(), 1);
+        const auto message = builder.messages().constFirst().message;
         QVERIFY(message);
         // Exercise the same reassembly and serialization used by the queue/serializer.
         message->assemble();
@@ -248,10 +260,122 @@ private Q_SLOTS:
         QCOMPARE(KCodecs::quotedPrintableDecode(content->body()), snapshot.body.toUtf8());
     }
 
+    void encryptedBcc_data()
+    {
+        QTest::addColumn<bool>("openPgp");
+        QTest::addColumn<bool>("bccOnly");
+        QTest::newRow("pgp-mixed") << true << false;
+        QTest::newRow("pgp-bcc-only") << true << true;
+        QTest::newRow("smime-mixed") << false << false;
+        QTest::newRow("smime-bcc-only") << false << true;
+    }
+
+    void encryptedBcc()
+    {
+        QFETCH(bool, openPgp);
+        QFETCH(bool, bccOnly);
+        ComposerState::Snapshot snapshot;
+        snapshot.body = u"Private copies"_s;
+        snapshot.cryptography.sign = true;
+        snapshot.cryptography.encrypt = true;
+        snapshot.cryptography.protocol = openPgp ? ComposerState::OpenPGP : ComposerState::SMime;
+        snapshot.bcc = {u"Hidden one <hidden-one@example.org>, Hidden two <hidden-two@example.org>"_s, u"hidden-one@example.org"_s};
+        if (!bccOnly) {
+            snapshot.to = {u"sender@example.org"_s};
+            snapshot.cc = {u"SENDER@example.org"_s};
+            snapshot.bcc.append(u"sender@example.org"_s);
+        }
+        MimeMessageBuilder builder(snapshot, u"sender@example.org"_s);
+        builder.setAutoDelete(false);
+        QSignalSpy finished(&builder, &KJob::result);
+        builder.start();
+        QVERIFY(builder.messages().isEmpty());
+        QVERIFY(finished.wait(30000));
+        QVERIFY2(!builder.error(), qPrintable(builder.errorText()));
+        const auto messages = builder.messages();
+        QCOMPARE(messages.size(), bccOnly ? 2 : 3);
+        const auto id = messages.constFirst().message->messageID()->as7BitString();
+        const auto date = messages.constFirst().message->date()->dateTime();
+        std::unique_ptr<GpgME::Context> context(GpgME::Context::createForProtocol(openPgp ? GpgME::OpenPGP : GpgME::CMS));
+        QVERIFY(context);
+        for (int i = 0; i < messages.size(); ++i) {
+            const auto &prepared = messages.at(i);
+            const int hiddenIndex = i - (bccOnly ? 0 : 1);
+            QVERIFY(prepared.message);
+            QCOMPARE(prepared.message->messageID()->as7BitString(), id);
+            QCOMPARE(prepared.message->date()->dateTime(), date);
+            if (hiddenIndex < 0) {
+                QCOMPARE(prepared.to, QStringList{u"sender@example.org"_s});
+                QVERIFY(prepared.cc.isEmpty());
+                QVERIFY(prepared.bcc.isEmpty());
+            } else {
+                QVERIFY(prepared.to.isEmpty());
+                QVERIFY(prepared.cc.isEmpty());
+                QCOMPARE(prepared.bcc, QStringList{hiddenIndex == 0 ? u"hidden-one@example.org"_s : u"hidden-two@example.org"_s});
+            }
+            KMime::Message parsed;
+            parsed.setContent(KMime::CRLFtoLF(prepared.message->encodedContent(KMime::NewlineType::CRLF)));
+            parsed.parse();
+            QVERIFY(!parsed.bcc(KMime::DontCreate));
+            QVERIFY(!prepared.message->encodedContent().contains("hidden-one@example.org"));
+            QVERIFY(!prepared.message->encodedContent().contains("hidden-two@example.org"));
+            const auto cipherText = openPgp ? parsed.contents().at(1)->decodedBody() : parsed.decodedBody();
+            GpgME::Data input(cipherText.constData(), cipherText.size());
+            GpgME::Data output;
+            const auto result = context->decrypt(input, output);
+            QVERIFY(!result.error());
+            QStringList expectedKeys;
+            const auto addKey = [this, &expectedKeys](const char *fingerprint) {
+                const auto key = m_keyCache->findByFingerprint(fingerprint);
+                for (const auto &subkey : key.subkeys()) {
+                    if (subkey.canEncrypt()) {
+                        expectedKeys.append(QString::fromLatin1(subkey.keyID()).right(16));
+                    }
+                }
+            };
+            addKey(openPgp ? pgpFingerprint : smimeFingerprint);
+            if (hiddenIndex >= 0) {
+                addKey(openPgp ? (hiddenIndex == 0 ? pgpHiddenOne : pgpHiddenTwo) : (hiddenIndex == 0 ? smimeHiddenOne : smimeHiddenTwo));
+            }
+            QStringList recipientKeys;
+            for (const auto &recipient : result.recipients()) {
+                recipientKeys.append(QString::fromLatin1(recipient.keyID()).right(16));
+            }
+            expectedKeys.sort();
+            recipientKeys.sort();
+            if (openPgp) {
+                QCOMPARE(recipientKeys, expectedKeys);
+            } else {
+                // GpgSM reports only the recipient used for decryption. CMS includes
+                // each recipient's issuer/serial identifier outside the ciphertext.
+                for (const auto fingerprint : {smimeFingerprint, smimeHiddenOne, smimeHiddenTwo}) {
+                    const auto key = m_keyCache->findByFingerprint(fingerprint);
+                    const auto serial = QByteArray::fromHex(key.issuerSerial());
+                    QVERIFY(serial.size() >= 16);
+                    const bool expected = fingerprint == smimeFingerprint || (hiddenIndex == 0 && fingerprint == smimeHiddenOne)
+                        || (hiddenIndex == 1 && fingerprint == smimeHiddenTwo);
+                    QCOMPARE(cipherText.contains(serial), expected);
+                }
+            }
+            KMime::Content decrypted;
+            decrypted.setContent(KMime::CRLFtoLF(QByteArray::fromStdString(output.toString())));
+            decrypted.parse();
+            QCOMPARE(decrypted.contentType()->mimeType(), "multipart/signed");
+            const auto signedData = decrypted.contents().at(0)->encodedContent(KMime::NewlineType::CRLF);
+            const auto signature = decrypted.contents().at(1)->decodedBody();
+            GpgME::Data signedInput(signedData.constData(), signedData.size());
+            GpgME::Data signatureInput(signature.constData(), signature.size());
+            const auto verification = context->verifyDetachedSignature(signatureInput, signedInput);
+            QCOMPARE(verification.numSignatures(), 1U);
+            QVERIFY(!verification.signature(0).status());
+        }
+    }
+
     void failureAndCancellation()
     {
         ComposerState::Snapshot snapshot;
         snapshot.cryptography.encrypt = true;
+        snapshot.cryptography.protocol = static_cast<ComposerState::CryptoProtocol>(-1);
         snapshot.bcc = {u"hidden@example.org"_s};
         MimeMessageBuilder unsupported(snapshot, u"sender@example.org"_s);
         unsupported.setAutoDelete(false);
@@ -259,17 +383,30 @@ private Q_SLOTS:
         unsupported.start();
         QVERIFY(rejected.wait());
         QCOMPARE(unsupported.error(), MimeMessageBuilder::UnsupportedConfiguration);
-        QVERIFY(!unsupported.message());
+        QVERIFY(unsupported.messages().isEmpty());
 
         snapshot.cryptography.encrypt = false;
         snapshot.cryptography.sign = true;
+        snapshot.cryptography.protocol = ComposerState::OpenPGP;
         MimeMessageBuilder missingKey(snapshot, u"unknown@example.invalid"_s);
         missingKey.setAutoDelete(false);
         QSignalSpy missing(&missingKey, &KJob::result);
         missingKey.start();
         QVERIFY(missing.wait());
         QCOMPARE(missingKey.error(), MimeMessageBuilder::KeyResolutionError);
-        QVERIFY(!missingKey.message());
+        QVERIFY(missingKey.messages().isEmpty());
+
+        snapshot.cryptography.sign = false;
+        snapshot.cryptography.encrypt = true;
+        snapshot.to = {u"sender@example.org"_s};
+        snapshot.bcc = {u"hidden-one@example.org"_s, u"unknown@example.invalid"_s};
+        MimeMessageBuilder missingBcc(snapshot, u"sender@example.org"_s);
+        missingBcc.setAutoDelete(false);
+        QSignalSpy missingRecipient(&missingBcc, &KJob::result);
+        missingBcc.start();
+        QVERIFY(missingRecipient.wait());
+        QCOMPARE(missingBcc.error(), MimeMessageBuilder::KeyResolutionError);
+        QVERIFY(missingBcc.messages().isEmpty());
 
         MimeMessageBuilder canceled(snapshot, u"sender@example.org"_s);
         canceled.setAutoDelete(false);
@@ -279,7 +416,7 @@ private Q_SLOTS:
         QCOMPARE(canceled.error(), KJob::KilledJobError);
         QCoreApplication::processEvents();
         QCOMPARE(finished.count(), 1);
-        QVERIFY(!canceled.message());
+        QVERIFY(canceled.messages().isEmpty());
     }
 };
 
