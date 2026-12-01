@@ -30,7 +30,7 @@ public:
         QStringList cc;
         QStringList bcc;
         QStringList replyTo;
-        MessageCore::AttachmentPart::List attachments;
+        QList<ComposerAttachment> attachments;
     };
 
     explicit ComposerState(QObject *parent = nullptr);

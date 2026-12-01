@@ -4,6 +4,8 @@
 #include "attachmentmodel.h"
 
 #include <QFile>
+#include <QMimeDatabase>
+#include <QMimeType>
 #include <QUrl>
 
 AttachmentModel::AttachmentModel(QObject *parent)
@@ -11,28 +13,41 @@ AttachmentModel::AttachmentModel(QObject *parent)
 {
 }
 
-MessageCore::AttachmentPart::List AttachmentModel::attachments() const
+QList<ComposerAttachment> AttachmentModel::attachments() const
 {
     return m_attachments;
 }
 
-void AttachmentModel::addAttachment(const QUrl &path)
+bool AttachmentModel::addAttachment(const QUrl &path)
 {
-    beginInsertRows({}, rowCount(), rowCount());
-
-    MessageCore::AttachmentPart::Ptr part(new MessageCore::AttachmentPart());
-    part->setName(path.fileName());
-    part->setFileName(path.fileName());
-    part->setUrl(path);
+    if (!path.isLocalFile()) {
+        return false;
+    }
     QFile file(path.toLocalFile());
-    (void)file.open(QFile::ReadOnly);
-    part->setData(file.readAll());
-    m_attachments += part;
+    if (!file.open(QFile::ReadOnly)) {
+        return false;
+    }
+
+    ComposerAttachment attachment;
+    attachment.fileName = path.fileName();
+    attachment.url = path;
+    attachment.data = file.readAll();
+    if (file.error() != QFileDevice::NoError) {
+        return false;
+    }
+    attachment.mimeType = QMimeDatabase().mimeTypeForFileNameAndData(attachment.fileName, attachment.data).name().toLatin1();
+
+    beginInsertRows({}, rowCount(), rowCount());
+    m_attachments.append(attachment);
     endInsertRows();
+    return true;
 }
 
 void AttachmentModel::remove(int index)
 {
+    if (index < 0 || index >= m_attachments.size()) {
+        return;
+    }
     beginRemoveRows({}, index, index);
     m_attachments.removeAt(index);
     endRemoveRows();
@@ -48,11 +63,14 @@ QHash<int, QByteArray> AttachmentModel::roleNames() const
 
 QVariant AttachmentModel::data(const QModelIndex &index, int role) const
 {
+    if (!index.isValid() || index.model() != this || index.row() < 0 || index.row() >= m_attachments.size() || index.column() != 0) {
+        return {};
+    }
     if (role == FileNameRole) {
-        return m_attachments[index.row()]->fileName();
+        return m_attachments[index.row()].fileName;
     }
     if (role == UrlRole) {
-        return m_attachments[index.row()]->url();
+        return m_attachments[index.row()].url;
     }
     return {};
 }
