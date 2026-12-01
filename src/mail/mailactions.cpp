@@ -3,6 +3,7 @@
 
 #include "mailactions.h"
 #include "abstractmailmodel.h"
+#include "composerhelper.h"
 #include "mailkernel.h"
 #include "merkuro_mail_debug.h"
 
@@ -16,9 +17,9 @@
 #include <Akonadi/ItemMoveJob>
 #include <Akonadi/MessageFlags>
 #include <Akonadi/MessageStatus>
+#include <KIdentityManagementCore/IdentityManager>
 #include <KMime/Message>
 #include <MailCommon/MailKernel>
-#include <MessageComposer/MessageFactoryNG>
 
 #include <KAuthorized>
 #include <KLocalizedString>
@@ -341,62 +342,24 @@ void MailActions::moveTo(const QList<Akonadi::Item> &items, const Akonadi::Colle
 
 void MailActions::replyToSender(const Akonadi::Item &item)
 {
-    replyTo(item, MessageComposer::ReplySmart);
+    prepareComposer(item, false);
 }
 
 void MailActions::replyToAll(const Akonadi::Item &item)
 {
-    replyTo(item, MessageComposer::ReplyAll);
-}
-
-void MailActions::replyTo(const Akonadi::Item &item, MessageComposer::ReplyStrategy strategy)
-{
-    auto fetchJob = new Akonadi::ItemFetchJob(item, this);
-    fetchJob->fetchScope().fetchFullPayload(true);
-    connect(fetchJob, &Akonadi::ItemFetchJob::result, this, [this, strategy](KJob *job) {
-        auto fetchJob = qobject_cast<Akonadi::ItemFetchJob *>(job);
-        if (job->error()) {
-            if (m_mailApplication) {
-                Q_EMIT m_mailApplication->errorOccurred(job->errorText());
-            }
-            return;
-        }
-        if (fetchJob->items().isEmpty()) {
-            return;
-        }
-        const auto fetchedItem = fetchJob->items().first();
-        if (!fetchedItem.hasPayload<std::shared_ptr<KMime::Message>>()) {
-            return;
-        }
-        const auto msg = fetchedItem.payload<std::shared_ptr<KMime::Message>>();
-
-        auto factory = new MessageComposer::MessageFactoryNG(msg, fetchedItem.id(), fetchedItem.parentCollection(), this);
-        factory->setIdentityManager(MailKernel::self().identityManager());
-        factory->setReplyStrategy(strategy);
-
-        connect(factory,
-                &MessageComposer::MessageFactoryNG::createReplyDone,
-                this,
-                [this, factory](const MessageComposer::MessageFactoryNG::MessageReply &reply) {
-                    factory->deleteLater();
-                    if (!reply.msg) {
-                        return;
-                    }
-                    const QString to = reply.msg->to()->asUnicodeString();
-                    const QString subject = reply.msg->subject()->asUnicodeString();
-                    KMime::Content *textPart = reply.msg->mainBodyPart("text/plain");
-                    const QString body = textPart ? textPart->decodedText() : QString::fromUtf8(reply.msg->body());
-                    Q_EMIT composerRequested(to, subject, body);
-                });
-        factory->createReplyAsync();
-    });
+    prepareComposer(item, false, true);
 }
 
 void MailActions::forward(const Akonadi::Item &item)
 {
+    prepareComposer(item, true);
+}
+
+void MailActions::prepareComposer(const Akonadi::Item &item, bool forward, bool replyAll)
+{
     auto fetchJob = new Akonadi::ItemFetchJob(item, this);
     fetchJob->fetchScope().fetchFullPayload(true);
-    connect(fetchJob, &Akonadi::ItemFetchJob::result, this, [this](KJob *job) {
+    connect(fetchJob, &Akonadi::ItemFetchJob::result, this, [this, forward, replyAll](KJob *job) {
         auto fetchJob = qobject_cast<Akonadi::ItemFetchJob *>(job);
         if (job->error()) {
             if (m_mailApplication) {
@@ -413,20 +376,18 @@ void MailActions::forward(const Akonadi::Item &item)
         }
         const auto msg = fetchedItem.payload<std::shared_ptr<KMime::Message>>();
 
-        auto factory = new MessageComposer::MessageFactoryNG(msg, fetchedItem.id(), fetchedItem.parentCollection(), this);
-        factory->setIdentityManager(MailKernel::self().identityManager());
-
-        connect(factory, &MessageComposer::MessageFactoryNG::createForwardDone, this, [this, factory](const std::shared_ptr<KMime::Message> &fwdMsg) {
-            factory->deleteLater();
-            if (!fwdMsg) {
-                return;
+        if (!msg) {
+            return;
+        }
+        const auto prepared =
+            forward ? ComposerHelper::forward(*msg) : ComposerHelper::reply(*msg, MailKernel::self().identityManager()->allEmails(), replyAll);
+        if (!prepared.error.isEmpty()) {
+            if (m_mailApplication) {
+                Q_EMIT m_mailApplication->errorOccurred(prepared.error);
             }
-            const QString subject = fwdMsg->subject()->asUnicodeString();
-            KMime::Content *textPart = fwdMsg->mainBodyPart("text/plain");
-            const QString body = textPart ? textPart->decodedText() : QString::fromUtf8(fwdMsg->body());
-            Q_EMIT composerRequested(QString{}, subject, body);
-        });
-        factory->createForwardAsync();
+            return;
+        }
+        Q_EMIT composerRequested(prepared.to, prepared.cc, prepared.subject, prepared.body);
     });
 }
 

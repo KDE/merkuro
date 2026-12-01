@@ -229,9 +229,10 @@ Kirigami.ScrollablePage {
                 });
             }
 
-            onComposerRequested: (to, subject, body) => {
+            onComposerRequested: function(to: string, cc: string, subject: string, body: string): void {
                 root.appWindow.pageStack.pushDialogLayer(Qt.resolvedUrl("./MailComposer.qml"), {
                     initialTo: to,
+                    initialCc: cc,
                     initialSubject: subject,
                     initialBody: body,
                 });
