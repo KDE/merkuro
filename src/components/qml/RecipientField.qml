@@ -5,6 +5,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Controls as QQC2
+import org.kde.kirigami as Kirigami
 import org.kde.kirigamiaddons.delegates as Delegates
 import org.kde.merkuro.components
 
@@ -12,6 +13,16 @@ QQC2.SearchField {
     id: root
 
     suggestionModel: completion.suggestions
+
+    searchIndicator.indicator: Kirigami.Icon {
+        x: root.mirrored ? root.width - width - Kirigami.Units.smallSpacing * 2 : Kirigami.Units.smallSpacing * 2
+        anchors.verticalCenter: parent.verticalCenter
+        implicitWidth: Kirigami.Units.iconSizes.sizeForLabels
+        implicitHeight: Kirigami.Units.iconSizes.sizeForLabels
+        source: "user-identity"
+        color: Kirigami.Theme.disabledTextColor
+        Accessible.ignored: true
+    }
 
     delegate: Delegates.RoundedItemDelegate {
         id: suggestionDelegate
