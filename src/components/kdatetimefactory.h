@@ -41,6 +41,9 @@ public:
 
     /*!
      * \brief Parses a localized time and returns it on today's date.
+     *
+     * Falls back to the locale's other formats and to a 24-hour
+     * clock when the requested format does not match.
      */
     Q_INVOKABLE Merkuro::KDateTime fromLocaleTimeString(const QString &value, QLocale::FormatType format) const;
 
