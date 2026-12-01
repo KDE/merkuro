@@ -1080,7 +1080,13 @@ FormCard.FormCardPage {
                 autoSeparators: true
 
                 QQC2.ScrollView {
-                    Layout.maximumHeight: noteTextArea.topPadding + noteTextArea.bottomPadding + noteFontMetrics.lineSpacing * 6 + Kirigami.Units.gridUnit
+                    id: noteScrollView
+
+                    readonly property real sixLineHeight: noteTextArea.topPadding + noteTextArea.bottomPadding + noteFontMetrics.lineSpacing * 6 + Kirigami.Units.gridUnit - Kirigami.Units.smallSpacing
+
+                    Layout.minimumHeight: sixLineHeight
+                    Layout.preferredHeight: sixLineHeight
+                    Layout.maximumHeight: sixLineHeight
                     Layout.fillWidth: true
 
                     FontMetrics {
