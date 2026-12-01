@@ -30,6 +30,7 @@ Kirigami.ScrollablePage {
     property string initialSubject: ""
     property string initialBody: ""
     property string insertedSignature: ""
+    property string errorMessage: ""
     readonly property Kirigami.ApplicationWindow appWindow: mailComposition.QQC2.ApplicationWindow.window as Kirigami.ApplicationWindow
 
     function updateSignature(): void {
@@ -47,12 +48,22 @@ Kirigami.ScrollablePage {
 
     MailClient {
         id: mailClient
-        onFinished: {
-            mailComposition.Kirigami.PageStack.closeDialog();
+        onFinished: function(result: int, errorString: string): void {
+            if (result === MailClient.ResultSuccess) {
+                mailComposition.Kirigami.PageStack.closeDialog();
+            } else if (result !== MailClient.ResultCancelled) {
+                mailComposition.errorMessage = errorString;
+            }
+        }
+        onSendStateChanged: {
+            if (mailClient.busy) {
+                mailComposition.errorMessage = "";
+            }
         }
     }
 
     GridLayout {
+        enabled: !mailClient.busy
         columns: 2
         anchors.fill: parent
 
@@ -63,6 +74,7 @@ Kirigami.ScrollablePage {
 
         QQC2.TextField {
             id: from
+            readOnly: true
             Layout.fillWidth: true
             Layout.rightMargin: Kirigami.Units.largeSpacing
         }
@@ -167,7 +179,35 @@ Kirigami.ScrollablePage {
 
     footer: QQC2.ToolBar {
         contentItem: ColumnLayout {
+            Kirigami.InlineMessage {
+                Layout.fillWidth: true
+                visible: mailComposition.errorMessage.length > 0
+                type: Kirigami.MessageType.Error
+                text: mailComposition.errorMessage
+            }
+
+            RowLayout {
+                visible: mailClient.busy
+                Layout.fillWidth: true
+
+                QQC2.BusyIndicator {
+                    running: mailClient.busy
+                }
+
+                QQC2.Label {
+                    Layout.fillWidth: true
+                    text: mailClient.statusMessage
+                }
+
+                QQC2.ToolButton {
+                    text: KI18n.i18nc("@action:button", "Cancel")
+                    enabled: mailClient.canCancel
+                    onClicked: mailClient.cancel()
+                }
+            }
+
             Flow {
+                enabled: !mailClient.busy
                 visible: attachments.count > 0
                 spacing: Kirigami.Units.smallSpacing
                 Repeater {
@@ -187,6 +227,7 @@ Kirigami.ScrollablePage {
             RowLayout {
                 QQC2.ToolButton {
                     id: attachment
+                    enabled: !mailClient.busy
                     icon.name: 'document-import'
                     KeyNavigation.priority: KeyNavigation.BeforeItem
                     KeyNavigation.tab: sendButton
@@ -205,6 +246,7 @@ Kirigami.ScrollablePage {
                 }
                 QQC2.ToolButton {
                     id: sendButton
+                    enabled: !mailClient.busy
                     text: KI18n.i18n("Send")
                     icon.name: 'document-send'
                     onClicked: {
@@ -214,6 +256,7 @@ Kirigami.ScrollablePage {
                 }
                 QQC2.ToolButton {
                     id: sendLaterButton
+                    enabled: !mailClient.busy
                     text: KI18n.i18nc("@action:button", "Send Later")
                     icon.name: 'mail-queue-symbolic'
                     onClicked: {
