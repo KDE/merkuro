@@ -126,6 +126,9 @@ bool MessageList::StorageModel::initializeMessageItem(MessageList::Core::Message
     mi->setDate(date);
     mi->setMaxDate(date);
     mi->setItemId(item.id());
+    if (const auto from = mail->from(KMime::CreatePolicy::DontCreate)) {
+        mi->setSender(from->asUnicodeString());
+    }
 
     updateMessageItemData(mi, row);
 

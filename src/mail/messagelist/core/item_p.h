@@ -31,6 +31,9 @@ public:
         , mParent(nullptr)
         , mThisItemIndexGuess(0)
         , mIsViewable(false)
+        , mIsAttached(false)
+        , mIsUnread(false)
+        , mThreadSendersDirty(true)
     {
     }
 
@@ -149,6 +152,7 @@ public:
         Q_ASSERT(idx >= 0);
         Q_ASSERT(idx <= mChildItems->count());
 
+        childAttached(child);
         if (mIsViewable && model) {
             model->beginInsertRows(model->index(q, 0), idx, idx); // BLEAH :D
         }
@@ -218,6 +222,23 @@ public:
      */
     void childItemDead(Item *child);
 
+    /**
+     * Must be called right before \a child is inserted in the children list.
+     * Adds the unread messages of the child subtree to this item and its ancestors.
+     */
+    void childAttached(Item *child);
+
+    /**
+     * Must be called right before \a child is removed from the children list.
+     */
+    void childDetached(Item *child);
+
+    /**
+     * Adds \a unreadDelta to the unread count of this item and of all its attached ancestors,
+     * and invalidates their cached senders.
+     */
+    void subtreeChanged(int unreadDelta);
+
     Item *const q;
 
     QList<Item *> *mChildItems; ///< List of children, may be 0
@@ -225,10 +246,16 @@ public:
     time_t mMaxDate; ///< The maximum date in the subtree
     time_t mDate; ///< The date of the message (or group date)
     qint64 mItemId; ///< The Akonadi item id
+    QString mSender; ///< The sender of the message
+    mutable QStringList mThreadSenders; ///< Cache for Item::threadSenders()
+    int mUnreadCount = 0; ///< The number of unread messages in the subtree, including this item
     Akonadi::MessageStatus mStatus; ///< The status of the message (may be extended to groups in the future)
     int mThisItemIndexGuess; ///< The guess for the index in the parent's child list
     Item::Type mType : 4; ///< The type of this item
     bool mIsViewable : 1; ///< Is this item attached to the viewable root ?
+    bool mIsAttached : 1; ///< Is this item in the children list of its parent ?
+    bool mIsUnread : 1; ///< Whether this item is an unread message, counted in mUnreadCount
+    mutable bool mThreadSendersDirty : 1; ///< Whether mThreadSenders must be recomputed
 };
 
 /**

@@ -15,6 +15,9 @@
 
 #include <Akonadi/MessageStatus>
 
+#include <QString>
+#include <QStringList>
+
 namespace MessageList
 {
 namespace Core
@@ -207,17 +210,28 @@ public:
     [[nodiscard]] qint64 itemId() const;
 
     /*!
+     * Returns the sender of this item, as displayed in the From header.
+     */
+    [[nodiscard]] const QString &sender() const;
+    void setSender(const QString &sender);
+
+    /*!
+     * Returns the number of unread messages below this item, not counting the item itself.
+     * This is kept up-to-date when children are attached, detached or change their status.
+     */
+    [[nodiscard]] int unreadDescendantCount() const;
+
+    /*!
+     * Returns the distinct senders of this item and of the items below it,
+     * in tree order. The list is cached and recomputed only after the subtree changed.
+     */
+    [[nodiscard]] const QStringList &threadSenders() const;
+
+    /*!
      * Appends an Item to this item's child list.
      * The Model is used for beginInsertRows()/endInsertRows() calls.
      */
     int appendChildItem(Model *model, Item *child);
-
-    /*!
-     * Appends a child item without inserting it via the model.
-     * This is useful in ThemeEditor which doesn't use a custom model for the items.
-     * You shouldn't need to use this function...
-     */
-    void rawAppendChildItem(Item *child);
 
     /*!
      * Removes a child from this item's child list without deleting it.

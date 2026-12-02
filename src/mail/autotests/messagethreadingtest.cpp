@@ -6,6 +6,7 @@
 #include <Akonadi/Collection>
 #include <Akonadi/EntityTreeModel>
 #include <Akonadi/Item>
+#include <Akonadi/MessageFlags>
 #include <KMime/Message>
 #include <QAbstractItemModelTester>
 #include <QItemSelectionModel>
@@ -41,11 +42,18 @@ struct Mail {
     QByteArray date;
     QByteArray inReplyTo = {};
     QByteArray references = {};
+    QByteArray from = "author@example.org";
+    bool read = false;
 };
+
+Akonadi::Item::Flags flagsFor(bool read)
+{
+    return read ? Akonadi::Item::Flags{Akonadi::MessageFlags::Seen} : Akonadi::Item::Flags{};
+}
 
 QStandardItem *createRow(const Mail &mail)
 {
-    QByteArray content = "From: author@example.org\nMessage-ID: <" + mail.messageId + ">\nSubject: " + mail.subject + "\nDate: " + mail.date + "\n";
+    QByteArray content = "From: " + mail.from + "\nMessage-ID: <" + mail.messageId + ">\nSubject: " + mail.subject + "\nDate: " + mail.date + "\n";
     if (!mail.inReplyTo.isEmpty()) {
         content += "In-Reply-To: <" + mail.inReplyTo + ">\n";
     }
@@ -61,6 +69,7 @@ QStandardItem *createRow(const Mail &mail)
     Akonadi::Item item(mail.id);
     item.setMimeType(u"message/rfc822"_s);
     item.setPayload(message);
+    item.setFlags(flagsFor(mail.read));
 
     auto row = new QStandardItem;
     row->setData(QVariant::fromValue(item), Akonadi::EntityTreeModel::ItemRole);
@@ -96,13 +105,35 @@ public:
 
     void remove(Akonadi::Item::Id id)
     {
-        for (int row = 0; row < mCollection->rowCount(); ++row) {
-            if (mCollection->child(row)->data(Akonadi::EntityTreeModel::ItemIdRole).toLongLong() == id) {
-                mCollection->removeRow(row);
-                return;
-            }
-        }
-        QFAIL("item not found");
+        const auto row = sourceRow(id);
+        QVERIFY(row);
+        mCollection->removeRow(row->row());
+    }
+
+    void setRead(Akonadi::Item::Id id, bool read)
+    {
+        const auto row = sourceRow(id);
+        QVERIFY(row);
+        auto item = row->data(Akonadi::EntityTreeModel::ItemRole).value<Akonadi::Item>();
+        item.setFlags(flagsFor(read));
+        // Akonadi::Item only compares ids, so QStandardItem would otherwise ignore the new value.
+        row->setData(QVariant(), Akonadi::EntityTreeModel::ItemRole);
+        row->setData(QVariant::fromValue(item), Akonadi::EntityTreeModel::ItemRole);
+    }
+
+    [[nodiscard]] int unread(Akonadi::Item::Id id) const
+    {
+        return model.unreadDescendantCount(model.indexForItemId(id));
+    }
+
+    [[nodiscard]] QStringList senders(Akonadi::Item::Id id) const
+    {
+        return model.threadSenders(model.indexForItemId(id));
+    }
+
+    [[nodiscard]] QDateTime threadDate(Akonadi::Item::Id id) const
+    {
+        return model.threadDate(model.indexForItemId(id));
     }
 
     void select()
@@ -128,6 +159,16 @@ public:
     MessageList::MessageModel model;
 
 private:
+    [[nodiscard]] QStandardItem *sourceRow(Akonadi::Item::Id id) const
+    {
+        for (int row = 0; row < mCollection->rowCount(); ++row) {
+            if (mCollection->child(row)->data(Akonadi::EntityTreeModel::ItemIdRole).toLongLong() == id) {
+                return mCollection->child(row);
+            }
+        }
+        return nullptr;
+    }
+
     EntityModel mSource;
     QItemSelectionModel mSelection{&mSource};
     QStandardItem *mCollection = nullptr;
@@ -276,6 +317,84 @@ private Q_SLOTS:
 
         fixture.remove(1);
         QTRY_COMPARE(fixture.tree(), u"2"_s);
+    }
+
+    void threadSummary()
+    {
+        Fixture fixture(Threading::PerfectReferencesAndSubject);
+        fixture.add({
+            {1, "a@example.org", "Topic", "Mon, 01 Jun 2026 10:00:00 +0000", {}, {}, "alice@example.org", true},
+            {2, "b@example.org", "Re: Topic", "Mon, 01 Jun 2026 12:00:00 +0000", "a@example.org", {}, "bob@example.org"},
+            {3, "c@example.org", "Re: Topic", "Tue, 02 Jun 2026 13:00:00 +0000", "b@example.org", {}, "alice@example.org"},
+            {4, "d@example.org", "Re: Topic", "Mon, 01 Jun 2026 11:00:00 +0000", "a@example.org", {}, "carol@example.org", true},
+        });
+        fixture.select();
+        QTRY_COMPARE(fixture.tree(), u"1(4,2(3))"_s);
+
+        QCOMPARE(fixture.unread(1), 2);
+        QCOMPARE(fixture.unread(2), 1);
+        QCOMPARE(fixture.unread(3), 0);
+        QCOMPARE(fixture.unread(4), 0);
+
+        QCOMPARE(fixture.senders(1), (QStringList{u"alice@example.org"_s, u"carol@example.org"_s, u"bob@example.org"_s}));
+        QCOMPARE(fixture.senders(2), (QStringList{u"bob@example.org"_s, u"alice@example.org"_s}));
+
+        const auto newest = QDateTime(QDate(2026, 6, 2), QTime(13, 0), QTimeZone::UTC);
+        QCOMPARE(fixture.threadDate(1), newest);
+        QCOMPARE(fixture.threadDate(4), newest);
+    }
+
+    void threadSummaryFollowsStatusChanges()
+    {
+        Fixture fixture(Threading::PerfectReferencesAndSubject);
+        fixture.add({
+            {1, "a@example.org", "Topic", "Mon, 01 Jun 2026 10:00:00 +0000"},
+            {2, "b@example.org", "Re: Topic", "Mon, 01 Jun 2026 12:00:00 +0000", "a@example.org"},
+            {3, "c@example.org", "Re: Topic", "Mon, 01 Jun 2026 13:00:00 +0000", "b@example.org"},
+        });
+        fixture.select();
+        QTRY_COMPARE(fixture.tree(), u"1(2(3))"_s);
+        QCOMPARE(fixture.unread(1), 2);
+
+        fixture.setRead(3, true);
+        QTRY_COMPARE(fixture.unread(1), 1);
+        QCOMPARE(fixture.unread(2), 0);
+
+        fixture.setRead(1, true);
+        fixture.setRead(3, false);
+        QTRY_COMPARE(fixture.unread(2), 1);
+        QCOMPARE(fixture.unread(1), 2);
+    }
+
+    void threadSummaryFollowsTreeChanges()
+    {
+        Fixture fixture(Threading::PerfectReferencesAndSubject);
+        fixture.add({
+            {1, "a@example.org", "Topic", "Mon, 01 Jun 2026 10:00:00 +0000", {}, {}, "alice@example.org"},
+            {2, "b@example.org", "Re: Topic", "Mon, 01 Jun 2026 12:00:00 +0000", "a@example.org", {}, "bob@example.org"},
+        });
+        fixture.select();
+        QTRY_COMPARE(fixture.tree(), u"1(2)"_s);
+        QCOMPARE(fixture.unread(1), 1);
+
+        fixture.add({{3, "c@example.org", "Re: Topic", "Mon, 01 Jun 2026 14:00:00 +0000", "b@example.org", {}, "carol@example.org"}});
+        QTRY_COMPARE(fixture.tree(), u"1(2(3))"_s);
+        QCOMPARE(fixture.unread(1), 2);
+        QCOMPARE(fixture.senders(1), (QStringList{u"alice@example.org"_s, u"bob@example.org"_s, u"carol@example.org"_s}));
+        QCOMPARE(fixture.threadDate(1), QDateTime(QDate(2026, 6, 1), QTime(14, 0), QTimeZone::UTC));
+
+        // Without its parent, the last reply is threaded back to the first message by subject.
+        fixture.remove(2);
+        QTRY_COMPARE(fixture.tree(), u"1(3)"_s);
+        QCOMPARE(fixture.unread(1), 1);
+        QCOMPARE(fixture.senders(1), (QStringList{u"alice@example.org"_s, u"carol@example.org"_s}));
+        QCOMPARE(fixture.threadDate(1), QDateTime(QDate(2026, 6, 1), QTime(14, 0), QTimeZone::UTC));
+
+        fixture.remove(3);
+        QTRY_COMPARE(fixture.tree(), u"1"_s);
+        QCOMPARE(fixture.unread(1), 0);
+        QCOMPARE(fixture.senders(1), QStringList{u"alice@example.org"_s});
+        QCOMPARE(fixture.threadDate(1), QDateTime(QDate(2026, 6, 1), QTime(10, 0), QTimeZone::UTC));
     }
 };
 

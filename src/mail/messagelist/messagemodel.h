@@ -10,8 +10,10 @@
 
 #include "core/aggregation.h"
 #include <Akonadi/Item>
+#include <QDateTime>
 #include <QIdentityProxyModel>
 #include <QList>
+#include <QStringList>
 
 #include <memory>
 
@@ -73,6 +75,21 @@ public:
     /*!
      */
     [[nodiscard]] QModelIndex threadRoot(const QModelIndex &index) const;
+
+    /*!
+     * Returns the date of the most recent message in the thread containing \a index.
+     */
+    [[nodiscard]] QDateTime threadDate(const QModelIndex &index) const;
+
+    /*!
+     * Returns the number of unread messages below \a index, not counting \a index itself.
+     */
+    [[nodiscard]] int unreadDescendantCount(const QModelIndex &index) const;
+
+    /*!
+     * Returns the distinct senders of \a index and of the messages below it.
+     */
+    [[nodiscard]] QStringList threadSenders(const QModelIndex &index) const;
 
 private:
     class Private;

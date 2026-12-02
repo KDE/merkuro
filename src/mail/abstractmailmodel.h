@@ -4,6 +4,7 @@
 #pragma once
 
 #include <Akonadi/EntityTreeModel>
+#include <QDateTime>
 #include <QVariant>
 
 namespace Akonadi
@@ -34,5 +35,7 @@ public:
     };
 
     QVariant dataFromItem(const Akonadi::Item &item, int role) const;
+    /// Formats \p dateTime the way DateRole does.
+    static QString formatDate(const QDateTime &dateTime);
     QHash<int, QByteArray> roleNames() const;
 };

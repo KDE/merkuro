@@ -10,7 +10,6 @@
 #include <QIdentityProxyModel>
 #include <QItemSelectionModel>
 #include <QPointer>
-#include <QStringList>
 #include <qqmlregistration.h>
 
 #include <memory>
@@ -52,9 +51,7 @@ Q_SIGNALS:
     void threadingChanged();
 
 private:
-    [[nodiscard]] QVariant threadSectionDate(const QModelIndex &sourceIndex) const;
-    [[nodiscard]] int unreadDescendantCount(const QModelIndex &sourceIndex) const;
-    [[nodiscard]] QStringList threadSenders(const QModelIndex &sourceIndex) const;
+    void notifyThreadSummaryChanged(const QModelIndex &sourceIndex);
 
     std::unique_ptr<MessageList::MessageModel> m_messageModel;
     QPointer<Akonadi::EntityTreeModel> m_entityTreeModel;
