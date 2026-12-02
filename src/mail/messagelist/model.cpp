@@ -462,10 +462,7 @@ void ModelPrivate::clear()
     clearJobList();
     clearUnassignedMessageLists();
     clearOrphanChildrenHash();
-    mThreadingCacheMessageIdMD5ToMessageItem.clear();
-    mThreadingCacheMessageInReplyToIdMD5ToMessageItem.clear();
-    mThreadingCacheMessageReferencesIdMD5ToMessageItem.clear();
-    mThreadingCacheMessageSubjectMD5ToMessageItem.clear();
+    mParentFinder.clear();
     mViewItemJobStepChunkTimeout = 100;
     mViewItemJobStepIdleInterval = 10;
     mViewItemJobStepMessageCheckCount = 10;
@@ -709,259 +706,6 @@ void ModelPrivate::clearJobList()
     mModelForItemFunctions = q; // make sure it's true, as there remains no job with disconnected UI
 }
 
-MessageItem *ModelPrivate::findMessageParent(MessageItem *mi)
-{
-    Q_ASSERT(mThreading != Threading::NoThreading); // caller must take care of this
-
-    // This function attempts to find a thread parent for the item "mi"
-    // which actually may already have a children subtree.
-
-    // Forged or plain broken message trees are dangerous here.
-    // For example, a message tree with circular references like
-    //
-    //        Message mi, Id=1, In-Reply-To=2
-    //          Message childOfMi, Id=2, In-Reply-To=1
-    //
-    // is perfectly possible and will cause us to find childOfMi
-    // as parent of mi. This will then create a loop in the message tree
-    // (which will then no longer be a tree in fact) and cause us to freeze
-    // once we attempt to climb the parents. We need to take care of that.
-
-    bool bMessageWasThreadable = false;
-    MessageItem *pParent;
-
-    // First of all try to find a "perfect parent", that is the message for that
-    // we have the ID in the "In-Reply-To" field. This is actually done by using
-    // MD5 caches of the message ids because of speed. Collisions are very unlikely.
-
-    MD5Hash md5 = mi->inReplyToIdMD5();
-    if (!md5.isEmpty()) {
-        // have an In-Reply-To field MD5
-        pParent = mThreadingCacheMessageIdMD5ToMessageItem.value(md5, nullptr);
-        if (pParent) {
-            // Take care of circular references
-            if ((mi == pParent) // self referencing message
-                || ((mi->childItemCount() > 0) // mi already has children, this is fast to determine
-                    && pParent->hasAncestor(mi) // pParent is in the mi's children tree
-                    )) {
-                qCWarning(MESSAGELIST_LOG) << "Circular In-Reply-To reference loop detected in the message tree";
-                mi->setThreadingStatus(MessageItem::NonThreadable);
-                return nullptr; // broken message: throw it away
-            }
-            mi->setThreadingStatus(MessageItem::PerfectParentFound);
-            return pParent; // got a perfect parent for this message
-        }
-
-        // got no perfect parent
-        bMessageWasThreadable = true; // but the message was threadable
-    }
-
-    // Try to use the "References" field. In fact we have the MD5 of the
-    // (n-1)th entry in References.
-    //
-    // Original rationale from KMHeaders:
-    //
-    // If we don't have a replyToId, or if we have one and the
-    // corresponding message is not in this folder, as happens
-    // if you keep your outgoing messages in an OUTBOX, for
-    // example, try the list of references, because the second
-    // to last will likely be in this folder. replyToAuxIdMD5
-    // contains the second to last one.
-
-    md5 = mi->referencesIdMD5();
-    if (!md5.isEmpty()) {
-        pParent = mThreadingCacheMessageIdMD5ToMessageItem.value(md5, nullptr);
-        if (pParent) {
-            // Take care of circular references
-            if ((mi == pParent) // self referencing message
-                || ((mi->childItemCount() > 0) // mi already has children, this is fast to determine
-                    && pParent->hasAncestor(mi) // pParent is in the mi's children tree
-                    )) {
-                qCWarning(MESSAGELIST_LOG) << "Circular reference loop detected in the message tree";
-                mi->setThreadingStatus(MessageItem::NonThreadable);
-                return nullptr; // broken message: throw it away
-            }
-            mi->setThreadingStatus(MessageItem::ImperfectParentFound);
-            return pParent; // got an imperfect parent for this message
-        }
-
-        const auto messagesWithTheSameReferences = mThreadingCacheMessageReferencesIdMD5ToMessageItem.constFind(md5);
-        if (messagesWithTheSameReferences != mThreadingCacheMessageReferencesIdMD5ToMessageItem.cend()) {
-            Q_ASSERT(!messagesWithTheSameReferences->isEmpty());
-
-            pParent = messagesWithTheSameReferences->first();
-            if (mi != pParent && (mi->childItemCount() == 0 || !pParent->hasAncestor(mi))) {
-                mi->setThreadingStatus(MessageItem::ImperfectParentFound);
-                return pParent;
-            }
-        }
-
-        // got no imperfect parent
-        bMessageWasThreadable = true; // but the message was threadable
-    }
-
-    // We are supposed to do subject based threading but we can't do it now.
-    // This is because the subject based threading *may* be wrong and waste
-    // time by creating circular references (that we'd need to detect and fix).
-    // We first try the perfect and references based threading on all the messages
-    // and then run subject based threading only on the remaining ones.
-
-    mi->setThreadingStatus((bMessageWasThreadable || mi->subjectIsPrefixed()) ? MessageItem::ParentMissing : MessageItem::NonThreadable);
-    return nullptr;
-}
-
-// Subject threading cache stuff
-
-// a helper class used in a qLowerBound() call below
-class MessageLessThanByDate
-{
-public:
-    inline bool operator()(const MessageItem *mi1, const MessageItem *mi2) const
-    {
-        if (mi1->date() < mi2->date()) { // likely
-            return true;
-        }
-        if (mi1->date() > mi2->date()) { // likely
-            return false;
-        }
-        // dates are equal, compare by pointer
-        return mi1 < mi2;
-    }
-};
-
-namespace
-{
-// The lists in the subject and references based threading caches are sorted by date, and if dates
-// are equal then by pointer value. Sorting by date is used to optimize the parent lookup in
-// guessMessageParent().
-//
-// WARNING: If the message date changes for some reason then the cache may become unsorted.
-//          For this reason the message about to be changed must be first removed from the
-//          cache and then reinserted.
-void addToSortedCache(QHash<MD5Hash, QList<MessageItem *>> &cache, MD5Hash key, MessageItem *mi)
-{
-    auto &messages = cache[key];
-    Q_ASSERT(!messages.contains(mi));
-    messages.insert(std::lower_bound(messages.begin(), messages.end(), mi, MessageLessThanByDate()), mi);
-}
-
-// The message must be in the cache.
-void removeFromSortedCache(QHash<MD5Hash, QList<MessageItem *>> &cache, MD5Hash key, MessageItem *mi)
-{
-    const auto messages = cache.find(key);
-    Q_ASSERT(messages != cache.end());
-
-    const auto it = std::lower_bound(messages->begin(), messages->end(), mi, MessageLessThanByDate());
-    Q_ASSERT(it != messages->end() && *it == mi);
-    messages->erase(it);
-
-    if (messages->isEmpty()) {
-        cache.erase(messages);
-    }
-}
-}
-
-void ModelPrivate::addMessageToReferencesBasedThreadingCache(MessageItem *mi)
-{
-    addToSortedCache(mThreadingCacheMessageReferencesIdMD5ToMessageItem, mi->referencesIdMD5(), mi);
-}
-
-void ModelPrivate::removeMessageFromReferencesBasedThreadingCache(MessageItem *mi)
-{
-    removeFromSortedCache(mThreadingCacheMessageReferencesIdMD5ToMessageItem, mi->referencesIdMD5(), mi);
-}
-
-void ModelPrivate::addMessageToSubjectBasedThreadingCache(MessageItem *mi)
-{
-    addToSortedCache(mThreadingCacheMessageSubjectMD5ToMessageItem, mi->strippedSubjectMD5(), mi);
-}
-
-void ModelPrivate::removeMessageFromSubjectBasedThreadingCache(MessageItem *mi)
-{
-    removeFromSortedCache(mThreadingCacheMessageSubjectMD5ToMessageItem, mi->strippedSubjectMD5(), mi);
-}
-
-MessageItem *ModelPrivate::guessMessageParent(MessageItem *mi)
-{
-    // This function implements subject based threading
-    // It attempts to guess a thread parent for the item "mi"
-    // which actually may already have a children subtree.
-
-    // We have all the problems of findMessageParent() plus the fact that
-    // we're actually guessing (and often we may be *wrong*).
-
-    Q_ASSERT(mThreading == Threading::PerfectReferencesAndSubject); // caller must take care of this
-    Q_ASSERT(mi->subjectIsPrefixed()); // caller must take care of this
-    Q_ASSERT(mi->threadingStatus() == MessageItem::ParentMissing);
-
-    // Do subject based threading
-    const auto md5 = mi->strippedSubjectMD5();
-    if (!md5.isEmpty()) {
-        const auto messagesWithTheSameStrippedSubject = mThreadingCacheMessageSubjectMD5ToMessageItem.constFind(md5);
-
-        if (messagesWithTheSameStrippedSubject != mThreadingCacheMessageSubjectMD5ToMessageItem.cend()) {
-            Q_ASSERT(!messagesWithTheSameStrippedSubject->isEmpty());
-
-            // Need to find the message with the maximum date lower than the one of this message
-
-            auto maxTime = (time_t)0;
-            MessageItem *pParent = nullptr;
-
-            // Here'we re really guessing so circular references are possible
-            // even on perfectly valid trees. This is why we don't consider it
-            // an error but just continue searching.
-
-            // FIXME: This might be speed up with an initial binary search (?)
-            // ANSWER: No. We can't rely on date order (as it can be updated on the fly...)
-            for (const auto it : *messagesWithTheSameStrippedSubject) {
-                int delta = mi->date() - it->date();
-
-                // We don't take into account messages with a delta smaller than 120.
-                // Assuming that our date() values are correct (that is, they take into
-                // account timezones etc..) then one usually needs more than 120 seconds
-                // to answer to a message. Better safe than sorry.
-
-                // This check also includes negative deltas so messages later than mi aren't considered
-
-                if (delta < 120) {
-                    break; // The list is ordered by date (ascending) so we can stop searching here
-                }
-
-                // About the "magic" 3628899 value here comes a Till's comment from the original KMHeaders:
-                //
-                //   "Parents more than six weeks older than the message are not accepted. The reasoning being
-                //   that if a new message with the same subject turns up after such a long time, the chances
-                //   that it is still part of the same thread are slim. The value of six weeks is chosen as a
-                //   result of a poll conducted on kde-devel, so it's probably bogus. :)"
-
-                if (delta < 3628899) {
-                    // Compute the closest.
-                    if ((maxTime < it->date())) {
-                        // This algorithm *can* be (and often is) wrong.
-                        // Take care of circular threading which is really possible at this level.
-                        // If mi contains "it" inside its children subtree then we have
-                        // found such a circular threading problem.
-
-                        // Note that here we can't have it == mi because of the delta >= 120 check above.
-
-                        if ((mi->childItemCount() == 0) || !it->hasAncestor(mi)) {
-                            maxTime = it->date();
-                            pParent = it;
-                        }
-                    }
-                }
-            }
-
-            if (pParent) {
-                mi->setThreadingStatus(MessageItem::ImperfectParentFound);
-                return pParent; // got an imperfect parent for this message
-            }
-        }
-    }
-
-    return nullptr;
-}
-
 //
 // A little template helper, hopefully inlineable.
 //
@@ -1106,23 +850,17 @@ void ModelPrivate::attachMessageToParent(MessageItem *pParent, MessageItem *mi, 
     if (!oldParentWasTheSame) {
         switch (mi->threadingStatus()) {
         case MessageItem::PerfectParentFound:
-            if (!mi->inReplyToIdMD5().isEmpty()) {
-                mThreadingCacheMessageInReplyToIdMD5ToMessageItem.remove(mi->inReplyToIdMD5(), mi);
-            }
+            mParentFinder.removeWaitingForParent(mi);
             if (attachOptions == StoreInCache && pParent->type() == MessageItem::Message) {
                 mThreadingCache.updateParent(mi, pParent);
             }
             break;
         case MessageItem::ImperfectParentFound:
         case MessageItem::ParentMissing: // may be: temporary or just fallback assignment
-            if (!mi->inReplyToIdMD5().isEmpty()) {
-                if (!mThreadingCacheMessageInReplyToIdMD5ToMessageItem.contains(mi->inReplyToIdMD5(), mi)) {
-                    mThreadingCacheMessageInReplyToIdMD5ToMessageItem.insert(mi->inReplyToIdMD5(), mi);
-                }
-            }
+            mParentFinder.addWaitingForParent(mi);
             break;
         case MessageItem::NonThreadable: // this also happens when we do no threading at all
-            Q_ASSERT(!mThreadingCacheMessageInReplyToIdMD5ToMessageItem.contains(mi->inReplyToIdMD5(), mi));
+            Q_ASSERT(!mParentFinder.isWaitingForParent(mi));
             break;
         }
     }
@@ -1226,7 +964,7 @@ ModelPrivate::ViewItemJobResult ModelPrivate::viewItemJobStepInternalForJobPass3
             // with the item being attached directly to the root.
             if (mi->subjectIsPrefixed()) {
                 // We can try to guess it
-                auto mparent = guessMessageParent(mi);
+                auto mparent = mParentFinder.guessParent(mi);
 
                 if (mparent) {
                     // imperfect parent found
@@ -1319,9 +1057,9 @@ ModelPrivate::ViewItemJobResult ModelPrivate::viewItemJobStepInternalForJobPass2
                     // mThreadingCache.parentForItem() returns null, but returns valid parentId then
                     // the MessageItem was removed from Akonadi and our threading cache is out-of-date.
                     mThreadingCache.expireParent(mi);
-                    mparent = findMessageParent(mi);
+                    mparent = mParentFinder.findParent(mi);
                 } else if (parentId < 0) {
-                    mparent = findMessageParent(mi);
+                    mparent = mParentFinder.findParent(mi);
                 } else {
                     // parentId = 0: this message is a thread leader so don't
                     // bother resolving parent, it will be moved directly to
@@ -1358,7 +1096,7 @@ ModelPrivate::ViewItemJobResult ModelPrivate::viewItemJobStepInternalForJobPass2
                         break;
                     default:
                         // a bug for sure
-                        qCWarning(MESSAGELIST_LOG) << "ERROR: Invalid message threading status returned by findMessageParent()!";
+                        qCWarning(MESSAGELIST_LOG) << "ERROR: Invalid message threading status returned by ParentFinder::findParent()!";
                         Q_ASSERT(false);
                         break;
                     }
@@ -1440,12 +1178,7 @@ ModelPrivate::ViewItemJobResult ModelPrivate::viewItemJobStepInternalForJobPass1
 
             mStorageModel->fillMessageItemThreadingData(mi, curIndex);
 
-            // We also need to build the subject/reference-based threading cache
-            addMessageToReferencesBasedThreadingCache(mi);
-            addMessageToSubjectBasedThreadingCache(mi);
-
-            // Perfect/References threading cache
-            mThreadingCacheMessageIdMD5ToMessageItem.insert(mi->messageIdMD5(), mi);
+            mParentFinder.addMessage(mi);
 
             // Register the current item into the threading cache
             mThreadingCache.addItemToCache(mi);
@@ -1475,8 +1208,8 @@ ModelPrivate::ViewItemJobResult ModelPrivate::viewItemJobStepInternalForJobPass1
                 // current parent rebuild the hierarchy on the fly.
                 bool needsImmediateReAttach = false;
 
-                if (!mThreadingCacheMessageInReplyToIdMD5ToMessageItem.isEmpty()) { // unlikely
-                    const auto lImperfectlyThreaded = mThreadingCacheMessageInReplyToIdMD5ToMessageItem.values(mi->messageIdMD5());
+                {
+                    const auto lImperfectlyThreaded = mParentFinder.messagesWaitingFor(mi);
                     for (const auto it : lImperfectlyThreaded) {
                         Q_ASSERT(it->parent());
                         Q_ASSERT(it->parent() != mi);
@@ -1514,7 +1247,7 @@ ModelPrivate::ViewItemJobResult ModelPrivate::viewItemJobStepInternalForJobPass1
                 if (!md5.isEmpty()) {
                     // Have an In-Reply-To field MD5.
                     // In well behaved mailing lists 70% of the threadable messages get a parent here :)
-                    pParent = mThreadingCacheMessageIdMD5ToMessageItem.value(md5, nullptr);
+                    pParent = mParentFinder.messageWithId(md5);
 
                     if (pParent) { // very likely
                         // Take care of self-referencing (which is always possible)
@@ -1653,26 +1386,7 @@ ModelPrivate::ViewItemJobResult ModelPrivate::viewItemJobStepInternalForJobPass1
 
         if (mThreading != Threading::NoThreading) {
             // Threading is requested: remove the message from threading caches.
-
-            // Remove from the cache of potential parent items
-            mThreadingCacheMessageIdMD5ToMessageItem.remove(dyingMessage->messageIdMD5());
-
-            // Remove the message from the subject/reference-based threading caches too
-            removeMessageFromReferencesBasedThreadingCache(dyingMessage);
-            removeMessageFromSubjectBasedThreadingCache(dyingMessage);
-
-            // If this message wasn't perfectly parented then it might still be in another cache.
-            switch (dyingMessage->threadingStatus()) {
-            case MessageItem::ImperfectParentFound:
-            case MessageItem::ParentMissing:
-                if (!dyingMessage->inReplyToIdMD5().isEmpty()) {
-                    mThreadingCacheMessageInReplyToIdMD5ToMessageItem.remove(dyingMessage->inReplyToIdMD5());
-                }
-                break;
-            default:
-                Q_ASSERT(!mThreadingCacheMessageInReplyToIdMD5ToMessageItem.contains(dyingMessage->inReplyToIdMD5(), dyingMessage));
-                break;
-            }
+            mParentFinder.removeMessage(dyingMessage);
         }
 
         while (auto childItem = dyingMessage->firstChildItem()) {
@@ -1685,10 +1399,8 @@ ModelPrivate::ViewItemJobResult ModelPrivate::viewItemJobStepInternalForJobPass1
                 if (childMessage->threadingStatus() == MessageItem::PerfectParentFound) {
                     // If the child message was perfectly parented then now it had
                     // lost its perfect parent. Add to the cache of imperfectly parented.
-                    if (!childMessage->inReplyToIdMD5().isEmpty()) {
-                        Q_ASSERT(!mThreadingCacheMessageInReplyToIdMD5ToMessageItem.contains(childMessage->inReplyToIdMD5(), childMessage));
-                        mThreadingCacheMessageInReplyToIdMD5ToMessageItem.insert(childMessage->inReplyToIdMD5(), childMessage);
-                    }
+                    Q_ASSERT(!mParentFinder.isWaitingForParent(childMessage));
+                    mParentFinder.addWaitingForParent(childMessage);
                 }
             }
 

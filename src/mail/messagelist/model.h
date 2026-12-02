@@ -57,9 +57,8 @@ public:
      */
     void setStorageModel(StorageModel *storageModel);
 
-    /**
-     * Sets how the messages are threaded.
-     * Does not reload the model in any way: you need to call setStorageModel() again for this to happen.
+    /*!
+     * Doesn't reload the model: call setStorageModel() again for this.
      */
     void setThreading(Threading threading);
 
@@ -74,9 +73,8 @@ public:
     Qt::ItemFlags flags(const QModelIndex &index) const override;
 
 private:
-    /**
-     * Notifies that the thread summary roles of \a item and its ancestors changed,
-     * because messages were added, removed or changed below them.
+    /*!
+     * Notifies that the thread summary roles of \a item and its ancestors changed.
      */
     void threadSummaryChanged(MessageItem *item);
 

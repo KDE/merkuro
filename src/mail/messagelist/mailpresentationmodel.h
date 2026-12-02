@@ -18,7 +18,9 @@ namespace MessageList
 class StorageModel;
 }
 
-/// Threaded list of the messages in the collections selected in an Akonadi::EntityTreeModel.
+/*!
+ * Threaded list of the messages in the collections selected in an Akonadi::EntityTreeModel.
+ */
 class MailPresentationModel : public MessageList::Model, public AbstractMailModel
 {
     Q_OBJECT

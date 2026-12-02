@@ -25,9 +25,8 @@ namespace MessageList
 {
 class Model;
 
-/**
- * A single item of the MessageList tree managed by MessageList::Model: a message with its
- * threading data, or the invisible root of the tree.
+/*!
+ * A message in the tree of MessageList::Model, or its invisible root.
  */
 class MessageItem
 {
@@ -36,12 +35,12 @@ class MessageItem
 
 public:
     /*!
-     * \enum Type
-     * \brief The type of the MessageItem.
+     * \value Message
+     * \value InvisibleRoot The root of the tree, there is only one per Model.
      */
     enum Type : uint8_t {
-        Message, ///< This item is a message
-        InvisibleRoot ///< This item is the root of the tree, there is only one per Model.
+        Message,
+        InvisibleRoot
     };
 
     enum ThreadingStatus {
@@ -101,10 +100,6 @@ public:
      */
     [[nodiscard]] int childItemCount() const;
 
-    /*!
-     * A structure used with MessageList::MessageItem::childItemStats().
-     * Contains counts of total and unread messages in a subtree.
-     */
     /*!
      * Returns the actual index of the child MessageItem item or -1 if
      * item is not a child of this MessageItem.
@@ -174,34 +169,30 @@ public:
     void setItemId(qint64 id);
     [[nodiscard]] qint64 itemId() const;
 
-    /*!
-     * Returns the sender of this item, as displayed in the From header.
-     */
     [[nodiscard]] const QString &sender() const;
     void setSender(const QString &sender);
 
     /*!
      * Returns the number of unread messages below this item, not counting the item itself.
-     * This is kept up-to-date when children are attached, detached or change their status.
+     * It is kept up to date when messages are attached, detached or change their status.
      */
     [[nodiscard]] int unreadDescendantCount() const;
 
     /*!
-     * Returns the distinct senders of this item and of the items below it,
-     * in tree order. The list is cached and recomputed only after the subtree changed.
+     * Returns the distinct senders of this item and of the items below it, in tree order.
+     * The list is cached and computed again only after the subtree changed.
      */
     [[nodiscard]] const QStringList &threadSenders() const;
 
     /*!
-     * Appends \a child to this item's child list. This item takes ownership of the child.
-     * The Model is used for beginInsertRows()/endInsertRows() calls.
+     * Appends \a child to the children of this item, which takes ownership of it.
+     * \a model is notified of the new row when this item is viewable.
      */
     int appendChildItem(Model *model, MessageItem *child);
 
     /*!
-     * Removes a child from this item's child list without deleting it.
-     * The caller takes ownership of the child.
-     * The Model is used for beginRemoveRows()/endRemoveRows() calls.
+     * Removes \a child from the children of this item without deleting it: the caller
+     * takes ownership of it. \a model is notified of the removed row when this item is viewable.
      */
     void takeChildItem(Model *model, MessageItem *child);
 
@@ -220,7 +211,6 @@ public:
     [[nodiscard]] MD5Hash referencesIdMD5() const;
     void setReferencesIdMD5(MD5Hash md5);
 
-    /// Whether the subject of the message has a reply or forward prefix. Set only when threading by subject.
     void setSubjectIsPrefixed(bool subjectIsPrefixed);
     [[nodiscard]] bool subjectIsPrefixed() const;
 
@@ -233,60 +223,49 @@ public:
     [[nodiscard]] Akonadi::Item akonadiItem() const;
     void setAkonadiItem(const Akonadi::Item &item);
 
-    /// Returns the topmost message of the thread containing this message.
     [[nodiscard]] MessageItem *topmostMessage();
 
     /*!
-     * Inserts \a child in the children list, sorted by the date of the most recent message.
-     * This item takes ownership of the child.
-     * Children are sorted by ascending date if \a ascending is true, by descending date otherwise.
-     * The Model is used for beginInsertRows()/endInsertRows() calls.
+     * Inserts \a child in the children of this item, which takes ownership of it. The children are
+     * sorted by the date of their most recent message, oldest first if \a ascending is true.
      */
     int insertChildItem(Model *model, MessageItem *child, bool ascending);
 
     /*!
-     * Checks if \a child is in the wrong position in the children list, sorted as by insertChildItem().
+     * Returns true if \a child isn't at the right position anymore in the children sorted
+     * as by insertChildItem(), for example because a newer reply was added below it.
      */
     [[nodiscard]] bool childItemNeedsReSorting(MessageItem *child, bool ascending);
 
 private:
-    /**
-     * Internal handler for managing the children list.
-     */
     void childItemDead(MessageItem *child);
 
-    /**
-     * Must be called right before \a child is inserted in the children list.
-     * Adds the unread messages of the child subtree to this item and its ancestors.
+    /*!
+     * Must be called right before \a child is added to or removed from the children list.
      */
     void childAttached(MessageItem *child);
-
-    /**
-     * Must be called right before \a child is removed from the children list.
-     */
     void childDetached(MessageItem *child);
 
-    /**
-     * Adds \a unreadDelta to the unread count of this item and of all its attached ancestors,
-     * and invalidates their cached senders.
+    /*!
+     * Updates the unread count and the cached senders of the attached ancestors.
      */
     void subtreeChanged(int unreadDelta);
 
-    std::vector<std::unique_ptr<MessageItem>> mChildItems; ///< The children, owned by this item
-    MessageItem *mParent = nullptr; ///< The parent item
-    time_t mMaxDate = 0; ///< The maximum date in the subtree
-    time_t mDate = 0; ///< The date of the message
-    qint64 mItemId = 0; ///< The Akonadi item id
-    QString mSender; ///< The sender of the message
-    mutable QStringList mThreadSenders; ///< Cache for MessageItem::threadSenders()
-    int mUnreadCount = 0; ///< The number of unread messages in the subtree, including this item
-    Akonadi::MessageStatus mStatus; ///< The status of the message
+    std::vector<std::unique_ptr<MessageItem>> mChildItems;
+    MessageItem *mParent = nullptr;
+    time_t mMaxDate = 0; // The maximum date in the subtree
+    time_t mDate = 0;
+    qint64 mItemId = 0;
+    QString mSender;
+    mutable QStringList mThreadSenders;
+    int mUnreadCount = 0; // Including this item
+    Akonadi::MessageStatus mStatus;
     int mThisItemIndexGuess = 0; ///< The guess for the index in the parent's child list
-    const Type mType; ///< The type of this item
+    const Type mType;
     bool mIsViewable : 1 = false; ///< Is this item attached to the viewable root ?
     bool mIsAttached : 1 = false; ///< Is this item in the children list of its parent ?
-    bool mIsUnread : 1 = false; ///< Whether this item is an unread message, counted in mUnreadCount
-    mutable bool mThreadSendersDirty : 1 = true; ///< Whether mThreadSenders must be recomputed
+    bool mIsUnread : 1 = false;
+    mutable bool mThreadSendersDirty : 1 = true;
 
     MD5Hash mMessageIdMD5; ///< always set
     MD5Hash mInReplyToIdMD5; ///< set only if we're doing threading
