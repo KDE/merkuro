@@ -15,7 +15,6 @@
 
 namespace MessageList
 {
-class Item;
 class Model;
 class StorageModel;
 }
@@ -61,7 +60,6 @@ Q_SIGNALS:
 private:
     void rebuildStorageModel();
     void notifyThreadSummaryChanged(const QModelIndex &sourceIndex);
-    [[nodiscard]] const MessageList::Item *itemForSourceIndex(const QModelIndex &sourceIndex) const;
 
     MessageList::Aggregation m_aggregation;
     std::unique_ptr<MessageList::Model> m_threadingModel;

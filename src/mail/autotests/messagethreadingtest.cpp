@@ -247,6 +247,10 @@ private Q_SLOTS:
         QVERIFY(!fixture.indexForItemId(2).data(MailPresentationModel::IsThreadRootRole).toBool());
         QVERIFY(!fixture.indexForItemId(3).data(MailPresentationModel::IsThreadRootRole).toBool());
         QVERIFY(fixture.indexForItemId(4).data(MailPresentationModel::IsThreadRootRole).toBool());
+
+        const auto reply = fixture.indexForItemId(2);
+        QCOMPARE(reply.data(Akonadi::EntityTreeModel::ItemIdRole).toLongLong(), 2);
+        QCOMPARE(reply.data(Akonadi::EntityTreeModel::MimeTypeRole).toString(), u"message/rfc822"_s);
     }
 
     void threadsByReferences()
