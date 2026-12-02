@@ -65,7 +65,40 @@ set(merkuro_mail_SRCS
     subjectutil.h
     mimemessagebuilder.cpp
     mimemessagebuilder.h
-    foreigntypes.h
+
+    messagelist/messagemodel.cpp
+    messagelist/messagemodel.h
+    messagelist/storagemodel.cpp
+    messagelist/storagemodel.h
+    messagelist/core/aggregation.h
+    messagelist/core/item.cpp
+    messagelist/core/item.h
+    messagelist/core/item_p.h
+    messagelist/core/md5hash.h
+    messagelist/core/messageitem.cpp
+    messagelist/core/messageitem.h
+    messagelist/core/messageitem_p.h
+    messagelist/core/model.cpp
+    messagelist/core/model.h
+    messagelist/core/model_p.h
+    messagelist/core/modelinvariantindex.cpp
+    messagelist/core/modelinvariantindex.h
+    messagelist/core/modelinvariantindex_p.h
+    messagelist/core/modelinvariantrowmapper.cpp
+    messagelist/core/modelinvariantrowmapper.h
+    messagelist/core/modelinvariantrowmapper_p.h
+    messagelist/core/storagemodelbase.cpp
+    messagelist/core/storagemodelbase.h
+    messagelist/core/threadingcache.cpp
+    messagelist/core/threadingcache.h
+)
+
+ecm_qt_declare_logging_category(merkuro_mail_SRCS
+    HEADER messagelist_debug.h
+    IDENTIFIER "MESSAGELIST_LOG"
+    CATEGORY_NAME org.kde.merkuro.mail.messagelist
+    DESCRIPTION "merkuro mail message list"
+    EXPORT merkuro
 )
 
 ecm_qt_declare_logging_category(merkuro_mail_SRCS
@@ -77,7 +110,7 @@ ecm_qt_declare_logging_category(merkuro_mail_SRCS
 )
 
 add_library(merkuro_mail_static STATIC ${merkuro_mail_SRCS})
-target_include_directories(merkuro_mail_static PUBLIC identity)
+target_include_directories(merkuro_mail_static PUBLIC identity messagelist)
 kconfig_add_kcfg_files(merkuro_mail_static GENERATE_MOC mailconfig.kcfgc)
 set_target_properties(merkuro_mail_static PROPERTIES POSITION_INDEPENDENT_CODE ON)
 target_link_libraries(merkuro_mail_static
@@ -95,7 +128,6 @@ target_link_libraries(merkuro_mail_static
         KF6::CalendarCore
         KPim6::Libkdepim
         KPim6::PimCommonAkonadi
-        KPim6::MessageList
         KPim6::MimeTreeParserCore
         KF6::XmlGui
         KF6::Codecs

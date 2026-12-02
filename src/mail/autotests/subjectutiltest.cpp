@@ -64,6 +64,27 @@ private Q_SLOTS:
         QCOMPARE(SubjectUtil::forwardSubject(message), expected);
     }
 
+    void stripOffPrefixes_data()
+    {
+        QTest::addColumn<QString>("subject");
+        QTest::addColumn<QString>("expected");
+
+        QTest::newRow("plain") << u"Hello"_s << u"Hello"_s;
+        QTest::newRow("reply") << u"Re: Hello"_s << u"Hello"_s;
+        QTest::newRow("forward") << u"Fwd: Hello"_s << u"Hello"_s;
+        QTest::newRow("mixed") << u"RE: fw: Re[2]: Hello"_s << u"Hello"_s;
+        QTest::newRow("prefix inside word") << u"Rebase: Hello"_s << u"Rebase: Hello"_s;
+        QTest::newRow("prefix later") << u"Hello Re: World"_s << u"Hello Re: World"_s;
+    }
+
+    void stripOffPrefixes()
+    {
+        QFETCH(QString, subject);
+        QFETCH(QString, expected);
+
+        QCOMPARE(SubjectUtil::stripOffPrefixes(subject), expected);
+    }
+
     void missingSubject()
     {
         KMime::Message message;
