@@ -9,6 +9,7 @@
 #include "messagemodel.h"
 
 #include "core/aggregation.h"
+#include "core/item.h"
 #include "core/model.h"
 #include "storagemodel.h"
 
@@ -163,4 +164,35 @@ QModelIndex MessageModel::threadRoot(const QModelIndex &index) const
     return root;
 }
 
+namespace
+{
+const Core::Item *itemForIndex(const MessageModel *model, const QModelIndex &index)
+{
+    if (!index.isValid()) {
+        return nullptr;
+    }
+    return static_cast<const Core::Item *>(model->mapToSource(index).internalPointer());
+}
+}
+
+QDateTime MessageModel::threadDate(const QModelIndex &index) const
+{
+    const auto item = itemForIndex(this, threadRoot(index));
+    if (!item || item->maxDate() <= 0) {
+        return {};
+    }
+    return QDateTime::fromSecsSinceEpoch(item->maxDate());
+}
+
+int MessageModel::unreadDescendantCount(const QModelIndex &index) const
+{
+    const auto item = itemForIndex(this, index);
+    return item ? item->unreadDescendantCount() : 0;
+}
+
+QStringList MessageModel::threadSenders(const QModelIndex &index) const
+{
+    const auto item = itemForIndex(this, index);
+    return item ? item->threadSenders() : QStringList();
+}
 }

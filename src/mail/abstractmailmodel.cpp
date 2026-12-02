@@ -12,6 +12,12 @@
 #include <KMime/Message>
 #include <QMap>
 using namespace Qt::Literals::StringLiterals;
+QString AbstractMailModel::formatDate(const QDateTime &dateTime)
+{
+    KFormat format;
+    return format.formatRelativeDate(dateTime.date(), QLocale::LongFormat);
+}
+
 QVariant AbstractMailModel::dataFromItem(const Akonadi::Item &item, int role) const
 {
     if (role == Akonadi::EntityTreeModel::ItemRole) {
@@ -62,8 +68,7 @@ QVariant AbstractMailModel::dataFromItem(const Akonadi::Item &item, int role) co
         }
     case DateRole:
         if (mail->date()) {
-            KFormat format;
-            return format.formatRelativeDate(mail->date()->dateTime().date(), QLocale::LongFormat);
+            return formatDate(mail->date()->dateTime());
         } else {
             return QString();
         }

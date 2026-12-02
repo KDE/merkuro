@@ -3,33 +3,24 @@
 
 #include "mailpresentationmodel.h"
 
-#include <Akonadi/MessageStatus>
-#include <QDateTime>
-
 MailPresentationModel::MailPresentationModel(QObject *parent)
     : QIdentityProxyModel(parent)
     , m_messageModel(std::make_unique<MessageList::MessageModel>(this))
 {
     setSourceModel(m_messageModel.get());
 
-    connect(m_messageModel.get(),
-            &QAbstractItemModel::dataChanged,
-            this,
-            [this](const QModelIndex &topLeft, const QModelIndex &bottomRight, const QList<int> &) {
-                QList<QModelIndex> roots;
-                for (int row = topLeft.row(); row <= bottomRight.row(); ++row) {
-                    const auto sourceIndex = m_messageModel->index(row, 0, topLeft.parent());
-                    auto ancestorIndex = sourceIndex;
-                    while (ancestorIndex.isValid()) {
-                        if (!roots.contains(ancestorIndex)) {
-                            roots.append(ancestorIndex);
-                            const auto proxyIndex = mapFromSource(ancestorIndex);
-                            Q_EMIT dataChanged(proxyIndex, proxyIndex, {ThreadSectionDateRole, UnreadDescendantCountRole, ThreadSendersRole});
-                        }
-                        ancestorIndex = ancestorIndex.parent();
-                    }
-                }
-            });
+    // The thread summary roles of an item depend on the items below it.
+    connect(m_messageModel.get(), &QAbstractItemModel::dataChanged, this, [this](const QModelIndex &topLeft, const QModelIndex &bottomRight) {
+        for (int row = topLeft.row(); row <= bottomRight.row(); ++row) {
+            notifyThreadSummaryChanged(m_messageModel->index(row, 0, topLeft.parent()));
+        }
+    });
+    connect(m_messageModel.get(), &QAbstractItemModel::rowsInserted, this, [this](const QModelIndex &parent) {
+        notifyThreadSummaryChanged(parent);
+    });
+    connect(m_messageModel.get(), &QAbstractItemModel::rowsRemoved, this, [this](const QModelIndex &parent) {
+        notifyThreadSummaryChanged(parent);
+    });
 }
 
 Akonadi::EntityTreeModel *MailPresentationModel::entryTreeModel() const
@@ -69,59 +60,12 @@ MailPresentationModel::Threading MailPresentationModel::threading() const
     return static_cast<Threading>(m_messageModel->threading());
 }
 
-QVariant MailPresentationModel::threadSectionDate(const QModelIndex &sourceIndex) const
+void MailPresentationModel::notifyThreadSummaryChanged(const QModelIndex &sourceIndex)
 {
-    const auto rootIndex = m_messageModel->threadRoot(sourceIndex);
-
-    Akonadi::Item latestItem;
-    QDateTime latestDate;
-    const auto visit = [&](const auto &visit, const QModelIndex &itemIndex) -> void {
-        const auto item = itemIndex.data(Akonadi::EntityTreeModel::ItemRole).value<Akonadi::Item>();
-        const auto date = AbstractMailModel::dataFromItem(item, DateTimeRole).toDateTime();
-        if (date.isValid() && (!latestDate.isValid() || date > latestDate)) {
-            latestDate = date;
-            latestItem = item;
-        }
-
-        for (int row = 0; row < m_messageModel->rowCount(itemIndex); ++row) {
-            visit(visit, m_messageModel->index(row, 0, itemIndex));
-        }
-    };
-    visit(visit, rootIndex);
-
-    return AbstractMailModel::dataFromItem(latestItem, DateRole);
-}
-
-int MailPresentationModel::unreadDescendantCount(const QModelIndex &sourceIndex) const
-{
-    int unreadCount = 0;
-    for (int row = 0; row < m_messageModel->rowCount(sourceIndex); ++row) {
-        const auto childIndex = m_messageModel->index(row, 0, sourceIndex);
-        const auto item = childIndex.data(Akonadi::EntityTreeModel::ItemRole).value<Akonadi::Item>();
-        Akonadi::MessageStatus status;
-        status.setStatusFromFlags(item.flags());
-        unreadCount += !status.isRead();
-        unreadCount += unreadDescendantCount(childIndex);
+    for (auto index = sourceIndex; index.isValid(); index = index.parent()) {
+        const auto proxyIndex = mapFromSource(index);
+        Q_EMIT dataChanged(proxyIndex, proxyIndex, {ThreadSectionDateRole, UnreadDescendantCountRole, ThreadSendersRole});
     }
-    return unreadCount;
-}
-
-QStringList MailPresentationModel::threadSenders(const QModelIndex &sourceIndex) const
-{
-    QStringList senders;
-    const auto visit = [&](const auto &visit, const QModelIndex &itemIndex) -> void {
-        const auto item = itemIndex.data(Akonadi::EntityTreeModel::ItemRole).value<Akonadi::Item>();
-        const auto sender = AbstractMailModel::dataFromItem(item, FromRole).toString();
-        if (!sender.isEmpty() && !senders.contains(sender)) {
-            senders.append(sender);
-        }
-
-        for (int row = 0; row < m_messageModel->rowCount(itemIndex); ++row) {
-            visit(visit, m_messageModel->index(row, 0, itemIndex));
-        }
-    };
-    visit(visit, sourceIndex);
-    return senders;
 }
 
 void MailPresentationModel::setThreading(Threading threading)
@@ -155,19 +99,20 @@ QVariant MailPresentationModel::data(const QModelIndex &index, int role) const
     }
 
     const auto sourceIndex = mapToSource(index);
-    const auto item = QIdentityProxyModel::data(index, Akonadi::EntityTreeModel::ItemRole).value<Akonadi::Item>();
     if (role == ThreadSectionDateRole) {
-        return threadSectionDate(sourceIndex);
+        const auto threadDate = m_messageModel->threadDate(sourceIndex);
+        return threadDate.isValid() ? QVariant(formatDate(threadDate)) : QVariant();
     }
     if (role == UnreadDescendantCountRole) {
-        return unreadDescendantCount(sourceIndex);
+        return m_messageModel->unreadDescendantCount(sourceIndex);
     }
     if (role == IsThreadRootRole) {
         return !sourceIndex.parent().isValid();
     }
     if (role == ThreadSendersRole) {
-        return threadSenders(sourceIndex);
+        return m_messageModel->threadSenders(sourceIndex);
     }
 
+    const auto item = QIdentityProxyModel::data(index, Akonadi::EntityTreeModel::ItemRole).value<Akonadi::Item>();
     return AbstractMailModel::dataFromItem(item, role);
 }

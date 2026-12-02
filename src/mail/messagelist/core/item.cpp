@@ -244,7 +244,14 @@ const Akonadi::MessageStatus &Item::status() const
 
 void Item::setStatus(Akonadi::MessageStatus status)
 {
+    const bool isUnread = d_ptr->mType == Message && !status.isRead();
+    const int unreadDelta = int(isUnread) - int(d_ptr->mIsUnread);
     d_ptr->mStatus = status;
+    d_ptr->mIsUnread = isUnread;
+    if (unreadDelta != 0) {
+        d_ptr->mUnreadCount += unreadDelta;
+        d_ptr->subtreeChanged(unreadDelta);
+    }
 }
 
 time_t Item::date() const
@@ -277,14 +284,42 @@ qint64 MessageList::Core::Item::itemId() const
     return d_ptr->mItemId;
 }
 
-// FIXME: Try to "cache item insertions" and call beginInsertRows() and endInsertRows() in a chunked fashion...
-
-void Item::rawAppendChildItem(Item *child)
+const QString &Item::sender() const
 {
-    if (!d_ptr->mChildItems) {
-        d_ptr->mChildItems = new QList<Item *>();
+    return d_ptr->mSender;
+}
+
+void Item::setSender(const QString &sender)
+{
+    d_ptr->mSender = sender;
+    d_ptr->mThreadSendersDirty = true;
+    d_ptr->subtreeChanged(0);
+}
+
+int Item::unreadDescendantCount() const
+{
+    return d_ptr->mUnreadCount - int(d_ptr->mIsUnread);
+}
+
+const QStringList &Item::threadSenders() const
+{
+    if (d_ptr->mThreadSendersDirty) {
+        d_ptr->mThreadSenders.clear();
+        if (!d_ptr->mSender.isEmpty()) {
+            d_ptr->mThreadSenders.append(d_ptr->mSender);
+        }
+        if (d_ptr->mChildItems) {
+            for (const auto child : std::as_const(*d_ptr->mChildItems)) {
+                for (const auto &sender : child->threadSenders()) {
+                    if (!d_ptr->mThreadSenders.contains(sender)) {
+                        d_ptr->mThreadSenders.append(sender);
+                    }
+                }
+            }
+        }
+        d_ptr->mThreadSendersDirty = false;
     }
-    d_ptr->mChildItems->append(child);
+    return d_ptr->mThreadSenders;
 }
 
 int Item::appendChildItem(Model *model, Item *child)
@@ -293,6 +328,7 @@ int Item::appendChildItem(Model *model, Item *child)
         d_ptr->mChildItems = new QList<Item *>();
     }
     const int idx = d_ptr->mChildItems->count();
+    d_ptr->childAttached(child);
     if (d_ptr->mIsViewable) {
         if (model) {
             model->beginInsertRows(model->index(this, 0), idx, idx); // THIS IS EXTREMELY UGLY, BUT IT'S THE ONLY POSSIBLE WAY WITH QT4 AT THE TIME OF WRITING
@@ -319,6 +355,7 @@ void Item::takeChildItem(Model *model, Item *child)
     if (!d_ptr->mIsViewable) {
         // qDebug("TAKING NON VIEWABLE CHILD ITEM %x",child);
         // We can highly optimize this case
+        d_ptr->childDetached(child);
         d_ptr->mChildItems->removeOne(child);
         child->setParent(nullptr);
         return;
@@ -330,6 +367,7 @@ void Item::takeChildItem(Model *model, Item *child)
     }
 
     child->setViewable(model, false);
+    d_ptr->childDetached(child);
     if (model) {
         model->beginRemoveRows(model->index(this, 0), idx, idx);
     }
@@ -343,5 +381,34 @@ void Item::takeChildItem(Model *model, Item *child)
 void ItemPrivate::childItemDead(Item *child)
 {
     // mChildItems MUST be non zero here, if it's not then it's a bug in THIS FILE
+    childDetached(child);
     mChildItems->removeOne(child); // since we always have ONE (if we not, it's a bug)
+}
+
+void ItemPrivate::childAttached(Item *child)
+{
+    Q_ASSERT(!child->d_ptr->mIsAttached);
+    child->d_ptr->mIsAttached = true;
+    mUnreadCount += child->d_ptr->mUnreadCount;
+    mThreadSendersDirty = true;
+    subtreeChanged(child->d_ptr->mUnreadCount);
+}
+
+void ItemPrivate::childDetached(Item *child)
+{
+    Q_ASSERT(child->d_ptr->mIsAttached);
+    child->d_ptr->mIsAttached = false;
+    mUnreadCount -= child->d_ptr->mUnreadCount;
+    mThreadSendersDirty = true;
+    subtreeChanged(-child->d_ptr->mUnreadCount);
+}
+
+void ItemPrivate::subtreeChanged(int unreadDelta)
+{
+    for (const ItemPrivate *item = this; item->mIsAttached;) {
+        ItemPrivate *const parent = item->mParent->d_ptr;
+        parent->mUnreadCount += unreadDelta;
+        parent->mThreadSendersDirty = true;
+        item = parent;
+    }
 }
