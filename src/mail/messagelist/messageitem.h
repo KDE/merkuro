@@ -8,8 +8,8 @@
 
 #pragma once
 
+#include <deque>
 #include <memory>
-#include <vector>
 
 #include <ctime> // for time_t
 
@@ -105,16 +105,6 @@ public:
      * item is not a child of this MessageItem.
      */
     int indexOfChildItem(MessageItem *item) const;
-
-    /*!
-     * Sets the cached guess for the index of this item in the parent's child list.
-     *
-     * This is used to speed up the index lookup with the following algorithm:
-     * Ask the parent if this item is at the position specified by index guess (this costs ~O(1)).
-     * If the position matches we have finished, if it doesn't then perform
-     * a linear search via indexOfChildItem() (which costs ~O(n)).
-     */
-    void setIndexGuess(int index);
 
     /*!
      * Returns the parent MessageItem in the tree, or 0 if this item isn't attached to the tree.
@@ -239,6 +229,8 @@ public:
 
 private:
     void childItemDead(MessageItem *child);
+    void rememberIndex(MessageItem *child, int idx) const;
+    [[nodiscard]] int guessedIndex(const MessageItem *child) const;
 
     /*!
      * Must be called right before \a child is added to or removed from the children list.
@@ -251,7 +243,7 @@ private:
      */
     void subtreeChanged(int unreadDelta);
 
-    std::vector<std::unique_ptr<MessageItem>> mChildItems;
+    std::deque<std::unique_ptr<MessageItem>> mChildItems; // Cheap insertions at both ends: threads are sorted newest first
     MessageItem *mParent = nullptr;
     time_t mMaxDate = 0; // The maximum date in the subtree
     time_t mDate = 0;
@@ -260,7 +252,7 @@ private:
     mutable QStringList mThreadSenders;
     int mUnreadCount = 0; // Including this item
     Akonadi::MessageStatus mStatus;
-    int mThisItemIndexGuess = 0; ///< The guess for the index in the parent's child list
+    int mThisItemIndexGuess = 0; // The guess for the index in the parent's child list, see MessageItem::rememberIndex()
     const Type mType;
     bool mIsViewable : 1 = false; ///< Is this item attached to the viewable root ?
     bool mIsAttached : 1 = false; ///< Is this item in the children list of its parent ?

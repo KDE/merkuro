@@ -1176,7 +1176,7 @@ ModelPrivate::ViewItemJobResult ModelPrivate::viewItemJobStepInternalForJobPass1
             // Fetch the data needed for proper threading
             // Add the item to the threading caches
 
-            mStorageModel->fillMessageItemThreadingData(mi, curIndex);
+            mStorageModel->fillMessageItemThreadingData(mi);
 
             mParentFinder.addMessage(mi);
 

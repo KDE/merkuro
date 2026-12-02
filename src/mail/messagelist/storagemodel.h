@@ -62,9 +62,9 @@ public:
 
     /*!
      * Fills the hashes of the Message-Id, In-Reply-To, References and subject of \a mi,
-     * used to find its thread parent.
+     * used to find its thread parent. Must be called after initializeMessageItem().
      */
-    void fillMessageItemThreadingData(MessageItem *mi, int row) const;
+    void fillMessageItemThreadingData(MessageItem *mi) const;
 
     /*!
      * Updates the status and the Akonadi item of \a mi after the message at \a row changed.
@@ -72,8 +72,8 @@ public:
     void updateMessageItemData(MessageItem *mi, int row) const;
 
 private:
+    void setItemData(MessageItem *mi, const Akonadi::Item &item) const;
     [[nodiscard]] Akonadi::Item itemForRow(int row) const;
-    [[nodiscard]] std::shared_ptr<KMime::Message> messageForRow(int row) const;
 
     QItemSelectionModel *const mSelectionModel;
     std::unique_ptr<Akonadi::SelectionProxyModel> mChildrenFilterModel;
