@@ -8,9 +8,9 @@
 
 //
 // This class is a rather huge monster. It's something that resembles a QAbstractItemModel
-// (because it has to provide the interface for a QTreeView) but isn't entirely one
-// (for optimization reasons). It basically manages a tree of items of two types:
-// MessageItem. Be sure to read the docs for ViewItemJob.
+// (because it has to provide the interface for the views) but isn't entirely one
+// (for optimization reasons). It basically manages a tree of MessageItem objects.
+// Be sure to read the docs for ViewItemJob.
 //
 // A huge credit here goes to Till Adam which seems to have written most
 // (if not all) of the original KMail threading code. The KMHeaders implementation,
@@ -507,12 +507,6 @@ void Model::setStorageModel(StorageModel *storageModel)
     // cache so there's no point saving the current threading cache.
     if (d->mThreadingCache.isEnabled() && !isReload) {
         d->mThreadingCache.save();
-    } else {
-        if (isReload) {
-            qCDebug(MESSAGELIST_LOG) << "Identical folder reloaded, not saving old threading cache";
-        } else {
-            qCDebug(MESSAGELIST_LOG) << "Threading disabled in previous folder, not saving threading cache";
-        }
     }
     // Load threading cache for the new folder, but only if threading is enabled,
     // otherwise we would just be caching a flat list.
@@ -523,7 +517,6 @@ void Model::setStorageModel(StorageModel *storageModel)
         // No threading, no cache - don't even bother inserting entries into the
         // cache or trying to look them up there
         d->mThreadingCache.setEnabled(false);
-        qCDebug(MESSAGELIST_LOG) << "Threading disabled in folder" << d->mStorageModel->id() << ", not using threading cache";
     }
 
     const auto itemModel = d->mStorageModel->itemModel();
@@ -985,50 +978,16 @@ static bool messageItemNeedsReSorting(MessageItem *parent, MessageItem *messageI
     return parent->childItemNeedsReSorting(messageItem, parent->type() == MessageItem::Message);
 }
 
-bool ModelPrivate::handleItemPropertyChanges(int propertyChangeMask, MessageItem *parent, MessageItem *item)
+bool ModelPrivate::handleMaxDateChange(MessageItem *parent, MessageItem *item)
 {
-    // The facts:
-    //
-    // - If dates changed:
-    //   - If we're sorting messages by min/max date then at each level the messages might need resorting.
-    //   - If the thread leader is the most recent message of a thread then the uppermost
-    //     message of the thread might need re-grouping.
-    //   - If the groups are sorted by min/max date then the group might need re-sorting too.
-    //
-    // This function explicitly doesn't re-apply the filter when ActionItemStatus changes.
-    // This is because filters must be re-applied due to a broader range of status variations:
-    // this is done in slotStorageModelDataChanged() instead (which is the only
-    // place in that ActionItemStatus may be set).
-
-    if (parent->type() == MessageItem::InvisibleRoot) {
-        // item is either a message or a group attached to the root.
-        // It might need resorting.
-        {
-            // item is a message. It might need re-sorting.
-
-            // Since sorting is an expensive operation, we first check if it's *really* needed.
-            // Re-sorting will actually not change min/max dates at all and
-            // will not climb up the parent's ancestor tree.
-
-            if (propertyChangeMask & MaxDateChanged) {
-                if (messageItemNeedsReSorting(parent, item)) {
-                    attachMessageToParent(parent, item);
-                }
-            }
-        }
-
-        return false; // the invisible root isn't affected by any change.
+    // Since sorting is an expensive operation, we first check if it's *really* needed.
+    // Re-sorting will actually not change min/max dates at all and
+    // will not climb up the parent's ancestor tree.
+    if (messageItemNeedsReSorting(parent, item)) {
+        attachMessageToParent(parent, item);
     }
 
-    // Check if message needs re-sorting.
-
-    if (propertyChangeMask & MaxDateChanged) {
-        if (messageItemNeedsReSorting(parent, item)) {
-            attachMessageToParent(parent, item);
-        }
-    }
-
-    return true; // parent might be affected too.
+    return parent->type() != MessageItem::InvisibleRoot; // the invisible root isn't affected by any change.
 }
 
 void ModelPrivate::messageDetachedUpdateParentProperties(MessageItem *oldParent, MessageItem *mi)
@@ -1041,15 +1000,11 @@ void ModelPrivate::messageDetachedUpdateParentProperties(MessageItem *oldParent,
     // propagate the changes up.
     for (;;) {
         // pParent is not the root item now. This is assured by how we enter this loop
-        // and by the fact that handleItemPropertyChanges returns false when grandParent
+        // and by the fact that handleMaxDateChange returns false when grandParent
         // is MessageItem::InvisibleRoot. We could actually assert it here...
 
         // Check if its dates need an update.
-        int propertyChangeMask;
-
-        if ((mi->maxDate() == oldParent->maxDate()) && oldParent->recomputeMaxDate()) {
-            propertyChangeMask = MaxDateChanged;
-        } else {
+        if ((mi->maxDate() != oldParent->maxDate()) || !oldParent->recomputeMaxDate()) {
             break; // from the for(;;) loop
         }
 
@@ -1058,14 +1013,14 @@ void ModelPrivate::messageDetachedUpdateParentProperties(MessageItem *oldParent,
         MessageItem *grandParent = oldParent->parent();
 
         // If there is no grandParent then oldParent isn't attached to the view.
-        // Re-sorting / re-grouping isn't needed for sure.
+        // Re-sorting isn't needed for sure.
         if (!grandParent) {
             break; // from the for(;;) loop
         }
 
         // The following function will return true if grandParent may be affected by the change.
         // If the grandParent isn't affected, we stop climbing.
-        if (!handleItemPropertyChanges(propertyChangeMask, grandParent, oldParent)) {
+        if (!handleMaxDateChange(grandParent, oldParent)) {
             break; // from the for(;;) loop
         }
 
@@ -1082,33 +1037,29 @@ void ModelPrivate::propagateItemPropertiesToParent(MessageItem *item)
 
     for (;;) {
         // pParent is not the root item now. This is assured by how we enter this loop
-        // and by the fact that handleItemPropertyChanges returns false when grandParent
+        // and by the fact that handleMaxDateChange returns false when grandParent
         // is MessageItem::InvisibleRoot. We could actually assert it here...
 
         // Check if its dates need an update.
-        int propertyChangeMask;
-
-        if (item->maxDate() > pParent->maxDate()) {
-            pParent->setMaxDate(item->maxDate());
-            propertyChangeMask = MaxDateChanged;
-        } else {
+        if (item->maxDate() <= pParent->maxDate()) {
             // No parent dates have changed: no further work is needed. Stop climbing here.
             break; // from the for(;;) loop
         }
+        pParent->setMaxDate(item->maxDate());
 
         // One of the pParent properties has changed.
 
         MessageItem *grandParent = pParent->parent();
 
         // If there is no grandParent then pParent isn't attached to the view.
-        // Re-sorting / re-grouping isn't needed for sure.
+        // Re-sorting isn't needed for sure.
         if (!grandParent) {
             break; // from the for(;;) loop
         }
 
         // The following function will return true if grandParent may be affected by the change.
         // If the grandParent isn't affected, we stop climbing.
-        if (!handleItemPropertyChanges(propertyChangeMask, grandParent, pParent)) {
+        if (!handleMaxDateChange(grandParent, pParent)) {
             break; // from the for(;;) loop
         }
 
@@ -1171,7 +1122,6 @@ void ModelPrivate::attachMessageToParent(MessageItem *pParent, MessageItem *mi, 
             }
             break;
         case MessageItem::NonThreadable: // this also happens when we do no threading at all
-            // make gcc happy
             Q_ASSERT(!mThreadingCacheMessageInReplyToIdMD5ToMessageItem.contains(mi->inReplyToIdMD5(), mi));
             break;
         }
@@ -1183,9 +1133,7 @@ void ModelPrivate::attachMessageToParent(MessageItem *pParent, MessageItem *mi, 
     // And insert into its child list
 
     // If pParent is viewable then the insert/append functions will call this model's
-    // beginInsertRows() and endInsertRows() functions. This is EXTREMELY
-    // expensive and ugly but it's the only way with the Qt4 imposed Model/View method.
-    // Dude... (citation from Lost, if it wasn't clear).
+    // beginInsertRows() and endInsertRows() functions, which are expensive.
 
     // If pParent is viewable then the insertion call will also set the child state to viewable.
     // Since mi MAY have children, then this call may make them viewable.
@@ -1199,7 +1147,7 @@ void ModelPrivate::attachMessageToParent(MessageItem *pParent, MessageItem *mi, 
     // Now we need to propagate the property changes the upper levels.
 
     // If we have just inserted a message inside the root then no work needs to be done:
-    // no grouping is in effect and the message is already in the right place.
+    // the message is already in the right place.
     if (pParent == mRootItem) {
         return;
     }
@@ -1214,26 +1162,15 @@ void ModelPrivate::attachMessageToParent(MessageItem *pParent, MessageItem *mi, 
 
     // Time to propagate up.
     propagateItemPropertiesToParent(mi);
-
-    // Aaah.. we're done. Time for a thea ? :)
 }
-
-// FIXME: ThreadItem ?
-//
-// Foo Bar, Joe Thommason, Martin Rox ... Eddie Maiden                    <date of the thread>
-// Title                                      <number of messages>, Last by xxx <inner status>
-//
-// When messages are added, mark it as dirty only (?)
 
 ModelPrivate::ViewItemJobResult ModelPrivate::viewItemJobStepInternalForJobPass4(ViewItemJob *job, QElapsedTimer elapsedTimer)
 {
     // In this pass we scan mUnassignedMessageListForPass4 which now
     // contains both items with parents and items without parents.
-    // We scan mUnassignedMessageList for messages without parent (the ones that haven't been
-    // attached to the viewable tree yet) and find a suitable group for them. Then we simply
-    // clear mUnassignedMessageList.
-
-    // We call this pass "Grouping"
+    // The messages without parent (the ones that haven't been attached to the
+    // viewable tree yet) are thread leaders: we attach them to the root. Then we simply
+    // clear mUnassignedMessageListForPass4.
 
     int curIndex = job->currentIndex();
     int endIndex = job->endIndex();
@@ -1286,7 +1223,7 @@ ModelPrivate::ViewItemJobResult ModelPrivate::viewItemJobStepInternalForJobPass3
         auto mi = mUnassignedMessageListForPass3.at(curIndex);
         if ((!mi->parent()) || (mi->threadingStatus() == MessageItem::ParentMissing)) {
             // Parent is missing (either "physically" with the item being not attached or "logically"
-            // with the item being attached to a group or directly to the root.
+            // with the item being attached directly to the root.
             if (mi->subjectIsPrefixed()) {
                 // We can try to guess it
                 auto mparent = guessMessageParent(mi);
@@ -1299,7 +1236,7 @@ ModelPrivate::ViewItemJobResult ModelPrivate::viewItemJobStepInternalForJobPass3
                         if (!mparent->isViewable()) {
                             // re-attach it immediately (so current item is not lost)
                             auto topmost = mparent->topmostMessage();
-                            Q_ASSERT(!topmost->parent()); // groups are always viewable!
+                            Q_ASSERT(!topmost->parent());
                             topmost->setThreadingStatus(MessageItem::ParentMissing);
                             attachMessageToParent(mRootItem, topmost);
                         }
@@ -1399,7 +1336,7 @@ ModelPrivate::ViewItemJobResult ModelPrivate::viewItemJobStepInternalForJobPass2
                         if (!mparent->isViewable()) {
                             // re-attach it immediately (so current item is not lost)
                             auto topmost = mparent->topmostMessage();
-                            Q_ASSERT(!topmost->parent()); // groups are always viewable!
+                            Q_ASSERT(!topmost->parent());
                             topmost->setThreadingStatus(MessageItem::ParentMissing);
                             attachMessageToParent(mRootItem, topmost);
                         }
@@ -1633,10 +1570,8 @@ ModelPrivate::ViewItemJobResult ModelPrivate::viewItemJobStepInternalForJobPass1
         } else {
             // else no threading requested: we don't even need Pass2
             // set not threadable status (even if it might be not true, but in this mode we don't care)
-            // qCDebug(MESSAGELIST_LOG) << "Setting message status from " << mi->threadingStatus() << " to non threadable (2) " << mi;
             mi->setThreadingStatus(MessageItem::NonThreadable);
-            // locate the parent group for this item
-            attachMessageToParent(mRootItem, mi); // no groups requested, attach directly to root
+            attachMessageToParent(mRootItem, mi);
             // we're done with this message (also for Pass2)
         }
 
@@ -1736,7 +1671,6 @@ ModelPrivate::ViewItemJobResult ModelPrivate::viewItemJobStepInternalForJobPass1
                 break;
             default:
                 Q_ASSERT(!mThreadingCacheMessageInReplyToIdMD5ToMessageItem.contains(dyingMessage->inReplyToIdMD5(), dyingMessage));
-                // make gcc happy
                 break;
             }
         }
@@ -1837,7 +1771,6 @@ ModelPrivate::ViewItemJobResult ModelPrivate::viewItemJobStepInternalForJob(View
             break;
         case ViewItemJobCompleted:
             // pass 1 has been completed
-            // # TODO: Refactor this, make it virtual or whatever, but switch == bad, code duplication etc
             job->setCurrentPass(ViewItemJob::Pass2);
             job->setStartIndex(0);
             job->setEndIndex(mUnassignedMessageListForPass2.count() - 1);
@@ -1982,9 +1915,6 @@ ModelPrivate::ViewItemJobResult ModelPrivate::viewItemJobStepInternal()
         if (job->disconnectUI()) {
             mModelForItemFunctions = nullptr; // disconnect the UI for this job
             Q_ASSERT(mLoading); // this must be true in the first job
-            // FIXME: Should assert yet more that this is the very first job for this StorageModel
-            //        Asserting only mLoading is not enough as we could be using a two-jobs loading strategy
-            //        or this could be a job enqueued before the first job has completed.
         }
 
         switch (viewItemJobStepInternalForJob(job, elapsedTimer)) {
@@ -2033,8 +1963,6 @@ void ModelPrivate::viewItemJobStep()
 {
     // A single step in the View Fill operation.
     // If the job is stopped then we start a timer to call us back and resume the job.
-
-    mViewItemJobStepStartTime = ::time(nullptr);
 
     if (mFillStepTimer.isActive()) {
         mFillStepTimer.stop();
@@ -2328,7 +2256,6 @@ void ModelPrivate::slotStorageModelRowsRemoved(const QModelIndex &parent, int fr
             ViewItemJob *job = mViewItemJobs.at(jobCount - 1);
             if (job->currentPass() == ViewItemJob::Pass1Cleanup) {
                 if ((job->currentIndex() <= job->endIndex()) && job->removedMessages()) {
-                    // qCDebug(MESSAGELIST_LOG) << "Appending " << invalidatedIndexes->count() << " invalidated indexes to existing cleanup job";
                     // We can still attach this :)
                     *(job->removedMessages()) += *invalidatedIndexes;
                     job->setEndIndex(job->endIndex() + invalidatedIndexes->count());
@@ -2341,7 +2268,6 @@ void ModelPrivate::slotStorageModelRowsRemoved(const QModelIndex &parent, int fr
         if (invalidatedIndexes) {
             // Didn't append to any existing cleanup job.. create a new one
 
-            // qCDebug(MESSAGELIST_LOG) << "Creating new cleanup job for " << invalidatedIndexes->count() << " invalidated indexes";
             auto job = new ViewItemJob(ViewItemJob::Pass1Cleanup, invalidatedIndexes, 100, 50, 10);
             mViewItemJobs.append(job);
         }
@@ -2354,10 +2280,8 @@ void ModelPrivate::slotStorageModelRowsRemoved(const QModelIndex &parent, int fr
 
 void ModelPrivate::slotStorageModelLayoutChanged()
 {
-    qCDebug(MESSAGELIST_LOG) << "Storage model layout changed";
     // need to reset everything...
     q->setStorageModel(mStorageModel);
-    qCDebug(MESSAGELIST_LOG) << "Storage model layout changed done";
 }
 
 void ModelPrivate::slotStorageModelDataChanged(const QModelIndex &fromIndex, const QModelIndex &toIndex)

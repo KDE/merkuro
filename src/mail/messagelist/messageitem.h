@@ -76,7 +76,7 @@ public:
 
     /*!
      * \brief Makes this item viewable, that is, notifies its existence to any listener
-     * attached to the "rowsInserted()" signal, most notably QTreeView.
+     * attached to the "rowsInserted()" signal, most notably the views.
      *
      * This will also make all the children viewable.
      * \param model The model.
@@ -273,7 +273,7 @@ private:
     void subtreeChanged(int unreadDelta);
 
     std::vector<std::unique_ptr<MessageItem>> mChildItems; ///< The children, owned by this item
-    MessageItem *mParent = nullptr; ///< The parent view item
+    MessageItem *mParent = nullptr; ///< The parent item
     time_t mMaxDate = 0; ///< The maximum date in the subtree
     time_t mDate = 0; ///< The date of the message
     qint64 mItemId = 0; ///< The Akonadi item id
