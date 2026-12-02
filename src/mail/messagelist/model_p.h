@@ -50,8 +50,8 @@ public:
         SkipCacheUpdate = 0,
         StoreInCache = 1
     };
-    void attachMessageToParent(Item *pParent, MessageItem *mi, AttachOptions attachOptions = StoreInCache);
-    void messageDetachedUpdateParentProperties(Item *oldParent, MessageItem *mi);
+    void attachMessageToParent(MessageItem *pParent, MessageItem *mi, AttachOptions attachOptions = StoreInCache);
+    void messageDetachedUpdateParentProperties(MessageItem *oldParent, MessageItem *mi);
 
     enum ViewItemJobResult {
         ViewItemJobCompleted,
@@ -98,7 +98,7 @@ public:
      * Return true if parent might be affected by the item property changes
      * and false otherwise.
      */
-    bool handleItemPropertyChanges(int propertyChangeMask, Item *parent, Item *item);
+    bool handleItemPropertyChanges(int propertyChangeMask, MessageItem *parent, MessageItem *item);
 
     /**
      * This one checks if the parent of item requires an update due to the
@@ -109,7 +109,7 @@ public:
      * Be sure to check it before calling this function (it will assert in debug mode anyway).
      * ... ah... and don't be afraid: this is NOT (directly) recursive :)
      */
-    void propagateItemPropertiesToParent(Item *item);
+    void propagateItemPropertiesToParent(MessageItem *item);
 
     // Slots connected to the underlying StorageModel.
 
@@ -192,7 +192,7 @@ public:
      * Owned invisible root item, useful to implement algorithms that not need
      * to handle the special case of parentless items. This is never 0.
      */
-    Item *mRootItem = nullptr;
+    MessageItem *mRootItem = nullptr;
 
     /**
      * The time at the current ViewItemJob step started. Used to compute the time we
@@ -239,7 +239,7 @@ public:
     bool mLoading;
 
     /**
-     * This pointer is passed to the Item functions that insert children.
+     * This pointer is passed to the MessageItem functions that insert children.
      * When we work with disconnected UI this pointer becomes 0.
      */
     Model *mModelForItemFunctions = nullptr;

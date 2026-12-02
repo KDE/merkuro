@@ -28,7 +28,6 @@
 #include "model.h"
 
 #include "aggregation.h"
-#include "item_p.h"
 #include "messageitem.h"
 #include "messagelist_debug.h"
 #include "model_p.h"
@@ -62,7 +61,7 @@ namespace MessageList
  * For a "View Fill" task a job is a set of messages
  * that are contiguous in the storage. The set is expressed as a range
  * of row indexes. The task "sweeps" the storage in the specified
- * range, creates the appropriate Item instances and places them
+ * range, creates the appropriate MessageItem instances and places them
  * in the right position in the tree.
  *
  * The idea is that in a single instance and for the same StorageModel
@@ -276,7 +275,7 @@ Model::Model(QObject *parent)
     d->mAggregation = nullptr;
     d->mLoading = false;
 
-    d->mRootItem = new Item(Item::InvisibleRoot);
+    d->mRootItem = new MessageItem(MessageItem::InvisibleRoot);
     d->mRootItem->setViewable(nullptr, true);
 
     d->mFillStepTimer.setSingleShot(true);
@@ -340,7 +339,7 @@ QVariant Model::data(const QModelIndex &index, int role) const
     }
 }
 
-QModelIndex Model::index(Item *item, int column) const
+QModelIndex Model::index(MessageItem *item, int column) const
 {
     if (!d->mModelForItemFunctions) {
         return {}; // called with disconnected UI: the item isn't known on the Qt side, yet
@@ -368,9 +367,9 @@ QModelIndex Model::index(int row, int column, const QModelIndex &parent) const
         return {}; // called with disconnected UI: the item isn't known on the Qt side, yet
     }
 
-    const Item *item;
+    const MessageItem *item;
     if (parent.isValid()) {
-        item = static_cast<const Item *>(parent.internalPointer());
+        item = static_cast<const MessageItem *>(parent.internalPointer());
         if (!item) {
             return {}; // should never happen
         }
@@ -382,7 +381,7 @@ QModelIndex Model::index(int row, int column, const QModelIndex &parent) const
         return {}; // parent column is not 0: shouldn't have children (as per Qt documentation)
     }
 
-    Item *child = item->childItem(row);
+    MessageItem *child = item->childItem(row);
     if (!child) {
         return {}; // no such row in parent
     }
@@ -396,7 +395,7 @@ QModelIndex Model::parent(const QModelIndex &modelIndex) const
     if (!modelIndex.isValid()) {
         return {}; // should never happen
     }
-    auto item = static_cast<Item *>(modelIndex.internalPointer());
+    auto item = static_cast<MessageItem *>(modelIndex.internalPointer());
     if (!item) {
         return {};
     }
@@ -414,9 +413,9 @@ int Model::rowCount(const QModelIndex &parent) const
         return 0; // called with disconnected UI
     }
 
-    const Item *item;
+    const MessageItem *item;
     if (parent.isValid()) {
-        item = static_cast<const Item *>(parent.internalPointer());
+        item = static_cast<const MessageItem *>(parent.internalPointer());
         if (!item) {
             return 0; // should never happen
         }
@@ -1073,15 +1072,13 @@ MessageItem *ModelPrivate::guessMessageParent(MessageItem *mi)
 // Checking if a message needs re-sorting instead of just re-sorting it
 // is very useful since re-sorting is an expensive operation.
 //
-static bool messageItemNeedsReSorting(ItemPrivate *parent, MessageItem *messageItem)
+static bool messageItemNeedsReSorting(MessageItem *parent, MessageItem *messageItem)
 {
-    if (parent->mType == Item::Message) {
-        return parent->childItemNeedsReSorting<ItemMaxDateComparator, true>(messageItem);
-    }
-    return parent->childItemNeedsReSorting<ItemMaxDateComparator, false>(messageItem);
+    // Replies are sorted oldest first, threads newest first.
+    return parent->childItemNeedsReSorting(messageItem, parent->type() == MessageItem::Message);
 }
 
-bool ModelPrivate::handleItemPropertyChanges(int propertyChangeMask, Item *parent, Item *item)
+bool ModelPrivate::handleItemPropertyChanges(int propertyChangeMask, MessageItem *parent, MessageItem *item)
 {
     // The facts:
     //
@@ -1096,7 +1093,7 @@ bool ModelPrivate::handleItemPropertyChanges(int propertyChangeMask, Item *paren
     // this is done in slotStorageModelDataChanged() instead (which is the only
     // place in that ActionItemStatus may be set).
 
-    if (parent->type() == Item::InvisibleRoot) {
+    if (parent->type() == MessageItem::InvisibleRoot) {
         // item is either a message or a group attached to the root.
         // It might need resorting.
         {
@@ -1107,8 +1104,8 @@ bool ModelPrivate::handleItemPropertyChanges(int propertyChangeMask, Item *paren
             // will not climb up the parent's ancestor tree.
 
             if (propertyChangeMask & MaxDateChanged) {
-                if (messageItemNeedsReSorting(parent->d_ptr, static_cast<MessageItem *>(item))) {
-                    attachMessageToParent(parent, static_cast<MessageItem *>(item));
+                if (messageItemNeedsReSorting(parent, item)) {
+                    attachMessageToParent(parent, item);
                 }
             }
         }
@@ -1119,15 +1116,15 @@ bool ModelPrivate::handleItemPropertyChanges(int propertyChangeMask, Item *paren
     // Check if message needs re-sorting.
 
     if (propertyChangeMask & MaxDateChanged) {
-        if (messageItemNeedsReSorting(parent->d_ptr, static_cast<MessageItem *>(item))) {
-            attachMessageToParent(parent, static_cast<MessageItem *>(item));
+        if (messageItemNeedsReSorting(parent, item)) {
+            attachMessageToParent(parent, item);
         }
     }
 
     return true; // parent might be affected too.
 }
 
-void ModelPrivate::messageDetachedUpdateParentProperties(Item *oldParent, MessageItem *mi)
+void ModelPrivate::messageDetachedUpdateParentProperties(MessageItem *oldParent, MessageItem *mi)
 {
     Q_ASSERT(oldParent);
     Q_ASSERT(mi);
@@ -1138,7 +1135,7 @@ void ModelPrivate::messageDetachedUpdateParentProperties(Item *oldParent, Messag
     for (;;) {
         // pParent is not the root item now. This is assured by how we enter this loop
         // and by the fact that handleItemPropertyChanges returns false when grandParent
-        // is Item::InvisibleRoot. We could actually assert it here...
+        // is MessageItem::InvisibleRoot. We could actually assert it here...
 
         // Check if its dates need an update.
         int propertyChangeMask;
@@ -1151,7 +1148,7 @@ void ModelPrivate::messageDetachedUpdateParentProperties(Item *oldParent, Messag
 
         // One of the oldParent properties has changed for sure
 
-        Item *grandParent = oldParent->parent();
+        MessageItem *grandParent = oldParent->parent();
 
         // If there is no grandParent then oldParent isn't attached to the view.
         // Re-sorting / re-grouping isn't needed for sure.
@@ -1170,16 +1167,16 @@ void ModelPrivate::messageDetachedUpdateParentProperties(Item *oldParent, Messag
     } // for(;;) loop
 }
 
-void ModelPrivate::propagateItemPropertiesToParent(Item *item)
+void ModelPrivate::propagateItemPropertiesToParent(MessageItem *item)
 {
-    Item *pParent = item->parent();
+    MessageItem *pParent = item->parent();
     Q_ASSERT(pParent);
     Q_ASSERT(pParent != mRootItem);
 
     for (;;) {
         // pParent is not the root item now. This is assured by how we enter this loop
         // and by the fact that handleItemPropertyChanges returns false when grandParent
-        // is Item::InvisibleRoot. We could actually assert it here...
+        // is MessageItem::InvisibleRoot. We could actually assert it here...
 
         // Check if its dates need an update.
         int propertyChangeMask;
@@ -1194,7 +1191,7 @@ void ModelPrivate::propagateItemPropertiesToParent(Item *item)
 
         // One of the pParent properties has changed.
 
-        Item *grandParent = pParent->parent();
+        MessageItem *grandParent = pParent->parent();
 
         // If there is no grandParent then pParent isn't attached to the view.
         // Re-sorting / re-grouping isn't needed for sure.
@@ -1213,7 +1210,7 @@ void ModelPrivate::propagateItemPropertiesToParent(Item *item)
     } // for(;;)
 }
 
-void ModelPrivate::attachMessageToParent(Item *pParent, MessageItem *mi, AttachOptions attachOptions)
+void ModelPrivate::attachMessageToParent(MessageItem *pParent, MessageItem *mi, AttachOptions attachOptions)
 {
     Q_ASSERT(pParent);
     Q_ASSERT(mi);
@@ -1223,7 +1220,7 @@ void ModelPrivate::attachMessageToParent(Item *pParent, MessageItem *mi, AttachO
     bool oldParentWasTheSame;
 
     if (mi->parent()) {
-        Item *oldParent = mi->parent();
+        MessageItem *oldParent = mi->parent();
 
         // The item already had a parent and this means that we're moving it.
         oldParentWasTheSame = oldParent == pParent; // just re-sorting ?
@@ -1254,8 +1251,8 @@ void ModelPrivate::attachMessageToParent(Item *pParent, MessageItem *mi, AttachO
             if (!mi->inReplyToIdMD5().isEmpty()) {
                 mThreadingCacheMessageInReplyToIdMD5ToMessageItem.remove(mi->inReplyToIdMD5(), mi);
             }
-            if (attachOptions == StoreInCache && pParent->type() == Item::Message) {
-                mThreadingCache.updateParent(mi, static_cast<MessageItem *>(pParent));
+            if (attachOptions == StoreInCache && pParent->type() == MessageItem::Message) {
+                mThreadingCache.updateParent(mi, pParent);
             }
             break;
         case MessageItem::ImperfectParentFound:
@@ -1286,10 +1283,10 @@ void ModelPrivate::attachMessageToParent(Item *pParent, MessageItem *mi, AttachO
     // If pParent is viewable then the insertion call will also set the child state to viewable.
     // Since mi MAY have children, then this call may make them viewable.
     // Threads are sorted by their most recent message, newest first, and replies oldest first.
-    if (pParent->type() == Item::Message) {
-        pParent->d_ptr->insertChildItem<ItemMaxDateComparator, true>(mModelForItemFunctions, mi);
+    if (pParent->type() == MessageItem::Message) {
+        pParent->insertChildItem(mModelForItemFunctions, mi, true);
     } else {
-        pParent->d_ptr->insertChildItem<ItemMaxDateComparator, false>(mModelForItemFunctions, mi);
+        pParent->insertChildItem(mModelForItemFunctions, mi, false);
     }
 
     // Now we need to propagate the property changes the upper levels.
@@ -1476,7 +1473,7 @@ ModelPrivate::ViewItemJobResult ModelPrivate::viewItemJobStepInternalForJobPass2
                 if (parentId > 0) {
                     // In second pass we have all available Items in mThreadingCache already. If
                     // mThreadingCache.parentForItem() returns null, but returns valid parentId then
-                    // the Item was removed from Akonadi and our threading cache is out-of-date.
+                    // the MessageItem was removed from Akonadi and our threading cache is out-of-date.
                     mThreadingCache.expireParent(mi);
                     mparent = findMessageParent(mi);
                 } else if (parentId < 0) {
@@ -1627,7 +1624,7 @@ ModelPrivate::ViewItemJobResult ModelPrivate::viewItemJobStepInternalForJobPass1
 
             // First of all look into the persistent cache
             qint64 parentId;
-            Item *pParent = mThreadingCache.parentForItem(mi, parentId);
+            MessageItem *pParent = mThreadingCache.parentForItem(mi, parentId);
             if (pParent) {
                 // We already have the parent MessageItem. Attach current message
                 // to it and mark it as perfect
@@ -2517,13 +2514,13 @@ Qt::ItemFlags Model::flags(const QModelIndex &index) const
 
     Q_ASSERT(d->mModelForItemFunctions); // UI must be connected if a valid index was queried
 
-    Item *it = static_cast<Item *>(index.internalPointer());
+    MessageItem *it = static_cast<MessageItem *>(index.internalPointer());
 
     Q_ASSERT(it);
 
-    Q_ASSERT(it->type() == Item::Message);
+    Q_ASSERT(it->type() == MessageItem::Message);
 
-    if (static_cast<MessageItem *>(it)->status().isDeleted()) {
+    if (it->status().isDeleted()) {
         return Qt::NoItemFlags; // not enabled, not selectable
     }
 

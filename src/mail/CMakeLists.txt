@@ -67,13 +67,9 @@ set(merkuro_mail_SRCS
     mimemessagebuilder.h
 
     messagelist/aggregation.h
-    messagelist/item.cpp
-    messagelist/item.h
-    messagelist/item_p.h
     messagelist/md5hash.h
     messagelist/messageitem.cpp
     messagelist/messageitem.h
-    messagelist/messageitem_p.h
     messagelist/model.cpp
     messagelist/model.h
     messagelist/model_p.h
