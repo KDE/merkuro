@@ -12,8 +12,7 @@ MailPresentationModel::MailPresentationModel(QObject *parent)
     : QIdentityProxyModel(parent)
     , m_threadingModel(std::make_unique<Model>(this))
 {
-    m_aggregation.setThreading(Aggregation::PerfectReferencesAndSubject);
-    m_threadingModel->setAggregation(&m_aggregation);
+    m_threadingModel->setThreading(m_threading);
     setSourceModel(m_threadingModel.get());
 
     // The thread summary roles of an item depend on the items below it.
@@ -76,7 +75,7 @@ void MailPresentationModel::setCollectionSelectionModel(QItemSelectionModel *col
 
 MailPresentationModel::Threading MailPresentationModel::threading() const
 {
-    return static_cast<Threading>(m_aggregation.threading());
+    return static_cast<Threading>(m_threading);
 }
 
 void MailPresentationModel::setThreading(Threading threading)
@@ -85,9 +84,9 @@ void MailPresentationModel::setThreading(Threading threading)
         return;
     }
 
-    m_aggregation.setThreading(static_cast<Aggregation::Threading>(threading));
-    // The model doesn't reload by itself when the aggregation changes.
-    m_threadingModel->setAggregation(&m_aggregation);
+    m_threading = static_cast<MessageList::Threading>(threading);
+    // The model doesn't reload by itself when the threading changes.
+    m_threadingModel->setThreading(m_threading);
     if (m_storageModel) {
         m_threadingModel->setStorageModel(m_storageModel.get());
     }

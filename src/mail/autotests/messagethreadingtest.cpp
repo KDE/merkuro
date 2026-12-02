@@ -10,6 +10,9 @@
 #include <Akonadi/MessageStatus>
 #include <KMime/Message>
 #include <QAbstractItemModelTester>
+#include <QDataStream>
+#include <QDir>
+#include <QFile>
 #include <QItemSelectionModel>
 #include <QSignalSpy>
 #include <QStandardItemModel>
@@ -104,6 +107,13 @@ public:
         model.setThreading(threading);
         model.setEntityTreeModel(&mSource);
         model.setCollectionSelectionModel(&mSelection);
+    }
+
+    // Opens the selected folder again, like when switching back to it.
+    void reopen()
+    {
+        model.setEntityTreeModel(nullptr);
+        model.setEntityTreeModel(&mSource);
     }
 
     void add(const QList<Mail> &mails)
@@ -247,6 +257,11 @@ private:
 };
 }
 
+QString threadingCacheDirectory()
+{
+    return QStandardPaths::writableLocation(QStandardPaths::CacheLocation) + u"/messagelist/threading"_s;
+}
+
 class MessageThreadingTest : public QObject
 {
     Q_OBJECT
@@ -255,6 +270,13 @@ private Q_SLOTS:
     void initTestCase()
     {
         QStandardPaths::setTestModeEnabled(true);
+        QDir(threadingCacheDirectory()).removeRecursively();
+    }
+
+    void cleanup()
+    {
+        // Folders reopened by a test leave a threading cache behind.
+        QDir(threadingCacheDirectory()).removeRecursively();
     }
 
     void emptyModelIsValid()
@@ -553,6 +575,84 @@ private Q_SLOTS:
         QCOMPARE(fixture.indexForItemId(6).parent().data(Akonadi::EntityTreeModel::ItemIdRole).toLongLong(), 5);
         QCOMPARE(fixture.indexForItemId(9002).parent().data(Akonadi::EntityTreeModel::ItemIdRole).toLongLong(), 5);
         QCOMPARE(fixture.unread(5), 2);
+    }
+
+    void threadingCacheRestoresThreads()
+    {
+        {
+            Fixture fixture(Threading::PerfectReferencesAndSubject);
+            fixture.add({
+                {1, "a@example.org", "Topic", "Mon, 01 Jun 2026 10:00:00 +0000"},
+                {2, "b@example.org", "Re: Topic", "Mon, 01 Jun 2026 12:00:00 +0000", "a@example.org"},
+                {3, "c@example.org", "Re: Topic", "Mon, 01 Jun 2026 13:00:00 +0000", "b@example.org"},
+                {4, "d@example.org", "Other", "Mon, 01 Jun 2026 11:00:00 +0000"},
+            });
+            fixture.select();
+            fixture.reopen();
+            QTRY_COMPARE(fixture.tree(), u"1(2(3)) 4"_s);
+        }
+        // The cache is saved when the folder is closed.
+        QVERIFY(QFile::exists(threadingCacheDirectory() + u"/42"_s));
+
+        // Without any threading headers, the threads can only come from the cache.
+        Fixture fixture(Threading::PerfectReferencesAndSubject);
+        QAbstractItemModelTester tester(&fixture.model, QAbstractItemModelTester::FailureReportingMode::Fatal);
+        fixture.add({
+            {1, "a@example.org", "First", "Mon, 01 Jun 2026 10:00:00 +0000"},
+            {2, "b@example.org", "Second", "Mon, 01 Jun 2026 12:00:00 +0000"},
+            {3, "c@example.org", "Third", "Mon, 01 Jun 2026 13:00:00 +0000"},
+            {4, "d@example.org", "Fourth", "Mon, 01 Jun 2026 11:00:00 +0000"},
+        });
+        fixture.select();
+        fixture.reopen();
+        QTRY_COMPARE(fixture.tree(), u"1(2(3)) 4"_s);
+        QCOMPARE(fixture.unread(1), 2);
+    }
+
+    void threadingCacheIsIgnoredWithoutThreading()
+    {
+        {
+            Fixture fixture(Threading::PerfectReferencesAndSubject);
+            fixture.add({
+                {1, "a@example.org", "Topic", "Mon, 01 Jun 2026 10:00:00 +0000"},
+                {2, "b@example.org", "Re: Topic", "Mon, 01 Jun 2026 12:00:00 +0000", "a@example.org"},
+            });
+            fixture.select();
+            fixture.reopen();
+            QTRY_COMPARE(fixture.tree(), u"1(2)"_s);
+        }
+        QVERIFY(QFile::exists(threadingCacheDirectory() + u"/42"_s));
+
+        Fixture fixture(Threading::NoThreading);
+        fixture.add({
+            {1, "a@example.org", "Topic", "Mon, 01 Jun 2026 10:00:00 +0000"},
+            {2, "b@example.org", "Re: Topic", "Mon, 01 Jun 2026 12:00:00 +0000", "a@example.org"},
+        });
+        fixture.select();
+        fixture.reopen();
+        QTRY_COMPARE(fixture.tree(), u"2 1"_s);
+    }
+
+    void outdatedThreadingCacheIsIgnored()
+    {
+        // A cache file in an older format, claiming that message 2 replies to message 3.
+        QVERIFY(QDir().mkpath(threadingCacheDirectory()));
+        QFile cacheFile(threadingCacheDirectory() + u"/42"_s);
+        QVERIFY(cacheFile.open(QIODevice::WriteOnly));
+        QDataStream stream(&cacheFile);
+        stream.setVersion(QDataStream::Qt_5_15);
+        stream << 1 << qint8(0) << qint8(3) << qint8(1) << 1 << qint64(2) << qint64(3);
+        cacheFile.close();
+
+        Fixture fixture(Threading::PerfectReferencesAndSubject);
+        fixture.add({
+            {1, "a@example.org", "Topic", "Mon, 01 Jun 2026 10:00:00 +0000"},
+            {2, "b@example.org", "Re: Topic", "Mon, 01 Jun 2026 12:00:00 +0000", "a@example.org"},
+            {3, "c@example.org", "Other", "Mon, 01 Jun 2026 11:00:00 +0000"},
+        });
+        fixture.select();
+        fixture.reopen();
+        QTRY_COMPARE(fixture.tree(), u"1(2) 3"_s);
     }
 };
 

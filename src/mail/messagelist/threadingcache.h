@@ -8,7 +8,6 @@
 
 #pragma once
 
-#include "aggregation.h"
 #include <QHash>
 
 namespace MessageList
@@ -24,7 +23,7 @@ public:
     [[nodiscard]] bool isEnabled() const;
     void setEnabled(bool enabled);
 
-    void load(const QString &id, Aggregation::Threading threading);
+    void load(const QString &id);
     void save();
 
     void addItemToCache(MessageItem *mi);
@@ -40,7 +39,6 @@ private:
     QHash<qint64 /* ID */, MessageItem *> mItemCache;
 
     QString mCacheId;
-    Aggregation::Threading mThreading = Aggregation::NoThreading;
     bool mEnabled = true;
 };
 } // namespace MessageList

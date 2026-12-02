@@ -126,45 +126,31 @@ static MD5Hash md5Encode(QStringView str)
     return c.resultView();
 }
 
-void StorageModel::fillMessageItemThreadingData(MessageItem *mi, int row, ThreadingDataSubset subset) const
+void StorageModel::fillMessageItemThreadingData(MessageItem *mi, int row) const
 {
     const std::shared_ptr<KMime::Message> mail = messageForRow(row);
     Q_ASSERT(mail); // We ASSUME that initializeMessageItem has been called successfully...
 
-    switch (subset) {
-    case PerfectThreadingReferencesAndSubject: {
-        const auto subjectHeader = mail->subject(KMime::CreatePolicy::DontCreate);
-        const QString subject = subjectHeader ? subjectHeader->asUnicodeString() : QString();
-        const QString strippedSubject = SubjectUtil::stripOffPrefixes(subject);
-        mi->setStrippedSubjectMD5(md5Encode(strippedSubject));
-        mi->setSubjectIsPrefixed(subject != strippedSubject);
-        // fall through
-    }
-        [[fallthrough]];
-    case PerfectThreadingPlusReferences: {
-        if (const auto references = mail->references(KMime::CreatePolicy::DontCreate)) {
-            const auto refs = references->identifiers();
-            if (!refs.isEmpty()) {
-                mi->setReferencesIdMD5(md5Encode(refs.first()));
-            }
+    const auto subjectHeader = mail->subject(KMime::CreatePolicy::DontCreate);
+    const QString subject = subjectHeader ? subjectHeader->asUnicodeString() : QString();
+    const QString strippedSubject = SubjectUtil::stripOffPrefixes(subject);
+    mi->setStrippedSubjectMD5(md5Encode(strippedSubject));
+    mi->setSubjectIsPrefixed(subject != strippedSubject);
+
+    if (const auto references = mail->references(KMime::CreatePolicy::DontCreate)) {
+        const auto refs = references->identifiers();
+        if (!refs.isEmpty()) {
+            mi->setReferencesIdMD5(md5Encode(refs.first()));
         }
     }
-        [[fallthrough]];
-    // fall through
-    case PerfectThreadingOnly: {
-        if (const auto messageID = mail->messageID(KMime::CreatePolicy::DontCreate)) {
-            mi->setMessageIdMD5(md5Encode(messageID->identifier()));
-        }
-        if (const auto inReplyTos = mail->inReplyTo(KMime::CreatePolicy::DontCreate)) {
-            if (!inReplyTos->identifiers().isEmpty()) {
-                mi->setInReplyToIdMD5(md5Encode(inReplyTos->identifiers().constFirst()));
-            }
-        }
-        break;
+
+    if (const auto messageID = mail->messageID(KMime::CreatePolicy::DontCreate)) {
+        mi->setMessageIdMD5(md5Encode(messageID->identifier()));
     }
-    default:
-        Q_ASSERT(false); // should never happen
-        break;
+    if (const auto inReplyTos = mail->inReplyTo(KMime::CreatePolicy::DontCreate)) {
+        if (!inReplyTos->identifiers().isEmpty()) {
+            mi->setInReplyToIdMD5(md5Encode(inReplyTos->identifiers().constFirst()));
+        }
     }
 }
 

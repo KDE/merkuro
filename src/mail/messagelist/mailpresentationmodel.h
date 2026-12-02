@@ -5,7 +5,7 @@
 
 #include "abstractmailmodel.h"
 
-#include "aggregation.h"
+#include "threading.h"
 #include <QIdentityProxyModel>
 #include <QItemSelectionModel>
 #include <QPointer>
@@ -32,8 +32,8 @@ class MailPresentationModel : public QIdentityProxyModel, public AbstractMailMod
 
 public:
     enum Threading {
-        NoThreading = MessageList::Aggregation::NoThreading,
-        PerfectReferencesAndSubject = MessageList::Aggregation::PerfectReferencesAndSubject,
+        NoThreading = static_cast<int>(MessageList::Threading::NoThreading),
+        PerfectReferencesAndSubject = static_cast<int>(MessageList::Threading::PerfectReferencesAndSubject),
     };
     Q_ENUM(Threading)
 
@@ -61,7 +61,7 @@ private:
     void rebuildStorageModel();
     void notifyThreadSummaryChanged(const QModelIndex &sourceIndex);
 
-    MessageList::Aggregation m_aggregation;
+    MessageList::Threading m_threading = MessageList::Threading::PerfectReferencesAndSubject;
     std::unique_ptr<MessageList::Model> m_threadingModel;
     std::unique_ptr<MessageList::StorageModel> m_storageModel;
     QPointer<QAbstractItemModel> m_entityTreeModel;

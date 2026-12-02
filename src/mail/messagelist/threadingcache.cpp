@@ -21,27 +21,22 @@ using namespace MessageList;
 
 namespace
 {
-// The grouping and thread leader values are kept in the header so the file format stays
-// compatible with KMail's threading cache.
-constexpr qint8 NoGrouping = 0;
-constexpr qint8 MostRecentMessage = 1;
+// Increase when changing the format, so that the old cache files are discarded.
+constexpr int cacheVersion = 2;
 
 struct CacheHeader {
     int version;
-    qint8 grouping;
-    Aggregation::Threading threading;
-    qint8 threadLeader;
     int cacheSize;
 };
 
 QDataStream &operator<<(QDataStream &stream, const CacheHeader &header)
 {
-    return stream << header.version << header.grouping << (qint8)header.threading << header.threadLeader << header.cacheSize;
+    return stream << header.version << header.cacheSize;
 }
 
 QDataStream &operator>>(QDataStream &stream, CacheHeader &header)
 {
-    return stream >> header.version >> header.grouping >> (qint8 &)header.threading >> header.threadLeader >> header.cacheSize;
+    return stream >> header.version >> header.cacheSize;
 }
 }
 
@@ -64,13 +59,12 @@ void ThreadingCache::setEnabled(bool enabled)
     mEnabled = enabled;
 }
 
-void ThreadingCache::load(const QString &id, Aggregation::Threading threading)
+void ThreadingCache::load(const QString &id)
 {
     mParentCache.clear();
     mItemCache.clear();
 
     mCacheId = id;
-    mThreading = threading;
     mEnabled = true;
 
     if (id.isEmpty()) {
@@ -96,7 +90,7 @@ void ThreadingCache::load(const QString &id, Aggregation::Threading threading)
     CacheHeader cacheHeader = {};
     stream >> cacheHeader;
 
-    if (cacheHeader.version != 1) {
+    if (cacheHeader.version != cacheVersion) {
         // Unknown version
         qCDebug(MESSAGELIST_LOG) << "\tCache file unusable, unknown version";
         cacheFile.close();
@@ -104,13 +98,6 @@ void ThreadingCache::load(const QString &id, Aggregation::Threading threading)
         return;
     }
 
-    if (cacheHeader.grouping != NoGrouping || cacheHeader.threading != mThreading || cacheHeader.threadLeader != MostRecentMessage) {
-        // The cache is valid, but for a different grouping/threading configuration.
-        qCDebug(MESSAGELIST_LOG) << "\tCache file unusable, threading configuration mismatch";
-        cacheFile.close();
-        cacheFile.remove();
-        return;
-    }
     const qsizetype values = cacheHeader.cacheSize;
     mItemCache.reserve(values);
     mParentCache.reserve(values);
@@ -157,11 +144,7 @@ void ThreadingCache::save()
 
     QDataStream stream(&cacheFile);
     stream.setVersion(QDataStream::Qt_5_15);
-    CacheHeader cacheHeader{1, // version
-                            NoGrouping,
-                            mThreading,
-                            MostRecentMessage,
-                            static_cast<int>(mParentCache.size())};
+    const CacheHeader cacheHeader{cacheVersion, static_cast<int>(mParentCache.size())};
     stream << cacheHeader;
     cacheFile.flush();
 
