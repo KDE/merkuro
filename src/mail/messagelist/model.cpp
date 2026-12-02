@@ -152,11 +152,10 @@ private:
     int mMessageCheckCount;
     Pass mCurrentPass;
 
-    // If this parameter is true then this job uses a "disconnected" UI.
-    // It's FAR faster since we don't need to call beginInsertRows()/endInsertRows()
-    // and we simply Q_EMIT a layoutChanged() at the end. It can be done only as the first
-    // job though: subsequent jobs can't use layoutChanged() as it loses the expanded
-    // state of items.
+    // If this parameter is true then this job uses a "disconnected" UI: the model
+    // reports no rows while the job runs and is reset when it completes.
+    // It's FAR faster since we don't need to call beginInsertRows()/endInsertRows().
+    // It can be done only as the first job though, while the model is still empty.
     bool mDisconnectUI;
 
 public:
@@ -579,7 +578,7 @@ void Model::setStorageModel(StorageModel *storageModel)
     }
 
     // The whole folder is filled in a single job with a disconnected UI: this saves the extremely
-    // expensive beginInsertRows()/endInsertRows() calls and emits a single layoutChanged() at the end.
+    // expensive beginInsertRows()/endInsertRows() calls and resets the model once at the end.
     // The job is still processed in timed chunks so the UI stays responsive.
     d->mViewItemJobs.append(new ViewItemJob(0, d->mStorageModel->rowCount() - 1, 150, 30, 30, true));
 
@@ -2127,11 +2126,12 @@ ModelPrivate::ViewItemJobResult ModelPrivate::viewItemJobStepInternal()
             break;
         case ViewItemJobCompleted:
 
-            // If this job worked with a disconnected UI, Q_EMIT layoutChanged()
-            // to reconnect it. We go back to normal operation now.
+            // If this job worked with a disconnected UI, the model reported no rows until now:
+            // reset it to show the filled tree. We go back to normal operation now.
             if (job->disconnectUI()) {
+                q->beginResetModel();
                 mModelForItemFunctions = q;
-                Q_EMIT q->layoutChanged();
+                q->endResetModel();
             }
 
             // this job has been completed
