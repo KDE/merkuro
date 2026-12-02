@@ -10,7 +10,6 @@
 
 #include "item.h"
 #include "md5hash.h"
-#include "modelinvariantindex.h"
 
 namespace Akonadi
 {
@@ -25,7 +24,7 @@ class MessageItemPrivate;
  * The MessageItem class describes the message tree node: it holds the threading data
  * and the Akonadi item of a single message.
  */
-class MessageItem : public Item, public ModelInvariantIndex
+class MessageItem : public Item
 {
 public:
     enum ThreadingStatus {

@@ -7,6 +7,7 @@
 #include <Akonadi/EntityTreeModel>
 #include <Akonadi/Item>
 #include <Akonadi/MessageFlags>
+#include <Akonadi/MessageStatus>
 #include <KMime/Message>
 #include <QAbstractItemModelTester>
 #include <QItemSelectionModel>
@@ -110,6 +111,54 @@ public:
         for (const auto &mail : mails) {
             mCollection->appendRow(createRow(mail));
         }
+    }
+
+    [[nodiscard]] qsizetype count(const QModelIndex &parent = {}) const
+    {
+        qsizetype result = model.rowCount(parent);
+        for (int row = 0; row < model.rowCount(parent); ++row) {
+            result += count(model.index(row, 0, parent));
+        }
+        return result;
+    }
+
+    void removeRows(int first, int count)
+    {
+        mCollection->removeRows(first, count);
+    }
+
+    [[nodiscard]] QList<Akonadi::Item::Id> sourceIds() const
+    {
+        QList<Akonadi::Item::Id> ids;
+        for (int row = 0; row < mCollection->rowCount(); ++row) {
+            ids.append(mCollection->child(row)->data(Akonadi::EntityTreeModel::ItemIdRole).toLongLong());
+        }
+        return ids;
+    }
+
+    // Returns the item ids of the subtree below parent, checking that the
+    // unread counts of each item match its children.
+    [[nodiscard]] QList<Akonadi::Item::Id> checkedIds(const QModelIndex &parent = {}) const
+    {
+        QList<Akonadi::Item::Id> ids;
+        for (int row = 0; row < model.rowCount(parent); ++row) {
+            const auto index = model.index(row, 0, parent);
+            ids.append(index.data(Akonadi::EntityTreeModel::ItemIdRole).toLongLong());
+
+            int unread = 0;
+            for (int childRow = 0; childRow < model.rowCount(index); ++childRow) {
+                const auto child = model.index(childRow, 0, index);
+                Akonadi::MessageStatus status;
+                status.setStatusFromFlags(child.data(Akonadi::EntityTreeModel::ItemRole).value<Akonadi::Item>().flags());
+                unread += !status.isRead() + child.data(MailPresentationModel::UnreadDescendantCountRole).toInt();
+            }
+            if (index.data(MailPresentationModel::UnreadDescendantCountRole).toInt() != unread) {
+                qWarning() << "Wrong unread count for" << ids.last();
+                return {};
+            }
+            ids.append(checkedIds(index));
+        }
+        return ids;
     }
 
     void remove(Akonadi::Item::Id id)
@@ -426,6 +475,59 @@ private Q_SLOTS:
         QCOMPARE(fixture.unread(1), 0);
         QCOMPARE(fixture.senders(1), QStringList{u"alice@example.org"_s});
         QCOMPARE(fixture.threadSection(1), section(QDateTime(QDate(2026, 6, 1), QTime(10, 0), QTimeZone::UTC)));
+    }
+
+    void changesWhileLoading()
+    {
+        // Threads of three messages: a root, a reply and a reply to the reply.
+        constexpr int threadCount = 3000;
+        const auto start = QDateTime(QDate(2026, 1, 1), QTime(0, 0), QTimeZone::UTC);
+        QList<Mail> mails;
+        for (int thread = 0; thread < threadCount; ++thread) {
+            const auto id = Akonadi::Item::Id(3 * thread + 1);
+            const auto topic = "Topic " + QByteArray::number(thread);
+            const auto date = [&start](Akonadi::Item::Id id) {
+                return start.addSecs(60 * id).toString(Qt::RFC2822Date).toLatin1();
+            };
+            const auto messageId = [](Akonadi::Item::Id id) {
+                return QByteArray::number(id) + "@example.org";
+            };
+            mails.append({id, messageId(id), topic, date(id), {}, {}, "author@example.org", true});
+            mails.append({id + 1, messageId(id + 1), "Re: " + topic, date(id + 1), messageId(id)});
+            mails.append({id + 2, messageId(id + 2), "Re: " + topic, date(id + 2), messageId(id + 1)});
+        }
+
+        Fixture fixture(Threading::PerfectReferencesAndSubject);
+        fixture.add(mails);
+        fixture.select();
+
+        // Change the folder while the first fill job is most likely still running.
+        fixture.removeRows(300, 150);
+        fixture.removeRows(5000, 3);
+        for (const auto id : {2, 3, 7000, 8000}) {
+            fixture.setRead(id, true);
+        }
+        fixture.remove(4);
+        fixture.add({{9001 + 1, "new@example.org", "Re: Topic 1", start.addDays(30).toString(Qt::RFC2822Date).toLatin1(), "5@example.org"}});
+
+        auto expectedIds = fixture.sourceIds();
+        std::ranges::sort(expectedIds);
+        QTRY_COMPARE(fixture.count(), expectedIds.size());
+        auto ids = fixture.checkedIds();
+        std::ranges::sort(ids);
+        QCOMPARE(ids, expectedIds);
+
+        // Untouched threads are complete.
+        const auto reply = fixture.indexForItemId(9000);
+        QCOMPARE(reply.parent().data(Akonadi::EntityTreeModel::ItemIdRole).toLongLong(), 8999);
+        QCOMPARE(reply.parent().parent().data(Akonadi::EntityTreeModel::ItemIdRole).toLongLong(), 8998);
+        QCOMPARE(fixture.unread(8998), 2);
+        QCOMPARE(fixture.unread(1), 0);
+
+        // The thread whose root was removed keeps its replies together, and gets the new reply.
+        QCOMPARE(fixture.indexForItemId(6).parent().data(Akonadi::EntityTreeModel::ItemIdRole).toLongLong(), 5);
+        QCOMPARE(fixture.indexForItemId(9002).parent().data(Akonadi::EntityTreeModel::ItemIdRole).toLongLong(), 5);
+        QCOMPARE(fixture.unread(5), 2);
     }
 };
 

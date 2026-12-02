@@ -179,6 +179,11 @@ void StorageModel::updateMessageItemData(MessageItem *mi, int row) const
     mi->setStatus(stat);
 }
 
+Akonadi::Item::Id StorageModel::itemIdForRow(int row) const
+{
+    return itemForRow(row).id();
+}
+
 Akonadi::Item StorageModel::itemForRow(int row) const
 {
     return mItemFilterModel->index(row, 0).data(Akonadi::EntityTreeModel::ItemRole).value<Akonadi::Item>();

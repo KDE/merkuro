@@ -21,7 +21,6 @@ class QElapsedTimer;
 namespace MessageList
 {
 class ViewItemJob;
-class ModelInvariantRowMapper;
 class ModelPrivate
 {
 public:
@@ -64,7 +63,6 @@ public:
     // FIXME: Those look like they should be made virtual in some job class! -> Refactor
     ViewItemJobResult viewItemJobStepInternalForJobPass1Fill(ViewItemJob *job, QElapsedTimer elapsedTimer);
     ViewItemJobResult viewItemJobStepInternalForJobPass1Cleanup(ViewItemJob *job, QElapsedTimer elapsedTimer);
-    ViewItemJobResult viewItemJobStepInternalForJobPass1Update(ViewItemJob *job, QElapsedTimer elapsedTimer);
     ViewItemJobResult viewItemJobStepInternalForJobPass2(ViewItemJob *job, QElapsedTimer elapsedTimer);
     ViewItemJobResult viewItemJobStepInternalForJobPass3(ViewItemJob *job, QElapsedTimer elapsedTimer);
     ViewItemJobResult viewItemJobStepInternalForJobPass4(ViewItemJob *job, QElapsedTimer elapsedTimer);
@@ -116,6 +114,7 @@ public:
     // Slots connected to the underlying StorageModel.
 
     void slotStorageModelRowsInserted(const QModelIndex &parent, int from, int to);
+    void slotStorageModelRowsAboutToBeRemoved(const QModelIndex &parent, int from, int to);
     void slotStorageModelRowsRemoved(const QModelIndex &parent, int from, int to);
     void slotStorageModelDataChanged(const QModelIndex &fromIndex, const QModelIndex &toIndex);
     void slotStorageModelLayoutChanged();
@@ -218,12 +217,14 @@ public:
     int mViewItemJobStepMessageCheckCount;
 
     /**
-     * Our mighty ModelInvariantRowMapper: used to workaround an
-     * issue related to the Model/View architecture.
-     *
-     * \sa ModelInvariantRowMapper
+     * The messages created from the storage, by Akonadi item id.
      */
-    ModelInvariantRowMapper *mInvariantRowMapper = nullptr;
+    QMultiHash<qint64, MessageItem *> mMessagesByItemId;
+
+    /**
+     * The messages of the rows that are about to be removed from the storage.
+     */
+    QList<MessageItem *> mRemovedMessages;
 
     /*
      * The labels for month names group items, cached, so we don't query QLocale multiple times.

@@ -32,7 +32,6 @@
 #include "messageitem.h"
 #include "messagelist_debug.h"
 #include "model_p.h"
-#include "modelinvariantrowmapper.h"
 #include "storagemodel.h"
 
 #include "abstractmailmodel.h"
@@ -58,7 +57,7 @@ using namespace std::chrono_literals;
 namespace MessageList
 {
 /**
- * A job in a "View Fill" or "View Cleanup" or "View Update" task.
+ * A job in a "View Fill" or "View Cleanup" task.
  *
  * For a "View Fill" task a job is a set of messages
  * that are contiguous in the storage. The set is expressed as a range
@@ -70,12 +69,8 @@ namespace MessageList
  * the jobs should never "cover" the same message twice. This assertion
  * is enforced all around this source file.
  *
- * For a "View Cleanup" task the job is a list of ModelInvariantIndex
- * objects (that are in fact MessageItem objects) that need to be removed
- * from the view.
- *
- * For a "View Update" task the job is a list of ModelInvariantIndex
- * objects (that are in fact MessageItem objects) that need to be updated.
+ * For a "View Cleanup" task the job is a list of MessageItem objects
+ * that need to be removed from the view.
  *
  * The interesting fact is that all the tasks need
  * very similar operations to be performed on the message tree.
@@ -83,8 +78,7 @@ namespace MessageList
  * For a "View Fill" we have 5 passes.
  *
  * Pass 1 scans the underlying storage, creates the MessageItem objects
- * (which are subclasses of ModelInvariantIndex) and retrieves invariant
- * storage indexes for them. It also builds threading caches and
+ * and remembers them by their Akonadi item id. It also builds threading caches and
  * attempts to do some "easy" threading. If it succeeds in threading
  * and some conditions apply then it also attaches the items to the view.
  * Any unattached message is placed in a list.
@@ -104,19 +98,18 @@ namespace MessageList
  *
  * For a "View Cleanup" we still have 4 passes.
  *
- * Pass 1 scans the list of invalidated ModelInvariantIndex-es, casts
- * them to MessageItem objects and detaches them from the view.
+ * Pass 1 scans the list of removed MessageItem objects and detaches them from the view.
  * The orphan children of the destroyed items get stuffed in the list
  * of unassigned messages that has been used also in the "View Fill" task above.
  *
  * Pass 2, 3 and 4: same as "View Fill", just operating on the "orphaned"
  * messages that need to be reattached to the view.
  *
- * For a "View Update" only Pass 1 is needed: it scans the list of ModelInvariantIndex-es
- * that need an update, casts them to MessageItem objects and handles the updates from storage.
+ * That's why we in fact have Pass1Fill, Pass1Cleanup, Pass2, Pass3 and Pass4 below.
+ * Pass1Fill and Pass1Cleanup are exclusive and both of them proceed with Pass2 when finished.
  *
- * That's why we in fact have Pass1Fill, Pass1Cleanup, Pass1Update, Pass2, Pass3 and Pass4 below.
- * Pass1Fill, Pass1Cleanup and Pass1Update are exclusive and all of them proceed with Pass2 when finished.
+ * Changes to existing messages don't need a job: they are applied as soon as the
+ * storage reports them.
  */
 class ViewItemJob
 {
@@ -124,10 +117,9 @@ public:
     enum Pass {
         Pass1Fill = 0, ///< Build threading caches, *TRY* to do some threading, try to attach something to the view
         Pass1Cleanup = 1, ///< Kill messages, build list of orphans
-        Pass1Update = 2, ///< Update messages
-        Pass2 = 3, ///< Thread everything by using caches, try to attach more to the view
-        Pass3 = 4, ///< Do more threading (this time try to guess), try to attach more to the view
-        Pass4 = 5, ///< Attach anything is still unattached
+        Pass2 = 2, ///< Thread everything by using caches, try to attach more to the view
+        Pass3 = 3, ///< Do more threading (this time try to guess), try to attach more to the view
+        Pass4 = 4, ///< Attach anything is still unattached
     };
 
 private:
@@ -137,7 +129,7 @@ private:
     int mEndIndex; ///< The last index (in the underlying storage) of this job
 
     // Data for "View Cleanup" jobs
-    QList<ModelInvariantIndex *> *mInvariantIndexList; ///< Owned list of shallow pointers
+    QList<MessageItem *> *mRemovedMessages; ///< Owned list of shallow pointers
 
     // Common data
 
@@ -175,7 +167,7 @@ public:
         : mStartIndex(startIndex)
         , mCurrentIndex(startIndex)
         , mEndIndex(endIndex)
-        , mInvariantIndexList(nullptr)
+        , mRemovedMessages(nullptr)
         , mChunkTimeout(chunkTimeout)
         , mIdleInterval(idleInterval)
         , mMessageCheckCount(messageCheckCount)
@@ -185,13 +177,13 @@ public:
     }
 
     /**
-     * Creates a "View Cleanup" or "View Update" operation job
+     * Creates a "View Cleanup" operation job
      */
-    ViewItemJob(Pass pass, QList<ModelInvariantIndex *> *invariantIndexList, int chunkTimeout, int idleInterval, int messageCheckCount)
+    ViewItemJob(Pass pass, QList<MessageItem *> *removedMessages, int chunkTimeout, int idleInterval, int messageCheckCount)
         : mStartIndex(0)
         , mCurrentIndex(0)
-        , mEndIndex(invariantIndexList->count() - 1)
-        , mInvariantIndexList(invariantIndexList)
+        , mEndIndex(removedMessages->count() - 1)
+        , mRemovedMessages(removedMessages)
         , mChunkTimeout(chunkTimeout)
         , mIdleInterval(idleInterval)
         , mMessageCheckCount(messageCheckCount)
@@ -202,7 +194,7 @@ public:
 
     ~ViewItemJob()
     {
-        delete mInvariantIndexList;
+        delete mRemovedMessages;
     }
 
 public:
@@ -262,9 +254,9 @@ public:
         return mMessageCheckCount;
     }
 
-    [[nodiscard]] QList<ModelInvariantIndex *> *invariantIndexList() const
+    [[nodiscard]] QList<MessageItem *> *removedMessages() const
     {
-        return mInvariantIndexList;
+        return mRemovedMessages;
     }
 
     [[nodiscard]] bool disconnectUI() const
@@ -289,7 +281,6 @@ Model::Model(QObject *parent)
     d->mRootItem->setViewable(nullptr, true);
 
     d->mFillStepTimer.setSingleShot(true);
-    d->mInvariantRowMapper = new ModelInvariantRowMapper();
     d->mModelForItemFunctions = this;
     connect(&d->mFillStepTimer, &QTimer::timeout, this, [this]() {
         d->viewItemJobStep();
@@ -303,9 +294,6 @@ Model::~Model()
     d->clearOrphanChildrenHash();
     d->clearThreadingCacheReferencesIdMD5ToMessageItem();
     d->clearThreadingCacheMessageSubjectMD5ToMessageItem();
-    // Delete the invariant row mapper before removing the items.
-    // It's faster since the items will not need to call the invariant
-    delete d->mInvariantRowMapper;
     delete d->mRootItem;
 }
 
@@ -474,9 +462,8 @@ void ModelPrivate::clear()
         mFillStepTimer.stop();
     }
 
-    // Reset the row mapper before removing items
-    // This is faster since the items don't need to access the mapper.
-    mInvariantRowMapper->modelReset();
+    mMessagesByItemId.clear();
+    mRemovedMessages.clear();
 
     clearJobList();
     clearUnassignedMessageLists();
@@ -552,6 +539,12 @@ void Model::setStorageModel(StorageModel *storageModel)
                 this,
                 [this](const QModelIndex &parent, int first, int last) {
                     d->slotStorageModelRowsInserted(parent, first, last);
+                }),
+        connect(itemModel,
+                &QAbstractItemModel::rowsAboutToBeRemoved,
+                this,
+                [this](const QModelIndex &parent, int first, int last) {
+                    d->slotStorageModelRowsAboutToBeRemoved(parent, first, last);
                 }),
         connect(itemModel,
                 &QAbstractItemModel::rowsRemoved,
@@ -1101,7 +1094,7 @@ bool ModelPrivate::handleItemPropertyChanges(int propertyChangeMask, Item *paren
     //
     // This function explicitly doesn't re-apply the filter when ActionItemStatus changes.
     // This is because filters must be re-applied due to a broader range of status variations:
-    // this is done in viewItemJobStepInternalForJobPass1Update() instead (which is the only
+    // this is done in slotStorageModelDataChanged() instead (which is the only
     // place in that ActionItemStatus may be set).
 
     if (parent->type() == Item::InvisibleRoot) {
@@ -1600,8 +1593,8 @@ ModelPrivate::ViewItemJobResult ModelPrivate::viewItemJobStepInternalForJobPass1
         }
 
         // Ok.. it passed the initial checks: we will not be discarding it.
-        // Make this message item an invariant index to the underlying model storage.
-        mInvariantRowMapper->createModelInvariantIndex(curIndex, mi);
+        // Remember it so that later changes in the storage can find it.
+        mMessagesByItemId.insert(mi->itemId(), mi);
 
         // Attempt to do threading as soon as possible (to display items to the user)
         if (mAggregation->threading() != Aggregation::NoThreading) {
@@ -1802,8 +1795,7 @@ ModelPrivate::ViewItemJobResult ModelPrivate::viewItemJobStepInternalForJobPass1
     // In this pass we remove the MessageItem objects that are present in the job
     // and put their children in the unassigned message list.
 
-    // Note that this list in fact contains MessageItem objects (we need dynamic_cast<>).
-    QList<ModelInvariantIndex *> *invalidatedMessages = job->invariantIndexList();
+    QList<MessageItem *> *invalidatedMessages = job->removedMessages();
 
     // We don't shrink the invalidatedMessages because it's basically an array.
     // It's faster to traverse an array of N entries than to remove K>0 entries
@@ -1820,7 +1812,7 @@ ModelPrivate::ViewItemJobResult ModelPrivate::viewItemJobStepInternalForJobPass1
 
     while (curIndex <= endIndex) {
         // Get the underlying storage message.get...
-        auto dyingMessage = dynamic_cast<MessageItem *>(invalidatedMessages->at(curIndex));
+        auto dyingMessage = invalidatedMessages->at(curIndex);
         // This MUST NOT be null (otherwise we have a bug somewhere in this file).
         Q_ASSERT(dyingMessage);
 
@@ -1961,128 +1953,6 @@ ModelPrivate::ViewItemJobResult ModelPrivate::viewItemJobStepInternalForJobPass1
     return ViewItemJobCompleted;
 }
 
-ModelPrivate::ViewItemJobResult ModelPrivate::viewItemJobStepInternalForJobPass1Update(ViewItemJob *job, QElapsedTimer elapsedTimer)
-{
-    Q_ASSERT(mModelForItemFunctions); // UI must be not disconnected here
-
-    // In this pass we simply update the MessageItem objects that are present in the job.
-
-    // Note that this list in fact contains MessageItem objects (we need dynamic_cast<>).
-    auto messagesThatNeedUpdate = job->invariantIndexList();
-
-    // We don't shrink the messagesThatNeedUpdate because it's basically an array.
-    // It's faster to traverse an array of N entries than to remove K>0 entries
-    // one by one and to traverse the remaining N-K entries.
-
-    // The begin index of our work
-    int curIndex = job->currentIndex();
-    // The end index of our work.
-    int endIndex = job->endIndex();
-
-    while (curIndex <= endIndex) {
-        // Get the underlying storage message.get...
-        auto message = dynamic_cast<MessageItem *>(messagesThatNeedUpdate->at(curIndex));
-        // This MUST NOT be null (otherwise we have a bug somewhere in this file).
-        Q_ASSERT(message);
-
-        int row = mInvariantRowMapper->modelInvariantIndexToModelIndexRow(message);
-
-        if (row < 0) {
-            // Must have been invalidated (so it's basically about to be deleted)
-            Q_ASSERT(!message->isValid());
-            // Skip it here.
-            curIndex++;
-            continue;
-        }
-
-        time_t prevDate = message->date();
-        time_t prevMaxDate = message->maxDate();
-        bool toDoStatus = message->status().isToAct();
-        bool prevUnreadStatus = !message->status().isRead();
-        bool prevImportantStatus = message->status().isImportant();
-
-        // The subject/reference based threading cache is sorted by date: we must remove
-        // the item and re-insert it since updateMessageItemData() may change the date too.
-        if (mAggregation->threading() == Aggregation::PerfectReferencesAndSubject) {
-            removeMessageFromReferencesBasedThreadingCache(message);
-            removeMessageFromSubjectBasedThreadingCache(message);
-        } else if (mAggregation->threading() == Aggregation::PerfectAndReferences) {
-            removeMessageFromReferencesBasedThreadingCache(message);
-        }
-
-        // Do update
-        mStorageModel->updateMessageItemData(message, row);
-        const QModelIndex idx = q->index(message, 0);
-        Q_EMIT q->dataChanged(idx, idx);
-
-        // Reinsert the item to the cache, if needed
-        if (mAggregation->threading() == Aggregation::PerfectReferencesAndSubject) {
-            addMessageToReferencesBasedThreadingCache(message);
-            addMessageToSubjectBasedThreadingCache(message);
-        } else if (mAggregation->threading() == Aggregation::PerfectAndReferences) {
-            addMessageToReferencesBasedThreadingCache(message);
-        }
-
-        int propertyChangeMask = 0;
-
-        if (prevDate != message->date()) {
-            propertyChangeMask |= DateChanged;
-        }
-        if (prevMaxDate != message->maxDate()) {
-            propertyChangeMask |= MaxDateChanged;
-        }
-        if (toDoStatus != message->status().isToAct()) {
-            propertyChangeMask |= ActionItemStatusChanged;
-        }
-        if (prevUnreadStatus != (!message->status().isRead())) {
-            propertyChangeMask |= UnreadStatusChanged;
-        }
-        if (prevImportantStatus != (!message->status().isImportant())) {
-            propertyChangeMask |= ImportantStatusChanged;
-        }
-
-        if (propertyChangeMask) {
-            // Some message.get has changed
-            // now we need to handle the changes that might cause re-grouping/re-sorting
-            // and propagate them to the parents.
-
-            Item *pParent = message->parent();
-
-            if (pParent && (pParent != mRootItem)) {
-                // The following function will return true if itemParent may be affected by the change.
-                // If the itemParent isn't affected, we stop climbing.
-                if (handleItemPropertyChanges(propertyChangeMask, pParent, message)) {
-                    Q_ASSERT(message->parent()); // handleItemPropertyChanges() must never leave an item detached
-
-                    // Note that actually message->parent() may be different than pParent since
-                    // handleItemPropertyChanges() may have re-grouped it.
-
-                    // Time to propagate up.
-                    propagateItemPropertiesToParent(message);
-                }
-            } // else there is no parent so the item isn't attached to the view: re-grouping/re-sorting not needed.
-        } // else message.get didn't change an there is nothing interesting to do
-
-        // Done updating this message
-
-        curIndex++;
-
-        // FIXME: Maybe we should check smaller steps here since the
-        //        code above can generate large message tree movements
-        //        for each single item we sweep in the messagesThatNeedUpdate list.
-        if ((curIndex % mViewItemJobStepMessageCheckCount) == 0) {
-            if (elapsedTimer.elapsed() > mViewItemJobStepChunkTimeout) {
-                if (curIndex <= endIndex) {
-                    job->setCurrentIndex(curIndex);
-                    return ViewItemJobInterrupted;
-                }
-            }
-        }
-    }
-
-    return ViewItemJobCompleted;
-}
-
 ModelPrivate::ViewItemJobResult ModelPrivate::viewItemJobStepInternalForJob(ViewItemJob *job, QElapsedTimer elapsedTimer)
 {
     // This function does a timed chunk of work for a single Fill View job.
@@ -2145,27 +2015,9 @@ ModelPrivate::ViewItemJobResult ModelPrivate::viewItemJobStepInternalForJob(View
             Q_ASSERT(false);
             break;
         }
-    } else if (job->currentPass() == ViewItemJob::Pass1Update) {
-        // We're in Pass1Update of the job.
-        switch (viewItemJobStepInternalForJobPass1Update(job, elapsedTimer)) {
-        case ViewItemJobInterrupted:
-            // current job interrupted by timeout: propagate status to caller
-            return ViewItemJobInterrupted;
-            break;
-        case ViewItemJobCompleted:
-            // pass 1 has been completed
-            // Since Pass2, Pass3 and Pass4 are empty for an Update operation
-            // we simply skip them. (TODO: Triple-verify this assertion...).
-            return ViewItemJobCompleted;
-        default:
-            // This is *really* a BUG
-            qCWarning(MESSAGELIST_LOG) << "ERROR: returned an invalid result";
-            Q_ASSERT(false);
-            break;
-        }
     }
 
-    // Pass1Fill/Pass1Cleanup/Pass1Update has been already completed.
+    // Pass1Fill/Pass1Cleanup has been already completed.
 
     if (job->currentPass() == ViewItemJob::Pass2) {
         // We're in Pass2 of the job.
@@ -2346,8 +2198,6 @@ void ModelPrivate::slotStorageModelRowsInserted(const QModelIndex &parent, int f
 
     int count = (to - from) + 1;
 
-    mInvariantRowMapper->modelRowsInserted(from, count);
-
     // look if no current job is in the middle
 
     int jobCount = mViewItemJobs.count();
@@ -2357,7 +2207,7 @@ void ModelPrivate::slotStorageModelRowsInserted(const QModelIndex &parent, int f
 
         if (job->currentPass() != ViewItemJob::Pass1Fill) {
             // The job is a cleanup or in a later pass: the storage has been already accessed
-            // and the messages created... no need to care anymore: the invariant row mapper will do the job.
+            // and the messages created... no need to care anymore.
             continue;
         }
 
@@ -2456,6 +2306,22 @@ void ModelPrivate::slotStorageModelRowsInserted(const QModelIndex &parent, int f
 
     if (!mFillStepTimer.isActive()) {
         mFillStepTimer.start(mViewItemJobStepIdleInterval);
+    }
+}
+
+void ModelPrivate::slotStorageModelRowsAboutToBeRemoved(const QModelIndex &parent, int from, int to)
+{
+    if (parent.isValid()) {
+        return; // ugh... should never happen
+    }
+
+    // Messages that weren't created yet are simply skipped by the fill jobs.
+    for (int row = from; row <= to; ++row) {
+        const auto it = mMessagesByItemId.constFind(mStorageModel->itemIdForRow(row));
+        if (it != mMessagesByItemId.cend()) {
+            mRemovedMessages.append(it.value());
+            mMessagesByItemId.erase(it);
+        }
     }
 }
 
@@ -2583,9 +2449,8 @@ void ModelPrivate::slotStorageModelRowsRemoved(const QModelIndex &parent, int fr
         job->setEndIndex(job->endIndex() - count);
     }
 
-    // This will invalidate the ModelInvariantIndex-es that have been removed and return
-    // them all in a nice list that we can feed to a view removal job.
-    auto invalidatedIndexes = mInvariantRowMapper->modelRowsRemoved(from, count);
+    // The messages of the removed rows were collected in slotStorageModelRowsAboutToBeRemoved().
+    auto invalidatedIndexes = mRemovedMessages.isEmpty() ? nullptr : new QList<MessageItem *>(std::exchange(mRemovedMessages, {}));
 
     if (invalidatedIndexes) {
         // Try to attach to an existing cleanup job, if any.
@@ -2596,10 +2461,10 @@ void ModelPrivate::slotStorageModelRowsRemoved(const QModelIndex &parent, int fr
         if (jobCount > 0) {
             ViewItemJob *job = mViewItemJobs.at(jobCount - 1);
             if (job->currentPass() == ViewItemJob::Pass1Cleanup) {
-                if ((job->currentIndex() <= job->endIndex()) && job->invariantIndexList()) {
+                if ((job->currentIndex() <= job->endIndex()) && job->removedMessages()) {
                     // qCDebug(MESSAGELIST_LOG) << "Appending " << invalidatedIndexes->count() << " invalidated indexes to existing cleanup job";
                     // We can still attach this :)
-                    *(job->invariantIndexList()) += *invalidatedIndexes;
+                    *(job->removedMessages()) += *invalidatedIndexes;
                     job->setEndIndex(job->endIndex() + invalidatedIndexes->count());
                     delete invalidatedIndexes;
                     invalidatedIndexes = nullptr;
@@ -2632,49 +2497,14 @@ void ModelPrivate::slotStorageModelLayoutChanged()
 
 void ModelPrivate::slotStorageModelDataChanged(const QModelIndex &fromIndex, const QModelIndex &toIndex)
 {
-    Q_ASSERT(mStorageModel); // must exist (and be the sender of the signal connected to this slot)
-
-    int from = fromIndex.row();
-    int to = toIndex.row();
-
-    Q_ASSERT(from <= to);
-
-    int count = (to - from) + 1;
-
-    int jobCount = mViewItemJobs.count();
-
-    // This will find out the ModelInvariantIndex-es that need an update and will return
-    // them all in a nice list that we can feed to a view removal job.
-    auto indexesThatNeedUpdate = mInvariantRowMapper->modelIndexRowRangeToModelInvariantIndexList(from, count);
-
-    if (indexesThatNeedUpdate) {
-        // Try to attach to an existing update job, if any.
-        // To enforce consistency we can attach only if the Update job
-        // is the last one in the list (might *also* be the first,
-        // and even already being processed but we must make sure that there
-        // aren't any jobs _after_ it).
-        if (jobCount > 0) {
-            ViewItemJob *job = mViewItemJobs.at(jobCount - 1);
-            if (job->currentPass() == ViewItemJob::Pass1Update) {
-                if ((job->currentIndex() <= job->endIndex()) && job->invariantIndexList()) {
-                    // We can still attach this :)
-                    *(job->invariantIndexList()) += *indexesThatNeedUpdate;
-                    job->setEndIndex(job->endIndex() + indexesThatNeedUpdate->count());
-                    delete indexesThatNeedUpdate;
-                    indexesThatNeedUpdate = nullptr;
-                }
+    // Only the status of a message can change, which never affects the threading or the sorting.
+    for (int row = fromIndex.row(); row <= toIndex.row(); ++row) {
+        const auto messages = mMessagesByItemId.values(mStorageModel->itemIdForRow(row));
+        for (const auto message : messages) {
+            mStorageModel->updateMessageItemData(message, row);
+            if (const auto index = q->index(message, 0); index.isValid()) {
+                Q_EMIT q->dataChanged(index, index);
             }
-        }
-
-        if (indexesThatNeedUpdate) {
-            // Didn't append to any existing update job.. create a new one
-            // FIXME: Should take timing options from aggregation here ?
-            auto job = new ViewItemJob(ViewItemJob::Pass1Update, indexesThatNeedUpdate, 100, 50, 10);
-            mViewItemJobs.append(job);
-        }
-
-        if (!mFillStepTimer.isActive()) {
-            mFillStepTimer.start(mViewItemJobStepIdleInterval);
         }
     }
 }
@@ -2692,10 +2522,6 @@ Qt::ItemFlags Model::flags(const QModelIndex &index) const
     Q_ASSERT(it);
 
     Q_ASSERT(it->type() == Item::Message);
-
-    if (!static_cast<MessageItem *>(it)->isValid()) {
-        return Qt::NoItemFlags; // not enabled, not selectable
-    }
 
     if (static_cast<MessageItem *>(it)->status().isDeleted()) {
         return Qt::NoItemFlags; // not enabled, not selectable
