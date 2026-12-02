@@ -8,7 +8,8 @@
 
 #pragma once
 
-#include <QList>
+#include <memory>
+#include <vector>
 
 #include <ctime> // for time_t
 
@@ -82,12 +83,6 @@ public:
      * \param bViewable Whether the item should be viewable.
      */
     void setViewable(Model *model, bool bViewable);
-
-    /*!
-     * \brief Return the list of child items. May be null.
-     * \return List of child items or null.
-     */
-    [[nodiscard]] QList<MessageItem *> *childItems() const;
 
     /*!
      * \brief Returns the child item at position idx or 0 if idx is out of the allowable range.
@@ -198,13 +193,14 @@ public:
     [[nodiscard]] const QStringList &threadSenders() const;
 
     /*!
-     * Appends an MessageItem to this item's child list.
+     * Appends \a child to this item's child list. This item takes ownership of the child.
      * The Model is used for beginInsertRows()/endInsertRows() calls.
      */
     int appendChildItem(Model *model, MessageItem *child);
 
     /*!
      * Removes a child from this item's child list without deleting it.
+     * The caller takes ownership of the child.
      * The Model is used for beginRemoveRows()/endRemoveRows() calls.
      */
     void takeChildItem(Model *model, MessageItem *child);
@@ -242,6 +238,7 @@ public:
 
     /*!
      * Inserts \a child in the children list, sorted by the date of the most recent message.
+     * This item takes ownership of the child.
      * Children are sorted by ascending date if \a ascending is true, by descending date otherwise.
      * The Model is used for beginInsertRows()/endInsertRows() calls.
      */
@@ -275,7 +272,7 @@ private:
      */
     void subtreeChanged(int unreadDelta);
 
-    QList<MessageItem *> *mChildItems = nullptr; ///< List of children, may be 0
+    std::vector<std::unique_ptr<MessageItem>> mChildItems; ///< The children, owned by this item
     MessageItem *mParent = nullptr; ///< The parent view item
     time_t mMaxDate = 0; ///< The maximum date in the subtree
     time_t mDate = 0; ///< The date of the message
