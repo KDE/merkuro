@@ -95,7 +95,7 @@ bool StorageModel::initializeMessageItem(MessageItem *mi, int row) const
         mi->setSender(from->asUnicodeString());
     }
 
-    updateMessageItemData(mi, row);
+    setItemData(mi, item);
 
     return true;
 }
@@ -126,9 +126,9 @@ static MD5Hash md5Encode(QStringView str)
     return c.resultView();
 }
 
-void StorageModel::fillMessageItemThreadingData(MessageItem *mi, int row) const
+void StorageModel::fillMessageItemThreadingData(MessageItem *mi) const
 {
-    const std::shared_ptr<KMime::Message> mail = messageForRow(row);
+    const std::shared_ptr<KMime::Message> mail = messageForItem(mi->akonadiItem());
     Q_ASSERT(mail); // We ASSUME that initializeMessageItem has been called successfully...
 
     const auto subjectHeader = mail->subject(KMime::CreatePolicy::DontCreate);
@@ -156,8 +156,11 @@ void StorageModel::fillMessageItemThreadingData(MessageItem *mi, int row) const
 
 void StorageModel::updateMessageItemData(MessageItem *mi, int row) const
 {
-    const Akonadi::Item item = itemForRow(row);
+    setItemData(mi, itemForRow(row));
+}
 
+void StorageModel::setItemData(MessageItem *mi, const Akonadi::Item &item) const
+{
     Akonadi::MessageStatus stat;
     stat.setStatusFromFlags(item.flags());
 
@@ -173,9 +176,4 @@ Akonadi::Item::Id StorageModel::itemIdForRow(int row) const
 Akonadi::Item StorageModel::itemForRow(int row) const
 {
     return mItemFilterModel->index(row, 0).data(Akonadi::EntityTreeModel::ItemRole).value<Akonadi::Item>();
-}
-
-std::shared_ptr<KMime::Message> StorageModel::messageForRow(int row) const
-{
-    return messageForItem(itemForRow(row));
 }

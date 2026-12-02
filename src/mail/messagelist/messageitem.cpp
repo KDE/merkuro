@@ -68,8 +68,12 @@ int MessageItem::childItemCount() const
 int MessageItem::indexOfChildItem(MessageItem *child) const
 {
     const int count = childItemCount();
-    int idx = child->mThisItemIndexGuess;
-    if (idx < count && mChildItems[idx].get() == child) {
+    if (count == 0) {
+        return -1;
+    }
+
+    int idx = guessedIndex(child);
+    if (idx >= 0 && idx < count && mChildItems[idx].get() == child) {
         return idx; // good guess
     }
 
@@ -78,8 +82,8 @@ int MessageItem::indexOfChildItem(MessageItem *child) const
     // will find the new position by going from the old guess rather than scanning
     // the list from the beginning. The worst case scenario is equal to not having
     // any guess at all.
+    const int guess = std::clamp(idx, 0, count - 1);
     idx = -1;
-    const int guess = std::clamp(child->mThisItemIndexGuess, 0, count - 1);
     for (int distance = 0; distance < count; ++distance) {
         if (guess + distance < count && mChildItems[guess + distance].get() == child) {
             idx = guess + distance;
@@ -92,14 +96,22 @@ int MessageItem::indexOfChildItem(MessageItem *child) const
     }
 
     if (idx >= 0) {
-        child->mThisItemIndexGuess = idx;
+        rememberIndex(child, idx);
     }
     return idx;
 }
 
-void MessageItem::setIndexGuess(int index)
+// Threads are inserted at the front of the root, newest first, and replies at the end of their
+// thread. The index of a top level item is therefore remembered from the end of the list, where
+// it doesn't change when newer threads are inserted.
+void MessageItem::rememberIndex(MessageItem *child, int idx) const
 {
-    mThisItemIndexGuess = index;
+    child->mThisItemIndexGuess = (mType == InvisibleRoot) ? childItemCount() - 1 - idx : idx;
+}
+
+int MessageItem::guessedIndex(const MessageItem *child) const
+{
+    return (mType == InvisibleRoot) ? childItemCount() - 1 - child->mThisItemIndexGuess : child->mThisItemIndexGuess;
 }
 
 bool MessageItem::recomputeMaxDate()
@@ -284,7 +296,7 @@ int MessageItem::appendChildItem(Model *model, MessageItem *child)
         model->beginInsertRows(model->index(this, 0), idx, idx);
     }
     mChildItems.emplace_back(child);
-    child->setIndexGuess(idx);
+    rememberIndex(child, idx);
     if (mIsViewable) {
         if (model) {
             model->endInsertRows();
@@ -517,7 +529,7 @@ int MessageItem::insertChildItem(Model *model, MessageItem *child, bool ascendin
     }
 
     mChildItems.insert(mChildItems.begin() + idx, std::unique_ptr<MessageItem>(child));
-    child->setIndexGuess(idx);
+    rememberIndex(child, idx);
     if (mIsViewable) {
         if (model) {
             model->endInsertRows();
