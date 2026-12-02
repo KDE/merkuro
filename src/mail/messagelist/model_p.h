@@ -69,8 +69,6 @@ public:
     void clearJobList();
     void clearUnassignedMessageLists();
     void clearOrphanChildrenHash();
-    void clearThreadingCacheReferencesIdMD5ToMessageItem();
-    void clearThreadingCacheMessageSubjectMD5ToMessageItem();
     void addMessageToReferencesBasedThreadingCache(MessageItem *mi);
     void removeMessageFromReferencesBasedThreadingCache(MessageItem *mi);
     void addMessageToSubjectBasedThreadingCache(MessageItem *mi);
@@ -155,13 +153,13 @@ public:
      * Threading cache.
      * ReferencesIdMD5 -> MessageItem, pointers are shallow copies
      */
-    QHash<MD5Hash, QList<MessageItem *> *> mThreadingCacheMessageReferencesIdMD5ToMessageItem;
+    QHash<MD5Hash, QList<MessageItem *>> mThreadingCacheMessageReferencesIdMD5ToMessageItem;
 
     /**
      * Threading cache.
      * SubjectMD5 -> MessageItem, pointers are shallow copies
      */
-    QHash<MD5Hash, QList<MessageItem *> *> mThreadingCacheMessageSubjectMD5ToMessageItem;
+    QHash<MD5Hash, QList<MessageItem *>> mThreadingCacheMessageSubjectMD5ToMessageItem;
 
     /**
      * List of unassigned messages, used to handle threading in two passes, pointers are owned!

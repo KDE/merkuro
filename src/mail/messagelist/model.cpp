@@ -288,8 +288,6 @@ Model::~Model()
     d->clearJobList();
     d->clearUnassignedMessageLists();
     d->clearOrphanChildrenHash();
-    d->clearThreadingCacheReferencesIdMD5ToMessageItem();
-    d->clearThreadingCacheMessageSubjectMD5ToMessageItem();
     delete d->mRootItem;
 }
 
@@ -466,8 +464,8 @@ void ModelPrivate::clear()
     clearOrphanChildrenHash();
     mThreadingCacheMessageIdMD5ToMessageItem.clear();
     mThreadingCacheMessageInReplyToIdMD5ToMessageItem.clear();
-    clearThreadingCacheReferencesIdMD5ToMessageItem();
-    clearThreadingCacheMessageSubjectMD5ToMessageItem();
+    mThreadingCacheMessageReferencesIdMD5ToMessageItem.clear();
+    mThreadingCacheMessageSubjectMD5ToMessageItem.clear();
     mViewItemJobStepChunkTimeout = 100;
     mViewItemJobStepIdleInterval = 10;
     mViewItemJobStepMessageCheckCount = 10;
@@ -700,18 +698,6 @@ void ModelPrivate::clearUnassignedMessageLists()
     }
 }
 
-void ModelPrivate::clearThreadingCacheReferencesIdMD5ToMessageItem()
-{
-    qDeleteAll(mThreadingCacheMessageReferencesIdMD5ToMessageItem);
-    mThreadingCacheMessageReferencesIdMD5ToMessageItem.clear();
-}
-
-void ModelPrivate::clearThreadingCacheMessageSubjectMD5ToMessageItem()
-{
-    qDeleteAll(mThreadingCacheMessageSubjectMD5ToMessageItem);
-    mThreadingCacheMessageSubjectMD5ToMessageItem.clear();
-}
-
 void ModelPrivate::clearOrphanChildrenHash()
 {
     qDeleteAll(mOrphanChildrenHash);
@@ -806,8 +792,8 @@ MessageItem *ModelPrivate::findMessageParent(MessageItem *mi)
             return pParent; // got an imperfect parent for this message
         }
 
-        auto messagesWithTheSameReferences = mThreadingCacheMessageReferencesIdMD5ToMessageItem.value(md5, nullptr);
-        if (messagesWithTheSameReferences) {
+        const auto messagesWithTheSameReferences = mThreadingCacheMessageReferencesIdMD5ToMessageItem.constFind(md5);
+        if (messagesWithTheSameReferences != mThreadingCacheMessageReferencesIdMD5ToMessageItem.cend()) {
             Q_ASSERT(!messagesWithTheSameReferences->isEmpty());
 
             pParent = messagesWithTheSameReferences->first();
@@ -850,119 +836,56 @@ public:
     }
 };
 
+namespace
+{
+// The lists in the subject and references based threading caches are sorted by date, and if dates
+// are equal then by pointer value. Sorting by date is used to optimize the parent lookup in
+// guessMessageParent().
+//
+// WARNING: If the message date changes for some reason then the cache may become unsorted.
+//          For this reason the message about to be changed must be first removed from the
+//          cache and then reinserted.
+void addToSortedCache(QHash<MD5Hash, QList<MessageItem *>> &cache, MD5Hash key, MessageItem *mi)
+{
+    auto &messages = cache[key];
+    Q_ASSERT(!messages.contains(mi));
+    messages.insert(std::lower_bound(messages.begin(), messages.end(), mi, MessageLessThanByDate()), mi);
+}
+
+// The message must be in the cache.
+void removeFromSortedCache(QHash<MD5Hash, QList<MessageItem *>> &cache, MD5Hash key, MessageItem *mi)
+{
+    const auto messages = cache.find(key);
+    Q_ASSERT(messages != cache.end());
+
+    const auto it = std::lower_bound(messages->begin(), messages->end(), mi, MessageLessThanByDate());
+    Q_ASSERT(it != messages->end() && *it == mi);
+    messages->erase(it);
+
+    if (messages->isEmpty()) {
+        cache.erase(messages);
+    }
+}
+}
+
 void ModelPrivate::addMessageToReferencesBasedThreadingCache(MessageItem *mi)
 {
-    // Messages in this cache are sorted by date, and if dates are equal then they are sorted by pointer value.
-    // Sorting by date is used to optimize the parent lookup in guessMessageParent() below.
-
-    // WARNING: If the message date changes for some reason (like in the "update" step)
-    //          then the cache may become unsorted. For this reason the message about to
-    //          be changed must be first removed from the cache and then reinserted.
-
-    auto messagesWithTheSameReference = mThreadingCacheMessageReferencesIdMD5ToMessageItem.value(mi->referencesIdMD5(), nullptr);
-
-    if (!messagesWithTheSameReference) {
-        messagesWithTheSameReference = new QList<MessageItem *>();
-        mThreadingCacheMessageReferencesIdMD5ToMessageItem.insert(mi->referencesIdMD5(), messagesWithTheSameReference);
-        messagesWithTheSameReference->append(mi);
-        return;
-    }
-
-    // Found: assert that we have no duplicates in the cache.
-    Q_ASSERT(!messagesWithTheSameReference->contains(mi));
-
-    // Ordered insert: first by date then by pointer value.
-    auto it = std::lower_bound(messagesWithTheSameReference->begin(), messagesWithTheSameReference->end(), mi, MessageLessThanByDate());
-    messagesWithTheSameReference->insert(it, mi);
+    addToSortedCache(mThreadingCacheMessageReferencesIdMD5ToMessageItem, mi->referencesIdMD5(), mi);
 }
 
 void ModelPrivate::removeMessageFromReferencesBasedThreadingCache(MessageItem *mi)
 {
-    // We assume that the caller knows what he is doing and the message is actually in the cache.
-    // If the message isn't in the cache then we should not be called at all.
-
-    auto messagesWithTheSameReference = mThreadingCacheMessageReferencesIdMD5ToMessageItem.value(mi->referencesIdMD5(), nullptr);
-
-    // We assume that the message is there so the list must be non null.
-    Q_ASSERT(messagesWithTheSameReference);
-
-    // The cache *MUST* be ordered first by date then by pointer value
-    auto it = std::lower_bound(messagesWithTheSameReference->begin(), messagesWithTheSameReference->end(), mi, MessageLessThanByDate());
-
-    // The binary based search must have found a message
-    Q_ASSERT(it != messagesWithTheSameReference->end());
-
-    // and it must have found exactly the message requested
-    Q_ASSERT(*it == mi);
-
-    // Kill it
-    messagesWithTheSameReference->erase(it);
-
-    // And kill the list if it was the last one
-    if (messagesWithTheSameReference->isEmpty()) {
-        mThreadingCacheMessageReferencesIdMD5ToMessageItem.remove(mi->referencesIdMD5());
-        delete messagesWithTheSameReference;
-    }
+    removeFromSortedCache(mThreadingCacheMessageReferencesIdMD5ToMessageItem, mi->referencesIdMD5(), mi);
 }
 
 void ModelPrivate::addMessageToSubjectBasedThreadingCache(MessageItem *mi)
 {
-    // Messages in this cache are sorted by date, and if dates are equal then they are sorted by pointer value.
-    // Sorting by date is used to optimize the parent lookup in guessMessageParent() below.
-
-    // WARNING: If the message date changes for some reason (like in the "update" step)
-    //          then the cache may become unsorted. For this reason the message about to
-    //          be changed must be first removed from the cache and then reinserted.
-
-    // Lookup the list of messages with the same stripped subject
-    auto messagesWithTheSameStrippedSubject = mThreadingCacheMessageSubjectMD5ToMessageItem.value(mi->strippedSubjectMD5(), nullptr);
-
-    if (!messagesWithTheSameStrippedSubject) {
-        // Not there yet: create it and append.
-        messagesWithTheSameStrippedSubject = new QList<MessageItem *>();
-        mThreadingCacheMessageSubjectMD5ToMessageItem.insert(mi->strippedSubjectMD5(), messagesWithTheSameStrippedSubject);
-        messagesWithTheSameStrippedSubject->append(mi);
-        return;
-    }
-
-    // Found: assert that we have no duplicates in the cache.
-    Q_ASSERT(!messagesWithTheSameStrippedSubject->contains(mi));
-
-    // Ordered insert: first by date then by pointer value.
-    auto it = std::lower_bound(messagesWithTheSameStrippedSubject->begin(), messagesWithTheSameStrippedSubject->end(), mi, MessageLessThanByDate());
-    messagesWithTheSameStrippedSubject->insert(it, mi);
+    addToSortedCache(mThreadingCacheMessageSubjectMD5ToMessageItem, mi->strippedSubjectMD5(), mi);
 }
 
 void ModelPrivate::removeMessageFromSubjectBasedThreadingCache(MessageItem *mi)
 {
-    // We assume that the caller knows what he is doing and the message is actually in the cache.
-    // If the message isn't in the cache then we should not be called at all.
-    //
-    // The game is called "performance"
-
-    // Grab the list of all the messages with the same stripped subject (all potential parents)
-    auto messagesWithTheSameStrippedSubject = mThreadingCacheMessageSubjectMD5ToMessageItem.value(mi->strippedSubjectMD5(), nullptr);
-
-    // We assume that the message is there so the list must be non null.
-    Q_ASSERT(messagesWithTheSameStrippedSubject);
-
-    // The cache *MUST* be ordered first by date then by pointer value
-    auto it = std::lower_bound(messagesWithTheSameStrippedSubject->begin(), messagesWithTheSameStrippedSubject->end(), mi, MessageLessThanByDate());
-
-    // The binary based search must have found a message
-    Q_ASSERT(it != messagesWithTheSameStrippedSubject->end());
-
-    // and it must have found exactly the message requested
-    Q_ASSERT(*it == mi);
-
-    // Kill it
-    messagesWithTheSameStrippedSubject->erase(it);
-
-    // And kill the list if it was the last one
-    if (messagesWithTheSameStrippedSubject->isEmpty()) {
-        mThreadingCacheMessageSubjectMD5ToMessageItem.remove(mi->strippedSubjectMD5());
-        delete messagesWithTheSameStrippedSubject;
-    }
+    removeFromSortedCache(mThreadingCacheMessageSubjectMD5ToMessageItem, mi->strippedSubjectMD5(), mi);
 }
 
 MessageItem *ModelPrivate::guessMessageParent(MessageItem *mi)
@@ -981,9 +904,9 @@ MessageItem *ModelPrivate::guessMessageParent(MessageItem *mi)
     // Do subject based threading
     const auto md5 = mi->strippedSubjectMD5();
     if (!md5.isEmpty()) {
-        auto messagesWithTheSameStrippedSubject = mThreadingCacheMessageSubjectMD5ToMessageItem.value(md5, nullptr);
+        const auto messagesWithTheSameStrippedSubject = mThreadingCacheMessageSubjectMD5ToMessageItem.constFind(md5);
 
-        if (messagesWithTheSameStrippedSubject) {
+        if (messagesWithTheSameStrippedSubject != mThreadingCacheMessageSubjectMD5ToMessageItem.cend()) {
             Q_ASSERT(!messagesWithTheSameStrippedSubject->isEmpty());
 
             // Need to find the message with the maximum date lower than the one of this message
@@ -997,7 +920,7 @@ MessageItem *ModelPrivate::guessMessageParent(MessageItem *mi)
 
             // FIXME: This might be speed up with an initial binary search (?)
             // ANSWER: No. We can't rely on date order (as it can be updated on the fly...)
-            for (const auto it : std::as_const(*messagesWithTheSameStrippedSubject)) {
+            for (const auto it : *messagesWithTheSameStrippedSubject) {
                 int delta = mi->date() - it->date();
 
                 // We don't take into account messages with a delta smaller than 120.
