@@ -63,6 +63,11 @@ public:
     [[nodiscard]] int rowCount() const;
 
     /**
+     * Returns the Akonadi item id of the message at \a row.
+     */
+    [[nodiscard]] Akonadi::Item::Id itemIdForRow(int row) const;
+
+    /**
      * Fills the basic data of \a mi from the message at \a row.
      * Returns false if the row doesn't contain a message.
      */

@@ -77,12 +77,6 @@ set(merkuro_mail_SRCS
     messagelist/model.cpp
     messagelist/model.h
     messagelist/model_p.h
-    messagelist/modelinvariantindex.cpp
-    messagelist/modelinvariantindex.h
-    messagelist/modelinvariantindex_p.h
-    messagelist/modelinvariantrowmapper.cpp
-    messagelist/modelinvariantrowmapper.h
-    messagelist/modelinvariantrowmapper_p.h
     messagelist/storagemodel.cpp
     messagelist/storagemodel.h
     messagelist/threadingcache.cpp
