@@ -15,10 +15,14 @@ class Message;
 
 namespace SubjectUtil
 {
-/// Replaces recognized prefixes at the start of \p subject with \p newPrefix, or prepends it if none is found.
+/*!
+ * Replaces the recognized prefixes at the start of \a subject with \a newPrefix, or prepends it if none is found.
+ */
 [[nodiscard]] QString replacePrefixes(const QString &subject, const QStringList &prefixRegExps, const QString &newPrefix);
 
-/// Removes all recognized reply and forward prefixes from the start of \p subject.
+/*!
+ * Removes all recognized reply and forward prefixes from the start of \a subject.
+ */
 [[nodiscard]] QString stripOffPrefixes(const QString &subject);
 
 [[nodiscard]] QString replySubject(const KMime::Message &message);

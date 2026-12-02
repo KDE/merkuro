@@ -73,6 +73,8 @@ set(merkuro_mail_SRCS
     messagelist/model.cpp
     messagelist/model.h
     messagelist/model_p.h
+    messagelist/parentfinder.cpp
+    messagelist/parentfinder.h
     messagelist/storagemodel.cpp
     messagelist/storagemodel.h
     messagelist/threadingcache.cpp

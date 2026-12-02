@@ -31,9 +31,9 @@ namespace MessageList
 {
 class MessageItem;
 
-/**
- * Provides the messages of the collections selected in an Akonadi::EntityTreeModel
- * as a flat list and fills the MessageItem objects of the Model from them.
+/*!
+ * Provides the messages of the collections selected in an Akonadi::EntityTreeModel as a flat list,
+ * and fills the MessageItem objects of the Model from them.
  */
 class StorageModel
 {
@@ -41,36 +41,33 @@ public:
     explicit StorageModel(QAbstractItemModel *model, QItemSelectionModel *selectionModel);
     ~StorageModel();
 
-    /**
-     * Returns the flat model of the messages. The Model listens to its row signals.
+    /*!
+     * Returns the flat model of the messages. The Model listens to its signals to update the tree.
      */
     [[nodiscard]] QAbstractItemModel *itemModel() const;
 
-    /**
-     * Returns an unique id of the selected collections, used for the threading cache.
+    /*!
+     * Returns a unique id of the selected collections, used as the name of the threading cache file.
      */
     [[nodiscard]] QString id() const;
 
     [[nodiscard]] int rowCount() const;
-
-    /**
-     * Returns the Akonadi item id of the message at \a row.
-     */
     [[nodiscard]] Akonadi::Item::Id itemIdForRow(int row) const;
 
-    /**
-     * Fills the basic data of \a mi from the message at \a row.
+    /*!
+     * Fills the date, the sender, the status and the Akonadi item of \a mi from the message at \a row.
      * Returns false if the row doesn't contain a message.
      */
     [[nodiscard]] bool initializeMessageItem(MessageItem *mi, int row) const;
 
-    /**
-     * Fills the threading data of \a mi from the message at \a row.
+    /*!
+     * Fills the hashes of the Message-Id, In-Reply-To, References and subject of \a mi,
+     * used to find its thread parent.
      */
     void fillMessageItemThreadingData(MessageItem *mi, int row) const;
 
-    /**
-     * Updates the data of \a mi that might have changed in the message at \a row.
+    /*!
+     * Updates the status and the Akonadi item of \a mi after the message at \a row changed.
      */
     void updateMessageItemData(MessageItem *mi, int row) const;
 

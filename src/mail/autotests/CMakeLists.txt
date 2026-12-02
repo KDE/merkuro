@@ -47,3 +47,9 @@ ecm_add_test(messagethreadingtest.cpp
     LINK_LIBRARIES merkuro_mail_static Qt::Test
     NAME_PREFIX "merkuro-mail-"
 )
+
+ecm_add_test(parentfindertest.cpp
+    TEST_NAME parentfindertest
+    LINK_LIBRARIES merkuro_mail_static Qt::Test
+    NAME_PREFIX "merkuro-mail-"
+)

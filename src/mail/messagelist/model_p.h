@@ -8,8 +8,8 @@
 
 #pragma once
 
-#include "md5hash.h"
 #include "model.h"
+#include "parentfinder.h"
 #include "threadingcache.h"
 #include <QHash>
 #include <QMultiHash>
@@ -30,21 +30,6 @@ public:
     }
 
     void viewItemJobStep();
-
-    /**
-     * Attempt to find the threading parent for the specified message item.
-     * Sets the message threading status to the appropriate value.
-     *
-     * This function performs In-Reply-To and References threading.
-     */
-    MessageItem *findMessageParent(MessageItem *mi);
-    /**
-     * Attempt to find the threading parent for the specified message item.
-     * Sets the message threading status to the appropriate value.
-     *
-     * This function performs Subject based threading.
-     */
-    MessageItem *guessMessageParent(MessageItem *mi);
 
     enum AttachOptions {
         SkipCacheUpdate = 0,
@@ -68,19 +53,11 @@ public:
     void clearJobList();
     void clearUnassignedMessageLists();
     void clearOrphanChildrenHash();
-    void addMessageToReferencesBasedThreadingCache(MessageItem *mi);
-    void removeMessageFromReferencesBasedThreadingCache(MessageItem *mi);
-    void addMessageToSubjectBasedThreadingCache(MessageItem *mi);
-    void removeMessageFromSubjectBasedThreadingCache(MessageItem *mi);
     void clear();
 
-    /**
-     * Re-sorts item inside parent after the date of its most recent message changed.
-     * It is meant to be called from somewhere inside viewItemJobStepInternal().
-     *
-     * parent and item must not be null.
-     *
-     * Return true if parent might be affected by the change and false otherwise.
+    /*!
+     * Re-sorts \a item inside \a parent after the date of its most recent message changed.
+     * Returns true if \a parent might be affected by the change.
      */
     bool handleMaxDateChange(MessageItem *parent, MessageItem *item);
 
@@ -113,9 +90,6 @@ public:
      */
     StorageModel *mStorageModel = nullptr;
 
-    /**
-     * How the messages are threaded
-     */
     Threading mThreading = Threading::NoThreading;
 
     /**
@@ -123,29 +97,7 @@ public:
      */
     QTimer mFillStepTimer;
 
-    /**
-     * Threading cache.
-     * MessageIdMD5 -> MessageItem, pointers are shallow copies
-     */
-    QHash<MD5Hash, MessageItem *> mThreadingCacheMessageIdMD5ToMessageItem;
-
-    /**
-     * Threading cache.
-     * MessageInReplyToIdMD5 -> MessageItem, pointers are shallow copies
-     */
-    QMultiHash<MD5Hash, MessageItem *> mThreadingCacheMessageInReplyToIdMD5ToMessageItem;
-
-    /**
-     * Threading cache.
-     * ReferencesIdMD5 -> MessageItem, pointers are shallow copies
-     */
-    QHash<MD5Hash, QList<MessageItem *>> mThreadingCacheMessageReferencesIdMD5ToMessageItem;
-
-    /**
-     * Threading cache.
-     * SubjectMD5 -> MessageItem, pointers are shallow copies
-     */
-    QHash<MD5Hash, QList<MessageItem *>> mThreadingCacheMessageSubjectMD5ToMessageItem;
+    ParentFinder mParentFinder;
 
     /**
      * List of unassigned messages, used to handle threading in two passes, pointers are owned!
@@ -194,12 +146,9 @@ public:
      */
     int mViewItemJobStepMessageCheckCount;
 
-    /**
-     * The messages created from the storage, by Akonadi item id.
-     */
     QMultiHash<qint64, MessageItem *> mMessagesByItemId;
 
-    /**
+    /*!
      * The messages of the rows that are about to be removed from the storage.
      */
     QList<MessageItem *> mRemovedMessages;

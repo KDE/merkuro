@@ -10,11 +10,12 @@
 
 namespace MessageList
 {
-/**
- * How messages are threaded in the Model.
+/*!
+ * \value NoThreading
+ * \value PerfectReferencesAndSubject By In-Reply-To, then References, then subject
  */
 enum class Threading {
-    NoThreading, ///< Perform no threading at all
-    PerfectReferencesAndSubject, ///< Thread by "In-Reply-To", then "References", then by matching subjects
+    NoThreading,
+    PerfectReferencesAndSubject,
 };
 } // namespace MessageList
