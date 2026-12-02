@@ -19,7 +19,6 @@ class QItemSelectionModel;
 namespace Akonadi
 {
 class EntityMimeTypeFilterModel;
-class MessageStatus;
 class SelectionProxyModel;
 }
 
@@ -78,11 +77,6 @@ public:
      * Updates the data of \a mi that might have changed in the message at \a row.
      */
     void updateMessageItemData(MessageItem *mi, int row) const;
-
-    /**
-     * Stores \a status as the status of the message at \a row.
-     */
-    void setMessageItemStatus(MessageItem *mi, int row, Akonadi::MessageStatus status);
 
 private:
     [[nodiscard]] Akonadi::Item itemForRow(int row) const;

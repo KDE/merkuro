@@ -294,8 +294,6 @@ Model::Model(QObject *parent)
     connect(&d->mFillStepTimer, &QTimer::timeout, this, [this]() {
         d->viewItemJobStep();
     });
-
-    d->mCachedWatchedOrIgnoredStatusBits = Akonadi::MessageStatus::statusIgnored().toQInt32() | Akonadi::MessageStatus::statusWatched().toQInt32();
 }
 
 Model::~Model()
@@ -1285,22 +1283,6 @@ void ModelPrivate::attachMessageToParent(Item *pParent, MessageItem *mi, AttachO
 
     // Set the new parent
     mi->setParent(pParent);
-
-    // Propagate watched and ignored status
-    if ((pParent->status().toQInt32() & mCachedWatchedOrIgnoredStatusBits) // unlikely
-        && (pParent->type() == Item::Message) // likely
-    ) {
-        // the parent is either watched or ignored: propagate to the child
-        if (pParent->status().isWatched()) {
-            int row = mInvariantRowMapper->modelInvariantIndexToModelIndexRow(mi);
-            mi->setStatus(Akonadi::MessageStatus::statusWatched());
-            mStorageModel->setMessageItemStatus(mi, row, Akonadi::MessageStatus::statusWatched());
-        } else if (pParent->status().isIgnored()) {
-            int row = mInvariantRowMapper->modelInvariantIndexToModelIndexRow(mi);
-            mi->setStatus(Akonadi::MessageStatus::statusIgnored());
-            mStorageModel->setMessageItemStatus(mi, row, Akonadi::MessageStatus::statusIgnored());
-        }
-    }
 
     // And insert into its child list
 
