@@ -2369,7 +2369,19 @@ void ModelPrivate::slotStorageModelDataChanged(const QModelIndex &fromIndex, con
             mStorageModel->updateMessageItemData(message, row);
             if (const auto index = q->index(message, 0); index.isValid()) {
                 Q_EMIT q->dataChanged(index, index);
+                q->threadSummaryChanged(message->parent());
             }
+        }
+    }
+}
+
+void Model::threadSummaryChanged(MessageItem *item)
+{
+    for (; item && item != d->mRootItem; item = item->parent()) {
+        if (const auto index = this->index(item, 0); index.isValid()) {
+            Q_EMIT dataChanged(index,
+                               index,
+                               {AbstractMailModel::ThreadSectionDateRole, AbstractMailModel::UnreadDescendantCountRole, AbstractMailModel::ThreadSendersRole});
         }
     }
 }

@@ -290,6 +290,9 @@ int MessageItem::appendChildItem(Model *model, MessageItem *child)
             model->endInsertRows();
         }
         child->setViewable(model, true);
+        if (model) {
+            model->threadSummaryChanged(this);
+        }
     }
     return idx;
 }
@@ -313,6 +316,7 @@ void MessageItem::takeChildItem(Model *model, MessageItem *child)
     mChildItems.erase(mChildItems.begin() + idx);
     if (mIsViewable && model) {
         model->endRemoveRows();
+        model->threadSummaryChanged(this);
     }
 }
 
@@ -519,6 +523,9 @@ int MessageItem::insertChildItem(Model *model, MessageItem *child, bool ascendin
             model->endInsertRows();
         }
         child->setViewable(model, true);
+        if (model) {
+            model->threadSummaryChanged(this);
+        }
     }
 
     return idx;
