@@ -25,7 +25,6 @@ Kirigami.ScrollablePage {
     property var collection
     property alias searchString: searchModel.searchString
     property alias viewerMailActions: mailActions
-    property bool threadingModelRefreshPending: true
     readonly property Kirigami.ApplicationWindow appWindow: root.QQC2.ApplicationWindow.window as Kirigami.ApplicationWindow
 
     title: searchString.length > 0 ? KI18n.i18nc("@title", "Search: %1", searchString) : mailModel.folderName
@@ -52,31 +51,6 @@ Kirigami.ScrollablePage {
         expandsByDefault: false
     }
 
-    Connections {
-        target: mailModel
-
-        function onModelReset(): void {
-            root.threadingModelRefreshPending = true
-        }
-
-        function onLayoutChanged(): void {
-            if (!root.threadingModelRefreshPending) {
-                return
-            }
-
-            root.threadingModelRefreshPending = false
-            if (root.searchString.length > 0) {
-                return
-            }
-
-            // The message list reloads with its UI disconnected and reports the
-            // completed fill through layoutChanged(). Rebind the descendants
-            // proxy so it rebuilds its mapping for the new hierarchy.
-            mailsModel.model = null
-            mailsModel.model = mailModel
-        }
-    }
-
     actions: [
         Kirigami.Action {
             icon.name: 'mail-send'
@@ -95,7 +69,6 @@ Kirigami.ScrollablePage {
             checked: Config.threadedMessageView
             visible: root.searchString.length === 0
             onTriggered: {
-                root.threadingModelRefreshPending = true
                 Config.threadedMessageView = !Config.threadedMessageView
                 Config.save()
             }

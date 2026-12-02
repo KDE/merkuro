@@ -279,6 +279,31 @@ private Q_SLOTS:
         QTRY_COMPARE(fixture.tree(), u"2 3 1"_s);
     }
 
+    void refillResetsModel()
+    {
+        Fixture fixture(Threading::PerfectReferencesAndSubject);
+        QAbstractItemModelTester tester(&fixture.model, QAbstractItemModelTester::FailureReportingMode::Fatal);
+        fixture.add({
+            {1, "a@example.org", "Topic", "Mon, 01 Jun 2026 10:00:00 +0000"},
+            {2, "b@example.org", "Re: Topic", "Mon, 01 Jun 2026 12:00:00 +0000", "a@example.org"},
+        });
+
+        fixture.select();
+        QTRY_COMPARE(fixture.tree(), u"1(2)"_s);
+
+        // Changing the threading refills the whole folder.
+        QSignalSpy resetSpy(&fixture.model, &QAbstractItemModel::modelReset);
+        QSignalSpy layoutSpy(&fixture.model, &QAbstractItemModel::layoutChanged);
+        QSignalSpy insertSpy(&fixture.model, &QAbstractItemModel::rowsInserted);
+        fixture.model.setThreading(Threading::NoThreading);
+        QTRY_COMPARE(fixture.tree(), u"2 1"_s);
+
+        // The rows appear in a reset, not one by one or through a layout change.
+        QVERIFY(!resetSpy.isEmpty());
+        QCOMPARE(layoutSpy.count(), 0);
+        QCOMPARE(insertSpy.count(), 0);
+    }
+
     void threadsByInReplyTo()
     {
         Fixture fixture(Threading::PerfectReferencesAndSubject);
