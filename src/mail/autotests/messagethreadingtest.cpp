@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Carl Schwan <carl@carlschwan.eu>
 // SPDX-License-Identifier: LGPL-2.0-or-later
 
-#include "mailpresentationmodel.h"
+#include "messagelist/mailpresentationmodel.h"
 
 #include <Akonadi/Collection>
 #include <Akonadi/EntityTreeModel>

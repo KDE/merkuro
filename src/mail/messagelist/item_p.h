@@ -8,8 +8,8 @@
 
 #pragma once
 
-#include "core/item.h"
-#include "core/model.h"
+#include "item.h"
+#include "model.h"
 
 // See the MessageList::ItemPrivate::insertChildItem() function below for an explanation of this macro.
 #if __GNUC__ >= 3 // krazy:exclude=cpp
@@ -19,8 +19,6 @@
 #endif
 
 namespace MessageList
-{
-namespace Core
 {
 class ItemPrivate
 {
@@ -277,5 +275,4 @@ public:
     }
 };
 
-} // namespace Core
 } // namespace MessageList

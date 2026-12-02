@@ -15,8 +15,6 @@
 
 namespace MessageList
 {
-namespace Core
-{
 class MessageItemPrivate : public ItemPrivate
 {
 public:
@@ -31,5 +29,4 @@ public:
     MessageItem::ThreadingStatus mThreadingStatus : 4;
     bool mSubjectIsPrefixed : 1; ///< set only if we're doing subject based threading
 };
-}
 }

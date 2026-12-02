@@ -8,7 +8,7 @@
 
 #pragma once
 
-namespace MessageList::Core
+namespace MessageList
 {
 /**
  * Describes how messages are threaded in the Model.
@@ -35,4 +35,4 @@ public:
 private:
     Threading mThreading = NoThreading;
 };
-} // namespace MessageList::Core
+} // namespace MessageList

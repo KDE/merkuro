@@ -6,9 +6,9 @@
  *
  *******************************************************************************/
 
-#include "core/modelinvariantrowmapper.h"
-#include "core/modelinvariantindex_p.h"
-#include "core/modelinvariantrowmapper_p.h"
+#include "modelinvariantrowmapper.h"
+#include "modelinvariantindex_p.h"
+#include "modelinvariantrowmapper_p.h"
 
 #include <QTime>
 #include <QTimer>
@@ -16,8 +16,6 @@
 #include "messagelist_debug.h"
 
 namespace MessageList
-{
-namespace Core
 {
 class RowShift
 {
@@ -42,10 +40,9 @@ public:
         delete mInvariantHash;
     }
 };
-} // namespace Core
 } // namespace MessageList
 
-using namespace MessageList::Core;
+using namespace MessageList;
 
 ModelInvariantRowMapper::ModelInvariantRowMapper()
     : d(new ModelInvariantRowMapperPrivate(this))

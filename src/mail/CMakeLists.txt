@@ -22,8 +22,8 @@ set(merkuro_mail_SRCS
     mailmanager.h
     mailmodel.cpp
     mailmodel.h
-    mailpresentationmodel.cpp
-    mailpresentationmodel.h
+    messagelist/mailpresentationmodel.cpp
+    messagelist/mailpresentationmodel.h
     searchmodel.h
     searchmodel.cpp
     progressmodel.cpp
@@ -66,27 +66,27 @@ set(merkuro_mail_SRCS
     mimemessagebuilder.cpp
     mimemessagebuilder.h
 
-    messagelist/core/aggregation.h
-    messagelist/core/item.cpp
-    messagelist/core/item.h
-    messagelist/core/item_p.h
-    messagelist/core/md5hash.h
-    messagelist/core/messageitem.cpp
-    messagelist/core/messageitem.h
-    messagelist/core/messageitem_p.h
-    messagelist/core/model.cpp
-    messagelist/core/model.h
-    messagelist/core/model_p.h
-    messagelist/core/modelinvariantindex.cpp
-    messagelist/core/modelinvariantindex.h
-    messagelist/core/modelinvariantindex_p.h
-    messagelist/core/modelinvariantrowmapper.cpp
-    messagelist/core/modelinvariantrowmapper.h
-    messagelist/core/modelinvariantrowmapper_p.h
-    messagelist/core/storagemodel.cpp
-    messagelist/core/storagemodel.h
-    messagelist/core/threadingcache.cpp
-    messagelist/core/threadingcache.h
+    messagelist/aggregation.h
+    messagelist/item.cpp
+    messagelist/item.h
+    messagelist/item_p.h
+    messagelist/md5hash.h
+    messagelist/messageitem.cpp
+    messagelist/messageitem.h
+    messagelist/messageitem_p.h
+    messagelist/model.cpp
+    messagelist/model.h
+    messagelist/model_p.h
+    messagelist/modelinvariantindex.cpp
+    messagelist/modelinvariantindex.h
+    messagelist/modelinvariantindex_p.h
+    messagelist/modelinvariantrowmapper.cpp
+    messagelist/modelinvariantrowmapper.h
+    messagelist/modelinvariantrowmapper_p.h
+    messagelist/storagemodel.cpp
+    messagelist/storagemodel.h
+    messagelist/threadingcache.cpp
+    messagelist/threadingcache.h
 )
 
 ecm_qt_declare_logging_category(merkuro_mail_SRCS
@@ -106,7 +106,7 @@ ecm_qt_declare_logging_category(merkuro_mail_SRCS
 )
 
 add_library(merkuro_mail_static STATIC ${merkuro_mail_SRCS})
-target_include_directories(merkuro_mail_static PUBLIC identity messagelist)
+target_include_directories(merkuro_mail_static PUBLIC identity)
 kconfig_add_kcfg_files(merkuro_mail_static GENERATE_MOC mailconfig.kcfgc)
 set_target_properties(merkuro_mail_static PROPERTIES POSITION_INDEPENDENT_CODE ON)
 target_link_libraries(merkuro_mail_static

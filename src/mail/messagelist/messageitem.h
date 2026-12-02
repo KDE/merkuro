@@ -8,9 +8,9 @@
 
 #pragma once
 
-#include "core/item.h"
-#include "core/md5hash.h"
-#include "core/modelinvariantindex.h"
+#include "item.h"
+#include "md5hash.h"
+#include "modelinvariantindex.h"
 
 namespace Akonadi
 {
@@ -18,8 +18,6 @@ class Item;
 }
 
 namespace MessageList
-{
-namespace Core
 {
 class MessageItemPrivate;
 
@@ -68,5 +66,4 @@ public:
 private:
     Q_DECLARE_PRIVATE(MessageItem)
 };
-} // namespace Core
 } // namespace MessageList

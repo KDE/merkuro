@@ -11,11 +11,9 @@
 #include <QList>
 #include <QObject>
 
-#include "core/modelinvariantindex.h"
+#include "modelinvariantindex.h"
 #include <memory>
 namespace MessageList
-{
-namespace Core
 {
 class ModelInvariantRowMapperPrivate;
 
@@ -170,5 +168,4 @@ public:
 private:
     std::unique_ptr<ModelInvariantRowMapperPrivate> const d;
 };
-} // namespace Core
 } // namespace MessageList

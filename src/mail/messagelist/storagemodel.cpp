@@ -5,10 +5,10 @@
     SPDX-License-Identifier: GPL-2.0-or-later
 */
 
-#include "core/storagemodel.h"
+#include "storagemodel.h"
 
-#include "core/md5hash.h"
-#include "core/messageitem.h"
+#include "md5hash.h"
+#include "messageitem.h"
 #include "messagelist_debug.h"
 #include "subjectutil.h"
 
@@ -23,7 +23,7 @@
 #include <QItemSelectionModel>
 
 using namespace Qt::Literals::StringLiterals;
-using namespace MessageList::Core;
+using namespace MessageList;
 
 namespace
 {

@@ -30,8 +30,6 @@ class Message;
 
 namespace MessageList
 {
-namespace Core
-{
 class MessageItem;
 
 /**
@@ -94,5 +92,4 @@ private:
     std::unique_ptr<Akonadi::SelectionProxyModel> mChildrenFilterModel;
     std::unique_ptr<Akonadi::EntityMimeTypeFilterModel> mItemFilterModel;
 };
-} // namespace Core
 } // namespace MessageList
