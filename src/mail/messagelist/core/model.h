@@ -35,7 +35,7 @@ class Aggregation;
  * split in chunks. However, these exceptions apply to a minority of tasks and in the
  * average case the user will not notice.
  *
- * The data for building the tree is obtained from a subclass of StorageModel. The
+ * The data for building the tree is obtained from a StorageModel. The
  * StorageModel must offer a consistent rappresentation of a "flat" folder containing
  * messages.
  */
