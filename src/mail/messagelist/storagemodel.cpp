@@ -14,7 +14,6 @@
 
 #include <Akonadi/EntityMimeTypeFilterModel>
 #include <Akonadi/EntityTreeModel>
-#include <Akonadi/ItemModifyJob>
 #include <Akonadi/MessageStatus>
 #include <Akonadi/SelectionProxyModel>
 #include <KMime/Message>
@@ -178,16 +177,6 @@ void StorageModel::updateMessageItemData(MessageItem *mi, int row) const
 
     mi->setAkonadiItem(item);
     mi->setStatus(stat);
-}
-
-void StorageModel::setMessageItemStatus(MessageItem *mi, int row, Akonadi::MessageStatus status)
-{
-    Q_UNUSED(mi)
-    Akonadi::Item item = itemForRow(row);
-    item.setFlags(status.statusFlags());
-    auto job = new Akonadi::ItemModifyJob(item);
-    job->disableRevisionCheck();
-    job->setIgnorePayload(true);
 }
 
 Akonadi::Item StorageModel::itemForRow(int row) const

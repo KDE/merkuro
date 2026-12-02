@@ -225,11 +225,6 @@ public:
      */
     ModelInvariantRowMapper *mInvariantRowMapper = nullptr;
 
-    /**
-     * Cached bits that we use for fast status checks
-     */
-    qint32 mCachedWatchedOrIgnoredStatusBits;
-
     /*
      * The labels for month names group items, cached, so we don't query QLocale multiple times.
      */
