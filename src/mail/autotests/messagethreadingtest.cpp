@@ -504,8 +504,16 @@ private Q_SLOTS:
         QTRY_COMPARE(fixture.tree(), u"1(2)"_s);
         QCOMPARE(fixture.unread(1), 1);
 
+        QSignalSpy dataChangedSpy(&fixture.model, &QAbstractItemModel::dataChanged);
         fixture.add({{3, "c@example.org", "Re: Topic", "Mon, 01 Jun 2026 14:00:00 +0000", "b@example.org", {}, "carol@example.org"}});
         QTRY_COMPARE(fixture.tree(), u"1(2(3))"_s);
+        // The thread summary of every ancestor of the new reply is notified.
+        for (const auto id : {1, 2}) {
+            const auto index = fixture.indexForItemId(id);
+            QVERIFY(std::ranges::any_of(dataChangedSpy, [&index](const QList<QVariant> &arguments) {
+                return arguments.at(0).toModelIndex() == index && arguments.at(2).value<QList<int>>().contains(MailPresentationModel::ThreadSendersRole);
+            }));
+        }
         QCOMPARE(fixture.unread(1), 2);
         QCOMPARE(fixture.senders(1), (QStringList{u"alice@example.org"_s, u"bob@example.org"_s, u"carol@example.org"_s}));
         QCOMPARE(fixture.threadSection(1), section(QDateTime(QDate(2026, 6, 1), QTime(14, 0), QTimeZone::UTC)));

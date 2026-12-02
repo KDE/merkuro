@@ -75,6 +75,12 @@ public:
     Qt::ItemFlags flags(const QModelIndex &index) const override;
 
 private:
+    /**
+     * Notifies that the thread summary roles of \a item and its ancestors changed,
+     * because messages were added, removed or changed below them.
+     */
+    void threadSummaryChanged(MessageItem *item);
+
     friend class ModelPrivate;
     std::unique_ptr<ModelPrivate> const d;
 };

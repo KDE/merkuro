@@ -5,8 +5,8 @@
 
 #include "abstractmailmodel.h"
 
+#include "model.h"
 #include "threading.h"
-#include <QIdentityProxyModel>
 #include <QItemSelectionModel>
 #include <QPointer>
 #include <qqmlregistration.h>
@@ -15,12 +15,11 @@
 
 namespace MessageList
 {
-class Model;
 class StorageModel;
 }
 
 /// Threaded list of the messages in the collections selected in an Akonadi::EntityTreeModel.
-class MailPresentationModel : public QIdentityProxyModel, public AbstractMailModel
+class MailPresentationModel : public MessageList::Model, public AbstractMailModel
 {
     Q_OBJECT
     QML_ELEMENT
@@ -59,10 +58,8 @@ Q_SIGNALS:
 
 private:
     void rebuildStorageModel();
-    void notifyThreadSummaryChanged(const QModelIndex &sourceIndex);
 
     MessageList::Threading m_threading = MessageList::Threading::PerfectReferencesAndSubject;
-    std::unique_ptr<MessageList::Model> m_threadingModel;
     std::unique_ptr<MessageList::StorageModel> m_storageModel;
     QPointer<QAbstractItemModel> m_entityTreeModel;
     QPointer<QItemSelectionModel> m_collectionSelectionModel;

@@ -3,36 +3,19 @@
 
 #include "mailpresentationmodel.h"
 
-#include "model.h"
 #include "storagemodel.h"
 
 using namespace MessageList;
 
 MailPresentationModel::MailPresentationModel(QObject *parent)
-    : QIdentityProxyModel(parent)
-    , m_threadingModel(std::make_unique<Model>(this))
+    : Model(parent)
 {
-    m_threadingModel->setThreading(m_threading);
-    setSourceModel(m_threadingModel.get());
-
-    // The thread summary roles of an item depend on the items below it.
-    connect(m_threadingModel.get(), &QAbstractItemModel::dataChanged, this, [this](const QModelIndex &topLeft, const QModelIndex &bottomRight) {
-        for (int row = topLeft.row(); row <= bottomRight.row(); ++row) {
-            notifyThreadSummaryChanged(m_threadingModel->index(row, 0, topLeft.parent()));
-        }
-    });
-    connect(m_threadingModel.get(), &QAbstractItemModel::rowsInserted, this, [this](const QModelIndex &parent) {
-        notifyThreadSummaryChanged(parent);
-    });
-    connect(m_threadingModel.get(), &QAbstractItemModel::rowsRemoved, this, [this](const QModelIndex &parent) {
-        notifyThreadSummaryChanged(parent);
-    });
+    Model::setThreading(m_threading);
 }
 
 MailPresentationModel::~MailPresentationModel()
 {
-    setSourceModel(nullptr);
-    m_threadingModel->setStorageModel(nullptr);
+    setStorageModel(nullptr);
 }
 
 QAbstractItemModel *MailPresentationModel::entryTreeModel() const
@@ -86,35 +69,27 @@ void MailPresentationModel::setThreading(Threading threading)
 
     m_threading = static_cast<MessageList::Threading>(threading);
     // The model doesn't reload by itself when the threading changes.
-    m_threadingModel->setThreading(m_threading);
+    Model::setThreading(m_threading);
     if (m_storageModel) {
-        m_threadingModel->setStorageModel(m_storageModel.get());
+        setStorageModel(m_storageModel.get());
     }
     Q_EMIT threadingChanged();
 }
 
 void MailPresentationModel::rebuildStorageModel()
 {
-    m_threadingModel->setStorageModel(nullptr);
+    setStorageModel(nullptr);
     m_storageModel.reset();
 
     if (m_entityTreeModel && m_collectionSelectionModel) {
         m_storageModel = std::make_unique<StorageModel>(m_entityTreeModel, m_collectionSelectionModel);
-        m_threadingModel->setStorageModel(m_storageModel.get());
-    }
-}
-
-void MailPresentationModel::notifyThreadSummaryChanged(const QModelIndex &sourceIndex)
-{
-    for (auto index = sourceIndex; index.isValid(); index = index.parent()) {
-        const auto proxyIndex = mapFromSource(index);
-        Q_EMIT dataChanged(proxyIndex, proxyIndex, {ThreadSectionDateRole, UnreadDescendantCountRole, ThreadSendersRole});
+        setStorageModel(m_storageModel.get());
     }
 }
 
 QHash<int, QByteArray> MailPresentationModel::roleNames() const
 {
-    auto roles = QIdentityProxyModel::roleNames();
+    auto roles = Model::roleNames();
     const auto mailRoles = AbstractMailModel::roleNames();
     for (auto it = mailRoles.cbegin(), end = mailRoles.cend(); it != end; ++it) {
         roles.insert(it.key(), it.value());
@@ -134,14 +109,14 @@ QVariant MailPresentationModel::data(const QModelIndex &index, int role) const
     case UnreadDescendantCountRole:
     case IsThreadRootRole:
     case ThreadSendersRole:
-        return QIdentityProxyModel::data(index, role);
+        return Model::data(index, role);
     default:
         break;
     }
     if (role < Akonadi::EntityTreeModel::UserRole) {
-        return QIdentityProxyModel::data(index, role);
+        return Model::data(index, role);
     }
 
-    const auto item = QIdentityProxyModel::data(index, Akonadi::EntityTreeModel::ItemRole).value<Akonadi::Item>();
+    const auto item = Model::data(index, Akonadi::EntityTreeModel::ItemRole).value<Akonadi::Item>();
     return AbstractMailModel::dataFromItem(item, role);
 }
