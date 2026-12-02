@@ -10,6 +10,9 @@
 
 #include "model.h"
 
+#include <algorithm>
+#include <tuple>
+
 #include <KLocalizedString>
 
 using namespace Qt::Literals::StringLiterals;
@@ -44,42 +47,29 @@ MessageItem::~MessageItem()
     }
 }
 
-QList<MessageItem *> *MessageItem::childItems() const
-{
-    return mChildItems;
-}
-
 MessageItem *MessageItem::childItem(int idx) const
 {
-    if (idx < 0) {
+    if (idx < 0 || idx >= childItemCount()) {
         return nullptr;
     }
-    if (!mChildItems) {
-        return nullptr;
-    }
-    if (mChildItems->count() <= idx) {
-        return nullptr;
-    }
-    return mChildItems->at(idx);
+    return mChildItems[idx].get();
 }
 
 MessageItem *MessageItem::firstChildItem() const
 {
-    return mChildItems ? (mChildItems->count() > 0 ? mChildItems->at(0) : nullptr) : nullptr;
+    return childItem(0);
 }
 
 int MessageItem::childItemCount() const
 {
-    return mChildItems ? mChildItems->count() : 0;
+    return int(mChildItems.size());
 }
 
 int MessageItem::indexOfChildItem(MessageItem *child) const
 {
-    if (!mChildItems) {
-        return -1;
-    }
+    const int count = childItemCount();
     int idx = child->mThisItemIndexGuess;
-    if (idx < mChildItems->count() && mChildItems->at(idx) == child) {
+    if (idx < count && mChildItems[idx].get() == child) {
         return idx; // good guess
     }
 
@@ -88,38 +78,20 @@ int MessageItem::indexOfChildItem(MessageItem *child) const
     // will find the new position by going from the old guess rather than scanning
     // the list from the beginning. The worst case scenario is equal to not having
     // any guess at all.
-    if (idx > 0 && idx < mChildItems->count()) {
-        const auto begin = mChildItems->cbegin();
-        const auto end = mChildItems->cend();
-        auto fwdIt = begin + idx;
-        auto bwdIt = fwdIt;
-
-        idx = -1; // invalidate idx so it's -1 in case we fail to find the item
-        while (fwdIt != end || bwdIt != end) {
-            if (fwdIt != end) {
-                if (++fwdIt != end && (*fwdIt) == child) {
-                    idx = std::distance(begin, fwdIt);
-                    break;
-                }
-            }
-            if (bwdIt != end) { // sic!
-                Q_ASSERT(bwdIt != begin);
-                if ((*--bwdIt) == child) {
-                    idx = std::distance(begin, bwdIt);
-                    break;
-                }
-                if (bwdIt == begin) {
-                    // invalidate the iterator if we just checked the first item
-                    bwdIt = end;
-                }
-            }
+    idx = -1;
+    const int guess = std::clamp(child->mThisItemIndexGuess, 0, count - 1);
+    for (int distance = 0; distance < count; ++distance) {
+        if (guess + distance < count && mChildItems[guess + distance].get() == child) {
+            idx = guess + distance;
+            break;
         }
-    } else {
-        idx = mChildItems->indexOf(child);
+        if (guess - distance >= 0 && mChildItems[guess - distance].get() == child) {
+            idx = guess - distance;
+            break;
+        }
     }
 
     if (idx >= 0) {
-        Q_ASSERT(mChildItems->at(idx) == child); // make sure the above algorithm works
         child->mThisItemIndexGuess = idx;
     }
     return idx;
@@ -134,12 +106,8 @@ bool MessageItem::recomputeMaxDate()
 {
     time_t newMaxDate = mDate;
 
-    if (mChildItems) {
-        for (auto child : std::as_const(*mChildItems)) {
-            if (child->mMaxDate > newMaxDate) {
-                newMaxDate = child->mMaxDate;
-            }
-        }
+    for (const auto &child : mChildItems) {
+        newMaxDate = std::max(newMaxDate, child->mMaxDate);
     }
 
     if (newMaxDate != mMaxDate) {
@@ -170,67 +138,49 @@ void MessageItem::setViewable(Model *model, bool bViewable)
         return;
     }
 
-    if (!mChildItems) {
+    if (mChildItems.empty()) {
         mIsViewable = bViewable;
         return;
     }
 
-    if (mChildItems->isEmpty()) {
-        mIsViewable = bViewable;
-        return;
-    }
-
+    // The Model reports no children for items that aren't viewable.
     if (bViewable) {
         if (model) {
-            // fake having no children, for a second
-            QList<MessageItem *> *tmp = mChildItems;
-            mChildItems = nullptr;
-            // qDebug("BEGIN INSERT ROWS FOR PARENT %x: from %d to %d, (will) have %d children",this,0,tmp->count()-1,tmp->count());
-            model->beginInsertRows(model->index(this, 0), 0, tmp->count() - 1);
-            mChildItems = tmp;
-            mIsViewable = true;
+            model->beginInsertRows(model->index(this, 0), 0, childItemCount() - 1);
+        }
+        mIsViewable = true;
+        if (model) {
             model->endInsertRows();
-        } else {
-            mIsViewable = true;
         }
 
-        for (const auto child : std::as_const(*mChildItems)) {
+        for (const auto &child : mChildItems) {
             child->setViewable(model, bViewable);
         }
     } else {
-        for (const auto child : std::as_const(*mChildItems)) {
+        for (const auto &child : mChildItems) {
             child->setViewable(model, bViewable);
         }
 
-        // It seems that we can avoid removing child items here since the parent has been removed: this is a hack tough
-        // and should check if Qt4 still supports it in the next (hopefully largely fixed) release
-
         if (model) {
-            // fake having no children, for a second
-            model->beginRemoveRows(model->index(this, 0), 0, mChildItems->count() - 1);
-            QList<MessageItem *> *tmp = mChildItems;
-            mChildItems = nullptr;
-            mIsViewable = false;
+            model->beginRemoveRows(model->index(this, 0), 0, childItemCount() - 1);
+        }
+        mIsViewable = false;
+        if (model) {
             model->endRemoveRows();
-            mChildItems = tmp;
-        } else {
-            mIsViewable = false;
         }
     }
 }
 
 void MessageItem::killAllChildItems()
 {
-    if (!mChildItems) {
-        return;
+    // The whole subtree goes away: the children don't need to detach themselves.
+    for (const auto &child : mChildItems) {
+        child->mParent = nullptr;
+        child->mIsAttached = false;
     }
-
-    while (!mChildItems->isEmpty()) {
-        delete mChildItems->first(); // this will call childDead() which will remove the child from the list
-    }
-
-    delete mChildItems;
-    mChildItems = nullptr;
+    mChildItems.clear();
+    mUnreadCount = int(mIsUnread);
+    mThreadSendersDirty = true;
 }
 
 MessageItem *MessageItem::parent() const
@@ -314,12 +264,10 @@ const QStringList &MessageItem::threadSenders() const
         if (!mSender.isEmpty()) {
             mThreadSenders.append(mSender);
         }
-        if (mChildItems) {
-            for (const auto child : std::as_const(*mChildItems)) {
-                for (const auto &sender : child->threadSenders()) {
-                    if (!mThreadSenders.contains(sender)) {
-                        mThreadSenders.append(sender);
-                    }
+        for (const auto &child : mChildItems) {
+            for (const auto &sender : child->threadSenders()) {
+                if (!mThreadSenders.contains(sender)) {
+                    mThreadSenders.append(sender);
                 }
             }
         }
@@ -330,65 +278,52 @@ const QStringList &MessageItem::threadSenders() const
 
 int MessageItem::appendChildItem(Model *model, MessageItem *child)
 {
-    if (!mChildItems) {
-        mChildItems = new QList<MessageItem *>();
-    }
-    const int idx = mChildItems->count();
+    const int idx = childItemCount();
     childAttached(child);
+    if (mIsViewable && model) {
+        model->beginInsertRows(model->index(this, 0), idx, idx);
+    }
+    mChildItems.emplace_back(child);
+    child->setIndexGuess(idx);
     if (mIsViewable) {
         if (model) {
-            model->beginInsertRows(model->index(this, 0), idx, idx); // THIS IS EXTREMELY UGLY, BUT IT'S THE ONLY POSSIBLE WAY WITH QT4 AT THE TIME OF WRITING
-        }
-        mChildItems->append(child);
-        child->setIndexGuess(idx);
-        if (model) {
-            model->endInsertRows(); // THIS IS EXTREMELY UGLY, BUT IT'S THE ONLY POSSIBLE WAY WITH QT4 AT THE TIME OF WRITING
+            model->endInsertRows();
         }
         child->setViewable(model, true);
-    } else {
-        mChildItems->append(child);
-        child->setIndexGuess(idx);
     }
     return idx;
 }
 
 void MessageItem::takeChildItem(Model *model, MessageItem *child)
 {
-    if (!mChildItems) {
-        return; // Ugh... not our child ?
-    }
-
-    if (!mIsViewable) {
-        // qDebug("TAKING NON VIEWABLE CHILD ITEM %x",child);
-        // We can highly optimize this case
-        childDetached(child);
-        mChildItems->removeOne(child);
-        child->setParent(nullptr);
-        return;
-    }
-
     const int idx = indexOfChildItem(child);
     if (idx < 0) {
         return; // Aaargh... not our child ?
     }
 
-    child->setViewable(model, false);
+    if (mIsViewable) {
+        child->setViewable(model, false);
+    }
     childDetached(child);
-    if (model) {
+    if (mIsViewable && model) {
         model->beginRemoveRows(model->index(this, 0), idx, idx);
     }
     child->setParent(nullptr);
-    mChildItems->removeAt(idx);
-    if (model) {
+    std::ignore = mChildItems[idx].release();
+    mChildItems.erase(mChildItems.begin() + idx);
+    if (mIsViewable && model) {
         model->endRemoveRows();
     }
 }
 
 void MessageItem::childItemDead(MessageItem *child)
 {
-    // mChildItems MUST be non zero here, if it's not then it's a bug in THIS FILE
+    // A child is deleted while still attached: forget it without deleting it again.
+    const int idx = indexOfChildItem(child);
+    Q_ASSERT(idx >= 0);
     childDetached(child);
-    mChildItems->removeOne(child); // since we always have ONE (if we not, it's a bug)
+    std::ignore = mChildItems[idx].release();
+    mChildItems.erase(mChildItems.begin() + idx);
 }
 
 void MessageItem::childAttached(MessageItem *child)
@@ -502,11 +437,7 @@ MessageItem *MessageItem::topmostMessage()
 
 int MessageItem::insertChildItem(Model *model, MessageItem *child, bool ascending)
 {
-    if (!mChildItems) {
-        return appendChildItem(model, child);
-    }
-
-    int cnt = mChildItems->count();
+    const int cnt = childItemCount();
     if (cnt < 1) {
         return appendChildItem(model, child);
     }
@@ -515,7 +446,7 @@ int MessageItem::insertChildItem(Model *model, MessageItem *child, bool ascendin
     MessageItem *pivot;
 
     if (ascending) {
-        pivot = mChildItems->at(cnt - 1);
+        pivot = mChildItems[cnt - 1].get();
 
         if (firstGreaterOrEqual(child, pivot)) {
             return appendChildItem(model, child); // this is very likely in date based comparisons
@@ -527,7 +458,7 @@ int MessageItem::insertChildItem(Model *model, MessageItem *child, bool ascendin
 
         for (;;) {
             idx = (l + h) / 2;
-            pivot = mChildItems->at(idx);
+            pivot = mChildItems[idx].get();
             if (firstGreaterOrEqual(pivot, child)) {
                 if (l < h) {
                     h = idx - 1;
@@ -544,7 +475,7 @@ int MessageItem::insertChildItem(Model *model, MessageItem *child, bool ascendin
             }
         }
     } else {
-        pivot = mChildItems->at(0);
+        pivot = mChildItems[0].get();
         if (firstGreaterOrEqual(child, pivot)) {
             idx = 0; // this is very likely in date based comparisons
         } else {
@@ -554,7 +485,7 @@ int MessageItem::insertChildItem(Model *model, MessageItem *child, bool ascendin
 
             for (;;) {
                 idx = (l + h) / 2;
-                pivot = mChildItems->at(idx);
+                pivot = mChildItems[idx].get();
                 if (firstGreaterOrEqual(child, pivot)) {
                     if (l < h) {
                         h = idx - 1;
@@ -574,14 +505,14 @@ int MessageItem::insertChildItem(Model *model, MessageItem *child, bool ascendin
     }
 
     Q_ASSERT(idx >= 0);
-    Q_ASSERT(idx <= mChildItems->count());
+    Q_ASSERT(idx <= cnt);
 
     childAttached(child);
     if (mIsViewable && model) {
         model->beginInsertRows(model->index(this, 0), idx, idx);
     }
 
-    mChildItems->insert(idx, child);
+    mChildItems.insert(mChildItems.begin() + idx, std::unique_ptr<MessageItem>(child));
     child->setIndexGuess(idx);
     if (mIsViewable) {
         if (model) {
@@ -595,14 +526,10 @@ int MessageItem::insertChildItem(Model *model, MessageItem *child, bool ascendin
 
 bool MessageItem::childItemNeedsReSorting(MessageItem *child, bool ascending)
 {
-    if (!mChildItems) {
-        return false; // not my child! (ugh... should assert ?)
-    }
-
     const int idx = indexOfChildItem(child);
 
     if (idx > 0) {
-        MessageItem *prev = mChildItems->at(idx - 1);
+        MessageItem *prev = mChildItems[idx - 1].get();
         if (ascending) {
             // child must be greater or equal to the previous item
             if (!firstGreaterOrEqual(child, prev)) {
@@ -616,8 +543,8 @@ bool MessageItem::childItemNeedsReSorting(MessageItem *child, bool ascending)
         }
     }
 
-    if (idx < (mChildItems->count() - 1)) {
-        MessageItem *next = mChildItems->at(idx + 1);
+    if (idx < (childItemCount() - 1)) {
+        MessageItem *next = mChildItems[idx + 1].get();
         if (ascending) {
             // next must be greater or equal to child
             if (!firstGreaterOrEqual(next, child)) {
