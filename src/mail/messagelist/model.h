@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include "threading.h"
+
 #include <QAbstractItemModel>
 #include <QList>
 
@@ -19,7 +21,6 @@ namespace MessageList
 class MessageItem;
 class StorageModel;
 class ModelPrivate;
-class Aggregation;
 
 /**
  * This class manages the huge tree of displayable MessageItems.
@@ -58,13 +59,10 @@ public:
     void setStorageModel(StorageModel *storageModel);
 
     /**
-     * Sets the Aggregation mode.
-     * Does not reload the model in any way: you need to call setStorageModel( storageModel() ) for this to happen.
-     * The pointer ownership remains of the caller which must ensure its validity until the next
-     * call to setAggretation() or until this Model dies. The caller, in fact, is Widget which
-     * takes care of meeting the above conditions. The aggregation pointer must not be null.
+     * Sets how the messages are threaded.
+     * Does not reload the model in any way: you need to call setStorageModel() again for this to happen.
      */
-    void setAggregation(const Aggregation *aggregation);
+    void setThreading(Threading threading);
 
     // Mandatory QAbstractItemModel interface.
 

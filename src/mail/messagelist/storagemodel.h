@@ -38,15 +38,6 @@ class MessageItem;
 class StorageModel
 {
 public:
-    /**
-     * Specifies which threading data has to be filled in by fillMessageItemThreadingData().
-     */
-    enum ThreadingDataSubset {
-        PerfectThreadingOnly, ///< Only the data for messageIdMD5 and inReplyToMD5 is needed
-        PerfectThreadingPlusReferences, ///< messageIdMD5, inReplyToMD5, referencesIdMD5
-        PerfectThreadingReferencesAndSubject ///< All of the above plus subject stuff
-    };
-
     explicit StorageModel(QAbstractItemModel *model, QItemSelectionModel *selectionModel);
     ~StorageModel();
 
@@ -76,7 +67,7 @@ public:
     /**
      * Fills the threading data of \a mi from the message at \a row.
      */
-    void fillMessageItemThreadingData(MessageItem *mi, int row, ThreadingDataSubset subset) const;
+    void fillMessageItemThreadingData(MessageItem *mi, int row) const;
 
     /**
      * Updates the data of \a mi that might have changed in the message at \a row.

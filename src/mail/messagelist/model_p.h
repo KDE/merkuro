@@ -130,9 +130,9 @@ public:
     StorageModel *mStorageModel = nullptr;
 
     /**
-     * The currently set aggregation mode: shallow pointer set by Widget
+     * How the messages are threaded
      */
-    const Aggregation *mAggregation = nullptr;
+    Threading mThreading = Threading::NoThreading;
 
     /**
      * The timer involved in breaking the "fill" operation in steps

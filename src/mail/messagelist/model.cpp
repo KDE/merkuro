@@ -27,7 +27,6 @@
 //
 #include "model.h"
 
-#include "aggregation.h"
 #include "messageitem.h"
 #include "messagelist_debug.h"
 #include "model_p.h"
@@ -272,7 +271,6 @@ Model::Model(QObject *parent)
 {
     d->mRecursionCounterForReset = 0;
     d->mStorageModel = nullptr;
-    d->mAggregation = nullptr;
     d->mLoading = false;
 
     d->mRootItem = new MessageItem(MessageItem::InvisibleRoot);
@@ -295,9 +293,9 @@ Model::~Model()
     delete d->mRootItem;
 }
 
-void Model::setAggregation(const Aggregation *aggregation)
+void Model::setThreading(Threading threading)
 {
-    d->mAggregation = aggregation;
+    d->mThreading = threading;
 }
 
 int Model::columnCount(const QModelIndex &parent) const
@@ -507,7 +505,7 @@ void Model::setStorageModel(StorageModel *storageModel)
 
     // Save threading cache of the previous folder, but only if the cache was
     // enabled and a different folder is being loaded - reload of the same folder
-    // means change in aggregation in which case we will have to re-build the
+    // means a change in threading in which case we will have to re-build the
     // cache so there's no point saving the current threading cache.
     if (d->mThreadingCache.isEnabled() && !isReload) {
         d->mThreadingCache.save();
@@ -520,9 +518,9 @@ void Model::setStorageModel(StorageModel *storageModel)
     }
     // Load threading cache for the new folder, but only if threading is enabled,
     // otherwise we would just be caching a flat list.
-    if (d->mAggregation->threading() != Aggregation::NoThreading) {
+    if (d->mThreading != Threading::NoThreading) {
         d->mThreadingCache.setEnabled(true);
-        d->mThreadingCache.load(d->mStorageModel->id(), d->mAggregation->threading());
+        d->mThreadingCache.load(d->mStorageModel->id());
     } else {
         // No threading, no cache - don't even bother inserting entries into the
         // cache or trying to look them up there
@@ -590,8 +588,6 @@ void Model::setStorageModel(StorageModel *storageModel)
 // The "view fill" algorithm implemented in the functions below is quite smart but also quite complex.
 // It's governed by the following goals:
 //
-// - Be flexible: allow different configurations from "unsorted flat list" to a "grouped and threaded
-//     list with different sorting algorithms applied to each aggregation level"
 // - Be reasonably fast
 // - Be non blocking: UI shouldn't freeze while the algorithm is running
 // - Be interruptible: user must be able to abort the execution and just switch to another folder in the middle
@@ -736,7 +732,7 @@ void ModelPrivate::clearJobList()
 
 MessageItem *ModelPrivate::findMessageParent(MessageItem *mi)
 {
-    Q_ASSERT(mAggregation->threading() != Aggregation::NoThreading); // caller must take care of this
+    Q_ASSERT(mThreading != Threading::NoThreading); // caller must take care of this
 
     // This function attempts to find a thread parent for the item "mi"
     // which actually may already have a children subtree.
@@ -779,11 +775,6 @@ MessageItem *ModelPrivate::findMessageParent(MessageItem *mi)
 
         // got no perfect parent
         bMessageWasThreadable = true; // but the message was threadable
-    }
-
-    if (mAggregation->threading() == Aggregation::PerfectOnly) {
-        mi->setThreadingStatus(bMessageWasThreadable ? MessageItem::ParentMissing : MessageItem::NonThreadable);
-        return nullptr; // we're doing only perfect parent matches
     }
 
     // Try to use the "References" field. In fact we have the MD5 of the
@@ -829,13 +820,6 @@ MessageItem *ModelPrivate::findMessageParent(MessageItem *mi)
         // got no imperfect parent
         bMessageWasThreadable = true; // but the message was threadable
     }
-
-    if (mAggregation->threading() == Aggregation::PerfectAndReferences) {
-        mi->setThreadingStatus(bMessageWasThreadable ? MessageItem::ParentMissing : MessageItem::NonThreadable);
-        return nullptr; // we're doing only perfect parent matches
-    }
-
-    Q_ASSERT(mAggregation->threading() == Aggregation::PerfectReferencesAndSubject);
 
     // We are supposed to do subject based threading but we can't do it now.
     // This is because the subject based threading *may* be wrong and waste
@@ -990,7 +974,7 @@ MessageItem *ModelPrivate::guessMessageParent(MessageItem *mi)
     // We have all the problems of findMessageParent() plus the fact that
     // we're actually guessing (and often we may be *wrong*).
 
-    Q_ASSERT(mAggregation->threading() == Aggregation::PerfectReferencesAndSubject); // caller must take care of this
+    Q_ASSERT(mThreading == Threading::PerfectReferencesAndSubject); // caller must take care of this
     Q_ASSERT(mi->subjectIsPrefixed()); // caller must take care of this
     Q_ASSERT(mi->threadingStatus() == MessageItem::ParentMissing);
 
@@ -1505,13 +1489,8 @@ ModelPrivate::ViewItemJobResult ModelPrivate::viewItemJobStepInternalForJobPass2
                     // so parent not found, (threadingStatus() is either MessageItem::ParentMissing or MessageItem::NonThreadable)
                     switch (mi->threadingStatus()) {
                     case MessageItem::ParentMissing:
-                        if (mAggregation->threading() == Aggregation::PerfectReferencesAndSubject) {
-                            // parent missing but still can be found in Pass3
-                            mUnassignedMessageListForPass3.append(mi); // this is ~O(1)
-                        } else {
-                            // We're not doing subject based threading: will never be threaded, go straight to Pass4
-                            mUnassignedMessageListForPass4.append(mi); // this is ~O(1)
-                        }
+                        // parent missing but still can be found in Pass3
+                        mUnassignedMessageListForPass3.append(mi); // this is ~O(1)
                         break;
                     case MessageItem::NonThreadable:
                         // will never be threaded, go straight to Pass4
@@ -1593,28 +1572,17 @@ ModelPrivate::ViewItemJobResult ModelPrivate::viewItemJobStepInternalForJobPass1
         mMessagesByItemId.insert(mi->itemId(), mi);
 
         // Attempt to do threading as soon as possible (to display items to the user)
-        if (mAggregation->threading() != Aggregation::NoThreading) {
+        if (mThreading != Threading::NoThreading) {
             // Threading is requested
 
             // Fetch the data needed for proper threading
             // Add the item to the threading caches
 
-            switch (mAggregation->threading()) {
-            case Aggregation::PerfectReferencesAndSubject:
-                mStorageModel->fillMessageItemThreadingData(mi, curIndex, StorageModel::PerfectThreadingReferencesAndSubject);
+            mStorageModel->fillMessageItemThreadingData(mi, curIndex);
 
-                // We also need to build the subject/reference-based threading cache
-                addMessageToReferencesBasedThreadingCache(mi);
-                addMessageToSubjectBasedThreadingCache(mi);
-                break;
-            case Aggregation::PerfectAndReferences:
-                mStorageModel->fillMessageItemThreadingData(mi, curIndex, StorageModel::PerfectThreadingPlusReferences);
-                addMessageToReferencesBasedThreadingCache(mi);
-                break;
-            default:
-                mStorageModel->fillMessageItemThreadingData(mi, curIndex, StorageModel::PerfectThreadingOnly);
-                break;
-            }
+            // We also need to build the subject/reference-based threading cache
+            addMessageToReferencesBasedThreadingCache(mi);
+            addMessageToSubjectBasedThreadingCache(mi);
 
             // Perfect/References threading cache
             mThreadingCacheMessageIdMD5ToMessageItem.insert(mi->messageIdMD5(), mi);
@@ -1716,24 +1684,7 @@ ModelPrivate::ViewItemJobResult ModelPrivate::viewItemJobStepInternalForJobPass1
                 } else {
                     // No In-Reply-To header.
 
-                    bool mightHaveOtherMeansForThreading;
-
-                    switch (mAggregation->threading()) {
-                    case Aggregation::PerfectReferencesAndSubject:
-                        mightHaveOtherMeansForThreading = mi->subjectIsPrefixed() || !mi->referencesIdMD5().isEmpty();
-                        break;
-                    case Aggregation::PerfectAndReferences:
-                        mightHaveOtherMeansForThreading = !mi->referencesIdMD5().isEmpty();
-                        break;
-                    case Aggregation::PerfectOnly:
-                        mightHaveOtherMeansForThreading = false;
-                        break;
-                    default:
-                        // BUG: there shouldn't be other values (NoThreading is excluded in an upper branch)
-                        Q_ASSERT(false);
-                        mightHaveOtherMeansForThreading = false; // make gcc happy
-                        break;
-                    }
+                    const bool mightHaveOtherMeansForThreading = mi->subjectIsPrefixed() || !mi->referencesIdMD5().isEmpty();
 
                     if (mightHaveOtherMeansForThreading) {
                         // We might have other means for threading this message, wait until Pass2
@@ -1842,19 +1793,15 @@ ModelPrivate::ViewItemJobResult ModelPrivate::viewItemJobStepInternalForJobPass1
             mOrphanChildrenHash.remove(dyingMessage);
         }
 
-        if (mAggregation->threading() != Aggregation::NoThreading) {
+        if (mThreading != Threading::NoThreading) {
             // Threading is requested: remove the message from threading caches.
 
             // Remove from the cache of potential parent items
             mThreadingCacheMessageIdMD5ToMessageItem.remove(dyingMessage->messageIdMD5());
 
-            // If we also have a cache for subject/reference-based threading then remove the message from there too
-            if (mAggregation->threading() == Aggregation::PerfectReferencesAndSubject) {
-                removeMessageFromReferencesBasedThreadingCache(dyingMessage);
-                removeMessageFromSubjectBasedThreadingCache(dyingMessage);
-            } else if (mAggregation->threading() == Aggregation::PerfectAndReferences) {
-                removeMessageFromReferencesBasedThreadingCache(dyingMessage);
-            }
+            // Remove the message from the subject/reference-based threading caches too
+            removeMessageFromReferencesBasedThreadingCache(dyingMessage);
+            removeMessageFromSubjectBasedThreadingCache(dyingMessage);
 
             // If this message wasn't perfectly parented then it might still be in another cache.
             switch (dyingMessage->threadingStatus()) {
@@ -1877,7 +1824,7 @@ ModelPrivate::ViewItemJobResult ModelPrivate::viewItemJobStepInternalForJobPass1
 
             dyingMessage->takeChildItem(q, childMessage);
 
-            if (mAggregation->threading() != Aggregation::NoThreading) {
+            if (mThreading != Threading::NoThreading) {
                 if (childMessage->threadingStatus() == MessageItem::PerfectParentFound) {
                     // If the child message was perfectly parented then now it had
                     // lost its perfect parent. Add to the cache of imperfectly parented.
@@ -2296,7 +2243,6 @@ void ModelPrivate::slotStorageModelRowsInserted(const QModelIndex &parent, int f
     }
 
     if (newJobNeeded) {
-        // FIXME: Should take timing options from aggregation here ?
         auto job = new ViewItemJob(from, to, 100, 50, 10);
         mViewItemJobs.append(job);
     }
@@ -2473,7 +2419,6 @@ void ModelPrivate::slotStorageModelRowsRemoved(const QModelIndex &parent, int fr
             // Didn't append to any existing cleanup job.. create a new one
 
             // qCDebug(MESSAGELIST_LOG) << "Creating new cleanup job for " << invalidatedIndexes->count() << " invalidated indexes";
-            // FIXME: Should take timing options from aggregation here ?
             auto job = new ViewItemJob(ViewItemJob::Pass1Cleanup, invalidatedIndexes, 100, 50, 10);
             mViewItemJobs.append(job);
         }
