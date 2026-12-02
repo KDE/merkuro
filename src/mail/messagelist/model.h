@@ -16,7 +16,6 @@
 namespace MessageList
 {
 
-class Item;
 class MessageItem;
 class StorageModel;
 class ModelPrivate;
@@ -39,8 +38,7 @@ class Aggregation;
  */
 class Model : public QAbstractItemModel
 {
-    friend class Item;
-    friend class ItemPrivate;
+    friend class MessageItem;
 
     Q_OBJECT
 public:
@@ -73,7 +71,7 @@ public:
     int columnCount(const QModelIndex &parent = QModelIndex()) const override;
     QVariant data(const QModelIndex &index, int role = Qt::DisplayRole) const override;
     QModelIndex index(int row, int column, const QModelIndex &parent = QModelIndex()) const override;
-    QModelIndex index(Item *item, int column) const;
+    QModelIndex index(MessageItem *item, int column) const;
     QModelIndex parent(const QModelIndex &index) const override;
     int rowCount(const QModelIndex &parent = QModelIndex()) const override;
     Qt::ItemFlags flags(const QModelIndex &index) const override;
