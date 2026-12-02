@@ -9,7 +9,7 @@
 #include "messageitem.h"
 #include "messageitem_p.h"
 
-using namespace MessageList::Core;
+using namespace MessageList;
 
 MessageItemPrivate::MessageItemPrivate(MessageItem *qq)
     : ItemPrivate(qq)
@@ -99,13 +99,13 @@ void MessageItem::setThreadingStatus(ThreadingStatus threadingStatus)
     d->mThreadingStatus = threadingStatus;
 }
 
-Akonadi::Item MessageList::Core::MessageItem::akonadiItem() const
+Akonadi::Item MessageList::MessageItem::akonadiItem() const
 {
     Q_D(const MessageItem);
     return d->mAkonadiItem;
 }
 
-void MessageList::Core::MessageItem::setAkonadiItem(const Akonadi::Item &item)
+void MessageList::MessageItem::setAkonadiItem(const Akonadi::Item &item)
 {
     Q_D(MessageItem);
     d->mAkonadiItem = item;

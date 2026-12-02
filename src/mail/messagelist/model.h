@@ -15,8 +15,6 @@
 
 namespace MessageList
 {
-namespace Core
-{
 
 class Item;
 class MessageItem;
@@ -84,5 +82,4 @@ private:
     friend class ModelPrivate;
     std::unique_ptr<ModelPrivate> const d;
 };
-} // namespace Core
 } // namespace MessageList

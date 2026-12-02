@@ -17,7 +17,7 @@
 #include <QStandardPaths>
 
 using namespace Qt::Literals::StringLiterals;
-using namespace MessageList::Core;
+using namespace MessageList;
 
 namespace
 {

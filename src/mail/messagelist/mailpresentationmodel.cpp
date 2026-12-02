@@ -3,9 +3,9 @@
 
 #include "mailpresentationmodel.h"
 
-#include "messagelist/core/item.h"
-#include "messagelist/core/model.h"
-#include "messagelist/core/storagemodel.h"
+#include "item.h"
+#include "model.h"
+#include "storagemodel.h"
 
 #include <QDateTime>
 
@@ -13,9 +13,9 @@ using namespace MessageList;
 
 MailPresentationModel::MailPresentationModel(QObject *parent)
     : QIdentityProxyModel(parent)
-    , m_threadingModel(std::make_unique<Core::Model>(this))
+    , m_threadingModel(std::make_unique<Model>(this))
 {
-    m_aggregation.setThreading(Core::Aggregation::PerfectReferencesAndSubject);
+    m_aggregation.setThreading(Aggregation::PerfectReferencesAndSubject);
     m_threadingModel->setAggregation(&m_aggregation);
     setSourceModel(m_threadingModel.get());
 
@@ -88,7 +88,7 @@ void MailPresentationModel::setThreading(Threading threading)
         return;
     }
 
-    m_aggregation.setThreading(static_cast<Core::Aggregation::Threading>(threading));
+    m_aggregation.setThreading(static_cast<Aggregation::Threading>(threading));
     // The model doesn't reload by itself when the aggregation changes.
     m_threadingModel->setAggregation(&m_aggregation);
     if (m_storageModel) {
@@ -103,7 +103,7 @@ void MailPresentationModel::rebuildStorageModel()
     m_storageModel.reset();
 
     if (m_entityTreeModel && m_collectionSelectionModel) {
-        m_storageModel = std::make_unique<Core::StorageModel>(m_entityTreeModel, m_collectionSelectionModel);
+        m_storageModel = std::make_unique<StorageModel>(m_entityTreeModel, m_collectionSelectionModel);
         m_threadingModel->setStorageModel(m_storageModel.get());
     }
 }
@@ -116,9 +116,9 @@ void MailPresentationModel::notifyThreadSummaryChanged(const QModelIndex &source
     }
 }
 
-const Core::Item *MailPresentationModel::itemForSourceIndex(const QModelIndex &sourceIndex) const
+const Item *MailPresentationModel::itemForSourceIndex(const QModelIndex &sourceIndex) const
 {
-    return static_cast<const Core::Item *>(sourceIndex.internalPointer());
+    return static_cast<const Item *>(sourceIndex.internalPointer());
 }
 
 QHash<int, QByteArray> MailPresentationModel::roleNames() const

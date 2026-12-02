@@ -20,13 +20,11 @@
 
 namespace MessageList
 {
-namespace Core
-{
 class ItemPrivate;
 class Model;
 
 /*!
- * \class MessageList::Core::Item
+ * \class MessageList::Item
  * \inmodule MessageList
  * \inheaderfile MessageList/Item
  *
@@ -249,5 +247,4 @@ protected:
     ItemPrivate *const d_ptr;
     Q_DECLARE_PRIVATE(Item)
 };
-} // namespace Core
 } // namespace MessageList

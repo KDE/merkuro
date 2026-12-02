@@ -8,14 +8,12 @@
 
 #pragma once
 
-#include "core/modelinvariantrowmapper.h"
+#include "modelinvariantrowmapper.h"
 
 #include <QHash>
 #include <QTimer>
 
 namespace MessageList
-{
-namespace Core
 {
 class ModelInvariantRowMapperPrivate
 {
@@ -61,5 +59,4 @@ public:
     int mLazyUpdateIdleInterval; ///< Msecs: how much time we idle between lazy update chunks
     QTimer *mUpdateTimer = nullptr; ///< Background lazy update timer
 };
-} // Core
 } // MessageList

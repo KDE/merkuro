@@ -4,7 +4,7 @@
 
 #pragma once
 
-#include "mailpresentationmodel.h"
+#include "messagelist/mailpresentationmodel.h"
 
 #include <QItemSelectionModel>
 #include <QObject>

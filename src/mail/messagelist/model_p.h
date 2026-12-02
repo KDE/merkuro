@@ -20,8 +20,6 @@
 class QElapsedTimer;
 namespace MessageList
 {
-namespace Core
-{
 class ViewItemJob;
 class ModelInvariantRowMapper;
 class ModelPrivate
@@ -262,5 +260,4 @@ public:
      */
     ThreadingCache mThreadingCache;
 };
-} // namespace Core
 } // namespace MessageList

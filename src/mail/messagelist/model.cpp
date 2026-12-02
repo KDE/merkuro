@@ -25,15 +25,15 @@
 //   kmheaders.cpp / kmheaders.h, headeritem.cpp / headeritem.h
 //   Copyright: (c) 2004 Till Adam < adam at kde dot org >
 //
-#include "core/model.h"
+#include "model.h"
 
-#include "core/aggregation.h"
-#include "core/item_p.h"
-#include "core/messageitem.h"
-#include "core/model_p.h"
-#include "core/modelinvariantrowmapper.h"
-#include "core/storagemodel.h"
+#include "aggregation.h"
+#include "item_p.h"
+#include "messageitem.h"
 #include "messagelist_debug.h"
+#include "model_p.h"
+#include "modelinvariantrowmapper.h"
+#include "storagemodel.h"
 
 #include <Akonadi/Item>
 #include <Akonadi/MessageStatus>
@@ -52,8 +52,6 @@ using namespace Qt::Literals::StringLiterals;
 using namespace std::chrono_literals;
 
 namespace MessageList
-{
-namespace Core
 {
 /**
  * A job in a "View Fill" or "View Cleanup" or "View Update" task.
@@ -270,10 +268,9 @@ public:
         return mDisconnectUI;
     }
 };
-} // namespace Core
 } // namespace MessageList
 
-using namespace MessageList::Core;
+using namespace MessageList;
 
 Model::Model(QObject *parent)
     : QAbstractItemModel(parent)
@@ -335,7 +332,7 @@ QVariant Model::data(const QModelIndex &index, int role) const
     switch (role) {
     /// taken from entitytreemodel.h
     case Qt::UserRole + 1: // EntityTreeModel::ItemIdRole
-        if (item->type() == MessageList::Core::Item::Message) {
+        if (item->type() == MessageList::Item::Message) {
             auto mItem = static_cast<MessageItem *>(item);
             return QVariant::fromValue(mItem->akonadiItem().id());
         } else {
@@ -343,7 +340,7 @@ QVariant Model::data(const QModelIndex &index, int role) const
         }
         break;
     case Qt::UserRole + 2: // EntityTreeModel::ItemRole
-        if (item->type() == MessageList::Core::Item::Message) {
+        if (item->type() == MessageList::Item::Message) {
             auto mItem = static_cast<MessageItem *>(item);
             return QVariant::fromValue(mItem->akonadiItem());
         } else {
@@ -351,7 +348,7 @@ QVariant Model::data(const QModelIndex &index, int role) const
         }
         break;
     case Qt::UserRole + 3: // EntityTreeModel::MimeTypeRole
-        if (item->type() == MessageList::Core::Item::Message) {
+        if (item->type() == MessageList::Item::Message) {
             return u"message/rfc822"_s;
         } else {
             return {};

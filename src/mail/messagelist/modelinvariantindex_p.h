@@ -8,11 +8,9 @@
 
 #pragma once
 
-#include "core/modelinvariantindex.h"
+#include "modelinvariantindex.h"
 
 namespace MessageList
-{
-namespace Core
 {
 class ModelInvariantIndex::ModelInvariantIndexPrivate
 {
@@ -47,5 +45,4 @@ public:
         mRowMapper = mapper;
     }
 };
-} // namespace Core
 } // namespace MessageList

@@ -6,11 +6,11 @@
  *
  *******************************************************************************/
 
-#include "core/modelinvariantindex.h"
-#include "core/modelinvariantindex_p.h"
-#include "core/modelinvariantrowmapper_p.h"
+#include "modelinvariantindex.h"
+#include "modelinvariantindex_p.h"
+#include "modelinvariantrowmapper_p.h"
 
-using namespace MessageList::Core;
+using namespace MessageList;
 
 ModelInvariantIndex::ModelInvariantIndex()
     : d(new ModelInvariantIndexPrivate)

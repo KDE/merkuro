@@ -10,11 +10,9 @@
 
 namespace MessageList
 {
-namespace Core
-{
 
 /*!
- * \class MessageList::Core::MD5Hash
+ * \class MessageList::MD5Hash
  * \inmodule MessageList
  * \inheaderfile MessageList/MD5Hash
  *
@@ -70,5 +68,4 @@ inline std::size_t qHash(MD5Hash key, std::size_t seed)
     return ::qHash(*reinterpret_cast<quint64 *>(&key.data), seed) ^ ::qHash(*(reinterpret_cast<quint64 *>(&key.data) + 1), seed);
 }
 
-}
 }

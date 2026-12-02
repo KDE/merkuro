@@ -12,8 +12,6 @@
 #include <memory>
 namespace MessageList
 {
-namespace Core
-{
 class ModelInvariantRowMapper;
 class ModelInvariantRowMapperPrivate;
 class RowShift;
@@ -57,5 +55,4 @@ private:
     class ModelInvariantIndexPrivate;
     std::unique_ptr<ModelInvariantIndexPrivate> const d;
 };
-} // namespace Core
 } // namespace MessageList

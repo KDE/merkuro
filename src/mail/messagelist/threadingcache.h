@@ -13,8 +13,6 @@
 
 namespace MessageList
 {
-namespace Core
-{
 class MessageItem;
 
 class ThreadingCache
@@ -45,5 +43,4 @@ private:
     Aggregation::Threading mThreading = Aggregation::NoThreading;
     bool mEnabled = true;
 };
-} // namespace Core
 } // namespace MessageList

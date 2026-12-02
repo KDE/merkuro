@@ -6,14 +6,14 @@
  *
  *******************************************************************************/
 
-#include "core/item.h"
+#include "item.h"
 
-#include "core/item_p.h"
+#include "item_p.h"
 
 #include <KLocalizedString>
 
 using namespace Qt::Literals::StringLiterals;
-using namespace MessageList::Core;
+using namespace MessageList;
 
 Item::Item(Type type)
     : d_ptr(new ItemPrivate(this))
@@ -274,12 +274,12 @@ void Item::setMaxDate(time_t date)
     d_ptr->mMaxDate = date;
 }
 
-void MessageList::Core::Item::setItemId(qint64 id)
+void MessageList::Item::setItemId(qint64 id)
 {
     d_ptr->mItemId = id;
 }
 
-qint64 MessageList::Core::Item::itemId() const
+qint64 MessageList::Item::itemId() const
 {
     return d_ptr->mItemId;
 }
