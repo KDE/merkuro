@@ -3,11 +3,8 @@
 
 #include "mailpresentationmodel.h"
 
-#include "item.h"
 #include "model.h"
 #include "storagemodel.h"
-
-#include <QDateTime>
 
 using namespace MessageList;
 
@@ -116,11 +113,6 @@ void MailPresentationModel::notifyThreadSummaryChanged(const QModelIndex &source
     }
 }
 
-const Item *MailPresentationModel::itemForSourceIndex(const QModelIndex &sourceIndex) const
-{
-    return static_cast<const Item *>(sourceIndex.internalPointer());
-}
-
 QHash<int, QByteArray> MailPresentationModel::roleNames() const
 {
     auto roles = QIdentityProxyModel::roleNames();
@@ -137,27 +129,18 @@ QVariant MailPresentationModel::data(const QModelIndex &index, int role) const
         return {};
     }
 
+    // The threading model answers the Akonadi roles and the thread summary roles.
+    switch (role) {
+    case ThreadSectionDateRole:
+    case UnreadDescendantCountRole:
+    case IsThreadRootRole:
+    case ThreadSendersRole:
+        return QIdentityProxyModel::data(index, role);
+    default:
+        break;
+    }
     if (role < Akonadi::EntityTreeModel::UserRole) {
         return QIdentityProxyModel::data(index, role);
-    }
-
-    const auto sourceIndex = mapToSource(index);
-    if (role == ThreadSectionDateRole) {
-        auto rootIndex = sourceIndex;
-        while (rootIndex.parent().isValid()) {
-            rootIndex = rootIndex.parent();
-        }
-        const auto maxDate = itemForSourceIndex(rootIndex)->maxDate();
-        return maxDate > 0 ? QVariant(formatDate(QDateTime::fromSecsSinceEpoch(maxDate))) : QVariant();
-    }
-    if (role == UnreadDescendantCountRole) {
-        return itemForSourceIndex(sourceIndex)->unreadDescendantCount();
-    }
-    if (role == IsThreadRootRole) {
-        return !sourceIndex.parent().isValid();
-    }
-    if (role == ThreadSendersRole) {
-        return itemForSourceIndex(sourceIndex)->threadSenders();
     }
 
     const auto item = QIdentityProxyModel::data(index, Akonadi::EntityTreeModel::ItemRole).value<Akonadi::Item>();

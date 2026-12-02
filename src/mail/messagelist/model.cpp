@@ -35,8 +35,12 @@
 #include "modelinvariantrowmapper.h"
 #include "storagemodel.h"
 
+#include "abstractmailmodel.h"
+
+#include <Akonadi/EntityTreeModel>
 #include <Akonadi/Item>
 #include <Akonadi/MessageStatus>
+#include <KMime/Message>
 
 #include <KLocalizedString>
 
@@ -322,38 +326,30 @@ int Model::columnCount(const QModelIndex &parent) const
 
 QVariant Model::data(const QModelIndex &index, int role) const
 {
-    /// this is called only when Akonadi is using the selectionmodel
-    ///  for item actions. since akonadi uses the ETM ItemRoles, and the
-    ///  messagelist uses its own internal roles, here we respond
-    ///  to the ETM ones.
+    if (!index.isValid()) {
+        return {};
+    }
 
-    auto item = static_cast<Item *>(index.internalPointer());
+    // All the items attached to the root are messages.
+    const auto item = static_cast<MessageItem *>(index.internalPointer());
 
     switch (role) {
-    /// taken from entitytreemodel.h
-    case Qt::UserRole + 1: // EntityTreeModel::ItemIdRole
-        if (item->type() == MessageList::Item::Message) {
-            auto mItem = static_cast<MessageItem *>(item);
-            return QVariant::fromValue(mItem->akonadiItem().id());
-        } else {
-            return {};
-        }
-        break;
-    case Qt::UserRole + 2: // EntityTreeModel::ItemRole
-        if (item->type() == MessageList::Item::Message) {
-            auto mItem = static_cast<MessageItem *>(item);
-            return QVariant::fromValue(mItem->akonadiItem());
-        } else {
-            return {};
-        }
-        break;
-    case Qt::UserRole + 3: // EntityTreeModel::MimeTypeRole
-        if (item->type() == MessageList::Item::Message) {
-            return u"message/rfc822"_s;
-        } else {
-            return {};
-        }
-        break;
+    case Akonadi::EntityTreeModel::ItemIdRole:
+        return QVariant::fromValue(item->itemId());
+    case Akonadi::EntityTreeModel::ItemRole:
+        return QVariant::fromValue(item->akonadiItem());
+    case Akonadi::EntityTreeModel::MimeTypeRole:
+        return KMime::Message::mimeType();
+    case AbstractMailModel::ThreadSectionDateRole: {
+        const auto maxDate = item->topmostMessage()->maxDate();
+        return maxDate > 0 ? QVariant(AbstractMailModel::formatDate(QDateTime::fromSecsSinceEpoch(maxDate))) : QVariant();
+    }
+    case AbstractMailModel::UnreadDescendantCountRole:
+        return item->unreadDescendantCount();
+    case AbstractMailModel::IsThreadRootRole:
+        return item->parent() == d->mRootItem;
+    case AbstractMailModel::ThreadSendersRole:
+        return item->threadSenders();
     default:
         return {};
     }
