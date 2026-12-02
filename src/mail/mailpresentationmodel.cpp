@@ -4,7 +4,6 @@
 #include "mailpresentationmodel.h"
 
 #include <Akonadi/MessageStatus>
-#include <MessageList/MessageModel>
 #include <QDateTime>
 
 MailPresentationModel::MailPresentationModel(QObject *parent)

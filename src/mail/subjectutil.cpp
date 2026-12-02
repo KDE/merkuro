@@ -36,6 +36,17 @@ QString SubjectUtil::replacePrefixes(const QString &subject, const QStringList &
     return newPrefix + u' ' + subject;
 }
 
+QString SubjectUtil::stripOffPrefixes(const QString &subject)
+{
+    static const QRegularExpression regex(u"^(?:\\s+|(?:%1))+\\s*"_s.arg((replyPrefixes + forwardPrefixes).join(u")|(?:"_s)),
+                                          QRegularExpression::CaseInsensitiveOption);
+    const auto match = regex.match(subject);
+    if (match.hasMatch()) {
+        return subject.mid(match.capturedEnd(0));
+    }
+    return subject;
+}
+
 QString SubjectUtil::replySubject(const KMime::Message &message)
 {
     return cleanSubject(message, replyPrefixes, u"Re:"_s);

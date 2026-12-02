@@ -53,7 +53,6 @@
             libsForQt5.kpackage
             libsForQt5.kio
             libsForQt5.calendarsupport
-            libsForQt5.messagelib
             libsForQt5.pimcommon
 
             libsForQt5.akonadi

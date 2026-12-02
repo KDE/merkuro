@@ -5,9 +5,8 @@
 
 #include "abstractmailmodel.h"
 
+#include "messagelist/messagemodel.h"
 #include <Akonadi/EntityTreeModel>
-#include <MessageList/Aggregation>
-#include <MessageList/MessageModel>
 #include <QIdentityProxyModel>
 #include <QItemSelectionModel>
 #include <QPointer>
