@@ -92,7 +92,7 @@ void ThreadingCache::load(const QString &id)
 
     if (cacheHeader.version != cacheVersion) {
         // Unknown version
-        qCDebug(MESSAGELIST_LOG) << "\tCache file unusable, unknown version";
+        qCDebug(MESSAGELIST_LOG) << "Cache file unusable, unknown version";
         cacheFile.close();
         cacheFile.remove();
         return;
@@ -108,7 +108,7 @@ void ThreadingCache::load(const QString &id)
         stream >> child >> parent;
         if (stream.status() != QDataStream::Ok) {
             // Suspect corrupted cache
-            qCDebug(MESSAGELIST_LOG) << "\tCache file unusable, data truncated";
+            qCDebug(MESSAGELIST_LOG) << "Cache file unusable, data truncated";
             cacheFile.close();
             cacheFile.remove();
             mParentCache.clear();

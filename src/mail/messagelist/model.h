@@ -23,12 +23,11 @@ class StorageModel;
 class ModelPrivate;
 
 /**
- * This class manages the huge tree of displayable MessageItems.
- * The tree is exposed via a 'hacked' QAbstractItemModel interface to a QTreeView
- * subclass (which is MessageList::View).
+ * This class manages the huge tree of displayable MessageItems, threaded by their
+ * In-Reply-To and References headers and their subjects.
  *
  * The keypoint in this class is that it has to be non-blocking in manipulating the tree:
- * fill, cleanup and update operations are performed in timed chunks. Perfect non-blocking
+ * fill and cleanup operations are performed in timed chunks. Perfect non-blocking
  * behaviour is not possible since there are some small operations that basically can't be
  * split in chunks. However, these exceptions apply to a minority of tasks and in the
  * average case the user will not notice.

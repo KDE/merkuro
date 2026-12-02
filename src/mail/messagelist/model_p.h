@@ -60,7 +60,6 @@ public:
     ViewItemJobResult viewItemJobStepInternal();
     ViewItemJobResult viewItemJobStepInternalForJob(ViewItemJob *job, QElapsedTimer elapsedTimer);
 
-    // FIXME: Those look like they should be made virtual in some job class! -> Refactor
     ViewItemJobResult viewItemJobStepInternalForJobPass1Fill(ViewItemJob *job, QElapsedTimer elapsedTimer);
     ViewItemJobResult viewItemJobStepInternalForJobPass1Cleanup(ViewItemJob *job, QElapsedTimer elapsedTimer);
     ViewItemJobResult viewItemJobStepInternalForJobPass2(ViewItemJob *job, QElapsedTimer elapsedTimer);
@@ -75,28 +74,15 @@ public:
     void removeMessageFromSubjectBasedThreadingCache(MessageItem *mi);
     void clear();
 
-    enum PropertyChanges {
-        DateChanged = 1,
-        MaxDateChanged = (1 << 1),
-        ActionItemStatusChanged = (1 << 2),
-        UnreadStatusChanged = (1 << 3),
-        ImportantStatusChanged = (1 << 4),
-        AttachmentStatusChanged = (1 << 5),
-    };
-
     /**
-     * Handle the specified property changes in item. Depending on the item
-     * position inside the parent and the types of item and parent the item
-     * might need re-grouping or re-sorting. This function takes care of that.
-     * It is meant to be called from somewhere inside viewItemJobStepInternal()
-     * as it postpones group updates to Pass5.
+     * Re-sorts item inside parent after the date of its most recent message changed.
+     * It is meant to be called from somewhere inside viewItemJobStepInternal().
      *
-     * parent and item must not be null. propertyChangeMask should not be zero.
+     * parent and item must not be null.
      *
-     * Return true if parent might be affected by the item property changes
-     * and false otherwise.
+     * Return true if parent might be affected by the change and false otherwise.
      */
-    bool handleItemPropertyChanges(int propertyChangeMask, MessageItem *parent, MessageItem *item);
+    bool handleMaxDateChange(MessageItem *parent, MessageItem *item);
 
     /**
      * This one checks if the parent of item requires an update due to the
@@ -193,12 +179,6 @@ public:
     MessageItem *mRootItem = nullptr;
 
     /**
-     * The time at the current ViewItemJob step started. Used to compute the time we
-     * spent inside this step and eventually jump out on timeout.
-     */
-    time_t mViewItemJobStepStartTime;
-
-    /**
      * The timeout for a single ViewItemJob step
      */
     int mViewItemJobStepChunkTimeout;
@@ -223,10 +203,6 @@ public:
      * The messages of the rows that are about to be removed from the storage.
      */
     QList<MessageItem *> mRemovedMessages;
-
-    /*
-     * The labels for month names group items, cached, so we don't query QLocale multiple times.
-     */
 
     /**
      * Set to true in the first large loading job.
