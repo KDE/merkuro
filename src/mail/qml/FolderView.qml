@@ -69,7 +69,7 @@ Kirigami.ScrollablePage {
                 return
             }
 
-            // MessageModel reloads with its UI disconnected and reports the
+            // The message list reloads with its UI disconnected and reports the
             // completed fill through layoutChanged(). Rebind the descendants
             // proxy so it rebuilds its mapping for the new hierarchy.
             mailsModel.model = null

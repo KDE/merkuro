@@ -3,39 +3,58 @@
 
 #include "mailpresentationmodel.h"
 
+#include "messagelist/core/item.h"
+#include "messagelist/core/model.h"
+#include "messagelist/core/storagemodel.h"
+
+#include <QDateTime>
+
+using namespace MessageList;
+
 MailPresentationModel::MailPresentationModel(QObject *parent)
     : QIdentityProxyModel(parent)
-    , m_messageModel(std::make_unique<MessageList::MessageModel>(this))
+    , m_threadingModel(std::make_unique<Core::Model>(this))
 {
-    setSourceModel(m_messageModel.get());
+    m_aggregation.setThreading(Core::Aggregation::PerfectReferencesAndSubject);
+    m_threadingModel->setAggregation(&m_aggregation);
+    setSourceModel(m_threadingModel.get());
 
     // The thread summary roles of an item depend on the items below it.
-    connect(m_messageModel.get(), &QAbstractItemModel::dataChanged, this, [this](const QModelIndex &topLeft, const QModelIndex &bottomRight) {
+    connect(m_threadingModel.get(), &QAbstractItemModel::dataChanged, this, [this](const QModelIndex &topLeft, const QModelIndex &bottomRight) {
         for (int row = topLeft.row(); row <= bottomRight.row(); ++row) {
-            notifyThreadSummaryChanged(m_messageModel->index(row, 0, topLeft.parent()));
+            notifyThreadSummaryChanged(m_threadingModel->index(row, 0, topLeft.parent()));
         }
     });
-    connect(m_messageModel.get(), &QAbstractItemModel::rowsInserted, this, [this](const QModelIndex &parent) {
+    connect(m_threadingModel.get(), &QAbstractItemModel::rowsInserted, this, [this](const QModelIndex &parent) {
         notifyThreadSummaryChanged(parent);
     });
-    connect(m_messageModel.get(), &QAbstractItemModel::rowsRemoved, this, [this](const QModelIndex &parent) {
+    connect(m_threadingModel.get(), &QAbstractItemModel::rowsRemoved, this, [this](const QModelIndex &parent) {
         notifyThreadSummaryChanged(parent);
     });
 }
 
-Akonadi::EntityTreeModel *MailPresentationModel::entryTreeModel() const
+MailPresentationModel::~MailPresentationModel()
+{
+    setSourceModel(nullptr);
+    m_threadingModel->setStorageModel(nullptr);
+}
+
+QAbstractItemModel *MailPresentationModel::entryTreeModel() const
 {
     return m_entityTreeModel;
 }
 
-void MailPresentationModel::setEntityTreeModel(Akonadi::EntityTreeModel *entityTreeModel)
+void MailPresentationModel::setEntityTreeModel(QAbstractItemModel *entityTreeModel)
 {
     if (m_entityTreeModel == entityTreeModel) {
         return;
     }
 
     m_entityTreeModel = entityTreeModel;
-    m_messageModel->setEntityTreeModel(entityTreeModel);
+    if (entityTreeModel) {
+        connect(entityTreeModel, &QObject::destroyed, this, &MailPresentationModel::rebuildStorageModel);
+    }
+    rebuildStorageModel();
     Q_EMIT entityTreeModelChanged();
 }
 
@@ -51,13 +70,42 @@ void MailPresentationModel::setCollectionSelectionModel(QItemSelectionModel *col
     }
 
     m_collectionSelectionModel = collectionSelectionModel;
-    m_messageModel->setCollectionSelectionModel(collectionSelectionModel);
+    if (collectionSelectionModel) {
+        connect(collectionSelectionModel, &QObject::destroyed, this, &MailPresentationModel::rebuildStorageModel);
+    }
+    rebuildStorageModel();
     Q_EMIT collectionSelectionModelChanged();
 }
 
 MailPresentationModel::Threading MailPresentationModel::threading() const
 {
-    return static_cast<Threading>(m_messageModel->threading());
+    return static_cast<Threading>(m_aggregation.threading());
+}
+
+void MailPresentationModel::setThreading(Threading threading)
+{
+    if (this->threading() == threading) {
+        return;
+    }
+
+    m_aggregation.setThreading(static_cast<Core::Aggregation::Threading>(threading));
+    // The model doesn't reload by itself when the aggregation changes.
+    m_threadingModel->setAggregation(&m_aggregation);
+    if (m_storageModel) {
+        m_threadingModel->setStorageModel(m_storageModel.get());
+    }
+    Q_EMIT threadingChanged();
+}
+
+void MailPresentationModel::rebuildStorageModel()
+{
+    m_threadingModel->setStorageModel(nullptr);
+    m_storageModel.reset();
+
+    if (m_entityTreeModel && m_collectionSelectionModel) {
+        m_storageModel = std::make_unique<Core::StorageModel>(m_entityTreeModel, m_collectionSelectionModel);
+        m_threadingModel->setStorageModel(m_storageModel.get());
+    }
 }
 
 void MailPresentationModel::notifyThreadSummaryChanged(const QModelIndex &sourceIndex)
@@ -68,14 +116,9 @@ void MailPresentationModel::notifyThreadSummaryChanged(const QModelIndex &source
     }
 }
 
-void MailPresentationModel::setThreading(Threading threading)
+const Core::Item *MailPresentationModel::itemForSourceIndex(const QModelIndex &sourceIndex) const
 {
-    if (this->threading() == threading) {
-        return;
-    }
-
-    m_messageModel->setThreading(static_cast<MessageList::Core::Aggregation::Threading>(threading));
-    Q_EMIT threadingChanged();
+    return static_cast<const Core::Item *>(sourceIndex.internalPointer());
 }
 
 QHash<int, QByteArray> MailPresentationModel::roleNames() const
@@ -100,17 +143,21 @@ QVariant MailPresentationModel::data(const QModelIndex &index, int role) const
 
     const auto sourceIndex = mapToSource(index);
     if (role == ThreadSectionDateRole) {
-        const auto threadDate = m_messageModel->threadDate(sourceIndex);
-        return threadDate.isValid() ? QVariant(formatDate(threadDate)) : QVariant();
+        auto rootIndex = sourceIndex;
+        while (rootIndex.parent().isValid()) {
+            rootIndex = rootIndex.parent();
+        }
+        const auto maxDate = itemForSourceIndex(rootIndex)->maxDate();
+        return maxDate > 0 ? QVariant(formatDate(QDateTime::fromSecsSinceEpoch(maxDate))) : QVariant();
     }
     if (role == UnreadDescendantCountRole) {
-        return m_messageModel->unreadDescendantCount(sourceIndex);
+        return itemForSourceIndex(sourceIndex)->unreadDescendantCount();
     }
     if (role == IsThreadRootRole) {
         return !sourceIndex.parent().isValid();
     }
     if (role == ThreadSendersRole) {
-        return m_messageModel->threadSenders(sourceIndex);
+        return itemForSourceIndex(sourceIndex)->threadSenders();
     }
 
     const auto item = QIdentityProxyModel::data(index, Akonadi::EntityTreeModel::ItemRole).value<Akonadi::Item>();

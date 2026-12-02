@@ -32,7 +32,7 @@
 #include "core/messageitem.h"
 #include "core/model_p.h"
 #include "core/modelinvariantrowmapper.h"
-#include "core/storagemodelbase.h"
+#include "core/storagemodel.h"
 #include "messagelist_debug.h"
 
 #include <Akonadi/Item>
@@ -554,30 +554,41 @@ void Model::setStorageModel(StorageModel *storageModel)
         qCDebug(MESSAGELIST_LOG) << "Threading disabled in folder" << d->mStorageModel->id() << ", not using threading cache";
     }
 
-    // clang-format off
+    const auto itemModel = d->mStorageModel->itemModel();
     d->mStorageModelConnections = {
-        connect(d->mStorageModel,  &StorageModel::rowsInserted,
-                this, [this](const QModelIndex &parent, int first, int last) {
-            d->slotStorageModelRowsInserted(parent, first, last);
-        }),
-        connect(d->mStorageModel, &StorageModel::rowsRemoved,
-                this, [this](const QModelIndex &parent, int first, int last) {
-            d->slotStorageModelRowsRemoved(parent, first, last);
-        }),
-        connect(d->mStorageModel, &StorageModel::layoutChanged,
-                this, [this]() {
-            d->slotStorageModelLayoutChanged();
-        }),
-        connect(d->mStorageModel, &StorageModel::modelReset,
-                this, [this]() {
-            d->slotStorageModelLayoutChanged();
-        }),
-        connect(d->mStorageModel, &StorageModel::dataChanged,
-                this, [this](const QModelIndex &topLeft, const QModelIndex &bottomRight) {
-            d->slotStorageModelDataChanged(topLeft, bottomRight);
-        })
+        connect(itemModel,
+                &QAbstractItemModel::rowsInserted,
+                this,
+                [this](const QModelIndex &parent, int first, int last) {
+                    d->slotStorageModelRowsInserted(parent, first, last);
+                }),
+        connect(itemModel,
+                &QAbstractItemModel::rowsRemoved,
+                this,
+                [this](const QModelIndex &parent, int first, int last) {
+                    d->slotStorageModelRowsRemoved(parent, first, last);
+                }),
+        connect(itemModel,
+                &QAbstractItemModel::layoutChanged,
+                this,
+                [this]() {
+                    d->slotStorageModelLayoutChanged();
+                }),
+        connect(itemModel,
+                &QAbstractItemModel::modelReset,
+                this,
+                [this]() {
+                    d->slotStorageModelLayoutChanged();
+                }),
+        connect(itemModel,
+                &QAbstractItemModel::dataChanged,
+                this,
+                [this](const QModelIndex &topLeft, const QModelIndex &bottomRight) {
+                    if (!topLeft.parent().isValid()) {
+                        d->slotStorageModelDataChanged(topLeft, bottomRight);
+                    }
+                }),
     };
-    // clang-format on
 
     if (d->mStorageModel->rowCount() == 0) {
         return; // folder empty: nothing to fill

@@ -66,10 +66,6 @@ set(merkuro_mail_SRCS
     mimemessagebuilder.cpp
     mimemessagebuilder.h
 
-    messagelist/messagemodel.cpp
-    messagelist/messagemodel.h
-    messagelist/storagemodel.cpp
-    messagelist/storagemodel.h
     messagelist/core/aggregation.h
     messagelist/core/item.cpp
     messagelist/core/item.h
@@ -87,8 +83,8 @@ set(merkuro_mail_SRCS
     messagelist/core/modelinvariantrowmapper.cpp
     messagelist/core/modelinvariantrowmapper.h
     messagelist/core/modelinvariantrowmapper_p.h
-    messagelist/core/storagemodelbase.cpp
-    messagelist/core/storagemodelbase.h
+    messagelist/core/storagemodel.cpp
+    messagelist/core/storagemodel.h
     messagelist/core/threadingcache.cpp
     messagelist/core/threadingcache.h
 )

@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Carl Schwan <carl@carlschwan.eu>
 // SPDX-License-Identifier: LGPL-2.0-or-later
 
-#include "messagelist/messagemodel.h"
+#include "mailpresentationmodel.h"
 
 #include <Akonadi/Collection>
 #include <Akonadi/EntityTreeModel>
@@ -10,12 +10,15 @@
 #include <KMime/Message>
 #include <QAbstractItemModelTester>
 #include <QItemSelectionModel>
+#include <QSignalSpy>
 #include <QStandardItemModel>
 #include <QStandardPaths>
 #include <QTest>
 
+#include <algorithm>
+
 using namespace Qt::Literals::StringLiterals;
-using Threading = MessageList::Core::Aggregation::Threading;
+using Threading = MailPresentationModel::Threading;
 
 namespace
 {
@@ -45,6 +48,12 @@ struct Mail {
     QByteArray from = "author@example.org";
     bool read = false;
 };
+
+// Thread sections are shown in the local time zone.
+QString section(const QDateTime &dateTime)
+{
+    return AbstractMailModel::formatDate(dateTime.toLocalTime());
+}
 
 Akonadi::Item::Flags flagsFor(bool read)
 {
@@ -121,19 +130,33 @@ public:
         row->setData(QVariant::fromValue(item), Akonadi::EntityTreeModel::ItemRole);
     }
 
+    [[nodiscard]] QModelIndex indexForItemId(Akonadi::Item::Id id, const QModelIndex &parent = {}) const
+    {
+        for (int row = 0; row < model.rowCount(parent); ++row) {
+            const auto index = model.index(row, 0, parent);
+            if (index.data(Akonadi::EntityTreeModel::ItemRole).value<Akonadi::Item>().id() == id) {
+                return index;
+            }
+            if (const auto child = indexForItemId(id, index); child.isValid()) {
+                return child;
+            }
+        }
+        return {};
+    }
+
     [[nodiscard]] int unread(Akonadi::Item::Id id) const
     {
-        return model.unreadDescendantCount(model.indexForItemId(id));
+        return indexForItemId(id).data(MailPresentationModel::UnreadDescendantCountRole).toInt();
     }
 
     [[nodiscard]] QStringList senders(Akonadi::Item::Id id) const
     {
-        return model.threadSenders(model.indexForItemId(id));
+        return indexForItemId(id).data(MailPresentationModel::ThreadSendersRole).toStringList();
     }
 
-    [[nodiscard]] QDateTime threadDate(Akonadi::Item::Id id) const
+    [[nodiscard]] QString threadSection(Akonadi::Item::Id id) const
     {
-        return model.threadDate(model.indexForItemId(id));
+        return indexForItemId(id).data(MailPresentationModel::ThreadSectionDateRole).toString();
     }
 
     void select()
@@ -156,7 +179,7 @@ public:
         return parts.join(u' ');
     }
 
-    MessageList::MessageModel model;
+    MailPresentationModel model;
 
 private:
     [[nodiscard]] QStandardItem *sourceRow(Akonadi::Item::Id id) const
@@ -191,7 +214,7 @@ private Q_SLOTS:
         QAbstractItemModelTester tester(&fixture.model, QAbstractItemModelTester::FailureReportingMode::Fatal);
         fixture.select();
         QCOMPARE(fixture.model.rowCount(), 0);
-        QVERIFY(!fixture.model.indexForItemId(1).isValid());
+        QVERIFY(!fixture.indexForItemId(1).isValid());
     }
 
     void flatListIsSortedByDate()
@@ -220,11 +243,10 @@ private Q_SLOTS:
         fixture.select();
         QTRY_COMPARE(fixture.tree(), u"1(2(3)) 4"_s);
 
-        const auto root = fixture.model.indexForItemId(1);
-        QCOMPARE(fixture.model.threadRoot(fixture.model.indexForItemId(2)), root);
-        QCOMPARE(fixture.model.threadRoot(fixture.model.indexForItemId(3)), root);
-        QCOMPARE(fixture.model.threadRoot(root), root);
-        QVERIFY(!fixture.model.threadRoot({}).isValid());
+        QVERIFY(fixture.indexForItemId(1).data(MailPresentationModel::IsThreadRootRole).toBool());
+        QVERIFY(!fixture.indexForItemId(2).data(MailPresentationModel::IsThreadRootRole).toBool());
+        QVERIFY(!fixture.indexForItemId(3).data(MailPresentationModel::IsThreadRootRole).toBool());
+        QVERIFY(fixture.indexForItemId(4).data(MailPresentationModel::IsThreadRootRole).toBool());
     }
 
     void threadsByReferences()
@@ -340,8 +362,8 @@ private Q_SLOTS:
         QCOMPARE(fixture.senders(2), (QStringList{u"bob@example.org"_s, u"alice@example.org"_s}));
 
         const auto newest = QDateTime(QDate(2026, 6, 2), QTime(13, 0), QTimeZone::UTC);
-        QCOMPARE(fixture.threadDate(1), newest);
-        QCOMPARE(fixture.threadDate(4), newest);
+        QCOMPARE(fixture.threadSection(1), section(newest));
+        QCOMPARE(fixture.threadSection(4), section(newest));
     }
 
     void threadSummaryFollowsStatusChanges()
@@ -356,8 +378,13 @@ private Q_SLOTS:
         QTRY_COMPARE(fixture.tree(), u"1(2(3))"_s);
         QCOMPARE(fixture.unread(1), 2);
 
+        QSignalSpy dataChangedSpy(&fixture.model, &QAbstractItemModel::dataChanged);
         fixture.setRead(3, true);
         QTRY_COMPARE(fixture.unread(1), 1);
+        const auto root = fixture.indexForItemId(1);
+        QVERIFY(std::ranges::any_of(dataChangedSpy, [&root](const QList<QVariant> &arguments) {
+            return arguments.at(0).toModelIndex() == root && arguments.at(2).value<QList<int>>().contains(MailPresentationModel::UnreadDescendantCountRole);
+        }));
         QCOMPARE(fixture.unread(2), 0);
 
         fixture.setRead(1, true);
@@ -381,20 +408,20 @@ private Q_SLOTS:
         QTRY_COMPARE(fixture.tree(), u"1(2(3))"_s);
         QCOMPARE(fixture.unread(1), 2);
         QCOMPARE(fixture.senders(1), (QStringList{u"alice@example.org"_s, u"bob@example.org"_s, u"carol@example.org"_s}));
-        QCOMPARE(fixture.threadDate(1), QDateTime(QDate(2026, 6, 1), QTime(14, 0), QTimeZone::UTC));
+        QCOMPARE(fixture.threadSection(1), section(QDateTime(QDate(2026, 6, 1), QTime(14, 0), QTimeZone::UTC)));
 
         // Without its parent, the last reply is threaded back to the first message by subject.
         fixture.remove(2);
         QTRY_COMPARE(fixture.tree(), u"1(3)"_s);
         QCOMPARE(fixture.unread(1), 1);
         QCOMPARE(fixture.senders(1), (QStringList{u"alice@example.org"_s, u"carol@example.org"_s}));
-        QCOMPARE(fixture.threadDate(1), QDateTime(QDate(2026, 6, 1), QTime(14, 0), QTimeZone::UTC));
+        QCOMPARE(fixture.threadSection(1), section(QDateTime(QDate(2026, 6, 1), QTime(14, 0), QTimeZone::UTC)));
 
         fixture.remove(3);
         QTRY_COMPARE(fixture.tree(), u"1"_s);
         QCOMPARE(fixture.unread(1), 0);
         QCOMPARE(fixture.senders(1), QStringList{u"alice@example.org"_s});
-        QCOMPARE(fixture.threadDate(1), QDateTime(QDate(2026, 6, 1), QTime(10, 0), QTimeZone::UTC));
+        QCOMPARE(fixture.threadSection(1), section(QDateTime(QDate(2026, 6, 1), QTime(10, 0), QTimeZone::UTC)));
     }
 };
 

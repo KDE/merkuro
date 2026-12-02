@@ -5,8 +5,7 @@
 
 #include "abstractmailmodel.h"
 
-#include "messagelist/messagemodel.h"
-#include <Akonadi/EntityTreeModel>
+#include "messagelist/core/aggregation.h"
 #include <QIdentityProxyModel>
 #include <QItemSelectionModel>
 #include <QPointer>
@@ -14,12 +13,20 @@
 
 #include <memory>
 
+namespace MessageList::Core
+{
+class Item;
+class Model;
+class StorageModel;
+}
+
+/// Threaded list of the messages in the collections selected in an Akonadi::EntityTreeModel.
 class MailPresentationModel : public QIdentityProxyModel, public AbstractMailModel
 {
     Q_OBJECT
     QML_ELEMENT
 
-    Q_PROPERTY(Akonadi::EntityTreeModel *entryTreeModel READ entryTreeModel WRITE setEntityTreeModel NOTIFY entityTreeModelChanged)
+    Q_PROPERTY(QAbstractItemModel *entryTreeModel READ entryTreeModel WRITE setEntityTreeModel NOTIFY entityTreeModelChanged)
     Q_PROPERTY(
         QItemSelectionModel *collectionSelectionModel READ collectionSelectionModel WRITE setCollectionSelectionModel NOTIFY collectionSelectionModelChanged)
     Q_PROPERTY(Threading threading READ threading WRITE setThreading NOTIFY threadingChanged)
@@ -32,9 +39,10 @@ public:
     Q_ENUM(Threading)
 
     explicit MailPresentationModel(QObject *parent = nullptr);
+    ~MailPresentationModel() override;
 
-    [[nodiscard]] Akonadi::EntityTreeModel *entryTreeModel() const;
-    void setEntityTreeModel(Akonadi::EntityTreeModel *entityTreeModel);
+    [[nodiscard]] QAbstractItemModel *entryTreeModel() const;
+    void setEntityTreeModel(QAbstractItemModel *entityTreeModel);
 
     [[nodiscard]] QItemSelectionModel *collectionSelectionModel() const;
     void setCollectionSelectionModel(QItemSelectionModel *collectionSelectionModel);
@@ -51,9 +59,13 @@ Q_SIGNALS:
     void threadingChanged();
 
 private:
+    void rebuildStorageModel();
     void notifyThreadSummaryChanged(const QModelIndex &sourceIndex);
+    [[nodiscard]] const MessageList::Core::Item *itemForSourceIndex(const QModelIndex &sourceIndex) const;
 
-    std::unique_ptr<MessageList::MessageModel> m_messageModel;
-    QPointer<Akonadi::EntityTreeModel> m_entityTreeModel;
+    MessageList::Core::Aggregation m_aggregation;
+    std::unique_ptr<MessageList::Core::Model> m_threadingModel;
+    std::unique_ptr<MessageList::Core::StorageModel> m_storageModel;
+    QPointer<QAbstractItemModel> m_entityTreeModel;
     QPointer<QItemSelectionModel> m_collectionSelectionModel;
 };
