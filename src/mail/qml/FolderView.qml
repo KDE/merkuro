@@ -7,11 +7,14 @@ import QtCore
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls as QQC2
+import QtQuick.Templates as T
 import QtQuick.Dialogs
 import QtQml.Models
 import org.kde.akonadi as Akonadi
 import org.kde.kirigami as Kirigami
 import org.kde.kirigamiaddons.components as Components
+import org.kde.kirigamiaddons.delegates as Delegates
+import org.kde.kirigamiaddons.treeview as Tree
 import org.kde.kirigamiaddons.formcard as FormCard
 import org.kde.kitemmodels
 import org.kde.merkuro.mail
@@ -353,41 +356,97 @@ Kirigami.ScrollablePage {
             mailSelectionModel.setCurrentIndex(mailSelectionModel.model.index(currentIndex, 0), ItemSelectionModel.Current);
 
             const pageStack = root.appWindow.pageStack;
-            const currentItem = mails.currentItem.children[0] as MailDelegate;
+            const currentItem = mails.currentItem as MailRow;
 
             if (pageStack.depth === 2) {
                 const viewer = pageStack.lastItem as ConversationViewer;
-                viewer.emptyItem = currentItem["item"];
+                viewer.emptyItem = currentItem.item;
                 viewer.mailActions = mailActions;
                 viewer.props = {
-                    from: currentItem["from"],
-                    to: currentItem["to"],
-                    sender: currentItem["sender"],
-                    item: currentItem["item"],
-                    title: currentItem["title"],
+                    from: currentItem.from,
+                    to: currentItem.to,
+                    sender: currentItem.sender,
+                    item: currentItem.item,
+                    title: currentItem.title,
                 };
             } else {
                 pageStack.push(Qt.resolvedUrl('ConversationViewer.qml'), {
-                    emptyItem: currentItem["item"],
+                    emptyItem: currentItem.item,
                     mailActions: mailActions,
                     props: {
-                        from: currentItem["from"],
-                        to: currentItem["to"],
-                        sender: currentItem["sender"],
-                        item: currentItem["item"],
-                        title: currentItem["title"],
+                        from: currentItem.from,
+                        to: currentItem.to,
+                        sender: currentItem.sender,
+                        item: currentItem.item,
+                        title: currentItem.title,
                     },
                 });
                 mails.forceActiveFocus();
             }
 
-            if (!currentItem["status"].isRead) {
+            if (!currentItem.status.isRead) {
                 mailActions.setReadState(true);
             }
         }
 
-        delegate: Item {
+        delegate: Config.threadedMessageView && root.searchString.length === 0 ? threadedDelegate : flatDelegate
+
+        Component {
+            id: threadedDelegate
+
+            MailRow {
+                id: threadedRow
+                threaded: true
+
+                control: Delegates.IndicatorItemDelegate {
+                    id: treeDelegate
+                    index: threadedRow.index
+                    listView: mails
+                    unread: threadedRow.mailDelegate.unread
+                    highlighted: threadedRow.mailDelegate.selected
+
+                    contentItem: RowLayout {
+                        id: threadedContent
+                        spacing: Kirigami.Units.smallSpacing
+                        data: [threadedContent.decoration, threadedRow.mailDelegate.mailContent]
+
+                        readonly property Item decoration: Tree.TreeViewDecoration {
+                            parentDelegate: treeDelegate
+                            model: mailsModel
+                            index: threadedRow.index
+                            kDescendantLevel: threadedRow.kDescendantLevel
+                            kDescendantHasSiblings: threadedRow.kDescendantHasSiblings
+                            kDescendantExpandable: threadedRow.kDescendantExpandable
+                            kDescendantExpanded: threadedRow.kDescendantExpanded
+                            Layout.fillHeight: true
+                        }
+                    }
+                }
+            }
+        }
+
+        Component {
+            id: flatDelegate
+
+            MailRow {
+                id: flatRow
+                threaded: false
+
+                control: Delegates.RoundedItemDelegate {
+                    readonly property int index: flatRow.index
+                    listView: flatRow.ListView
+                    highlighted: flatRow.mailDelegate.selected
+                    contentItem: flatRow.mailDelegate.mailContent
+                }
+            }
+        }
+
+        component MailRow: Item {
             id: parentDelegate
+
+            required property bool threaded
+            required property T.ItemDelegate control
+            readonly property alias mailDelegate: mailDelegate
 
             required property date datetime
             required property string from
@@ -405,6 +464,7 @@ Kirigami.ScrollablePage {
             required property bool kDescendantExpandable
             required property bool kDescendantExpanded
 
+            width: mails.width
             height: mailDelegate.implicitHeight
 
             MailDelegate {
@@ -416,7 +476,9 @@ Kirigami.ScrollablePage {
                     mailActions.moveTo(items, collection);
                 }
 
-                listView: parentDelegate.ListView.view
+                width: parentDelegate.width
+                control: parentDelegate.control
+                threaded: parentDelegate.threaded
 
                 datetime: parentDelegate.datetime
                 from: parentDelegate.from
@@ -429,9 +491,6 @@ Kirigami.ScrollablePage {
                 unreadDescendantCount: parentDelegate.unreadDescendantCount
                 threadSenders: parentDelegate.threadSenders
                 index: parentDelegate.index
-                level: parentDelegate.kDescendantLevel
-                treeModel: mailsModel
-                hasSiblings: parentDelegate.kDescendantHasSiblings
                 expandable: parentDelegate.kDescendantExpandable
                 expanded: parentDelegate.kDescendantExpanded
                 selectionModel: mailSelectionModel
