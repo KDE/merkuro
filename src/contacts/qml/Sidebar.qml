@@ -38,6 +38,9 @@ Kirigami.OverlayDrawer {
     modal: !enabled || Kirigami.Settings.isMobile || (root.appWindow.width < Kirigami.Units.gridUnit * 50 && !root.collapsed) // Only modal when not collapsed, otherwise collapsed won't show.
     onModalChanged: drawerOpen = !modal;
 
+    Accessible.role: root.modal ? Accessible.Dialog : Accessible.Pane
+    Accessible.name: KI18n.i18nc("@info:accessible", "Contacts sidebar")
+
     z: modal ? Math.round(position * 10000000) : 100
 
     drawerOpen: !Kirigami.Settings.isMobile && enabled
