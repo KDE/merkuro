@@ -313,6 +313,7 @@ Kirigami.OverlayDrawer {
                                     text: collectionItem.text
                                     elide: Text.ElideRight
                                     Layout.fillWidth: true
+                                    Accessible.ignored: true
                                 }
 
                                 Rectangle {
