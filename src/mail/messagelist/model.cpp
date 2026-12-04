@@ -485,9 +485,9 @@ void Model::setStorageModel(StorageModel *storageModel)
 
     if (d->mStorageModel) {
         // Disconnect all signals from old storageModel
-        std::for_each(d->mStorageModelConnections.cbegin(), d->mStorageModelConnections.cend(), [](const QMetaObject::Connection &c) -> bool {
-            return QObject::disconnect(c);
-        });
+        for (auto &connection : d->mStorageModelConnections) {
+            QObject::disconnect(connection);
+        }
         d->mStorageModelConnections.clear();
     }
 
