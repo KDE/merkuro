@@ -200,8 +200,10 @@ Kirigami.OverlayDrawer {
                             dropAreaHovered: contactDropArea.containsDrag
 
                             hoverEnabled: false
-                            Accessible.checkable: true
-                            Accessible.checked: collectionSourceItem.kDescendantExpanded
+                            Accessible.role: Accessible.Button
+                            Accessible.description: collectionSourceItem.kDescendantExpanded
+                                ? KI18n.i18nc("@info:accessible Address book group state", "Expanded")
+                                : KI18n.i18nc("@info:accessible Address book group state", "Collapsed")
 
                             onClicked: collectionList.model.toggleChildren(collectionSourceItem.index)
 
