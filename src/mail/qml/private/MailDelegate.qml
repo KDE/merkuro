@@ -7,16 +7,15 @@ import QtQuick
 import QtQuick.Controls as QQC2
 import QtQuick.Layouts
 import QtQml.Models
+import QtQuick.Templates as T
 
 import org.kde.kirigami as Kirigami
-import org.kde.kirigamiaddons.delegates as Delegates
 import org.kde.kirigamiaddons.components as Components
-import org.kde.kirigamiaddons.treeview as Tree
 
 import org.kde.merkuro.components
 import org.kde.ki18n
 
-Delegates.IndicatorItemDelegate {
+Item {
     id: root
 
     required property date datetime
@@ -28,9 +27,9 @@ Delegates.IndicatorItemDelegate {
     required property var item
     required property var dispatchMode
     required property ItemSelectionModel selectionModel
-    required property int level
-    required property var treeModel
-    required property var hasSiblings
+    required property T.ItemDelegate control
+    required property int index
+    required property bool threaded
     required property bool expandable
     required property bool expanded
     required property int unreadDescendantCount
@@ -41,7 +40,7 @@ Delegates.IndicatorItemDelegate {
 
     readonly property string datetimeText: datetime.toLocaleTimeString(Qt.locale(), Locale.ShortFormat)
     readonly property string senderText: {
-        if (!(root.expandable && !root.expanded)) {
+        if (!root.threaded || !root.expandable || root.expanded) {
             return root.displayName(root.from)
         }
 
@@ -74,8 +73,14 @@ Delegates.IndicatorItemDelegate {
     }
     readonly property string fromName: root.displayName(root.from)
 
-    unread: root.status && !root.status.isRead
-    readonly property int unreadChildCount: root.unreadDescendantCount
+    implicitHeight: root.control.implicitHeight
+    height: implicitHeight
+    children: [root.control]
+
+    property bool checked: root.selectionModel.isRowSelected(root.index)
+
+    readonly property bool unread: !!root.status && !root.status.isRead
+    readonly property bool selected: root.selectionModel.currentIndex.row === root.index || root.checked
 
     signal openMailRequested()
     signal starMailRequested()
@@ -86,43 +91,38 @@ Delegates.IndicatorItemDelegate {
         onTapped: root.contextMenuRequested()
     }
 
-    onClicked: if (root.selectionModel.hasSelection) {
-        root.selectionModel.select(root.selectionModel.model.index(root.index, 0), ItemSelectionModel.Toggle)
-    } else {
-        root.openMailRequested()
-    }
-    onPressAndHold: {
-        root.selectionModel.clearCurrentIndex();
-        root.selectionModel.select(root.selectionModel.model.index(root.index, 0), ItemSelectionModel.Toggle);
+    Connections {
+        target: root.selectionModel
+
+        function onSelectionChanged(): void {
+            root.checked = root.selectionModel.isRowSelected(root.index);
+        }
     }
 
     Connections {
-        target: root.selectionModel
-        function onSelectionChanged(selected, deselected) {
-            checkbox.checked = root.selectionModel.isRowSelected(root.index);
+        target: root.control
+
+        function onClicked(): void {
+            if (root.selectionModel.hasSelection) {
+                root.selectionModel.select(root.selectionModel.model.index(root.index, 0), ItemSelectionModel.Toggle);
+            } else {
+                root.openMailRequested();
+            }
+        }
+
+        function onPressAndHold(): void {
+            root.selectionModel.clearCurrentIndex();
+            root.selectionModel.select(root.selectionModel.model.index(root.index, 0), ItemSelectionModel.Toggle);
         }
     }
 
-    highlighted: root.selectionModel.currentIndex.row === root.index || checkbox.checked
-
-    contentItem: RowLayout {
+    readonly property Item mailContent: RowLayout {
+        Layout.fillWidth: true
         spacing: Kirigami.Units.smallSpacing
 
-        Tree.TreeViewDecoration {
-            parentDelegate: root
-            model: root.treeModel
-            index: root.index
-            kDescendantLevel: root.level
-            kDescendantHasSiblings: root.hasSiblings
-            kDescendantExpandable: root.expandable
-            kDescendantExpanded: root.expanded
-            Layout.fillHeight: true
-        }
-
         ColoredCheckbox {
-            id: checkbox
             visible: root.selectionModel.hasSelection
-            checked: checked = root.selectionModel.isRowSelected(root.index);
+            checked: root.checked
             onToggled: root.selectionModel.select(root.selectionModel.model.index(root.index, 0), ItemSelectionModel.Toggle)
 
             Layout.rightMargin: Kirigami.Units.smallSpacing
@@ -165,10 +165,10 @@ Delegates.IndicatorItemDelegate {
 
                 QQC2.Label {
                     id: unreadChildrenLabel
-                    visible: root.unreadChildCount > 0
+                    visible: root.threaded && root.unreadDescendantCount > 0
                     Layout.preferredWidth: Kirigami.Units.gridUnit
                     Layout.preferredHeight: Kirigami.Units.gridUnit
-                    text: root.unreadChildCount
+                    text: root.unreadDescendantCount
                     color: Kirigami.Theme.highlightedTextColor
                     font.weight: Font.Bold
                     horizontalAlignment: Text.AlignHCenter
@@ -184,7 +184,7 @@ Delegates.IndicatorItemDelegate {
                     }
 
                     QQC2.ToolTip.visible: unreadChildrenHoverHandler.hovered
-                    QQC2.ToolTip.text: KI18n.i18np("%1 unread message in this thread", "%1 unread messages in this thread", root.unreadChildCount)
+                    QQC2.ToolTip.text: KI18n.i18np("%1 unread message in this thread", "%1 unread messages in this thread", root.unreadDescendantCount)
                 }
 
                 QQC2.AbstractButton {
@@ -215,8 +215,9 @@ Delegates.IndicatorItemDelegate {
             }
 
             Loader {
-                Layout.alignment: Qt.AlignRight 
-                visible: root.isScheduled
+                Layout.alignment: Qt.AlignRight
+                active: root.isScheduled
+                visible: active
 
                 sourceComponent: RowLayout {
                     spacing: Kirigami.Units.smallSpacing
