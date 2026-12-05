@@ -9,6 +9,7 @@
 #include <KWindowConfig>
 #include <QIcon>
 #include <QQuickWindow>
+#include <kconfig_version.h>
 
 using namespace Qt::StringLiterals;
 
@@ -99,7 +100,11 @@ void ContactApplication::saveWindowGeometry(QQuickWindow *window)
     KConfigGroup windowGroup(&dataResource, u"Window"_s);
     KWindowConfig::saveWindowPosition(window, windowGroup);
     KWindowConfig::saveWindowSize(window, windowGroup);
+#if KCONFIG_VERSION >= QT_VERSION_CHECK(6, 33, 0)
+    dataResource.syncNow();
+#else
     dataResource.sync();
+#endif
 }
 
 #include "moc_contactapplication.cpp"

@@ -5,6 +5,7 @@
 #include <KAuthorized>
 #include <KConfigGroup>
 #include <KLocalizedString>
+#include <kconfig_version.h>
 
 using namespace Qt::StringLiterals;
 
@@ -48,7 +49,11 @@ void AbstractMerkuroApplication::toggleMenubar()
     KConfigGroup config(m_shared, u"General"_s);
     auto state = !config.readEntry(u"showMenubar"_s, true);
     config.writeEntry(u"showMenubar"_s, state);
+#if KCONFIG_VERSION >= QT_VERSION_CHECK(6, 33, 0)
+    m_shared->syncNow();
+#else
     m_shared->sync();
+#endif
 
     Q_EMIT menubarVisibleChanged();
 }

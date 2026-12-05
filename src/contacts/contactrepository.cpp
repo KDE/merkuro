@@ -26,6 +26,7 @@
 #include <KSelectionProxyModel>
 #include <KSharedConfig>
 #include <QItemSelectionModel>
+#include <kconfig_version.h>
 
 using namespace Qt::Literals::StringLiterals;
 
@@ -46,8 +47,16 @@ void migrateCollectionSelection()
     oldGroup.copyTo(&newGroup);
     oldConfig->deleteGroup(groupName);
 
+#if KCONFIG_VERSION >= QT_VERSION_CHECK(6, 33, 0)
+    newConfig->syncNow();
+#else
     newConfig->sync();
+#endif
+#if KCONFIG_VERSION >= QT_VERSION_CHECK(6, 33, 0)
+    oldConfig->syncNow();
+#else
     oldConfig->sync();
+#endif
 }
 }
 
