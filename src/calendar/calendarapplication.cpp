@@ -15,6 +15,7 @@
 #include <KWindowSystem>
 #include <QGuiApplication>
 #include <QQuickWindow>
+#include <kconfig_version.h>
 
 #include "calendaradaptor.h"
 #include "mousetracker.h"
@@ -389,7 +390,11 @@ void CalendarApplication::saveWindowGeometry(QQuickWindow *window)
     KConfigGroup windowGroup(&dataResource, u"Window"_s);
     KWindowConfig::saveWindowPosition(window, windowGroup);
     KWindowConfig::saveWindowSize(window, windowGroup);
+#if KCONFIG_VERSION >= QT_VERSION_CHECK(6, 33, 0)
+    dataResource.syncNow();
+#else
     dataResource.sync();
+#endif
 }
 
 void CalendarApplication::showIncidenceByUid(const QString &uid, const QDateTime &occurrence, const QString &xdgActivationToken)

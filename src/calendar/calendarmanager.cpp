@@ -40,6 +40,7 @@
 #include <KDescendantsProxyModel>
 #include <KLocalizedString>
 #include <QApplication>
+#include <kconfig_version.h>
 
 #include "incidencewrapper.h"
 #include "sortedcollectionproxymodel.h"
@@ -258,7 +259,11 @@ void CalendarManager::save()
     treeStateSaver.setSelectionModel(m_calendar->checkableProxyModel()->selectionModel());
     treeStateSaver.saveState(group);
 
+#if KCONFIG_VERSION >= QT_VERSION_CHECK(6, 33, 0)
+    config->syncNow();
+#else
     config->sync();
+#endif
 }
 
 void CalendarManager::delayedInit()
