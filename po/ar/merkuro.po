@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kalendar\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-01 01:01+0000\n"
+"POT-Creation-Date: 2026-12-05 01:06+0000\n"
 "PO-Revision-Date: 2026-12-03 09:08+0400\n"
 "Last-Translator: Zayed Al-Saidi <zayed.alsaidi@gmail.com>\n"
 "Language-Team: ar\n"
@@ -488,7 +488,7 @@ msgctxt "@action:button Create new calendar"
 msgid "Create New"
 msgstr "أنشئ جديدًا"
 
-#: calendar/qml/Controls/ImportHandler.qml:149
+#: calendar/qml/Controls/ImportHandler.qml:149 mail/qml/MailComposer.qml:237
 #, kde-format
 msgctxt "@action:button"
 msgid "Cancel"
@@ -1928,7 +1928,7 @@ msgstr "انتقل"
 #: calendar/qml/Menus/GlobalMenuBar.qml:161 calendar/qml/Menus/MenuBar.qml:136
 #: contacts/qml/GlobalMenuBar.qml:45 contacts/qml/MenuBar.qml:40
 #: mail/qml/app/GlobalMenuBar.qml:33 mail/qml/app/MenuBar.qml:29
-#: mail/qml/FolderView.qml:83
+#: mail/qml/FolderView.qml:60
 #, kde-format
 msgctxt "@action:menu"
 msgid "Create"
@@ -2075,7 +2075,7 @@ msgid "Enter email of recipient…"
 msgstr "ادخل البريد الإلكتروني للمستلم…"
 
 #: calendar/qml/Settings/FreeBusySettingsPage.qml:219
-#: mail/qml/MailComposer.qml:208
+#: mail/qml/MailComposer.qml:284
 #, kde-format
 msgid "Send"
 msgstr "أرسل"
@@ -2946,7 +2946,7 @@ msgstr[4] "%1 سنة"
 msgstr[5] "%1 سنة"
 
 #: contacts/qml/ContactView.qml:29 contacts/qml/private/ContactsPage.qml:22
-#: contacts/qml/Sidebar.qml:147 launcher/Main.qml:53
+#: contacts/qml/Sidebar.qml:150 launcher/Main.qml:53
 #, kde-format
 msgid "Contacts"
 msgstr "المتراسلون"
@@ -3046,13 +3046,13 @@ msgstr "صدّر المتراسلين"
 msgid "vCard files (*.vcf)"
 msgstr "ملفات vCard (*.vcf)"
 
-#: contacts/qml/ContactView.qml:201 mail/qml/FolderView.qml:203
+#: contacts/qml/ContactView.qml:201 mail/qml/FolderView.qml:179
 #, kde-format
 msgctxt "@title:dialog"
 msgid "Move Selection To:"
 msgstr "نقل التّحديد إلى:"
 
-#: contacts/qml/ContactView.qml:218 mail/qml/FolderView.qml:220
+#: contacts/qml/ContactView.qml:218 mail/qml/FolderView.qml:196
 #, kde-format
 msgctxt "@title:dialog"
 msgid "Copy Selection To:"
@@ -4117,11 +4117,30 @@ msgstr "دفاتر المتراسلون"
 msgid "Add New Address Book Source…"
 msgstr "أضف مصدر دفتر العناوين جديد…"
 
-#: contacts/qml/Sidebar.qml:120
+#: contacts/qml/Sidebar.qml:42
+#, fuzzy, kde-format
+#| msgid "Contacts View"
+msgctxt "@info:accessible"
+msgid "Contacts sidebar"
+msgstr "عرض المتراسلون"
+
+#: contacts/qml/Sidebar.qml:123
 #, kde-format
 msgctxt "@action:button Show contacts with birthdays"
 msgid "Birthdays"
 msgstr "أعياد الميلاد"
+
+#: contacts/qml/Sidebar.qml:208
+#, kde-format
+msgctxt "@info:accessible Address book group state"
+msgid "Expanded"
+msgstr ""
+
+#: contacts/qml/Sidebar.qml:209
+#, kde-format
+msgctxt "@info:accessible Address book group state"
+msgid "Collapsed"
+msgstr ""
 
 #: launcher/main.cpp:36
 #, kde-format
@@ -4140,13 +4159,13 @@ msgstr "zayed.alsaidi@gmail.com"
 msgid "Quit"
 msgstr "أنهِ"
 
-#: mail/abstractmailmodel.cpp:26
+#: mail/abstractmailmodel.cpp:32
 #, kde-format
 msgctxt "displayed as subject when the subject of a mail is empty"
 msgid "No Subject"
 msgstr "لا موضوع"
 
-#: mail/abstractmailmodel.cpp:27
+#: mail/abstractmailmodel.cpp:33
 #, kde-format
 msgctxt "displayed when a mail has unknown sender, receiver or date"
 msgid "Unknown"
@@ -4178,6 +4197,52 @@ msgstr "قبلت هذه الدعوة. وُضع الرد في قائمة الان
 #, kde-format
 msgid "You declined this invitation. A response has been queued."
 msgstr "رفضت هذه الدعوة. وُضع الرد في قائمة الانتظار."
+
+#: mail/composerhelper.cpp:52
+#, fuzzy, kde-format
+#| msgid "The incidence could not be changed."
+msgid "The original message could not be decrypted."
+msgstr "تعذّر تغيير الحدث."
+
+#: mail/composerhelper.cpp:134
+#, kde-format
+msgctxt "%1 is the original sender"
+msgid "%1 wrote:\n"
+msgstr ""
+
+#: mail/composerhelper.cpp:144
+#, kde-format
+msgid "---------- Forwarded message ----------\n"
+msgstr ""
+
+#: mail/composerhelper.cpp:144
+#, fuzzy, kde-format
+#| msgid "From:"
+msgid "From: %1\n"
+msgstr "من:"
+
+#: mail/composerhelper.cpp:145
+#, kde-format
+msgid "Date: %1\n"
+msgstr ""
+
+#: mail/composerhelper.cpp:145
+#, fuzzy, kde-format
+#| msgid "Subject:"
+msgid "Subject: %1\n"
+msgstr "الموضوع:"
+
+#: mail/composerhelper.cpp:145
+#, fuzzy, kde-format
+#| msgctxt "@action:inmenu %1 is the name of the action getting reverted"
+#| msgid "Undo: %1"
+msgid "To: %1\n"
+msgstr "تراجع: %1"
+
+#: mail/composerhelper.cpp:147
+#, kde-format
+msgid "CC: %1\n"
+msgstr ""
 
 #: mail/identity/identitykeylistmodel.cpp:34
 #, kde-format
@@ -4300,43 +4365,70 @@ msgctxt "@action"
 msgid "Reschedule"
 msgstr "أعد الجدولة"
 
-#: mail/mailclient.cpp:78 mail/mailclient.cpp:174
-#, kde-format
-msgid "There are no recipients to e-mail"
+#: mail/mailclient.cpp:149
+#, fuzzy, kde-format
+#| msgid "Use full email address for retrieval"
+msgid "The email address is not valid: %1"
+msgstr "استخدم عنوان البريد كاملًا للجلب"
+
+#: mail/mailclient.cpp:155 mail/mimemessagebuilder.cpp:211
+#, fuzzy, kde-format
+#| msgid "There are no recipients to e-mail"
+msgid "There are no recipients to e-mail."
 msgstr "لا يوجد مستلمون لإرسال البريد الإلكتروني إليهم"
 
-#: mail/mailclient.cpp:93
+#: mail/mailclient.cpp:162
 #, kde-format
-msgid "No transport found"
-msgstr "لم يعثر على ناقل"
+msgid "Select a valid sender identity before sending."
+msgstr ""
 
-#: mail/mailclient.cpp:140
+#: mail/mailclient.cpp:168
 #, kde-format
-msgid "Error creating transport"
-msgstr "خطأ إنشاء النّقل"
+msgid "Choose a send date and time in the future."
+msgstr ""
 
-#: mail/mailclient.cpp:189
-#, kde-format
-msgid "Send date is not valid."
-msgstr "التاريخ الإرسال غير صالح."
+#: mail/mailclient.cpp:173
+#, fuzzy, kde-format
+#| msgid ""
+#| "Configure an outgoing mail account before responding to this invitation."
+msgid ""
+"Configure a valid outgoing mail account for this identity before sending."
+msgstr "اضبط حساب بريد صادر قبل الرد على هذه الدعوة."
+
+#: mail/mailclient.cpp:180
+#, fuzzy, kde-format
+#| msgid ""
+#| "Configure an outgoing mail account before responding to this invitation."
+msgid "The outgoing mail account's sender address is not valid."
+msgstr "اضبط حساب بريد صادر قبل الرد على هذه الدعوة."
+
+#: mail/mailclient.cpp:209
+#, fuzzy, kde-format
+#| msgid "The contact is no longer available."
+msgid "The outgoing mail account is no longer available."
+msgstr "لم يعد المتراسل متاحًا."
 
 #: mail/mailclient.cpp:232
 #, kde-format
-msgctxt "Separator between identity name and email address"
-msgid " — "
-msgstr " — "
+msgid "Queueing message…"
+msgstr ""
 
-#: mail/mailclient.cpp:282
+#: mail/mailclient.cpp:237 mail/mimemessagebuilder.cpp:157
 #, kde-format
-msgid "Error loading transport"
-msgstr "خطأ تحميل النّقل"
+msgid "Preparing message…"
+msgstr ""
 
-#: mail/mailclient.cpp:301
+#: mail/mailclient.cpp:314
 #, kde-format
 msgid "Error queuing message in outbox: %1"
 msgstr "خطأ أثناء الاستعلام عن الرّسالة في صندوق الصّادر: %1"
 
-#: mail/mailkernel.cpp:193
+#: mail/mailkernel.cpp:100
+#, kde-format
+msgid "You do not have read/write permission to your mail folders."
+msgstr ""
+
+#: mail/mailkernel.cpp:199
 #, kde-format
 msgid ""
 "Resource %1 is broken.\n"
@@ -4349,6 +4441,70 @@ msgstr ""
 #, kde-format
 msgid "Open an Akonadi message by ID."
 msgstr "افتح رسالة Akonadi بالمعرّف."
+
+#: mail/mimemessagebuilder.cpp:171
+#, kde-format
+msgid "The selected cryptography protocol is not supported."
+msgstr ""
+
+#: mail/mimemessagebuilder.cpp:220
+#, kde-format
+msgid "Finding signing and encryption keys…"
+msgstr ""
+
+#: mail/mimemessagebuilder.cpp:239
+#, kde-format
+msgid ""
+"Suitable signing or encryption keys could not be found for all addresses."
+msgstr ""
+
+#: mail/mimemessagebuilder.cpp:244
+#, kde-format
+msgid "No suitable signing or encryption keys are available."
+msgstr ""
+
+#: mail/mimemessagebuilder.cpp:254
+#, kde-format
+msgid "No suitable encryption key is available for %1."
+msgstr ""
+
+#: mail/mimemessagebuilder.cpp:276
+#, kde-format
+msgid "Signing message…"
+msgstr ""
+
+#: mail/mimemessagebuilder.cpp:282 mail/mimemessagebuilder.cpp:347
+#, fuzzy, kde-format
+#| msgid "The incidence is not available."
+msgid "The cryptography backend is not available."
+msgstr "الحدث غير متاح."
+
+#: mail/mimemessagebuilder.cpp:287
+#, fuzzy, kde-format
+#| msgid "The incidence is not available."
+msgid "The signing backend is not available."
+msgstr "الحدث غير متاح."
+
+#: mail/mimemessagebuilder.cpp:298
+#, kde-format
+msgid "The cryptography backend did not produce a signature."
+msgstr ""
+
+#: mail/mimemessagebuilder.cpp:338
+#, kde-format
+msgid "Encrypting message…"
+msgstr ""
+
+#: mail/mimemessagebuilder.cpp:352
+#, fuzzy, kde-format
+#| msgid "The incidence is not available."
+msgid "The encryption backend is not available."
+msgstr "الحدث غير متاح."
+
+#: mail/mimemessagebuilder.cpp:363
+#, kde-format
+msgid "The cryptography backend did not produce an encrypted message."
+msgstr ""
 
 #: mail/qml/actions/DeleteFolderAction.qml:23
 #: mail/qml/actions/DeleteFolderAction.qml:28
@@ -4446,42 +4602,6 @@ msgstr "أنشئ مجلّدًا"
 msgid "Folder Name…"
 msgstr "اسم المجلد…"
 
-#: mail/qml/ConversationViewer.qml:87
-#, kde-format
-msgctxt "@info"
-msgid "Domain authentication (DKIM): %1"
-msgstr "استيثاق النطاق (DKIM): %1"
-
-#: mail/qml/ConversationViewer.qml:122
-#, kde-format
-msgctxt "@info"
-msgid "Valid signature with warnings from domain %1"
-msgstr "توقيع صالح مع تحذيرات من النطاق %1"
-
-#: mail/qml/ConversationViewer.qml:123
-#, kde-format
-msgctxt "@info"
-msgid "Valid signature from domain %1"
-msgstr "توقيع صالح من النطاق %1"
-
-#: mail/qml/ConversationViewer.qml:125
-#, kde-format
-msgctxt "@info"
-msgid "Invalid domain signature"
-msgstr "توقيع نطاق غير صالح"
-
-#: mail/qml/ConversationViewer.qml:127
-#, kde-format
-msgctxt "@info"
-msgid "No domain signature"
-msgstr "لا توقيع للنطاق"
-
-#: mail/qml/ConversationViewer.qml:129
-#, kde-format
-msgctxt "@info"
-msgid "Expected signature from domain %1"
-msgstr "توقيع متوقع من النطاق %1"
-
 #: mail/qml/desktopactions/OpenMbox.qml:19
 #, kde-format
 msgid "Open File"
@@ -4492,25 +4612,25 @@ msgstr "افتح ملفًّا"
 msgid "Choose file"
 msgstr "اختر ملفّا"
 
-#: mail/qml/FolderView.qml:31
+#: mail/qml/FolderView.qml:33
 #, kde-format
 msgctxt "@title"
 msgid "Search: %1"
 msgstr "ابحث: %1"
 
-#: mail/qml/FolderView.qml:91
+#: mail/qml/FolderView.qml:68
 #, kde-format
 msgctxt "@action"
 msgid "Thread Messages"
 msgstr "اجعل الرسائل في سلسلة موضوع"
 
-#: mail/qml/FolderView.qml:92
+#: mail/qml/FolderView.qml:69
 #, kde-format
 msgctxt "@tooltip"
 msgid "Toggle threaded message view"
 msgstr "تبديل عرض الرسائل المُرتبة حسب سلسلة المحادثة"
 
-#: mail/qml/FolderView.qml:134
+#: mail/qml/FolderView.qml:110
 #, kde-format
 msgctxt "Number of selected emails"
 msgid "%1 selected"
@@ -4522,45 +4642,45 @@ msgstr[3] "%1 رسائل مُحددة"
 msgstr[4] "%1 رسالة مُحددة"
 msgstr[5] "%1 رسالة مُحددة"
 
-#: mail/qml/FolderView.qml:180
+#: mail/qml/FolderView.qml:156
 #, kde-format
 msgid "Save Message - Merkuro Mail"
 msgstr "احفظ الرسالة - بريد ميركورو"
 
-#: mail/qml/FolderView.qml:181
+#: mail/qml/FolderView.qml:157
 #, kde-format
 msgid "Email messages (*.mbox)"
 msgstr "رسائل البريد (*.mbox)"
 
-#: mail/qml/FolderView.qml:249
+#: mail/qml/FolderView.qml:226
 #, kde-format
 msgctxt "@title:dialog"
 msgid "Reschedule Message"
 msgstr "أعد جدولة الرسالة"
 
-#: mail/qml/FolderView.qml:257 mail/qml/MailComposer.qml:261
+#: mail/qml/FolderView.qml:234 mail/qml/MailComposer.qml:338
 #, kde-format
 msgctxt "@label"
 msgid "Send Date and Time"
 msgstr "أرسل التاريخ والوقت"
 
-#: mail/qml/FolderView.qml:266
+#: mail/qml/FolderView.qml:243
 #, kde-format
 msgctxt "@action:menu"
 msgid "Mark Message"
 msgstr "علّم الرّسالة"
 
-#: mail/qml/FolderView.qml:332
+#: mail/qml/FolderView.qml:309
 #, kde-format
 msgid "No mailbox selected"
 msgstr "لم يُحدّد صندوق بريد"
 
-#: mail/qml/FolderView.qml:333
+#: mail/qml/FolderView.qml:310
 #, kde-format
 msgid "Select a mailbox from the sidebar."
 msgstr "حدد صندوق بريد من الشريط الجانبي"
 
-#: mail/qml/FolderView.qml:340
+#: mail/qml/FolderView.qml:317
 #, kde-format
 msgid "Mailbox is empty"
 msgstr "صندوق البريد فارغ"
@@ -4576,66 +4696,101 @@ msgctxt "@title:window"
 msgid "New Message"
 msgstr "رسالة جديدة"
 
-#: mail/qml/MailComposer.qml:60
+#: mail/qml/MailComposer.qml:72
 #, kde-format
 msgid "From:"
 msgstr "من:"
 
-#: mail/qml/MailComposer.qml:71
-#, kde-format
-msgid "Identity:"
-msgstr "الهويّة:"
-
-#: mail/qml/MailComposer.qml:105
+#: mail/qml/MailComposer.qml:109
 #, kde-format
 msgid "To:"
 msgstr "إلى:"
 
-#: mail/qml/MailComposer.qml:106
+#: mail/qml/MailComposer.qml:110
 #, kde-format
 msgid "CC:"
 msgstr "ن‌ك:"
 
-#: mail/qml/MailComposer.qml:107
+#: mail/qml/MailComposer.qml:111
 #, kde-format
 msgid "BCC:"
 msgstr "ن‌ك‌ع:"
 
-#: mail/qml/MailComposer.qml:108
+#: mail/qml/MailComposer.qml:112
 #, kde-format
 msgid "Reply-To:"
 msgstr "رُد إلى:"
 
-#: mail/qml/MailComposer.qml:121
+#: mail/qml/MailComposer.qml:125
 #, kde-format
 msgctxt "@label"
 msgid "Recipient"
 msgstr "المستلم"
 
-#: mail/qml/MailComposer.qml:134
+#: mail/qml/MailComposer.qml:140
 #, kde-format
 msgid "Subject:"
 msgstr "الموضوع:"
 
-#: mail/qml/MailComposer.qml:194
+#: mail/qml/MailComposer.qml:154
+#, kde-format
+msgctxt "@label"
+msgid "Security:"
+msgstr ""
+
+#: mail/qml/MailComposer.qml:163
+#, fuzzy, kde-format
+#| msgctxt "@title:window"
+#| msgid "New Message"
+msgctxt "@option:check"
+msgid "Sign message"
+msgstr "رسالة جديدة"
+
+#: mail/qml/MailComposer.qml:169
+#, kde-format
+msgctxt "@option:check"
+msgid "Encrypt message"
+msgstr ""
+
+#: mail/qml/MailComposer.qml:176
+#, fuzzy, kde-format
+#| msgctxt "@title:group"
+#| msgid "Cryptographic Certificates"
+msgctxt "@label"
+msgid "Cryptography protocol"
+msgstr "شهادات التعمية"
+
+#: mail/qml/MailComposer.qml:180
+#, kde-format
+msgctxt "@item:inlistbox"
+msgid "OpenPGP"
+msgstr ""
+
+#: mail/qml/MailComposer.qml:181
+#, kde-format
+msgctxt "@item:inlistbox"
+msgid "S/MIME"
+msgstr ""
+
+#: mail/qml/MailComposer.qml:269
 #, kde-format
 msgctxt "@action:button"
 msgid "Attach Document"
 msgstr "أرفق مستندًا"
 
-#: mail/qml/MailComposer.qml:217
+#: mail/qml/MailComposer.qml:294
 #, kde-format
 msgctxt "@action:button"
 msgid "Send Later"
 msgstr "أرسل لاحقًا"
 
-#: mail/qml/MailComposer.qml:242
+#: mail/qml/MailComposer.qml:319
 #, kde-format
 msgctxt "@title:dialog"
 msgid "Schedule Send"
 msgstr "جدولة الإرسال"
 
-#: mail/qml/MailComposer.qml:255
+#: mail/qml/MailComposer.qml:332
 #, kde-format
 msgctxt "@label"
 msgid "Manual mode"
@@ -4742,13 +4897,13 @@ msgstr[3] "%1 رسائل غير مقروءة في هذه السلسلة"
 msgstr[4] "%1 رسالة غير مقروءة في هذه السلسلة"
 msgstr[5] "%1 رسالة غير مقروءة في هذه السلسلة"
 
-#: mail/qml/private/MailDelegate.qml:230
+#: mail/qml/private/MailDelegate.qml:231
 #, kde-format
 msgctxt "@info:tooltip %1 is a date and time"
 msgid "Scheduled at %1"
 msgstr "مجدول في %1"
 
-#: mail/qml/private/MailDelegate.qml:231
+#: mail/qml/private/MailDelegate.qml:232
 #, kde-format
 msgctxt "@info:tooltip"
 msgid ""
@@ -4758,7 +4913,7 @@ msgstr ""
 "يتطلب إجراءً يدويًّا. استخدم الإجراء «أرسل الآن» للإرسال فورًا، أو استخدم "
 "الإجراء «إعادة الجدولة» لتحديد التاريخ والوقت."
 
-#: mail/qml/private/MailDelegate.qml:244
+#: mail/qml/private/MailDelegate.qml:245
 #, kde-format
 msgid "Manual"
 msgstr "يدويّ"
@@ -4859,6 +5014,49 @@ msgctxt ""
 "etc.)"
 msgid "Select the account type"
 msgstr "حدد نوع الحساب"
+
+#~ msgid "No transport found"
+#~ msgstr "لم يعثر على ناقل"
+
+#~ msgid "Error creating transport"
+#~ msgstr "خطأ إنشاء النّقل"
+
+#~ msgid "Send date is not valid."
+#~ msgstr "التاريخ الإرسال غير صالح."
+
+#~ msgctxt "Separator between identity name and email address"
+#~ msgid " — "
+#~ msgstr " — "
+
+#~ msgid "Error loading transport"
+#~ msgstr "خطأ تحميل النّقل"
+
+#~ msgctxt "@info"
+#~ msgid "Domain authentication (DKIM): %1"
+#~ msgstr "استيثاق النطاق (DKIM): %1"
+
+#~ msgctxt "@info"
+#~ msgid "Valid signature with warnings from domain %1"
+#~ msgstr "توقيع صالح مع تحذيرات من النطاق %1"
+
+#~ msgctxt "@info"
+#~ msgid "Valid signature from domain %1"
+#~ msgstr "توقيع صالح من النطاق %1"
+
+#~ msgctxt "@info"
+#~ msgid "Invalid domain signature"
+#~ msgstr "توقيع نطاق غير صالح"
+
+#~ msgctxt "@info"
+#~ msgid "No domain signature"
+#~ msgstr "لا توقيع للنطاق"
+
+#~ msgctxt "@info"
+#~ msgid "Expected signature from domain %1"
+#~ msgstr "توقيع متوقع من النطاق %1"
+
+#~ msgid "Identity:"
+#~ msgstr "الهويّة:"
 
 #~ msgctxt ""
 #~ "A date format, adapt formatting to locale conventions (see https://doc.qt."
@@ -5380,9 +5578,6 @@ msgstr "حدد نوع الحساب"
 
 #~ msgid "Add New mail account…"
 #~ msgstr "أضف حساباً بريدياً جديداً…"
-
-#~ msgid "Contacts View"
-#~ msgstr "عرض المتراسلون"
 
 #~ msgid "Mail View"
 #~ msgstr "عرض البريد"

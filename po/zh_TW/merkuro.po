@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kalendar\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-01 01:01+0000\n"
+"POT-Creation-Date: 2026-12-05 01:06+0000\n"
 "PO-Revision-Date: 2026-11-03 21:50+0900\n"
 "Last-Translator: Kisaragi Hiu <mail@kisaragi-hiu.com>\n"
 "Language-Team: Traditional Chinese <zh-l10n@lists.slat.org>\n"
@@ -492,7 +492,7 @@ msgctxt "@action:button Create new calendar"
 msgid "Create New"
 msgstr "建立新的"
 
-#: calendar/qml/Controls/ImportHandler.qml:149
+#: calendar/qml/Controls/ImportHandler.qml:149 mail/qml/MailComposer.qml:237
 #, kde-format
 msgctxt "@action:button"
 msgid "Cancel"
@@ -1893,7 +1893,7 @@ msgstr "跳至"
 #: calendar/qml/Menus/GlobalMenuBar.qml:161 calendar/qml/Menus/MenuBar.qml:136
 #: contacts/qml/GlobalMenuBar.qml:45 contacts/qml/MenuBar.qml:40
 #: mail/qml/app/GlobalMenuBar.qml:33 mail/qml/app/MenuBar.qml:29
-#: mail/qml/FolderView.qml:83
+#: mail/qml/FolderView.qml:60
 #, kde-format
 msgctxt "@action:menu"
 msgid "Create"
@@ -2050,7 +2050,7 @@ msgid "Enter email of recipient…"
 msgstr "輸入收件人的電子郵件地址…"
 
 #: calendar/qml/Settings/FreeBusySettingsPage.qml:219
-#: mail/qml/MailComposer.qml:208
+#: mail/qml/MailComposer.qml:284
 #, kde-format
 msgid "Send"
 msgstr "傳送"
@@ -2883,7 +2883,7 @@ msgid_plural "%1 years"
 msgstr[0] "%1 歲"
 
 #: contacts/qml/ContactView.qml:29 contacts/qml/private/ContactsPage.qml:22
-#: contacts/qml/Sidebar.qml:147 launcher/Main.qml:53
+#: contacts/qml/Sidebar.qml:150 launcher/Main.qml:53
 #, kde-format
 msgid "Contacts"
 msgstr "聯絡人"
@@ -2968,13 +2968,13 @@ msgstr "匯出聯絡人"
 msgid "vCard files (*.vcf)"
 msgstr "vCard 檔案 (*.vcf)"
 
-#: contacts/qml/ContactView.qml:201 mail/qml/FolderView.qml:203
+#: contacts/qml/ContactView.qml:201 mail/qml/FolderView.qml:179
 #, kde-format
 msgctxt "@title:dialog"
 msgid "Move Selection To:"
 msgstr "將所選移動到："
 
-#: contacts/qml/ContactView.qml:218 mail/qml/FolderView.qml:220
+#: contacts/qml/ContactView.qml:218 mail/qml/FolderView.qml:196
 #, kde-format
 msgctxt "@title:dialog"
 msgid "Copy Selection To:"
@@ -4013,11 +4013,30 @@ msgstr "通訊錄"
 msgid "Add New Address Book Source…"
 msgstr "新增通訊錄來源…"
 
-#: contacts/qml/Sidebar.qml:120
+#: contacts/qml/Sidebar.qml:42
+#, fuzzy, kde-format
+#| msgid "Contacts"
+msgctxt "@info:accessible"
+msgid "Contacts sidebar"
+msgstr "聯絡人"
+
+#: contacts/qml/Sidebar.qml:123
 #, kde-format
 msgctxt "@action:button Show contacts with birthdays"
 msgid "Birthdays"
 msgstr "生日"
+
+#: contacts/qml/Sidebar.qml:208
+#, kde-format
+msgctxt "@info:accessible Address book group state"
+msgid "Expanded"
+msgstr ""
+
+#: contacts/qml/Sidebar.qml:209
+#, kde-format
+msgctxt "@info:accessible Address book group state"
+msgid "Collapsed"
+msgstr ""
 
 #: launcher/main.cpp:36
 #, kde-format
@@ -4036,13 +4055,13 @@ msgstr "mail@kisaragi-hiu.com"
 msgid "Quit"
 msgstr "離開"
 
-#: mail/abstractmailmodel.cpp:26
+#: mail/abstractmailmodel.cpp:32
 #, kde-format
 msgctxt "displayed as subject when the subject of a mail is empty"
 msgid "No Subject"
 msgstr "沒有主題"
 
-#: mail/abstractmailmodel.cpp:27
+#: mail/abstractmailmodel.cpp:33
 #, kde-format
 msgctxt "displayed when a mail has unknown sender, receiver or date"
 msgid "Unknown"
@@ -4073,6 +4092,52 @@ msgstr ""
 #: mail/calendarinvitation.cpp:196
 #, kde-format
 msgid "You declined this invitation. A response has been queued."
+msgstr ""
+
+#: mail/composerhelper.cpp:52
+#, fuzzy, kde-format
+#| msgid "The incidence could not be changed."
+msgid "The original message could not be decrypted."
+msgstr "事件無法變更。"
+
+#: mail/composerhelper.cpp:134
+#, kde-format
+msgctxt "%1 is the original sender"
+msgid "%1 wrote:\n"
+msgstr ""
+
+#: mail/composerhelper.cpp:144
+#, kde-format
+msgid "---------- Forwarded message ----------\n"
+msgstr ""
+
+#: mail/composerhelper.cpp:144
+#, fuzzy, kde-format
+#| msgid "From:"
+msgid "From: %1\n"
+msgstr "寄件者："
+
+#: mail/composerhelper.cpp:145
+#, kde-format
+msgid "Date: %1\n"
+msgstr ""
+
+#: mail/composerhelper.cpp:145
+#, fuzzy, kde-format
+#| msgid "Subject:"
+msgid "Subject: %1\n"
+msgstr "主旨："
+
+#: mail/composerhelper.cpp:145
+#, fuzzy, kde-format
+#| msgctxt "@action:inmenu %1 is the name of the action getting reverted"
+#| msgid "Undo: %1"
+msgid "To: %1\n"
+msgstr "復原：%1"
+
+#: mail/composerhelper.cpp:147
+#, kde-format
+msgid "CC: %1\n"
 msgstr ""
 
 #: mail/identity/identitykeylistmodel.cpp:34
@@ -4200,43 +4265,66 @@ msgctxt "@action"
 msgid "Reschedule"
 msgstr "重新安排時間"
 
-#: mail/mailclient.cpp:78 mail/mailclient.cpp:174
-#, kde-format
-msgid "There are no recipients to e-mail"
+#: mail/mailclient.cpp:149
+#, fuzzy, kde-format
+#| msgid "Use full email address for retrieval"
+msgid "The email address is not valid: %1"
+msgstr "使用完整電子郵件地址來取得行程資訊"
+
+#: mail/mailclient.cpp:155 mail/mimemessagebuilder.cpp:211
+#, fuzzy, kde-format
+#| msgid "There are no recipients to e-mail"
+msgid "There are no recipients to e-mail."
 msgstr "沒有收件者能傳送電子郵件"
 
-#: mail/mailclient.cpp:93
+#: mail/mailclient.cpp:162
 #, kde-format
-msgid "No transport found"
-msgstr "未找到傳輸"
+msgid "Select a valid sender identity before sending."
+msgstr ""
 
-#: mail/mailclient.cpp:140
+#: mail/mailclient.cpp:168
 #, kde-format
-msgid "Error creating transport"
-msgstr "建立傳輸時發生錯誤"
+msgid "Choose a send date and time in the future."
+msgstr ""
 
-#: mail/mailclient.cpp:189
+#: mail/mailclient.cpp:173
 #, kde-format
-msgid "Send date is not valid."
-msgstr "傳送日期無效。"
+msgid ""
+"Configure a valid outgoing mail account for this identity before sending."
+msgstr ""
+
+#: mail/mailclient.cpp:180
+#, kde-format
+msgid "The outgoing mail account's sender address is not valid."
+msgstr ""
+
+#: mail/mailclient.cpp:209
+#, fuzzy, kde-format
+#| msgid "The contact is no longer available."
+msgid "The outgoing mail account is no longer available."
+msgstr "該聯絡人已不再可用。"
 
 #: mail/mailclient.cpp:232
 #, kde-format
-msgctxt "Separator between identity name and email address"
-msgid " — "
-msgstr " — "
+msgid "Queueing message…"
+msgstr ""
 
-#: mail/mailclient.cpp:282
+#: mail/mailclient.cpp:237 mail/mimemessagebuilder.cpp:157
 #, kde-format
-msgid "Error loading transport"
-msgstr "載入傳輸時發生錯誤"
+msgid "Preparing message…"
+msgstr ""
 
-#: mail/mailclient.cpp:301
+#: mail/mailclient.cpp:314
 #, kde-format
 msgid "Error queuing message in outbox: %1"
 msgstr "將信件放入寄件匣時發生錯誤：%1"
 
-#: mail/mailkernel.cpp:193
+#: mail/mailkernel.cpp:100
+#, kde-format
+msgid "You do not have read/write permission to your mail folders."
+msgstr ""
+
+#: mail/mailkernel.cpp:199
 #, kde-format
 msgid ""
 "Resource %1 is broken.\n"
@@ -4249,6 +4337,70 @@ msgstr ""
 #, kde-format
 msgid "Open an Akonadi message by ID."
 msgstr "依 ID 開啟 Akonadi 訊息。"
+
+#: mail/mimemessagebuilder.cpp:171
+#, kde-format
+msgid "The selected cryptography protocol is not supported."
+msgstr ""
+
+#: mail/mimemessagebuilder.cpp:220
+#, kde-format
+msgid "Finding signing and encryption keys…"
+msgstr ""
+
+#: mail/mimemessagebuilder.cpp:239
+#, kde-format
+msgid ""
+"Suitable signing or encryption keys could not be found for all addresses."
+msgstr ""
+
+#: mail/mimemessagebuilder.cpp:244
+#, kde-format
+msgid "No suitable signing or encryption keys are available."
+msgstr ""
+
+#: mail/mimemessagebuilder.cpp:254
+#, kde-format
+msgid "No suitable encryption key is available for %1."
+msgstr ""
+
+#: mail/mimemessagebuilder.cpp:276
+#, kde-format
+msgid "Signing message…"
+msgstr ""
+
+#: mail/mimemessagebuilder.cpp:282 mail/mimemessagebuilder.cpp:347
+#, fuzzy, kde-format
+#| msgid "The incidence is not available."
+msgid "The cryptography backend is not available."
+msgstr "事件不可用。"
+
+#: mail/mimemessagebuilder.cpp:287
+#, fuzzy, kde-format
+#| msgid "The incidence is not available."
+msgid "The signing backend is not available."
+msgstr "事件不可用。"
+
+#: mail/mimemessagebuilder.cpp:298
+#, kde-format
+msgid "The cryptography backend did not produce a signature."
+msgstr ""
+
+#: mail/mimemessagebuilder.cpp:338
+#, kde-format
+msgid "Encrypting message…"
+msgstr ""
+
+#: mail/mimemessagebuilder.cpp:352
+#, fuzzy, kde-format
+#| msgid "The incidence is not available."
+msgid "The encryption backend is not available."
+msgstr "事件不可用。"
+
+#: mail/mimemessagebuilder.cpp:363
+#, kde-format
+msgid "The cryptography backend did not produce an encrypted message."
+msgstr ""
 
 #: mail/qml/actions/DeleteFolderAction.qml:23
 #: mail/qml/actions/DeleteFolderAction.qml:28
@@ -4345,42 +4497,6 @@ msgstr "建立資料夾"
 msgid "Folder Name…"
 msgstr "資料夾名稱…"
 
-#: mail/qml/ConversationViewer.qml:87
-#, kde-format
-msgctxt "@info"
-msgid "Domain authentication (DKIM): %1"
-msgstr "網域認證 (DKIM)：%1"
-
-#: mail/qml/ConversationViewer.qml:122
-#, kde-format
-msgctxt "@info"
-msgid "Valid signature with warnings from domain %1"
-msgstr "來自網域 %1 有警告的有效簽章"
-
-#: mail/qml/ConversationViewer.qml:123
-#, kde-format
-msgctxt "@info"
-msgid "Valid signature from domain %1"
-msgstr "來自網域 %1 的有效簽章"
-
-#: mail/qml/ConversationViewer.qml:125
-#, kde-format
-msgctxt "@info"
-msgid "Invalid domain signature"
-msgstr "無效網域簽章"
-
-#: mail/qml/ConversationViewer.qml:127
-#, kde-format
-msgctxt "@info"
-msgid "No domain signature"
-msgstr "無網域簽章"
-
-#: mail/qml/ConversationViewer.qml:129
-#, kde-format
-msgctxt "@info"
-msgid "Expected signature from domain %1"
-msgstr "預期來自網域 %1 的簽章"
-
 #: mail/qml/desktopactions/OpenMbox.qml:19
 #, kde-format
 msgid "Open File"
@@ -4391,70 +4507,70 @@ msgstr "開啟檔案"
 msgid "Choose file"
 msgstr "選擇檔案…"
 
-#: mail/qml/FolderView.qml:31
+#: mail/qml/FolderView.qml:33
 #, kde-format
 msgctxt "@title"
 msgid "Search: %1"
 msgstr "搜尋：%1"
 
-#: mail/qml/FolderView.qml:91
+#: mail/qml/FolderView.qml:68
 #, kde-format
 msgctxt "@action"
 msgid "Thread Messages"
 msgstr "信件對話串"
 
-#: mail/qml/FolderView.qml:92
+#: mail/qml/FolderView.qml:69
 #, kde-format
 msgctxt "@tooltip"
 msgid "Toggle threaded message view"
 msgstr "切換信件對話串檢視"
 
-#: mail/qml/FolderView.qml:134
+#: mail/qml/FolderView.qml:110
 #, kde-format
 msgctxt "Number of selected emails"
 msgid "%1 selected"
 msgid_plural "%1 selected"
 msgstr[0] "選取 %1 個"
 
-#: mail/qml/FolderView.qml:180
+#: mail/qml/FolderView.qml:156
 #, kde-format
 msgid "Save Message - Merkuro Mail"
 msgstr "儲存信件 - Merkuro 郵件"
 
-#: mail/qml/FolderView.qml:181
+#: mail/qml/FolderView.qml:157
 #, kde-format
 msgid "Email messages (*.mbox)"
 msgstr "郵件訊息 (*.mbox)"
 
-#: mail/qml/FolderView.qml:249
+#: mail/qml/FolderView.qml:226
 #, kde-format
 msgctxt "@title:dialog"
 msgid "Reschedule Message"
 msgstr "重新安排信件時間"
 
-#: mail/qml/FolderView.qml:257 mail/qml/MailComposer.qml:261
+#: mail/qml/FolderView.qml:234 mail/qml/MailComposer.qml:338
 #, kde-format
 msgctxt "@label"
 msgid "Send Date and Time"
 msgstr "傳送日期與時間"
 
-#: mail/qml/FolderView.qml:266
+#: mail/qml/FolderView.qml:243
 #, kde-format
 msgctxt "@action:menu"
 msgid "Mark Message"
 msgstr "標記信件"
 
-#: mail/qml/FolderView.qml:332
+#: mail/qml/FolderView.qml:309
 #, kde-format
 msgid "No mailbox selected"
 msgstr "未選取信箱"
 
-#: mail/qml/FolderView.qml:333
+#: mail/qml/FolderView.qml:310
 #, kde-format
 msgid "Select a mailbox from the sidebar."
 msgstr "請從側邊欄裡選取一個郵件。"
 
-#: mail/qml/FolderView.qml:340
+#: mail/qml/FolderView.qml:317
 #, kde-format
 msgid "Mailbox is empty"
 msgstr "信箱是空的"
@@ -4470,66 +4586,101 @@ msgctxt "@title:window"
 msgid "New Message"
 msgstr "新信件"
 
-#: mail/qml/MailComposer.qml:60
+#: mail/qml/MailComposer.qml:72
 #, kde-format
 msgid "From:"
 msgstr "寄件者："
 
-#: mail/qml/MailComposer.qml:71
-#, kde-format
-msgid "Identity:"
-msgstr "身分："
-
-#: mail/qml/MailComposer.qml:105
+#: mail/qml/MailComposer.qml:109
 #, kde-format
 msgid "To:"
 msgstr "收件者："
 
-#: mail/qml/MailComposer.qml:106
+#: mail/qml/MailComposer.qml:110
 #, kde-format
 msgid "CC:"
 msgstr "副本："
 
-#: mail/qml/MailComposer.qml:107
+#: mail/qml/MailComposer.qml:111
 #, kde-format
 msgid "BCC:"
 msgstr "密件副本："
 
-#: mail/qml/MailComposer.qml:108
+#: mail/qml/MailComposer.qml:112
 #, kde-format
 msgid "Reply-To:"
 msgstr "回覆地址："
 
-#: mail/qml/MailComposer.qml:121
+#: mail/qml/MailComposer.qml:125
 #, kde-format
 msgctxt "@label"
 msgid "Recipient"
 msgstr ""
 
-#: mail/qml/MailComposer.qml:134
+#: mail/qml/MailComposer.qml:140
 #, kde-format
 msgid "Subject:"
 msgstr "主旨："
 
-#: mail/qml/MailComposer.qml:194
+#: mail/qml/MailComposer.qml:154
+#, kde-format
+msgctxt "@label"
+msgid "Security:"
+msgstr ""
+
+#: mail/qml/MailComposer.qml:163
+#, fuzzy, kde-format
+#| msgctxt "@title:window"
+#| msgid "New Message"
+msgctxt "@option:check"
+msgid "Sign message"
+msgstr "新信件"
+
+#: mail/qml/MailComposer.qml:169
+#, kde-format
+msgctxt "@option:check"
+msgid "Encrypt message"
+msgstr ""
+
+#: mail/qml/MailComposer.qml:176
+#, fuzzy, kde-format
+#| msgctxt "@title:group"
+#| msgid "Cryptographic Certificates"
+msgctxt "@label"
+msgid "Cryptography protocol"
+msgstr "數位憑證"
+
+#: mail/qml/MailComposer.qml:180
+#, kde-format
+msgctxt "@item:inlistbox"
+msgid "OpenPGP"
+msgstr ""
+
+#: mail/qml/MailComposer.qml:181
+#, kde-format
+msgctxt "@item:inlistbox"
+msgid "S/MIME"
+msgstr ""
+
+#: mail/qml/MailComposer.qml:269
 #, kde-format
 msgctxt "@action:button"
 msgid "Attach Document"
 msgstr "附加文件"
 
-#: mail/qml/MailComposer.qml:217
+#: mail/qml/MailComposer.qml:294
 #, kde-format
 msgctxt "@action:button"
 msgid "Send Later"
 msgstr "稍後傳送"
 
-#: mail/qml/MailComposer.qml:242
+#: mail/qml/MailComposer.qml:319
 #, kde-format
 msgctxt "@title:dialog"
 msgid "Schedule Send"
 msgstr "排程傳送"
 
-#: mail/qml/MailComposer.qml:255
+#: mail/qml/MailComposer.qml:332
 #, kde-format
 msgctxt "@label"
 msgid "Manual mode"
@@ -4644,13 +4795,13 @@ msgid "%1 unread message in this thread"
 msgid_plural "%1 unread messages in this thread"
 msgstr[0] "此對話串中有 %1 個未讀信件"
 
-#: mail/qml/private/MailDelegate.qml:230
+#: mail/qml/private/MailDelegate.qml:231
 #, kde-format
 msgctxt "@info:tooltip %1 is a date and time"
 msgid "Scheduled at %1"
 msgstr "排程於 %1"
 
-#: mail/qml/private/MailDelegate.qml:231
+#: mail/qml/private/MailDelegate.qml:232
 #, kde-format
 msgctxt "@info:tooltip"
 msgid ""
@@ -4660,7 +4811,7 @@ msgstr ""
 "要求手動操作。使用「立即傳送」動作來現在馬上送出，或是使用「重新安排時間」動"
 "作來設定日期與時間。"
 
-#: mail/qml/private/MailDelegate.qml:244
+#: mail/qml/private/MailDelegate.qml:245
 #, kde-format
 msgid "Manual"
 msgstr "手動"
@@ -4762,6 +4913,49 @@ msgctxt ""
 "etc.)"
 msgid "Select the account type"
 msgstr "選取帳號類型"
+
+#~ msgid "No transport found"
+#~ msgstr "未找到傳輸"
+
+#~ msgid "Error creating transport"
+#~ msgstr "建立傳輸時發生錯誤"
+
+#~ msgid "Send date is not valid."
+#~ msgstr "傳送日期無效。"
+
+#~ msgctxt "Separator between identity name and email address"
+#~ msgid " — "
+#~ msgstr " — "
+
+#~ msgid "Error loading transport"
+#~ msgstr "載入傳輸時發生錯誤"
+
+#~ msgctxt "@info"
+#~ msgid "Domain authentication (DKIM): %1"
+#~ msgstr "網域認證 (DKIM)：%1"
+
+#~ msgctxt "@info"
+#~ msgid "Valid signature with warnings from domain %1"
+#~ msgstr "來自網域 %1 有警告的有效簽章"
+
+#~ msgctxt "@info"
+#~ msgid "Valid signature from domain %1"
+#~ msgstr "來自網域 %1 的有效簽章"
+
+#~ msgctxt "@info"
+#~ msgid "Invalid domain signature"
+#~ msgstr "無效網域簽章"
+
+#~ msgctxt "@info"
+#~ msgid "No domain signature"
+#~ msgstr "無網域簽章"
+
+#~ msgctxt "@info"
+#~ msgid "Expected signature from domain %1"
+#~ msgstr "預期來自網域 %1 的簽章"
+
+#~ msgid "Identity:"
+#~ msgstr "身分："
 
 #~ msgctxt ""
 #~ "A date format, adapt formatting to locale conventions (see https://doc.qt."
