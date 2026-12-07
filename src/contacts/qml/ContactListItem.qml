@@ -143,10 +143,7 @@ Delegates.RoundedItemDelegate {
         }
     }
 
-    TapHandler {
-        acceptedButtons: Qt.RightButton
-        onTapped: root.createContextMenu()
-    }
+    QQC2.ContextMenu.onRequested: root.createContextMenu()
 
     states: State {
         when: root.Drag.active

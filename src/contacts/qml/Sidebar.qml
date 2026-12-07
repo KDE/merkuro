@@ -335,13 +335,10 @@ Kirigami.OverlayDrawer {
                                 collectionItem.model.checkState = Qt.Checked
                             }
 
-                            TapHandler {
-                                acceptedButtons: Qt.RightButton
-                                onTapped: {
-                                    root.contextCollection = collectionItem.collection
-                                    root.contextCollectionDetails = Contact.ContactManager.getCollectionDetails(collectionItem.collection)
-                                    addressBookMenu.popup()
-                                }
+                            QQC2.ContextMenu.onRequested: {
+                                root.contextCollection = collectionItem.collection
+                                root.contextCollectionDetails = Contact.ContactManager.getCollectionDetails(collectionItem.collection)
+                                addressBookMenu.popup()
                             }
 
                             DropArea {
