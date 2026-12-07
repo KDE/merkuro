@@ -3,6 +3,7 @@
 
 #include "../composerstate.h"
 
+#include <KLocalizedString>
 #include <QSignalSpy>
 #include <QTemporaryFile>
 #include <QTest>
@@ -14,6 +15,11 @@ class ComposerStateTest : public QObject
     Q_OBJECT
 
 private Q_SLOTS:
+    void initTestCase()
+    {
+        KLocalizedString::setLanguages({u"en_US"_s});
+    }
+
     void snapshotOwnsContent()
     {
         QTemporaryFile file;
@@ -62,6 +68,42 @@ private Q_SLOTS:
         QVERIFY(!snapshot.attachments.constFirst().mimeType.isEmpty());
 
         QVERIFY(state.attachmentModel()->attachments().isEmpty());
+    }
+
+    void sendWarnings_data()
+    {
+        QTest::addColumn<QString>("subject");
+        QTest::addColumn<QString>("body");
+        QTest::addColumn<QString>("signature");
+        QTest::addColumn<bool>("hasAttachment");
+        QTest::addColumn<int>("warningCount");
+
+        QTest::newRow("complete") << u"Hello"_s << u"How are you?"_s << QString() << false << 0;
+        QTest::newRow("missing-subject") << u" \t"_s << u"Hello"_s << QString() << false << 1;
+        QTest::newRow("missing-body") << u"Hello"_s << u" \n"_s << QString() << false << 1;
+        QTest::newRow("both-empty") << QString() << QString() << QString() << false << 2;
+        QTest::newRow("signature-only") << u"Hello"_s << u"\n\n-- \nAttached by Example"_s << u"\n\n-- \nAttached by Example"_s << false << 1;
+        QTest::newRow("missing-attachment") << u"Hello"_s << u"Please see the ATTACHED report."_s << QString() << false << 1;
+        QTest::newRow("subject-mentions-attachment") << u"Attachment"_s << QString() << QString() << false << 2;
+        QTest::newRow("attachment-present") << u"Hello"_s << u"Please see the attached report."_s << QString() << true << 0;
+        QTest::newRow("quoted-attachment") << u"Re: Attachment"_s << u"Thanks!\n> Please see the attached report."_s << QString() << false << 0;
+    }
+
+    void sendWarnings()
+    {
+        QFETCH(QString, subject);
+        QFETCH(QString, body);
+        QFETCH(QString, signature);
+        QFETCH(bool, hasAttachment);
+        QFETCH(int, warningCount);
+
+        ComposerState state;
+        QTemporaryFile file;
+        if (hasAttachment) {
+            QVERIFY(file.open());
+            QVERIFY(state.attachmentModel()->addAttachment(QUrl::fromLocalFile(file.fileName())));
+        }
+        QCOMPARE(state.sendWarnings(subject, body, signature).size(), warningCount);
     }
 
     void attachmentLoading()

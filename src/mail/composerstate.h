@@ -66,6 +66,7 @@ public:
     [[nodiscard]] MailHeaderModel *headerModel() const;
     [[nodiscard]] AttachmentModel *attachmentModel() const;
     [[nodiscard]] Snapshot snapshot() const;
+    Q_INVOKABLE QStringList sendWarnings(const QString &subject, const QString &body, const QString &signature) const;
     [[nodiscard]] bool sign() const;
     void setSign(bool sign);
     [[nodiscard]] bool encrypt() const;

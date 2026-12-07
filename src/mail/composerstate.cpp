@@ -2,6 +2,44 @@
 // SPDX-License-Identifier: LGPL-2.0-or-later
 
 #include "composerstate.h"
+#include "subjectutil.h"
+
+#include <KLocalizedString>
+#include <QRegularExpression>
+#include <QStringTokenizer>
+
+using namespace Qt::Literals::StringLiterals;
+
+namespace
+{
+bool mentionsAttachment(const QString &subject, const QString &body)
+{
+    const auto keywords = i18nc("Comma-separated words or phrases indicating an email attachment", "attachment,attachments,attached").split(u',');
+    QStringList patterns;
+    for (const auto &keyword : keywords) {
+        const auto trimmed = keyword.trimmed();
+        if (!trimmed.isEmpty()) {
+            patterns.append(QRegularExpression::escape(trimmed));
+        }
+    }
+    if (patterns.isEmpty()) {
+        return false;
+    }
+
+    const QRegularExpression pattern(u"\\b(?:%1)\\b"_s.arg(patterns.join(u'|')),
+                                     QRegularExpression::CaseInsensitiveOption | QRegularExpression::UseUnicodePropertiesOption);
+    if (SubjectUtil::stripOffPrefixes(subject) == subject && pattern.match(subject).hasMatch()) {
+        return true;
+    }
+
+    for (const auto &line : QStringView(body).tokenize(u'\n')) {
+        if (!line.trimmed().startsWith(u'>') && pattern.matchView(line).hasMatch()) {
+            return true;
+        }
+    }
+    return false;
+}
+}
 
 ComposerState::ComposerState(QObject *parent)
     : QObject(parent)
@@ -60,6 +98,29 @@ MailHeaderModel *ComposerState::headerModel() const
 AttachmentModel *ComposerState::attachmentModel() const
 {
     return m_attachmentModel;
+}
+
+QStringList ComposerState::sendWarnings(const QString &subject, const QString &body, const QString &signature) const
+{
+    QStringList warnings;
+    const auto trimmedSubject = subject.trimmed();
+    if (trimmedSubject.isEmpty()) {
+        warnings.append(i18nc("@info", "This message has no subject."));
+    }
+
+    auto content = body;
+    if (!signature.isEmpty() && content.endsWith(signature)) {
+        content.chop(signature.size());
+    }
+
+    if (content.trimmed().isEmpty()) {
+        warnings.append(i18nc("@info", "This message has no body text."));
+    }
+
+    if (m_attachmentModel->rowCount() == 0 && mentionsAttachment(trimmedSubject, content)) {
+        warnings.append(i18nc("@info", "This message mentions an attachment, but no files are attached."));
+    }
+    return warnings;
 }
 
 ComposerState::Snapshot ComposerState::snapshot() const

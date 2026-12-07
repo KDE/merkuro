@@ -8,6 +8,7 @@ import QtQuick
 import QtQuick.Dialogs
 import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
+import org.kde.kirigamiaddons.components as Components
 import org.kde.kirigamiaddons.formcard as FormCard
 import QtQuick.Controls as QQC2
 import org.kde.merkuro.mail
@@ -43,6 +44,33 @@ Kirigami.ScrollablePage {
         mailComposition.insertedSignature = signature.length > 0 ? "\n\n" + signature : "";
         mailContent.insert(mailContent.length, mailComposition.insertedSignature);
         mailContent.cursorPosition = Math.min(cursorPosition, mailContent.length);
+    }
+
+    function requestSend(sendLater: bool): void {
+        const warnings = mailClient.state.sendWarnings(subjectText.text, mailContent.text, mailComposition.insertedSignature);
+        if (warnings.length === 0) {
+            mailComposition.continueSending(sendLater);
+            return;
+        }
+
+        sendWarningLoader.sendLater = sendLater;
+        sendWarningLoader.warnings = warnings.join("\n\n");
+        sendWarningLoader.active = true;
+    }
+
+    function continueSending(sendLater: bool): void {
+        if (sendLater) {
+            const dialog = mailComposition.sendLaterDialogComponent.createObject(mailComposition, {
+                mailClient: mailClient,
+                identity: identity.currentValue,
+                subject: subjectText.text,
+                mailContent: mailContent.text
+            }) as QQC2.Dialog;
+            dialog.open();
+        } else {
+            mailClient.setDeliveryMode(MailClient.DeliveryMode.Now);
+            mailClient.send(identity.currentValue, subjectText.text, mailContent.text);
+        }
     }
 
     Component.onCompleted: mailComposition.updateSignature()
@@ -283,27 +311,51 @@ Kirigami.ScrollablePage {
                     enabled: !mailClient.busy
                     text: KI18n.i18n("Send")
                     icon.name: 'document-send'
-                    onClicked: {
-                        mailClient.setDeliveryMode(MailClient.DeliveryMode.Now); // Reset to default
-                        mailClient.send(identity.currentValue, subjectText.text, mailContent.text);
-                    }
+                    onClicked: mailComposition.requestSend(false)
                 }
                 QQC2.ToolButton {
                     id: sendLaterButton
                     enabled: !mailClient.busy
                     text: KI18n.i18nc("@action:button", "Send Later")
                     icon.name: 'mail-queue-symbolic'
-                    onClicked: {
-                        let dialog = mailComposition.sendLaterDialogComponent.createObject(mailComposition, {
-                            mailClient: mailClient,
-                            identity: identity.currentValue,
-                            subject: subjectText.text,
-                            mailContent: mailContent.text
-                        });
-                        (dialog as QQC2.Dialog).open();
-                    }
+                    onClicked: mailComposition.requestSend(true)
                 }
             }
+        }
+    }
+
+    Loader {
+        id: sendWarningLoader
+
+        property bool sendLater
+        property string warnings
+
+        active: false
+        onLoaded: {
+            if (sendWarningLoader.status === Loader.Ready) {
+                (sendWarningLoader.item as Components.MessageDialog).openDialog();
+            }
+        }
+
+        sourceComponent: Components.MessageDialog {
+            id: sendWarningDialog
+
+            parent: QQC2.Overlay.overlay
+            anchors.centerIn: parent
+            width: Math.min(mailComposition.width - 2 * Kirigami.Units.largeSpacing, 25 * Kirigami.Units.gridUnit)
+            dialogType: Components.MessageDialog.Warning
+            title: KI18n.i18nc("@title:dialog", "Review Message Before Sending")
+            subtitle: sendWarningLoader.warnings
+            standardButtons: QQC2.Dialog.Ok | QQC2.Dialog.Cancel
+
+            Component.onCompleted: {
+                sendWarningDialog.standardButton(QQC2.Dialog.Ok).text = sendWarningLoader.sendLater
+                    ? KI18n.i18nc("@action:button", "Continue to Schedule")
+                    : KI18n.i18nc("@action:button", "Send Anyway");
+                sendWarningDialog.standardButton(QQC2.Dialog.Cancel).text = KI18n.i18nc("@action:button", "Keep Editing");
+            }
+            onAccepted: mailComposition.continueSending(sendWarningLoader.sendLater)
+            onClosed: sendWarningLoader.active = false
         }
     }
 

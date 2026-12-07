@@ -132,6 +132,7 @@ ecm_add_qml_module(merkuro_mail_static
     GENERATE_PLUGIN_SOURCE
     DEPENDENCIES
         QtQuick
+        org.kde.kirigamiaddons.components
         org.kde.kirigamiaddons.formcard
         org.kde.kirigamiaddons.delegates
         org.kde.kirigamiaddons.statefulapp

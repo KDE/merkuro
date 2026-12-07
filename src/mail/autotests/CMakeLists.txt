@@ -18,9 +18,9 @@ target_link_libraries(mimemessagebuildertest PRIVATE
 )
 add_gpg_crypto_test(mimemessagebuildertest merkuro-mail-mimemessagebuildertest)
 
-ecm_add_test(composerstatetest.cpp ../composerstate.cpp ../attachmentmodel.cpp ../mailheadermodel.cpp
+ecm_add_test(composerstatetest.cpp ../composerstate.cpp ../attachmentmodel.cpp ../mailheadermodel.cpp ../subjectutil.cpp
     TEST_NAME composerstatetest
-    LINK_LIBRARIES Qt::Test Qt::Qml
+    LINK_LIBRARIES KF6::Mime KF6::I18n Qt::Test Qt::Qml
     NAME_PREFIX "merkuro-mail-"
 )
 
