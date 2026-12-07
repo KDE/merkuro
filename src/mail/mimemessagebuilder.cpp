@@ -294,13 +294,14 @@ void MimeMessageBuilder::signContent()
             fail(CryptographyError, Kleo::Formatting::errorAsString(result.error()));
             return;
         }
-        if (result.numCreatedSignatures() != 1 || signature.isEmpty()) {
+        const auto createdSignatures = result.createdSignatures();
+        if (createdSignatures.size() != 1 || signature.isEmpty()) {
             fail(CryptographyError, i18n("The cryptography backend did not produce a signature."));
             return;
         }
 
         auto signedContent = multipart("multipart/signed", openPgp ? u"application/pgp-signature"_s : u"application/pkcs7-signature"_s);
-        const auto hash = QString::fromLatin1(result.createdSignature(0).hashAlgorithmAsString()).toLower();
+        const auto hash = QString::fromLatin1(createdSignatures.front().hashAlgorithmAsString()).toLower();
         signedContent->contentType()->setParameter("micalg", openPgp ? u"pgp-"_s + hash : hash);
 
         // Freeze before parsing so reassembly preserves exactly the signed entity.
