@@ -296,6 +296,7 @@ Kirigami.ScrollablePage {
     ListView {
         id: contactsList
         objectName: "contactsList"
+        activeFocusOnTab: true
         reuseItems: true
         section {
             property: ContactManager.showBirthdays ? "birthdaySection" : "display"
@@ -308,7 +309,7 @@ Kirigami.ScrollablePage {
         }
         clip: true
         model: root.contactsModel
-        delegate: Item {
+        delegate: FocusScope {
             id: contactDelegate
 
             required property int index
@@ -342,6 +343,7 @@ Kirigami.ScrollablePage {
                 highlighted: contactDelegate.ListView.isCurrentItem
                 selectionModel: contactSelectionModel
                 dragEnabled: true
+                focus: true
 
                 onClicked: if (contactListItem.mimeType === 'application/x-vnd.kde.contactgroup') {
                     contactSelectionModel.setCurrentIndex(contactSelectionModel.model.index(contactListItem.index, 0), ItemSelectionModel.Current);
