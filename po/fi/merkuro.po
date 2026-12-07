@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: kalendar\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-06 01:08+0000\n"
-"PO-Revision-Date: 2026-10-26 19:27+0200\n"
+"PO-Revision-Date: 2026-11-09 11:43+0200\n"
 "Last-Translator: Tommi Nieminen <translator@legisign.org>\n"
 "Language-Team: Finnish <kde-i18n-doc@kde.org>\n"
 "Language: fi\n"
@@ -187,11 +187,9 @@ msgid "The calendar is no longer available."
 msgstr "Kalenteri ei ole enää käytettävissä."
 
 #: calendar/calendarincidencejob.cpp:89
-#, fuzzy, kde-format
-#| msgctxt "@action:inmenu"
-#| msgid "Delete calendar source"
+#, kde-format
 msgid "The selected calendar is read-only or unavailable."
-msgstr "Poista kalenterilähde"
+msgstr "Valittu kalenteri on vain luettavissa tai ei käytettävissä."
 
 #: calendar/calendarincidencejob.cpp:94
 #, kde-format
@@ -245,33 +243,29 @@ msgid "The selected calendar is read-only."
 msgstr "Valittu kalenteri on vain luettavissa."
 
 #: calendar/calendarincidencejob.cpp:156
-#, fuzzy, kde-format
-#| msgid "No mailbox selected"
+#, kde-format
 msgid "No occurrence selected."
-msgstr "Postilaatikkoa ei ole valittu"
+msgstr "Esiintymää ei ole valittu."
 
 #: calendar/calendarincidencejob.cpp:162
 #, kde-format
 msgid "Unable to create the occurrence exception."
-msgstr ""
+msgstr "Esiintymäpoikkeusta ei voitu luoda."
 
 #: calendar/calendarincidencejob.cpp:256
-#, fuzzy, kde-format
-#| msgid "Change incidence date"
+#, kde-format
 msgid "Change incidence"
-msgstr "Muuta esiintymäpäivää"
+msgstr "Muuta esiintymää"
 
 #: calendar/calendarincidencejob.cpp:260 calendar/calendarincidencejob.cpp:318
-#, fuzzy, kde-format
-#| msgid "The key details are not available."
+#, kde-format
 msgid "The incidence could not be changed."
-msgstr "Avaimen tietoja ei ole saatavilla."
+msgstr "Esiintymää ei voi muuttaa."
 
 #: calendar/calendarincidencejob.cpp:357
-#, fuzzy, kde-format
-#| msgid "The key details are not available."
+#, kde-format
 msgid "The incidence could not be moved."
-msgstr "Avaimen tietoja ei ole saatavilla."
+msgstr "Esiintymää ei voi siirtää."
 
 #: calendar/calendarincidencejob.cpp:362
 #, kde-format
@@ -279,10 +273,9 @@ msgid "The incidence was saved, but could not be moved: %1"
 msgstr "Esiintymä tallennettiin, mutta sitä ei voitu siirtää: %1"
 
 #: calendar/calendarincidencejob.cpp:363
-#, fuzzy, kde-format
-#| msgid "The key details are not available."
+#, kde-format
 msgid "The incidence could not be moved: %1"
-msgstr "Avaimen tietoja ei ole saatavilla."
+msgstr "Esiintymää ei voitu siirtää: %1"
 
 #: calendar/importer.cpp:49
 #, kde-format
@@ -4729,74 +4722,64 @@ msgid "Manual mode"
 msgstr "Mukautettu tila"
 
 #: mail/qml/mailpartview/ICalPart.qml:44
-#, fuzzy, kde-format
-#| msgid "The key details are not available."
+#, kde-format
 msgctxt "@info"
 msgid "This calendar invitation could not be read."
-msgstr "Avaimen tietoja ei ole saatavilla."
+msgstr "Kalenterikutsua ei voitu lukea."
 
 #: mail/qml/mailpartview/ICalPart.qml:66
-#, fuzzy, kde-format
-#| msgid "Calendar"
+#, kde-format
 msgctxt "@title"
 msgid "Calendar event"
-msgstr "Kalenteri"
+msgstr "Kalenteritapahtuma"
 
 #: mail/qml/mailpartview/ICalPart.qml:84
-#, fuzzy, kde-format
-#| msgid "Image request has been cancelled"
+#, kde-format
 msgctxt "@info"
 msgid "This event has been canceled."
-msgstr "Kuvapyyntö on peruttu"
+msgstr "Tapahtuma on peruttu."
 
 #: mail/qml/mailpartview/ICalPart.qml:88
-#, fuzzy, kde-format
-#| msgid "All day"
+#, kde-format
 msgctxt "@info"
 msgid "%1 · All day"
-msgstr "Koko päivä"
+msgstr "%1 · Koko päivä"
 
 #: mail/qml/mailpartview/ICalPart.qml:90
-#, fuzzy, kde-format
-#| msgctxt "@action:inmenu %1 is the name of the action getting reverted"
-#| msgid "Undo: %1"
+#, kde-format
 msgctxt "@info:accessibility"
 msgid "When: %1"
-msgstr "Kumoa: %1"
+msgstr "Milloin: %1"
 
 #: mail/qml/mailpartview/ICalPart.qml:96
-#, fuzzy, kde-format
-#| msgctxt "@label"
-#| msgid "Location"
+#, kde-format
 msgctxt "@info:accessibility"
 msgid "Location: %1"
-msgstr "Sijainti"
+msgstr "Sijainti: %1"
 
 #: mail/qml/mailpartview/ICalPart.qml:100
 #, kde-format
 msgctxt "@info"
 msgid "%1 (organizer)"
-msgstr ""
+msgstr "%1 (järjestäjä)"
 
 #: mail/qml/mailpartview/ICalPart.qml:102
-#, fuzzy, kde-format
-#| msgid "<b>Organizer:</b>"
+#, kde-format
 msgctxt "@info:accessibility"
 msgid "Organizer: %1"
-msgstr "<b>Järjestäjä:</b>"
+msgstr "Järjestäjä: %1"
 
 #: mail/qml/mailpartview/ICalPart.qml:107
-#, fuzzy, kde-format
-#| msgid "Attendee "
+#, kde-format
 msgctxt "@info:accessibility"
 msgid "Attendees: %1"
-msgstr "Osallistuja"
+msgstr "Osallistujat: %1"
 
 #: mail/qml/mailpartview/ICalPart.qml:112
 #, kde-format
 msgctxt "@info:accessibility"
 msgid "Details: %1"
-msgstr ""
+msgstr "Tiedot: %1"
 
 #: mail/qml/mailpartview/ICalPart.qml:122
 #, kde-format
