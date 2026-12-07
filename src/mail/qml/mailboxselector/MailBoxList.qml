@@ -86,6 +86,13 @@ ListView {
                     mailList.currentIndex = model.index;
                 }
 
+                QQC2.ContextMenu.onRequested: {
+                    mailList.collectionId = foldersModel.mapToSource(foldersModel.index(categoryHeader.model.index, 0));
+                    mailList.name = categoryHeader.displayName;
+                    mailList.resourceIdentifier = MailManager.resourceIdentifier(mailList.collectionId);
+                    mailList.mailActionsPopup.popup();
+                }
+
                 text: displayName
                 dropAreaHovered: categoryDropArea.containsDrag
 
@@ -122,17 +129,9 @@ ListView {
 
                 MouseArea {
                     anchors.fill: parent
-                    acceptedButtons: Qt.LeftButton | Qt.RightButton
+                    acceptedButtons: Qt.LeftButton
                     onClicked: mouse => {
-                        if (mouse.button === Qt.LeftButton) {
-                            categoryHeader.trigger();
-                        } else if (mouse.button === Qt.RightButton) {
-                            mailList.collectionId = foldersModel.mapToSource(foldersModel.index(categoryHeader.model.index, 0));
-                            mailList.name = categoryHeader.displayName;
-                            mailList.resourceIdentifier = MailManager.resourceIdentifier(mailList.collectionId);
-
-                            mailList.mailActionsPopup.popup()
-                        }
+                        categoryHeader.trigger();
                     }
                 }
 
@@ -171,6 +170,13 @@ ListView {
                     chosen = true;
                     mailList.folderChosen();
                     mailList.currentIndex = index;
+                }
+
+                QQC2.ContextMenu.onRequested: {
+                    mailList.collectionId = foldersModel.mapToSource(foldersModel.index(controlRoot.model.index, 0));
+                    mailList.name = controlRoot.displayName;
+                    mailList.resourceIdentifier = MailManager.resourceIdentifier(mailList.collectionId);
+                    mailList.mailActionsPopup.popup();
                 }
 
                 Connections {
@@ -228,18 +234,9 @@ ListView {
 
                 MouseArea {
                     anchors.fill: parent
-                    acceptedButtons: Qt.LeftButton | Qt.RightButton
+                    acceptedButtons: Qt.LeftButton
                     onClicked: mouse => {
-                        if (mouse.button === Qt.LeftButton) {
-                            controlRoot.trigger();
-                        }
-                        if (mouse.button === Qt.RightButton) {
-                            mailList.collectionId = foldersModel.mapToSource(foldersModel.index(controlRoot.model.index, 0));
-                            mailList.name = controlRoot.displayName;
-                            mailList.resourceIdentifier = MailManager.resourceIdentifier(mailList.collectionId);
-
-                            mailList.mailActionsPopup.popup();
-                        }
+                        controlRoot.trigger();
                     }
                 }
 

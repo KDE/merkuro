@@ -86,10 +86,7 @@ Item {
     signal starMailRequested()
     signal contextMenuRequested()
 
-    TapHandler {
-        acceptedButtons: Qt.RightButton
-        onTapped: root.contextMenuRequested()
-    }
+    QQC2.ContextMenu.onRequested: root.contextMenuRequested()
 
     Connections {
         target: root.selectionModel

@@ -34,19 +34,16 @@ MouseArea {
 
     anchors.fill: parent
     hoverEnabled: true
-    acceptedButtons: Qt.LeftButton | Qt.RightButton
+    acceptedButtons: Qt.LeftButton
     cursorShape: Qt.PointingHandCursor
 
     onClicked: mouse => {
         if (mouse.button === Qt.LeftButton) {
             collectionDetails = Calendar.CalendarManager.getCollectionDetails(mouseArea.collectionId)
             viewClicked(incidenceData);
-        } else if (mouse.button === Qt.RightButton) {
-            clickX = mouseX;
-            clickY = mouseY;
-            incidenceActions.createObject(mouseArea, {}).popup();
         }
     }
+    QQC2.ContextMenu.onRequested: incidenceActions.createObject(mouseArea, {}).popup();
     onPressAndHold: if(Kirigami.Settings.isMobile) {
         clickX = mouseX;
         clickY = mouseY;
