@@ -81,10 +81,7 @@ Delegates.IndicatorItemDelegate {
     signal starMailRequested()
     signal contextMenuRequested()
 
-    TapHandler {
-        acceptedButtons: Qt.RightButton
-        onTapped: root.contextMenuRequested()
-    }
+    QQC2.ContextMenu.onRequested: root.contextMenuRequested()
 
     onClicked: if (root.selectionModel.hasSelection) {
         root.selectionModel.select(root.selectionModel.model.index(root.index, 0), ItemSelectionModel.Toggle)
