@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kalendar\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-08 01:01+0000\n"
-"PO-Revision-Date: 2026-12-07 17:31+0300\n"
+"POT-Creation-Date: 2026-12-09 01:07+0000\n"
+"PO-Revision-Date: 2026-12-08 17:23+0300\n"
 "Last-Translator: Emir SARI <emir_sari@icloud.com>\n"
 "Language-Team: Turkish <kde-l10n-tr@kde.org>\n"
 "Language: tr\n"
@@ -4143,24 +4143,26 @@ msgstr "Kopya: %1\n"
 msgctxt "Comma-separated words or phrases indicating an email attachment"
 msgid "attachment,attachments,attached"
 msgstr ""
+"ilişik,ilişikler,iliştirdi,iliştirildi,iliştiriyorum,ek,ekler,eklendi,ekledi,"
+"ekliyorum,ataşlıyorum,attachment"
 
 #: mail/composerstate.cpp:108
 #, kde-format
 msgctxt "@info"
 msgid "This message has no subject."
-msgstr ""
+msgstr "Bu iletinin konusu yok."
 
 #: mail/composerstate.cpp:117
 #, kde-format
 msgctxt "@info"
 msgid "This message has no body text."
-msgstr ""
+msgstr "Bu iletide gövde metni yok."
 
 #: mail/composerstate.cpp:121
 #, kde-format
 msgctxt "@info"
 msgid "This message mentions an attachment, but no files are attached."
-msgstr ""
+msgstr "Bu ileti bir ekten söz ediyor; ancak iliştirilmiş dosya yok."
 
 #: mail/identity/identitykeylistmodel.cpp:34
 #, kde-format
@@ -4385,7 +4387,7 @@ msgstr "%1 için kullanılabilir uygun şifreleme anahtarı yok."
 msgid "Signing message…"
 msgstr "İleti imzalanıyor…"
 
-#: mail/mimemessagebuilder.cpp:282 mail/mimemessagebuilder.cpp:347
+#: mail/mimemessagebuilder.cpp:282 mail/mimemessagebuilder.cpp:348
 #, kde-format
 msgid "The cryptography backend is not available."
 msgstr "Kriptografi arka ucu kullanılabilir değil."
@@ -4395,22 +4397,22 @@ msgstr "Kriptografi arka ucu kullanılabilir değil."
 msgid "The signing backend is not available."
 msgstr "İmzalama arka ucu kullanılabilir değil."
 
-#: mail/mimemessagebuilder.cpp:298
+#: mail/mimemessagebuilder.cpp:299
 #, kde-format
 msgid "The cryptography backend did not produce a signature."
 msgstr "Kriptografi arka ucu bir imza üretmedi."
 
-#: mail/mimemessagebuilder.cpp:338
+#: mail/mimemessagebuilder.cpp:339
 #, kde-format
 msgid "Encrypting message…"
 msgstr "İleti şifreleniyor…"
 
-#: mail/mimemessagebuilder.cpp:352
+#: mail/mimemessagebuilder.cpp:353
 #, kde-format
 msgid "The encryption backend is not available."
 msgstr "Şifreleme arka ucu kullanılabilir değil."
 
-#: mail/mimemessagebuilder.cpp:363
+#: mail/mimemessagebuilder.cpp:364
 #, kde-format
 msgid "The cryptography backend did not produce an encrypted message."
 msgstr "Kriptografi arka ucu şifreli bir ileti üretmedi."
@@ -4690,27 +4692,25 @@ msgstr "Daha Sonra Gönder"
 #, kde-format
 msgctxt "@title:dialog"
 msgid "Review Message Before Sending"
-msgstr ""
+msgstr "Göndermeden Önce İletiyi Gözden Geçir"
 
 #: mail/qml/MailComposer.qml:353
 #, kde-format
 msgctxt "@action:button"
 msgid "Continue to Schedule"
-msgstr ""
+msgstr "Planlamayı Sürdür"
 
 #: mail/qml/MailComposer.qml:354
-#, fuzzy, kde-format
-#| msgctxt "@action"
-#| msgid "Send now"
+#, kde-format
 msgctxt "@action:button"
 msgid "Send Anyway"
-msgstr "Şimdi Gönder"
+msgstr "Yine de Gönder"
 
 #: mail/qml/MailComposer.qml:355
 #, kde-format
 msgctxt "@action:button"
 msgid "Keep Editing"
-msgstr ""
+msgstr "Düzenlemeyi Sürdür"
 
 #: mail/qml/MailComposer.qml:371
 #, kde-format

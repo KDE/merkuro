@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: merkuro\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-08 01:01+0000\n"
-"PO-Revision-Date: 2026-12-06 14:53+0100\n"
+"POT-Creation-Date: 2026-12-09 01:07+0000\n"
+"PO-Revision-Date: 2026-12-08 19:14+0100\n"
 "Last-Translator: Mincho Kondarev <mkondarev@yahoo.de>\n"
 "Language-Team: Bulgarian <kde-i18n-doc@kde.org>\n"
 "Language: bg\n"
@@ -4141,25 +4141,26 @@ msgstr "CC: %1\n"
 #, kde-format
 msgctxt "Comma-separated words or phrases indicating an email attachment"
 msgid "attachment,attachments,attached"
-msgstr ""
+msgstr "прикачени,прикачване,прикачвания"
 
 #: mail/composerstate.cpp:108
 #, kde-format
 msgctxt "@info"
 msgid "This message has no subject."
-msgstr ""
+msgstr "Това съобщение няма тема."
 
 #: mail/composerstate.cpp:117
 #, kde-format
 msgctxt "@info"
 msgid "This message has no body text."
-msgstr ""
+msgstr "Това съобщение няма основен текст."
 
 #: mail/composerstate.cpp:121
 #, kde-format
 msgctxt "@info"
 msgid "This message mentions an attachment, but no files are attached."
 msgstr ""
+"В това съобщение се споменава прикачен файл, но няма прикачени файлове."
 
 #: mail/identity/identitykeylistmodel.cpp:34
 #, kde-format
@@ -4389,7 +4390,7 @@ msgstr "Няма подходящ ключ за криптиране за %1."
 msgid "Signing message…"
 msgstr "Подписване на съобщение…"
 
-#: mail/mimemessagebuilder.cpp:282 mail/mimemessagebuilder.cpp:347
+#: mail/mimemessagebuilder.cpp:282 mail/mimemessagebuilder.cpp:348
 #, kde-format
 msgid "The cryptography backend is not available."
 msgstr "Криптографският бекенд не е наличен."
@@ -4399,22 +4400,22 @@ msgstr "Криптографският бекенд не е наличен."
 msgid "The signing backend is not available."
 msgstr "Бекендът за подписване не е наличен."
 
-#: mail/mimemessagebuilder.cpp:298
+#: mail/mimemessagebuilder.cpp:299
 #, kde-format
 msgid "The cryptography backend did not produce a signature."
 msgstr "Криптографският бекенд не генерира подпис."
 
-#: mail/mimemessagebuilder.cpp:338
+#: mail/mimemessagebuilder.cpp:339
 #, kde-format
 msgid "Encrypting message…"
 msgstr "Криптиране на съобщението…"
 
-#: mail/mimemessagebuilder.cpp:352
+#: mail/mimemessagebuilder.cpp:353
 #, kde-format
 msgid "The encryption backend is not available."
 msgstr "Бекендът за криптиране не е наличен."
 
-#: mail/mimemessagebuilder.cpp:363
+#: mail/mimemessagebuilder.cpp:364
 #, kde-format
 msgid "The cryptography backend did not produce an encrypted message."
 msgstr "Криптографският бекенд не генерира криптирано съобщение."
@@ -4694,27 +4695,25 @@ msgstr "Изпращане по-късно"
 #, kde-format
 msgctxt "@title:dialog"
 msgid "Review Message Before Sending"
-msgstr ""
+msgstr "Преглед на съобщението преди изпращане"
 
 #: mail/qml/MailComposer.qml:353
 #, kde-format
 msgctxt "@action:button"
 msgid "Continue to Schedule"
-msgstr ""
+msgstr "Продължаване към планирането"
 
 #: mail/qml/MailComposer.qml:354
-#, fuzzy, kde-format
-#| msgctxt "@action"
-#| msgid "Send now"
+#, kde-format
 msgctxt "@action:button"
 msgid "Send Anyway"
-msgstr "Изпращане сега"
+msgstr "Изпращане въпреки това"
 
 #: mail/qml/MailComposer.qml:355
 #, kde-format
 msgctxt "@action:button"
 msgid "Keep Editing"
-msgstr ""
+msgstr "Продължаване на редактирането"
 
 #: mail/qml/MailComposer.qml:371
 #, kde-format

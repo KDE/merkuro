@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kalendar\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-08 01:01+0000\n"
-"PO-Revision-Date: 2026-12-05 06:07+0100\n"
+"POT-Creation-Date: 2026-12-09 01:07+0000\n"
+"PO-Revision-Date: 2026-12-08 06:03+0100\n"
 "Last-Translator: Temuri Doghonadze <temuri.doghonadze@gmail.com>\n"
 "Language-Team: Georgian <kde-i18n-doc@kde.org>\n"
 "Language: ka\n"
@@ -4141,27 +4141,26 @@ msgstr "CC: %1\n"
 #, kde-format
 msgctxt "Comma-separated words or phrases indicating an email attachment"
 msgid "attachment,attachments,attached"
-msgstr ""
+msgstr "attachment,attachments,attached;მიმაგრებულიფაილი"
 
 #: mail/composerstate.cpp:108
-#, fuzzy, kde-format
-#| msgid "This message has been signed using the key %1."
+#, kde-format
 msgctxt "@info"
 msgid "This message has no subject."
-msgstr "ეს შეტყობინება ხელმოწერილია გასაღებით %1."
+msgstr "ამ შეტყობინებას თემა არ აქვს."
 
 #: mail/composerstate.cpp:117
-#, fuzzy, kde-format
-#| msgid "This message has been signed using the key %1."
+#, kde-format
 msgctxt "@info"
 msgid "This message has no body text."
-msgstr "ეს შეტყობინება ხელმოწერილია გასაღებით %1."
+msgstr "ამ შეტყობინებას ტექსტი არ აქვს."
 
 #: mail/composerstate.cpp:121
 #, kde-format
 msgctxt "@info"
 msgid "This message mentions an attachment, but no files are attached."
 msgstr ""
+"ამ შეტყობინებაში ნახსენებია მიმაგრებული ფაილი, მაგრამ მიმაგრებული არაფერია."
 
 #: mail/identity/identitykeylistmodel.cpp:34
 #, kde-format
@@ -4388,7 +4387,7 @@ msgstr "%1-სთვის შესაფერისი დაშიფვრ�
 msgid "Signing message…"
 msgstr "შეტყობინებაზე ხელმოწერა…"
 
-#: mail/mimemessagebuilder.cpp:282 mail/mimemessagebuilder.cpp:347
+#: mail/mimemessagebuilder.cpp:282 mail/mimemessagebuilder.cpp:348
 #, kde-format
 msgid "The cryptography backend is not available."
 msgstr "კრიპტოგრაფიის უკანაბოლო ხელმისაწვდომი არაა."
@@ -4398,22 +4397,22 @@ msgstr "კრიპტოგრაფიის უკანაბოლო ხ�
 msgid "The signing backend is not available."
 msgstr "ხელმოწერის უკანაბოლო ხელმისაწვდომი არაა."
 
-#: mail/mimemessagebuilder.cpp:298
+#: mail/mimemessagebuilder.cpp:299
 #, kde-format
 msgid "The cryptography backend did not produce a signature."
 msgstr "კრიპტოგრაფიის უკანაბოლომ ხელმოწერა არ შექმნა."
 
-#: mail/mimemessagebuilder.cpp:338
+#: mail/mimemessagebuilder.cpp:339
 #, kde-format
 msgid "Encrypting message…"
 msgstr "შეტყობინების დაშიფვრა…"
 
-#: mail/mimemessagebuilder.cpp:352
+#: mail/mimemessagebuilder.cpp:353
 #, kde-format
 msgid "The encryption backend is not available."
 msgstr "დაშიფვრის უკანაბოლო ხელმისაწვდომი არაა."
 
-#: mail/mimemessagebuilder.cpp:363
+#: mail/mimemessagebuilder.cpp:364
 #, kde-format
 msgid "The cryptography backend did not produce an encrypted message."
 msgstr "კრიპტოგრაფიის უკანაბოლომ დაშიფრული შეტყობინება არ შექმნა."
@@ -4695,28 +4694,25 @@ msgstr "მოგვიანებით გაგზავნა"
 #, kde-format
 msgctxt "@title:dialog"
 msgid "Review Message Before Sending"
-msgstr ""
+msgstr "შეტყობინების გადახედვა გაგზავნამდე"
 
 #: mail/qml/MailComposer.qml:353
-#, fuzzy, kde-format
-#| msgid "Configure Schedule"
+#, kde-format
 msgctxt "@action:button"
 msgid "Continue to Schedule"
-msgstr "გეგმის მორგება"
+msgstr "განრიგის გაგრძელება"
 
 #: mail/qml/MailComposer.qml:354
-#, fuzzy, kde-format
-#| msgctxt "@action"
-#| msgid "Send now"
+#, kde-format
 msgctxt "@action:button"
 msgid "Send Anyway"
-msgstr "ახლა გაგზავნა"
+msgstr "მაინც გაგზავნა"
 
 #: mail/qml/MailComposer.qml:355
 #, kde-format
 msgctxt "@action:button"
 msgid "Keep Editing"
-msgstr ""
+msgstr "ჩასწორების გაგრძელება"
 
 #: mail/qml/MailComposer.qml:371
 #, kde-format

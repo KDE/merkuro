@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-08 01:01+0000\n"
-"PO-Revision-Date: 2026-12-05 12:48+0200\n"
+"POT-Creation-Date: 2026-12-09 01:07+0000\n"
+"PO-Revision-Date: 2026-12-08 13:52+0200\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
@@ -4206,26 +4206,26 @@ msgstr "Копія: %1\n"
 msgctxt "Comma-separated words or phrases indicating an email attachment"
 msgid "attachment,attachments,attached"
 msgstr ""
+"attachment,attachments,attached,долучення,приєднання,додаток,долучено,додати,"
+"приєднати"
 
 #: mail/composerstate.cpp:108
-#, fuzzy, kde-format
-#| msgid "This message has been signed using the key %1."
+#, kde-format
 msgctxt "@info"
 msgid "This message has no subject."
-msgstr "Це повідомлення підписано за допомогою ключа %1."
+msgstr "У цього повідомлення немає теми."
 
 #: mail/composerstate.cpp:117
-#, fuzzy, kde-format
-#| msgid "This message has been signed using the key %1."
+#, kde-format
 msgctxt "@info"
 msgid "This message has no body text."
-msgstr "Це повідомлення підписано за допомогою ключа %1."
+msgstr "У цього повідомлення немає текстового вмісту."
 
 #: mail/composerstate.cpp:121
 #, kde-format
 msgctxt "@info"
 msgid "This message mentions an attachment, but no files are attached."
-msgstr ""
+msgstr "У повідомленні згадано долучення, але жодного файла не долучено."
 
 #: mail/identity/identitykeylistmodel.cpp:34
 #, kde-format
@@ -4458,7 +4458,7 @@ msgstr "Немає доступного відповідного ключа дл
 msgid "Signing message…"
 msgstr "Підписування повідомлення…"
 
-#: mail/mimemessagebuilder.cpp:282 mail/mimemessagebuilder.cpp:347
+#: mail/mimemessagebuilder.cpp:282 mail/mimemessagebuilder.cpp:348
 #, kde-format
 msgid "The cryptography backend is not available."
 msgstr "Модуль шифрування недоступний."
@@ -4468,22 +4468,22 @@ msgstr "Модуль шифрування недоступний."
 msgid "The signing backend is not available."
 msgstr "Модуль підписування недоступний."
 
-#: mail/mimemessagebuilder.cpp:298
+#: mail/mimemessagebuilder.cpp:299
 #, kde-format
 msgid "The cryptography backend did not produce a signature."
 msgstr "Модуль шифрування не видав підпису."
 
-#: mail/mimemessagebuilder.cpp:338
+#: mail/mimemessagebuilder.cpp:339
 #, kde-format
 msgid "Encrypting message…"
 msgstr "Шифрування повідомлення…"
 
-#: mail/mimemessagebuilder.cpp:352
+#: mail/mimemessagebuilder.cpp:353
 #, kde-format
 msgid "The encryption backend is not available."
 msgstr "Модуль шифрування недоступний."
 
-#: mail/mimemessagebuilder.cpp:363
+#: mail/mimemessagebuilder.cpp:364
 #, kde-format
 msgid "The cryptography backend did not produce an encrypted message."
 msgstr "Модуль шифрування не видав зашифрованого повідомлення."
@@ -4765,19 +4765,16 @@ msgstr "Надіслати пізніше"
 #, kde-format
 msgctxt "@title:dialog"
 msgid "Review Message Before Sending"
-msgstr ""
+msgstr "Перегляд повідомлення перед надсиланням"
 
 #: mail/qml/MailComposer.qml:353
-#, fuzzy, kde-format
-#| msgid "Configure Schedule"
+#, kde-format
 msgctxt "@action:button"
 msgid "Continue to Schedule"
-msgstr "Налаштувати розклад"
+msgstr "Продовжити змінювати розклад"
 
 #: mail/qml/MailComposer.qml:354
-#, fuzzy, kde-format
-#| msgctxt "@action"
-#| msgid "Send now"
+#, kde-format
 msgctxt "@action:button"
 msgid "Send Anyway"
 msgstr "Надіслати зараз"
@@ -4786,7 +4783,7 @@ msgstr "Надіслати зараз"
 #, kde-format
 msgctxt "@action:button"
 msgid "Keep Editing"
-msgstr ""
+msgstr "Продовжити редагування"
 
 #: mail/qml/MailComposer.qml:371
 #, kde-format

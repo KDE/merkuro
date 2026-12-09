@@ -9,8 +9,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kalendar\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-08 01:01+0000\n"
-"PO-Revision-Date: 2026-12-05 05:46-0300\n"
+"POT-Creation-Date: 2026-12-09 01:07+0000\n"
+"PO-Revision-Date: 2026-12-08 06:21-0300\n"
 "Last-Translator: Marcus Gama <marcus.gama@kde.org>\n"
 "Language-Team: Brazilian Portuguese <kde-i18n-pt_BR@kde.org>\n"
 "Language: pt_BR\n"
@@ -4153,27 +4153,25 @@ msgstr "CC: %1\n"
 #, kde-format
 msgctxt "Comma-separated words or phrases indicating an email attachment"
 msgid "attachment,attachments,attached"
-msgstr ""
+msgstr "anexo,anexos,anexado"
 
 #: mail/composerstate.cpp:108
-#, fuzzy, kde-format
-#| msgid "This message has been signed using the key %1."
+#, kde-format
 msgctxt "@info"
 msgid "This message has no subject."
-msgstr "Esta mensagem foi assinada usando a chave %1."
+msgstr "Esta mensagem não tem assunto."
 
 #: mail/composerstate.cpp:117
-#, fuzzy, kde-format
-#| msgid "This message has been signed using the key %1."
+#, kde-format
 msgctxt "@info"
 msgid "This message has no body text."
-msgstr "Esta mensagem foi assinada usando a chave %1."
+msgstr "Esta mensagem não possui corpo de texto."
 
 #: mail/composerstate.cpp:121
 #, kde-format
 msgctxt "@info"
 msgid "This message mentions an attachment, but no files are attached."
-msgstr ""
+msgstr "Esta mensagem menciona um anexo, mas não há arquivos anexados."
 
 #: mail/identity/identitykeylistmodel.cpp:34
 #, kde-format
@@ -4404,7 +4402,7 @@ msgstr "Não há uma chave de criptografia adequada disponível para %1."
 msgid "Signing message…"
 msgstr "Assinando mensagem…"
 
-#: mail/mimemessagebuilder.cpp:282 mail/mimemessagebuilder.cpp:347
+#: mail/mimemessagebuilder.cpp:282 mail/mimemessagebuilder.cpp:348
 #, kde-format
 msgid "The cryptography backend is not available."
 msgstr "O backend de criptografia não está disponível."
@@ -4414,22 +4412,22 @@ msgstr "O backend de criptografia não está disponível."
 msgid "The signing backend is not available."
 msgstr "O backend de assinatura não está disponível."
 
-#: mail/mimemessagebuilder.cpp:298
+#: mail/mimemessagebuilder.cpp:299
 #, kde-format
 msgid "The cryptography backend did not produce a signature."
 msgstr "O backend de criptografia não gerou uma assinatura."
 
-#: mail/mimemessagebuilder.cpp:338
+#: mail/mimemessagebuilder.cpp:339
 #, kde-format
 msgid "Encrypting message…"
 msgstr "Criptografando mensagem…"
 
-#: mail/mimemessagebuilder.cpp:352
+#: mail/mimemessagebuilder.cpp:353
 #, kde-format
 msgid "The encryption backend is not available."
 msgstr "O backend de criptografia não está disponível."
 
-#: mail/mimemessagebuilder.cpp:363
+#: mail/mimemessagebuilder.cpp:364
 #, kde-format
 msgid "The cryptography backend did not produce an encrypted message."
 msgstr "O backend de criptografia não gerou uma mensagem criptografada."
@@ -4709,28 +4707,25 @@ msgstr "Enviar mais tarde"
 #, kde-format
 msgctxt "@title:dialog"
 msgid "Review Message Before Sending"
-msgstr ""
+msgstr "Revise a mensagem antes de enviar"
 
 #: mail/qml/MailComposer.qml:353
-#, fuzzy, kde-format
-#| msgid "Configure Schedule"
+#, kde-format
 msgctxt "@action:button"
 msgid "Continue to Schedule"
-msgstr "Configurar agenda"
+msgstr "Prosseguir para o agendamento"
 
 #: mail/qml/MailComposer.qml:354
-#, fuzzy, kde-format
-#| msgctxt "@action"
-#| msgid "Send now"
+#, kde-format
 msgctxt "@action:button"
 msgid "Send Anyway"
-msgstr "Enviar agora"
+msgstr "Enviar assim mesmo"
 
 #: mail/qml/MailComposer.qml:355
 #, kde-format
 msgctxt "@action:button"
 msgid "Keep Editing"
-msgstr ""
+msgstr "Continuar editando"
 
 #: mail/qml/MailComposer.qml:371
 #, kde-format

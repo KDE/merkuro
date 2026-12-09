@@ -9,8 +9,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kalendar\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-08 01:01+0000\n"
-"PO-Revision-Date: 2026-11-03 21:50+0900\n"
+"POT-Creation-Date: 2026-12-09 01:07+0000\n"
+"PO-Revision-Date: 2026-12-08 23:49+0900\n"
 "Last-Translator: Kisaragi Hiu <mail@kisaragi-hiu.com>\n"
 "Language-Team: Traditional Chinese <zh-l10n@lists.slat.org>\n"
 "Language: zh_TW\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Lokalize 26.11.70\n"
+"X-Generator: Lokalize 27.03.70\n"
 
 #: calendar/calendarapplication.cpp:25 calendar/calendarapplication.cpp:29
 #: calendar/qml/MainViews/TodoView.qml:66
@@ -120,7 +120,7 @@ msgstr "跳到日期…"
 #: calendar/qml/Controls/DayTapHandler.qml:27
 #, kde-format
 msgid "New Event…"
-msgstr "新事件…"
+msgstr "新活動…"
 
 #: calendar/calendarapplication.cpp:221
 #: calendar/qml/Controls/DayTapHandler.qml:34
@@ -476,7 +476,7 @@ msgid ""
 "file?\n"
 " "
 msgstr ""
-"您想要將這個行事曆檔案的事件和工作合併到您現存的形式裡，還是想要從這個檔案建"
+"您想要將這個行事曆檔案的活動和工作合併到您現存的行事曆，還是想要從這個檔案建"
 "立新的行事曆呢？\n"
 " "
 
@@ -501,13 +501,13 @@ msgstr "取消"
 #: calendar/qml/Controls/IncidenceInfoContents.qml:122
 #, kde-format
 msgid "This event is recurring"
-msgstr "這個事件會重複"
+msgstr "這個活動會重複"
 
 #: calendar/qml/Controls/IncidenceInfoContents.qml:133
 #, kde-format
 msgid "This event has reminder"
 msgid_plural "This event has reminders"
-msgstr[0] "這個事件有提醒"
+msgstr[0] "這個活動有提醒"
 
 #: calendar/qml/Controls/IncidenceInfoContents.qml:155
 #, kde-format
@@ -589,7 +589,7 @@ msgstr "<b>提醒：</b>"
 #: calendar/qml/Controls/IncidenceInfoContents.qml:532
 #, kde-format
 msgid "<b>Organizer:</b>"
-msgstr "<b>組織者：</b>"
+msgstr "<b>發起人：</b>"
 
 #: calendar/qml/Controls/IncidenceInfoContents.qml:549
 #, kde-format
@@ -995,7 +995,7 @@ msgstr "為您的工作新增標題"
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:340
 #, kde-format
 msgid "Add a title for your event"
-msgstr "為您的事件新增標題"
+msgstr "為您的活動新增標題"
 
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:342
 #, kde-format
@@ -1159,11 +1159,10 @@ msgid "Fill in Manually"
 msgstr "手動填入"
 
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:770
-#, fuzzy, kde-format
-#| msgid "<b>Organizer:</b>"
+#, kde-format
 msgctxt "@label:listbox"
 msgid "Organizer:"
-msgstr "<b>組織者：</b>"
+msgstr "發起人："
 
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:782
 #, kde-format
@@ -1522,12 +1521,12 @@ msgstr "天"
 #: calendar/qml/incidenceeditor/ReminderDelegate.qml:161
 #, kde-format
 msgid "before start of event"
-msgstr "事件開始之前"
+msgstr "活動開始之前"
 
 #: calendar/qml/incidenceeditor/ReminderDelegate.qml:162
 #, kde-format
 msgid "after start of event"
-msgstr "事件開始之後"
+msgstr "活動開始之後"
 
 #: calendar/qml/incidenceeditor/ReminderDelegate.qml:172
 #, kde-format
@@ -1549,7 +1548,7 @@ msgstr "建立"
 #, kde-format
 msgctxt "@action:button"
 msgid "New Event…"
-msgstr "新事件…"
+msgstr "新活動…"
 
 #: calendar/qml/Main.qml:293
 #, kde-format
@@ -1697,11 +1696,9 @@ msgid "Next Month"
 msgstr "下一個月"
 
 #: calendar/qml/MainViews/SchedulePage.qml:359
-#, fuzzy, kde-format
-#| msgctxt "@title:group"
-#| msgid "Recent events"
+#, kde-format
 msgid "No events"
-msgstr "最近的活動"
+msgstr "沒有活動"
 
 #: calendar/qml/MainViews/SchedulePage.qml:361
 #, kde-format
@@ -1802,7 +1799,7 @@ msgstr "假日"
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Display Events"
-msgstr "顯示事件"
+msgstr "顯示活動"
 
 #: calendar/qml/Menus/CalendarItemMenu.qml:62
 #, kde-format
@@ -1906,29 +1903,22 @@ msgstr "排序工作"
 
 #: calendar/qml/Settings/ConfigurationsView.qml:12
 #: calendar/qml/Settings/SourceSettingsPage.qml:17
-#, fuzzy, kde-format
-#| msgctxt ""
-#| "@title:group Title for the list of sending accounts which are SMTP email "
-#| "accounts"
-#| msgid "Sending Accounts"
+#, kde-format
 msgid "Calendars & Accounts"
-msgstr "寄件帳號"
+msgstr "行事曆與帳號"
 
 #: calendar/qml/Settings/ConfigurationsView.qml:18
 #: calendar/qml/Settings/TaskSettingsPage.qml:14
 #: calendar/qml/Settings/ViewSettingsPage.qml:15
-#, fuzzy, kde-format
-#| msgid "Calendars"
+#, kde-format
 msgid "Calendar Views"
-msgstr "行事曆"
+msgstr "行事曆檢視"
 
 #: calendar/qml/Settings/ConfigurationsView.qml:32
 #: calendar/qml/Settings/LocationSettingsPage.qml:11
-#, fuzzy, kde-format
-#| msgctxt "@label"
-#| msgid "Location"
+#, kde-format
 msgid "Locations"
-msgstr "位置"
+msgstr "地點"
 
 #: calendar/qml/Settings/ConfigurationsView.qml:40
 #: calendar/qml/Settings/FreeBusySettingsPage.qml:14
@@ -1939,7 +1929,7 @@ msgstr "行程資訊"
 #: calendar/qml/Settings/FreeBusySettingsPage.qml:17
 #, kde-format
 msgid "Publishing"
-msgstr ""
+msgstr "發布"
 
 #: calendar/qml/Settings/FreeBusySettingsPage.qml:25
 #, kde-format
@@ -1960,18 +1950,17 @@ msgstr "自動發佈您的行程資訊"
 #: calendar/qml/Settings/FreeBusySettingsPage.qml:41
 #, kde-format
 msgid "Minimum upload interval (minutes)"
-msgstr ""
+msgstr "最低上傳間隔（分）"
 
 #: calendar/qml/Settings/FreeBusySettingsPage.qml:53
-#, fuzzy, kde-format
-#| msgid "Number of days of availability info to publish: "
+#, kde-format
 msgid "Days of availability to publish"
-msgstr "發佈多少天的行程資訊："
+msgstr "發佈多少天的行程資訊"
 
 #: calendar/qml/Settings/FreeBusySettingsPage.qml:65
 #, kde-format
 msgid "Publishing Server"
-msgstr ""
+msgstr "發布伺服器"
 
 #: calendar/qml/Settings/FreeBusySettingsPage.qml:73
 #: calendar/qml/Settings/FreeBusySettingsPage.qml:154
@@ -1998,9 +1987,7 @@ msgid "Save password"
 msgstr "儲存密碼"
 
 #: calendar/qml/Settings/FreeBusySettingsPage.qml:113
-#, fuzzy, kde-format
-#| msgctxt "@title"
-#| msgid "Retrieval"
+#, kde-format
 msgid "Retrieving"
 msgstr "取得"
 
@@ -2022,22 +2009,19 @@ msgid "Use full email address for retrieval"
 msgstr "使用完整電子郵件地址來取得行程資訊"
 
 #: calendar/qml/Settings/FreeBusySettingsPage.qml:146
-#, fuzzy, kde-format
-#| msgctxt "@title"
-#| msgid "Retrieval"
+#, kde-format
 msgid "Retrieval Server"
-msgstr "取得"
+msgstr "取得伺服器"
 
 #: calendar/qml/Settings/FreeBusySettingsPage.qml:194
-#, fuzzy, kde-format
-#| msgid "Exceptions:"
+#, kde-format
 msgid "Actions"
-msgstr "例外："
+msgstr "動作"
 
 #: calendar/qml/Settings/FreeBusySettingsPage.qml:202
 #, kde-format
 msgid "Publish now"
-msgstr ""
+msgstr "現在發布"
 
 #: calendar/qml/Settings/FreeBusySettingsPage.qml:211
 #, kde-format
@@ -2058,13 +2042,12 @@ msgstr "傳送"
 #: calendar/qml/Settings/LocationSettingsPage.qml:14
 #, kde-format
 msgid "Maps and Location Search"
-msgstr ""
+msgstr "地圖與地點搜尋"
 
 #: calendar/qml/Settings/LocationSettingsPage.qml:23
-#, fuzzy, kde-format
-#| msgid "Unable to find location."
+#, kde-format
 msgid "Enable maps and location search"
-msgstr "找不到位置。"
+msgstr "啟用地圖與地點搜尋"
 
 #: calendar/qml/Settings/LocationSettingsPage.qml:24
 #, kde-format
@@ -2102,20 +2085,17 @@ msgid "Show tasks in calendar views"
 msgstr "在行事曆檢視中顯示工作"
 
 #: calendar/qml/Settings/TaskSettingsPage.qml:35
-#, fuzzy, kde-format
-#| msgid "Show sub-tasks in calendar views"
+#, kde-format
 msgid "Show subtasks in calendar views"
 msgstr "在行事曆檢視中顯示子工作"
 
 #: calendar/qml/Settings/TaskSettingsPage.qml:46
-#, fuzzy, kde-format
-#| msgid "Tasks View"
+#, kde-format
 msgid "Task View"
 msgstr "工作檢視"
 
 #: calendar/qml/Settings/TaskSettingsPage.qml:55
-#, fuzzy, kde-format
-#| msgid "Show completed sub-tasks"
+#, kde-format
 msgid "Show completed subtasks"
 msgstr "顯示已完成的子工作"
 
@@ -2125,42 +2105,35 @@ msgid "Show holidays in calendar views"
 msgstr "在行事曆檢視中顯示假日"
 
 #: calendar/qml/Settings/ViewSettingsPage.qml:39
-#, fuzzy, kde-format
-#| msgctxt "@label:listbox"
-#| msgid "Select Holiday Regions"
+#, kde-format
 msgctxt "@label:listbox"
 msgid "Holiday regions"
-msgstr "選擇假日區域"
+msgstr "假日區域"
 
 #: calendar/qml/Settings/ViewSettingsPage.qml:119
-#, fuzzy, kde-format
-#| msgctxt "@title:group"
-#| msgid "Recent emails"
+#, kde-format
 msgid "Event Details"
-msgstr "最近的電子郵件"
+msgstr "活動詳細資訊"
 
 #: calendar/qml/Settings/ViewSettingsPage.qml:128
-#, fuzzy, kde-format
-#| msgid "On event start"
+#, kde-format
 msgid "Open event details in"
-msgstr "於事件開始"
+msgstr "活動詳細資訊開啟方式"
 
 #: calendar/qml/Settings/ViewSettingsPage.qml:131
 #, kde-format
 msgid "Popup"
-msgstr ""
+msgstr "彈出視窗"
 
 #: calendar/qml/Settings/ViewSettingsPage.qml:131
-#, fuzzy, kde-format
-#| msgctxt "@action:inmenu"
-#| msgid "Hide all"
+#, kde-format
 msgid "Side panel"
-msgstr "隱藏全部"
+msgstr "側邊面板"
 
 #: calendar/qml/Settings/ViewSettingsPage.qml:145
 #, kde-format
 msgid "Past event transparency"
-msgstr "過去事件透明度"
+msgstr "過去活動透明度"
 
 #: calendar/qml/Settings/ViewSettingsPage.qml:172
 #, kde-format
@@ -2188,10 +2161,9 @@ msgid "Right"
 msgstr "置右"
 
 #: calendar/qml/Settings/ViewSettingsPage.qml:203
-#, fuzzy, kde-format
-#| msgid "Weekday label length:"
+#, kde-format
 msgid "Weekday label length"
-msgstr "星期幾標籤長度："
+msgstr "星期幾文字長度"
 
 #: calendar/qml/Settings/ViewSettingsPage.qml:208
 #, kde-format
@@ -2211,50 +2183,45 @@ msgstr "僅字母 (M)"
 #: calendar/qml/Settings/ViewSettingsPage.qml:227
 #, kde-format
 msgid "Hide empty days"
-msgstr "隱藏沒有事件的天數"
+msgstr "隱藏沒有活動的天數"
 
 #: calendar/qml/Settings/ViewSettingsPage.qml:238
 #, kde-format
 msgid "Advanced Presentation"
-msgstr ""
+msgstr "進階展現"
 
 #: calendar/qml/Settings/ViewSettingsPage.qml:247
-#, fuzzy, kde-format
-#| msgid "Month View"
+#, kde-format
 msgid "Month view"
 msgstr "月份檢視"
 
 #: calendar/qml/Settings/ViewSettingsPage.qml:249
 #: calendar/qml/Settings/ViewSettingsPage.qml:268
-#, fuzzy, kde-format
-#| msgid "Swipeable week view requires higher system performance."
+#, kde-format
 msgid "Swipeable views require higher system performance."
-msgstr "可滑動的單週檢視需要更多系統效能。"
+msgstr "可滑動的檢視需要更多系統效能。"
 
 #: calendar/qml/Settings/ViewSettingsPage.qml:253
 #: calendar/qml/Settings/ViewSettingsPage.qml:272
-#, fuzzy, kde-format
-#| msgid "Swipeable week view"
+#, kde-format
 msgid "Swipeable"
-msgstr "可滑動的單週檢視"
+msgstr "可滑動"
 
 #: calendar/qml/Settings/ViewSettingsPage.qml:254
 #: calendar/qml/Settings/ViewSettingsPage.qml:273
 #, kde-format
 msgid "Basic"
-msgstr ""
+msgstr "基本"
 
 #: calendar/qml/Settings/ViewSettingsPage.qml:266
-#, fuzzy, kde-format
-#| msgid "Week View"
+#, kde-format
 msgid "Week view"
 msgstr "單週檢視"
 
 #: calendar/qml/Settings/ViewSettingsPage.qml:284
-#, fuzzy, kde-format
-#| msgid "Grid border width (pixels):"
+#, kde-format
 msgid "Month grid border width (pixels)"
-msgstr "格線邊框寬度（像素）："
+msgstr "月份格線邊框寬度（像素）"
 
 #: calendar/recurrencedata.cpp:40
 #, kde-format
@@ -2365,17 +2332,17 @@ msgstr "%1 分鐘"
 #: calendar/utils.cpp:47
 #, kde-format
 msgid "%1 before start of event"
-msgstr "事件開始之前 %1"
+msgstr "活動開始之前 %1"
 
 #: calendar/utils.cpp:49
 #, kde-format
 msgid "%1 after start of event"
-msgstr "事件開始之後 %1"
+msgstr "活動開始之後 %1"
 
 #: calendar/utils.cpp:51
 #, kde-format
 msgid "On event start"
-msgstr "於事件開始"
+msgstr "於活動開始"
 
 #: components/abstractmerkuroapplication.cpp:31
 #, kde-format
@@ -4014,11 +3981,10 @@ msgid "Add New Address Book Source…"
 msgstr "新增通訊錄來源…"
 
 #: contacts/qml/Sidebar.qml:42
-#, fuzzy, kde-format
-#| msgid "Contacts"
+#, kde-format
 msgctxt "@info:accessible"
 msgid "Contacts sidebar"
-msgstr "聯絡人"
+msgstr "聯絡人側邊欄"
 
 #: contacts/qml/Sidebar.qml:123
 #, kde-format
@@ -4030,13 +3996,13 @@ msgstr "生日"
 #, kde-format
 msgctxt "@info:accessible Address book group state"
 msgid "Expanded"
-msgstr ""
+msgstr "已展開"
 
 #: contacts/qml/Sidebar.qml:209
 #, kde-format
 msgctxt "@info:accessible Address book group state"
 msgid "Collapsed"
-msgstr ""
+msgstr "已收起"
 
 #: launcher/main.cpp:36
 #, kde-format
@@ -4071,13 +4037,13 @@ msgstr "未知"
 #, kde-format
 msgctxt "@info"
 msgid "%1 accepted this invitation."
-msgstr ""
+msgstr "%1 已接受這個邀請。"
 
 #: mail/calendarinvitation.cpp:151
 #, kde-format
 msgctxt "@info"
 msgid "%1 declined this invitation."
-msgstr ""
+msgstr "%1 已拒絕這個邀請。"
 
 #: mail/calendarinvitation.cpp:182
 #, kde-format
@@ -4095,10 +4061,9 @@ msgid "You declined this invitation. A response has been queued."
 msgstr ""
 
 #: mail/composerhelper.cpp:52
-#, fuzzy, kde-format
-#| msgid "The incidence could not be changed."
+#, kde-format
 msgid "The original message could not be decrypted."
-msgstr "事件無法變更。"
+msgstr "原始信件無法解密。"
 
 #: mail/composerhelper.cpp:134
 #, kde-format
@@ -4196,22 +4161,19 @@ msgid ""
 msgstr ""
 
 #: mail/invitationresponsejob.cpp:85
-#, fuzzy, kde-format
-#| msgctxt "@title:group"
-#| msgid "Attendees"
+#, kde-format
 msgid "Accepted: %1"
-msgstr "參加者"
+msgstr "接受：%1"
 
 #: mail/invitationresponsejob.cpp:85
 #, kde-format
 msgid "Declined: %1"
-msgstr ""
+msgstr "拒絕：%1"
 
 #: mail/invitationresponsejob.cpp:115
-#, fuzzy, kde-format
-#| msgid "The incidence was saved, but could not be moved: %1"
+#, kde-format
 msgid "The calendar was updated, but the response could not be queued: %1"
-msgstr "事件已儲存，但無法移動：%1"
+msgstr "行事曆已更新，但無法佇列回應：%1"
 
 #: mail/mailapplication.cpp:26
 #, kde-format
@@ -4331,12 +4293,12 @@ msgstr "該聯絡人已不再可用。"
 #: mail/mailclient.cpp:232
 #, kde-format
 msgid "Queueing message…"
-msgstr ""
+msgstr "正在佇列信件…"
 
 #: mail/mailclient.cpp:237 mail/mimemessagebuilder.cpp:157
 #, kde-format
 msgid "Preparing message…"
-msgstr ""
+msgstr "正在準備信件…"
 
 #: mail/mailclient.cpp:314
 #, kde-format
@@ -4370,7 +4332,7 @@ msgstr ""
 #: mail/mimemessagebuilder.cpp:220
 #, kde-format
 msgid "Finding signing and encryption keys…"
-msgstr ""
+msgstr "正在尋找簽署與加密金鑰…"
 
 #: mail/mimemessagebuilder.cpp:239
 #, kde-format
@@ -4381,47 +4343,44 @@ msgstr ""
 #: mail/mimemessagebuilder.cpp:244
 #, kde-format
 msgid "No suitable signing or encryption keys are available."
-msgstr ""
+msgstr "沒有適合的簽署或加密金鑰可用。"
 
 #: mail/mimemessagebuilder.cpp:254
 #, kde-format
 msgid "No suitable encryption key is available for %1."
-msgstr ""
+msgstr "%1 沒有適合的加密金鑰。"
 
 #: mail/mimemessagebuilder.cpp:276
 #, kde-format
 msgid "Signing message…"
-msgstr ""
+msgstr "正在簽署訊息…"
 
-#: mail/mimemessagebuilder.cpp:282 mail/mimemessagebuilder.cpp:347
-#, fuzzy, kde-format
-#| msgid "The incidence is not available."
+#: mail/mimemessagebuilder.cpp:282 mail/mimemessagebuilder.cpp:348
+#, kde-format
 msgid "The cryptography backend is not available."
-msgstr "事件不可用。"
+msgstr "密碼學後端程式不可用。"
 
 #: mail/mimemessagebuilder.cpp:287
-#, fuzzy, kde-format
-#| msgid "The incidence is not available."
+#, kde-format
 msgid "The signing backend is not available."
-msgstr "事件不可用。"
+msgstr "簽署後端程式不可用。"
 
-#: mail/mimemessagebuilder.cpp:298
+#: mail/mimemessagebuilder.cpp:299
 #, kde-format
 msgid "The cryptography backend did not produce a signature."
 msgstr ""
 
-#: mail/mimemessagebuilder.cpp:338
+#: mail/mimemessagebuilder.cpp:339
 #, kde-format
 msgid "Encrypting message…"
 msgstr ""
 
-#: mail/mimemessagebuilder.cpp:352
-#, fuzzy, kde-format
-#| msgid "The incidence is not available."
+#: mail/mimemessagebuilder.cpp:353
+#, kde-format
 msgid "The encryption backend is not available."
-msgstr "事件不可用。"
+msgstr "加密後端程式不可用。"
 
-#: mail/mimemessagebuilder.cpp:363
+#: mail/mimemessagebuilder.cpp:364
 #, kde-format
 msgid "The cryptography backend did not produce an encrypted message."
 msgstr ""
@@ -4639,7 +4598,7 @@ msgstr "回覆地址："
 #, kde-format
 msgctxt "@label"
 msgid "Recipient"
-msgstr ""
+msgstr "收件者"
 
 #: mail/qml/MailComposer.qml:168
 #, kde-format
@@ -4650,41 +4609,37 @@ msgstr "主旨："
 #, kde-format
 msgctxt "@label"
 msgid "Security:"
-msgstr ""
+msgstr "安全性："
 
 #: mail/qml/MailComposer.qml:191
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "New Message"
+#, kde-format
 msgctxt "@option:check"
 msgid "Sign message"
-msgstr "新信件"
+msgstr "簽署信件"
 
 #: mail/qml/MailComposer.qml:197
 #, kde-format
 msgctxt "@option:check"
 msgid "Encrypt message"
-msgstr ""
+msgstr "加密信件"
 
 #: mail/qml/MailComposer.qml:204
-#, fuzzy, kde-format
-#| msgctxt "@title:group"
-#| msgid "Cryptographic Certificates"
+#, kde-format
 msgctxt "@label"
 msgid "Cryptography protocol"
-msgstr "數位憑證"
+msgstr "加密協定"
 
 #: mail/qml/MailComposer.qml:208
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "OpenPGP"
-msgstr ""
+msgstr "OpenPGP"
 
 #: mail/qml/MailComposer.qml:209
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "S/MIME"
-msgstr ""
+msgstr "S/MIME"
 
 #: mail/qml/MailComposer.qml:297
 #, kde-format
@@ -4702,28 +4657,25 @@ msgstr "稍後傳送"
 #, kde-format
 msgctxt "@title:dialog"
 msgid "Review Message Before Sending"
-msgstr ""
+msgstr "傳送前先再次確認信件"
 
 #: mail/qml/MailComposer.qml:353
-#, fuzzy, kde-format
-#| msgid "Configure Schedule"
+#, kde-format
 msgctxt "@action:button"
 msgid "Continue to Schedule"
-msgstr "設定行程"
+msgstr "繼續排程"
 
 #: mail/qml/MailComposer.qml:354
-#, fuzzy, kde-format
-#| msgctxt "@action"
-#| msgid "Send now"
+#, kde-format
 msgctxt "@action:button"
 msgid "Send Anyway"
-msgstr "立即傳送"
+msgstr "仍然要傳送"
 
 #: mail/qml/MailComposer.qml:355
 #, kde-format
 msgctxt "@action:button"
 msgid "Keep Editing"
-msgstr ""
+msgstr "繼續編輯"
 
 #: mail/qml/MailComposer.qml:371
 #, kde-format
@@ -4738,107 +4690,94 @@ msgid "Manual mode"
 msgstr "手動模式"
 
 #: mail/qml/mailpartview/ICalPart.qml:44
-#, fuzzy, kde-format
-#| msgid "The incidence could not be moved."
+#, kde-format
 msgctxt "@info"
 msgid "This calendar invitation could not be read."
-msgstr "事件無法移動。"
+msgstr "無法讀取這個行事曆邀請。"
 
 #: mail/qml/mailpartview/ICalPart.qml:66
-#, fuzzy, kde-format
-#| msgid "Calendar"
+#, kde-format
 msgctxt "@title"
 msgid "Calendar event"
-msgstr "行事曆"
+msgstr "行事曆活動"
 
 #: mail/qml/mailpartview/ICalPart.qml:84
-#, fuzzy, kde-format
-#| msgid "Image request has been cancelled"
+#, kde-format
 msgctxt "@info"
 msgid "This event has been canceled."
-msgstr "已取消影像請求"
+msgstr "這個活動已被取消。"
 
 #: mail/qml/mailpartview/ICalPart.qml:88
-#, fuzzy, kde-format
-#| msgid "All day"
+#, kde-format
 msgctxt "@info"
 msgid "%1 · All day"
-msgstr "整天"
+msgstr "%1 · 整天"
 
 #: mail/qml/mailpartview/ICalPart.qml:90
-#, fuzzy, kde-format
-#| msgctxt "@action:inmenu %1 is the name of the action getting reverted"
-#| msgid "Undo: %1"
+#, kde-format
 msgctxt "@info:accessibility"
 msgid "When: %1"
-msgstr "復原：%1"
+msgstr "在什麼時候：%1"
 
 #: mail/qml/mailpartview/ICalPart.qml:96
-#, fuzzy, kde-format
-#| msgctxt "@label"
-#| msgid "Location"
+#, kde-format
 msgctxt "@info:accessibility"
 msgid "Location: %1"
-msgstr "位置"
+msgstr "地點：%1"
 
 #: mail/qml/mailpartview/ICalPart.qml:100
 #, kde-format
 msgctxt "@info"
 msgid "%1 (organizer)"
-msgstr ""
+msgstr "%1（發起人）"
 
 #: mail/qml/mailpartview/ICalPart.qml:102
-#, fuzzy, kde-format
-#| msgid "<b>Organizer:</b>"
+#, kde-format
 msgctxt "@info:accessibility"
 msgid "Organizer: %1"
-msgstr "<b>組織者：</b>"
+msgstr "發起人：%1"
 
 #: mail/qml/mailpartview/ICalPart.qml:107
-#, fuzzy, kde-format
-#| msgctxt "@title:group"
-#| msgid "Attendees"
+#, kde-format
 msgctxt "@info:accessibility"
 msgid "Attendees: %1"
-msgstr "參加者"
+msgstr "參加者：%1"
 
 #: mail/qml/mailpartview/ICalPart.qml:112
 #, kde-format
 msgctxt "@info:accessibility"
 msgid "Details: %1"
-msgstr ""
+msgstr "詳細資料：%1"
 
 #: mail/qml/mailpartview/ICalPart.qml:122
 #, kde-format
 msgctxt "@label"
 msgid "Respond as %1"
-msgstr ""
+msgstr "作為 %1 回應"
 
 #: mail/qml/mailpartview/ICalPart.qml:133
-#, fuzzy, kde-format
-#| msgid "Select Email Address"
+#, kde-format
 msgctxt "@info:accessibility"
 msgid "Response email address"
-msgstr "選取電子郵件地址"
+msgstr "回應電子郵件地址"
 
 #: mail/qml/mailpartview/ICalPart.qml:137
 #, kde-format
 msgctxt "@action:button"
 msgid "Accept"
-msgstr ""
+msgstr "接受"
 
 #: mail/qml/mailpartview/ICalPart.qml:143
 #, kde-format
 msgctxt "@action:button"
 msgid "Decline"
-msgstr ""
+msgstr "拒絕"
 
 #: mail/qml/mailpartview/ICalPart.qml:153
-#, fuzzy, kde-format
-#| msgid "This mail contains an invitation"
+#, kde-format
 msgctxt "@info:accessibility"
 msgid "Responding to invitation"
-msgstr "這個郵件包含邀請"
+msgstr "回應邀請"
 
 #: mail/qml/private/MailDelegate.qml:184
 #, kde-format
@@ -4896,23 +4835,22 @@ msgid "Sending Accounts"
 msgstr "寄件帳號"
 
 #: mail/settings/MessageViewerSettingsPage.qml:11 mail/settings/Settings.qml:23
-#, fuzzy, kde-format
-#| msgid "Messaging"
+#, kde-format
 msgctxt "@title"
 msgid "Message Viewer"
-msgstr "訊息"
+msgstr "信件檢視器"
 
 #: mail/settings/MessageViewerSettingsPage.qml:14
 #, kde-format
 msgctxt "@title:group"
 msgid "Message Display"
-msgstr ""
+msgstr "信件顯示"
 
 #: mail/settings/MessageViewerSettingsPage.qml:21
 #, kde-format
 msgctxt "@option:check"
 msgid "Prefer HTML to plain text"
-msgstr ""
+msgstr "偏好使用 HTML 而非純文字"
 
 #: mail/settings/Settings.qml:15
 #, kde-format

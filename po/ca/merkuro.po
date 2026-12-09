@@ -9,8 +9,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: merkuro\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-08 01:01+0000\n"
-"PO-Revision-Date: 2026-12-05 13:51+0100\n"
+"POT-Creation-Date: 2026-12-09 01:07+0000\n"
+"PO-Revision-Date: 2026-12-08 09:55+0100\n"
 "Last-Translator: Josep M. Ferrer <txemaq@gmail.com>\n"
 "Language-Team: Catalan <kde-i18n-ca@kde.org>\n"
 "Language: ca\n"
@@ -4157,25 +4157,25 @@ msgstr "CC: %1\n"
 #, kde-format
 msgctxt "Comma-separated words or phrases indicating an email attachment"
 msgid "attachment,attachments,attached"
-msgstr ""
+msgstr "adjunt,adjuntat,adjunts,annex,annexat"
 
 #: mail/composerstate.cpp:108
 #, kde-format
 msgctxt "@info"
 msgid "This message has no subject."
-msgstr ""
+msgstr "Aquest missatge no té cap assumpte."
 
 #: mail/composerstate.cpp:117
 #, kde-format
 msgctxt "@info"
 msgid "This message has no body text."
-msgstr ""
+msgstr "Aquest missatge no té cos."
 
 #: mail/composerstate.cpp:121
 #, kde-format
 msgctxt "@info"
 msgid "This message mentions an attachment, but no files are attached."
-msgstr ""
+msgstr "Aquest missatge menciona un adjunt però no hi ha cap fitxer adjuntat."
 
 #: mail/identity/identitykeylistmodel.cpp:34
 #, kde-format
@@ -4408,7 +4408,7 @@ msgstr "No hi ha una clau disponible d'encriptatge adequada %1."
 msgid "Signing message…"
 msgstr "S'està signant el missatge…"
 
-#: mail/mimemessagebuilder.cpp:282 mail/mimemessagebuilder.cpp:347
+#: mail/mimemessagebuilder.cpp:282 mail/mimemessagebuilder.cpp:348
 #, kde-format
 msgid "The cryptography backend is not available."
 msgstr "El dorsal criptogràfic no està disponible."
@@ -4418,22 +4418,22 @@ msgstr "El dorsal criptogràfic no està disponible."
 msgid "The signing backend is not available."
 msgstr "El dorsal de signatura no està disponible."
 
-#: mail/mimemessagebuilder.cpp:298
+#: mail/mimemessagebuilder.cpp:299
 #, kde-format
 msgid "The cryptography backend did not produce a signature."
 msgstr "El dorsal de criptografia no ha produït cap signatura."
 
-#: mail/mimemessagebuilder.cpp:338
+#: mail/mimemessagebuilder.cpp:339
 #, kde-format
 msgid "Encrypting message…"
 msgstr "S'està encriptant el missatge…"
 
-#: mail/mimemessagebuilder.cpp:352
+#: mail/mimemessagebuilder.cpp:353
 #, kde-format
 msgid "The encryption backend is not available."
 msgstr "El dorsal d'encriptatge no està disponible."
 
-#: mail/mimemessagebuilder.cpp:363
+#: mail/mimemessagebuilder.cpp:364
 #, kde-format
 msgid "The cryptography backend did not produce an encrypted message."
 msgstr "El dorsal de criptografia no ha produït cap missatge encriptat."
@@ -4713,27 +4713,25 @@ msgstr "Envia més tard"
 #, kde-format
 msgctxt "@title:dialog"
 msgid "Review Message Before Sending"
-msgstr ""
+msgstr "Revisa el missatge abans d'enviar"
 
 #: mail/qml/MailComposer.qml:353
 #, kde-format
 msgctxt "@action:button"
 msgid "Continue to Schedule"
-msgstr ""
+msgstr "Continua a la planificació"
 
 #: mail/qml/MailComposer.qml:354
-#, fuzzy, kde-format
-#| msgctxt "@action"
-#| msgid "Send now"
+#, kde-format
 msgctxt "@action:button"
 msgid "Send Anyway"
-msgstr "Envia ara"
+msgstr "Envia igualment"
 
 #: mail/qml/MailComposer.qml:355
 #, kde-format
 msgctxt "@action:button"
 msgid "Keep Editing"
-msgstr ""
+msgstr "Continua l'edició"
 
 #: mail/qml/MailComposer.qml:371
 #, kde-format
@@ -4858,7 +4856,7 @@ msgid ""
 "Reschedule action to set a date and time."
 msgstr ""
 "Requereix una acció manual. Utilitzeu l'acció «Envia ara» per enviar "
-"immediatament o utilitzeu l'acció «Reprograma» per establir una data i hora."
+"immediatament o utilitzeu l'acció «Replanifica» per establir una data i hora."
 
 #: mail/qml/private/MailDelegate.qml:242
 #, kde-format
