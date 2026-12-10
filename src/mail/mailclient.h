@@ -11,6 +11,7 @@
 
 #include "composerstate.h"
 #include "mimemessagebuilder.h"
+#include <Akonadi/Item>
 #include <Akonadi/MessageQueueBatchJob>
 #include <KMime/Message>
 #include <QObject>
@@ -85,6 +86,7 @@ public:
     [[nodiscard]] QString statusMessage() const;
 
     Q_INVOKABLE void send(uint senderUoid, const QString &subject, const QString &body);
+    Q_INVOKABLE QString loadDraft(const Akonadi::Item &item);
     Q_INVOKABLE void captureInitialDraft(uint senderUoid, const QString &subject, const QString &body);
     Q_INVOKABLE bool hasDraftChanges(uint senderUoid, const QString &subject, const QString &body) const;
     Q_INVOKABLE void saveDraft(uint senderUoid, const QString &subject, const QString &body);
@@ -106,6 +108,7 @@ private:
     void setStatusMessage(const QString &message);
 
     ComposerState *const m_state;
+    Akonadi::Item m_draft;
     std::optional<ComposerState::Snapshot> m_initialDraft;
     DeliveryMode m_deliveryMode;
     QDateTime m_sendAfter;
@@ -116,6 +119,8 @@ private:
 Q_SIGNALS:
     void finished(int result, const QString &errorString);
     void draftSaved(const QString &folderName);
+    void draftRemoved();
+    void draftCleanupFailed(const QString &error);
     void sendStateChanged();
     void statusMessageChanged();
 };

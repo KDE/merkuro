@@ -23,6 +23,7 @@ public:
     Q_ENUM(RoleNames)
     explicit AttachmentModel(QObject *parent);
     [[nodiscard]] QList<ComposerAttachment> attachments() const;
+    void setAttachments(const QList<ComposerAttachment> &attachments);
 
     QHash<int, QByteArray> roleNames() const override;
     QVariant data(const QModelIndex &index, int role) const override;

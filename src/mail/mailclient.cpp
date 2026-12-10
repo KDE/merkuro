@@ -22,15 +22,21 @@
 #include <Akonadi/DispatchModeAttribute>
 #include <Akonadi/EntityTreeModel>
 #include <Akonadi/ItemCreateJob>
+#include <Akonadi/ItemDeleteJob>
+#include <Akonadi/ItemModifyJob>
 #include <Akonadi/SentBehaviourAttribute>
 #include <Akonadi/SpecialMailCollections>
 #include <Akonadi/TransportAttribute>
 
 #include <KMime/HeaderParsing>
 #include <KMime/Headers>
+#include <KMime/Util>
+#include <Libkleo/Enum>
 
+#include <KCodecs>
 #include <KJob>
 #include <KLocalizedString>
+#include <QStringDecoder>
 #include <QTextDocument>
 #include <QUrl>
 
@@ -215,7 +221,8 @@ void MailClient::send(uint uoid, const QString &subject, const QString &body)
         }
         setDeliveryInfo(queueJob->dispatchModeAttribute(), mode, sendAfter);
         Akonadi::Item::List items;
-        for (const auto &message : builder->messages()) {
+        const auto messages = builder->messages();
+        for (const auto &message : messages) {
             Akonadi::Item item;
             item.setPayload<std::shared_ptr<KMime::Message>>(message.message);
             auto address = queueJob->addressAttribute().clone();
@@ -245,6 +252,96 @@ void MailClient::send(uint uoid, const QString &subject, const QString &body)
     }
 }
 
+QString MailClient::loadDraft(const Akonadi::Item &item)
+{
+    if (!MailKernel::isDraft(item) || !item.hasPayload<std::shared_ptr<KMime::Message>>()) {
+        return i18n("Could not load the draft.");
+    }
+    const auto payload = item.payload<std::shared_ptr<KMime::Message>>();
+    if (!payload) {
+        return i18n("Could not load the draft.");
+    }
+    const auto &message = std::as_const(*payload);
+    if (KMime::isEncrypted(&message)) {
+        return i18n("This encrypted draft cannot be edited.");
+    }
+
+    const auto value = [&message](const char *name) {
+        const auto header = message.headerByType(name);
+        return header ? header->asUnicodeString() : QString{};
+    };
+    const auto recipients = [&value](const auto *header, const char *unexpanded) {
+        QStringList addresses;
+        if (header) {
+            const auto mailboxes = header->mailboxes();
+            for (const auto &mailbox : mailboxes) {
+                addresses.append(mailbox.prettyAddress(KMime::Types::Mailbox::QuoteWhenNecessary));
+            }
+        }
+        const auto extra = value(unexpanded);
+        if (!extra.isEmpty()) {
+            addresses.append(extra);
+        }
+        return addresses;
+    };
+    m_state->headerModel()->setRecipients(recipients(message.to(), "X-KMail-UnExpanded-To"),
+                                          recipients(message.cc(), "X-KMail-UnExpanded-CC"),
+                                          recipients(message.bcc(), "X-KMail-UnExpanded-BCC"),
+                                          recipients(message.replyTo(), "X-KMail-UnExpanded-Reply-To"));
+
+    const auto identities = KIdentityManagementCore::IdentityManager::self();
+    auto identity = identities->identityForUoid(value("X-KMail-Identity").toUInt());
+    if (identity.isNull() && message.from() && !message.from()->mailboxes().isEmpty()) {
+        identity = identities->identityForAddress(QString::fromUtf8(message.from()->mailboxes().constFirst().address()));
+    }
+    m_state->setIdentityUoid(identity.isNull() ? 0 : identity.uoid());
+    m_state->setSubject(value("Subject"));
+
+    QString body;
+    const auto plain = message.mainBodyPart("text/plain");
+    if (const auto text = plain ? plain : message.textContent(); text && !KMime::isAttachment(text)) {
+        const auto type = text->contentType();
+        const auto encoding = text->contentTransferEncoding();
+        const auto data = encoding && encoding->encoding() == KMime::Headers::CEquPr ? KCodecs::quotedPrintableDecode(text->body()) : text->decodedBody();
+        QStringDecoder decoder(type ? type->charset().constData() : "UTF-8");
+        body = decoder.isValid() ? QString(decoder.decode(data)) : QString::fromUtf8(data);
+        if (type && type->isHTMLText()) {
+            QTextDocument document;
+            document.setHtml(body);
+            body = document.toPlainText();
+        }
+    }
+    m_state->setBody(body);
+
+    QList<ComposerAttachment> attachments;
+    for (const auto part : message.attachments()) {
+        const auto disposition = part->contentDisposition();
+        const auto type = part->contentType();
+        auto name = disposition ? disposition->filename() : QString{};
+        if (name.isEmpty() && type) {
+            name = type->name();
+        }
+        if (name.isEmpty()) {
+            name = i18nc("@item:inlistbox", "Attachment");
+        }
+        const auto attachedMessage = part->bodyAsMessage();
+        attachments.append({name,
+                            type ? type->mimeType() : QByteArray{},
+                            attachedMessage ? attachedMessage->encodedContent(KMime::NewlineType::CRLF) : part->decodedBody(),
+                            {}});
+    }
+    m_state->attachmentModel()->setAttachments(attachments);
+
+    ComposerState::Cryptography crypto;
+    crypto.sign = value("X-KMail-SignatureActionEnabled") == "true"_L1;
+    crypto.encrypt = value("X-KMail-EncryptActionEnabled") == "true"_L1;
+    const auto format = value("X-KMail-CryptoMessageFormat").toInt();
+    crypto.protocol = (format & Kleo::AnySMIME) != 0 ? ComposerState::SMime : ComposerState::OpenPGP;
+    m_state->setCryptography(crypto);
+    m_draft = item;
+    return {};
+}
+
 void MailClient::captureInitialDraft(uint uoid, const QString &subject, const QString &body)
 {
     m_initialDraft = m_state->snapshot();
@@ -262,7 +359,7 @@ bool MailClient::hasDraftChanges(uint uoid, const QString &subject, const QStrin
     const auto &initial = *m_initialDraft;
     const auto current = m_state->snapshot();
     return uoid != initial.identityUoid || subject != initial.subject || body != initial.body || current.to != initial.to || current.cc != initial.cc
-        || current.bcc != initial.bcc || current.replyTo != initial.replyTo || !current.attachments.isEmpty()
+        || current.bcc != initial.bcc || current.replyTo != initial.replyTo || current.attachments != initial.attachments
         || current.cryptography.sign != initial.cryptography.sign || current.cryptography.encrypt != initial.cryptography.encrypt
         || ((current.cryptography.sign || current.cryptography.encrypt) && current.cryptography.protocol != initial.cryptography.protocol);
 }
@@ -275,8 +372,10 @@ void MailClient::saveDraft(uint uoid, const QString &subject, const QString &bod
 
     const auto identity = KIdentityManagementCore::IdentityManager::self()->identityForUoid(uoid);
     const auto drafts = identity.drafts().toLongLong();
-    const auto collection = drafts > 0 ? Collection(drafts) : SpecialMailCollections::self()->defaultCollection(SpecialMailCollections::Drafts);
-    if (!collection.isValid()) {
+    const auto collection = m_draft.isValid() ? m_draft.parentCollection()
+        : drafts > 0                          ? Collection(drafts)
+                                              : SpecialMailCollections::self()->defaultCollection(SpecialMailCollections::Drafts);
+    if (!m_draft.isValid() && !collection.isValid()) {
         complete(ResultDraftSaveError, i18n("No Drafts folder is available."));
         return;
     }
@@ -292,11 +391,20 @@ void MailClient::saveDraft(uint uoid, const QString &subject, const QString &bod
             return;
         }
 
-        Item item(u"message/rfc822"_s);
-        item.setPayload(builder->messages().constFirst().message);
+        auto message = builder->messages().constFirst().message;
+        const bool updating = m_draft.isValid();
+        Item item = updating ? m_draft : Item(u"message/rfc822"_s);
+        if (updating) {
+            const auto original = item.payload<std::shared_ptr<KMime::Message>>();
+            if (const auto id = std::as_const(*original).messageID(); id && !id->isEmpty()) {
+                message->messageID()->setIdentifier(id->identifier());
+                message->assemble();
+            }
+        }
+        item.setPayload(std::move(message));
         item.setFlag(QByteArrayLiteral("\\Draft"));
-        auto create = new ItemCreateJob(item, collection, this);
-        connect(create, &KJob::result, this, [this, collection](KJob *job) {
+        KJob *save = updating ? static_cast<KJob *>(new ItemModifyJob(item, this)) : new ItemCreateJob(item, collection, this);
+        connect(save, &KJob::result, this, [this, collection](KJob *job) {
             if (job->error()) {
                 complete(ResultDraftSaveError, i18n("Could not save the draft: %1", job->errorString()));
             } else {
@@ -383,9 +491,23 @@ void MailClient::handleQueueJobFinished(KJob *job)
     if (job->error()) {
         qCritical() << "Error queueing message:" << job->errorText();
         complete(ResultQueueJobError, i18n("Error queuing message in outbox: %1", job->errorText()));
-    } else {
-        complete(ResultSuccess);
+        return;
     }
+
+    if (!m_draft.isValid()) {
+        complete(ResultSuccess);
+        return;
+    }
+
+    auto remove = new ItemDeleteJob(m_draft, this);
+    connect(remove, &KJob::result, this, [this](KJob *job) {
+        if (job->error()) {
+            Q_EMIT draftCleanupFailed(i18n("The message was queued, but the original draft could not be removed: %1", job->errorString()));
+        } else {
+            Q_EMIT draftRemoved();
+        }
+        complete(ResultSuccess);
+    });
 }
 
 void MailClient::complete(Result result, const QString &errorString)

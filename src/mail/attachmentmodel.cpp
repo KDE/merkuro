@@ -18,6 +18,13 @@ QList<ComposerAttachment> AttachmentModel::attachments() const
     return m_attachments;
 }
 
+void AttachmentModel::setAttachments(const QList<ComposerAttachment> &attachments)
+{
+    beginResetModel();
+    m_attachments = attachments;
+    endResetModel();
+}
+
 bool AttachmentModel::addAttachment(const QUrl &path)
 {
     if (!path.isLocalFile()) {

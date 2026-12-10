@@ -4,6 +4,7 @@
 #pragma once
 
 #include <QAbstractListModel>
+#include <QStringList>
 #include <qqmlregistration.h>
 
 class MailHeaderModel : public QAbstractListModel
@@ -34,6 +35,7 @@ public:
 
     Q_INVOKABLE void setValue(int row, const QString &value);
     Q_INVOKABLE void setType(int row, const MailHeaderModel::Header type);
+    Q_INVOKABLE void setRecipients(const QStringList &to, const QStringList &cc, const QStringList &bcc, const QStringList &replyTo);
 
     [[nodiscard]] QHash<int, QByteArray> roleNames() const override;
 

@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 
 #include "messageloader.h"
+#include "mailkernel.h"
 
 #include <Akonadi/ItemFetchJob>
 #include <Akonadi/ItemFetchScope>
@@ -35,14 +36,32 @@ void MessageLoader::setItem(const Akonadi::Item &item)
 
     m_item = item;
     Q_EMIT itemChanged();
+    reload();
+}
+
+bool MessageLoader::isDraft() const
+{
+    return MailKernel::isDraft(m_item);
+}
+
+void MessageLoader::reload()
+{
+    const auto generation = ++m_fetchGeneration;
     if (m_message) {
         m_message.reset();
         Q_EMIT messageChanged();
     }
 
-    auto job = new Akonadi::ItemFetchJob(item, this);
+    if (!m_item.isValid()) {
+        return;
+    }
+    auto job = new Akonadi::ItemFetchJob(Akonadi::Item(m_item.id()), this);
     job->fetchScope().fetchFullPayload();
-    connect(job, &Akonadi::ItemFetchJob::result, this, [this](KJob *job) {
+    job->fetchScope().setAncestorRetrieval(Akonadi::ItemFetchScope::Parent);
+    connect(job, &Akonadi::ItemFetchJob::result, this, [this, generation](KJob *job) {
+        if (generation != m_fetchGeneration) {
+            return;
+        }
         auto fetchJob = qobject_cast<Akonadi::ItemFetchJob *>(job);
         if (job->error()) {
             qWarning() << "Failed to fetch message:" << job->errorText();

@@ -37,22 +37,44 @@ MimeTreeParser.MailViewer {
     icalCustomComponent: Qt.resolvedUrl("./mailpartview/ICalPart.qml")
     showHtml: Config.preferHtml
 
+    function editDraft(): void {
+        const window = root.QQC2.ApplicationWindow.window as Kirigami.ApplicationWindow;
+        const composer = window.pageStack.pushDialogLayer(Qt.resolvedUrl("./MailComposer.qml"), {
+            editingDraft: true,
+            draftItem: messageLoader.item,
+        }) as MailComposer;
+        if (composer) {
+            composer.draftChanged.connect(() => messageLoader.reload());
+        }
+    }
+
     actions: [
+        Kirigami.Action {
+            text: KI18n.i18nc("@action", "Continue Editing")
+            icon.name: "document-edit-symbolic"
+            displayHint: Kirigami.DisplayHint.KeepVisible
+            visible: messageLoader.draft
+            enabled: Boolean(root.message)
+            onTriggered: root.editDraft()
+        },
         Kirigami.Action {
             text: KI18n.i18nc("@action", "Reply")
             icon.name: "mail-reply-sender-symbolic"
+            visible: !messageLoader.draft
             enabled: root.hasLoadedItem
             onTriggered: root.mailActions.replyToSender(root.actionItem)
         },
         Kirigami.Action {
             text: KI18n.i18nc("@action", "Reply to All")
             icon.name: "mail-reply-all-symbolic"
+            visible: !messageLoader.draft
             enabled: root.hasLoadedItem
             onTriggered: root.mailActions.replyToAll(root.actionItem)
         },
         Kirigami.Action {
             text: KI18n.i18nc("@action", "Forward")
             icon.name: "mail-forward-symbolic"
+            visible: !messageLoader.draft
             enabled: root.hasLoadedItem
             onTriggered: root.mailActions.forward(root.actionItem)
         },

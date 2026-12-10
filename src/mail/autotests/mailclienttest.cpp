@@ -2,6 +2,11 @@
 // SPDX-License-Identifier: LGPL-2.0-or-later
 
 #include "../mailclient.h"
+#include "../mailkernel.h"
+
+#include <Akonadi/Collection>
+#include <Akonadi/MessageFlags>
+#include <Akonadi/SpecialCollectionAttribute>
 
 #include <KIdentityManagementCore/Identity>
 #include <KIdentityManagementCore/IdentityManager>
@@ -167,6 +172,63 @@ private Q_SLOTS:
             QCoreApplication::processEvents();
             QVERIFY(finished.isEmpty());
         }
+    }
+
+    void loadDraft()
+    {
+        ComposerState::Snapshot original;
+        original.identityUoid = m_identity;
+        original.subject = u"Draft subject"_s;
+        original.body = u"Draft body\n\n-- \nSender\n"_s;
+        original.to = {u"First <first@example.org>"_s, u"unfinished"_s};
+        original.cc = {u"copy@example.org"_s};
+        original.bcc = {u"hidden@example.org"_s};
+        original.replyTo = {u"reply@example.org"_s};
+        original.attachments = {{u"notes.txt"_s, "text/plain", "notes", {}}};
+        original.cryptography.sign = true;
+        original.cryptography.encrypt = true;
+        original.cryptography.protocol = ComposerState::SMime;
+
+        MimeMessageBuilder builder(original, u"sender@example.org"_s);
+        builder.setDraft(true);
+        builder.setAutoDelete(false);
+        QSignalSpy finished(&builder, &KJob::result);
+        builder.start();
+        QVERIFY(finished.wait());
+        QCOMPARE(builder.error(), 0);
+
+        auto message = std::make_shared<KMime::Message>();
+        message->setContent(builder.messages().constFirst().message->encodedContent());
+        message->parse();
+        Akonadi::Item item(42);
+        Akonadi::Collection drafts(43);
+        drafts.addAttribute(new Akonadi::SpecialCollectionAttribute("drafts"));
+        item.setParentCollection(drafts);
+        item.setPayload(std::move(message));
+
+        Akonadi::Item flaggedDraft(44);
+        flaggedDraft.setFlag(QByteArrayLiteral("\\DRAFT"));
+        QVERIFY(MailKernel::isDraft(flaggedDraft));
+        flaggedDraft.setFlag(Akonadi::MessageFlags::Queued);
+        QVERIFY(!MailKernel::isDraft(flaggedDraft));
+
+        MailClient client;
+        QVERIFY(client.loadDraft(item).isEmpty());
+        const auto restored = client.state()->snapshot();
+        QCOMPARE(restored.identityUoid, original.identityUoid);
+        QCOMPARE(restored.subject, original.subject);
+        QCOMPARE(restored.body, original.body);
+        QCOMPARE(restored.to, original.to);
+        QCOMPARE(restored.cc, original.cc);
+        QCOMPARE(restored.bcc, original.bcc);
+        QCOMPARE(restored.replyTo, original.replyTo);
+        QCOMPARE(restored.attachments, original.attachments);
+        QCOMPARE(restored.cryptography, original.cryptography);
+
+        client.captureInitialDraft(restored.identityUoid, restored.subject, restored.body);
+        QVERIFY(!client.hasDraftChanges(restored.identityUoid, restored.subject, restored.body));
+        client.attachmentModel()->remove(0);
+        QVERIFY(client.hasDraftChanges(restored.identityUoid, restored.subject, restored.body));
     }
 };
 

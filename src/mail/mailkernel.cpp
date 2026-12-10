@@ -11,7 +11,9 @@
 #include <Akonadi/Collection>
 #include <Akonadi/DispatchModeAttribute>
 #include <Akonadi/EntityTreeModel>
+#include <Akonadi/Item>
 #include <Akonadi/ItemFetchScope>
+#include <Akonadi/MessageFlags>
 #include <Akonadi/MessageParts>
 #include <Akonadi/Session>
 #include <Akonadi/SpecialMailCollections>
@@ -30,7 +32,9 @@
 
 #include <PimCommonAkonadi/ProgressManagerAkonadi>
 #include <QString>
+#include <algorithm>
 #include <array>
+
 using namespace Qt::Literals::StringLiterals;
 MailKernel &MailKernel::self()
 {
@@ -130,17 +134,37 @@ bool MailKernel::isTrashCollection(const Akonadi::Collection &collection) const
     return false;
 }
 
+bool MailKernel::isDraft(const Akonadi::Item &item)
+{
+    if (!item.isValid() || item.hasFlag(Akonadi::MessageFlags::Queued)) {
+        return false;
+    }
+    const auto flags = item.flags();
+    if (std::ranges::any_of(flags, [](const QByteArray &flag) {
+            return flag.compare("\\Draft", Qt::CaseInsensitive) == 0;
+        })) {
+        return true;
+    }
+    const auto parent = item.parentCollection();
+    const auto collection = parent.isValid() ? parent : Akonadi::Collection(item.storageCollectionId());
+    return collection.isValid() && self().isDraftCollection(collection);
+}
+
 bool MailKernel::isDraftOrOutboxCollection(const Akonadi::Collection &collection) const
 {
     const auto type = Akonadi::SpecialMailCollections::specialCollectionType(collection);
-    if (type == Akonadi::SpecialMailCollections::Outbox || type == Akonadi::SpecialMailCollections::Drafts) {
-        return true;
-    }
+    return type == Akonadi::SpecialMailCollections::Outbox
+        || (collection.isValid() && collection == Akonadi::SpecialMailCollections::self()->defaultCollection(Akonadi::SpecialMailCollections::Outbox))
+        || isDraftCollection(collection);
+}
+
+bool MailKernel::isDraftCollection(const Akonadi::Collection &collection) const
+{
     if (!collection.isValid()) {
         return false;
     }
     const auto specialCollections = Akonadi::SpecialMailCollections::self();
-    if (collection == specialCollections->defaultCollection(Akonadi::SpecialMailCollections::Outbox)
+    if (Akonadi::SpecialMailCollections::specialCollectionType(collection) == Akonadi::SpecialMailCollections::Drafts
         || collection == specialCollections->defaultCollection(Akonadi::SpecialMailCollections::Drafts)) {
         return true;
     }

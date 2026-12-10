@@ -13,4 +13,6 @@ struct ComposerAttachment {
     QByteArray mimeType;
     QByteArray data;
     QUrl url;
+
+    bool operator==(const ComposerAttachment &) const = default;
 };

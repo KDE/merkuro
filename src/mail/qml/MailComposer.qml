@@ -7,6 +7,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Dialogs
 import QtQuick.Layouts
+import org.kde.akonadi as Akonadi
 import org.kde.kirigami as Kirigami
 import org.kde.kirigamiaddons.components as Components
 import org.kde.kirigamiaddons.formcard as FormCard
@@ -21,11 +22,18 @@ import org.kde.ki18n
 
 Kirigami.ScrollablePage {
     id: mailComposition
-    title: initialSubject.length > 0 ? initialSubject : KI18n.i18nc("@title:window", "New Message")
+    title: initialSubject.length > 0 ? initialSubject : editingDraft
+        ? KI18n.i18nc("@title:window", "Edit Draft")
+        : KI18n.i18nc("@title:window", "New Message")
     leftPadding: 0
     rightPadding: 0
     bottomPadding: 0
     topPadding: Kirigami.Units.largeSpacing
+
+    property Akonadi.item draftItem
+    property bool editingDraft: false
+    property bool draftLoadFailed: false
+    signal draftChanged()
 
     property string initialTo: ""
     property string initialCc: ""
@@ -127,20 +135,45 @@ Kirigami.ScrollablePage {
     }
 
     Component.onCompleted: {
-        mailComposition.updateSignature();
-        // Wait for the recipient delegates to apply the initial To and Cc values.
-        Qt.callLater(() => mailClient.captureInitialDraft(identity.currentValue ?? 0, subjectText.text, mailContent.text));
+        if (mailComposition.editingDraft) {
+            const error = mailClient.loadDraft(mailComposition.draftItem);
+            if (error.length > 0) {
+                mailComposition.draftLoadFailed = true;
+                mailComposition.errorMessage = error;
+            } else {
+                mailComposition.initialSubject = mailClient.state.subject;
+                mailComposition.initialBody = mailClient.state.body;
+                identity.currentIndex = identity.indexOfValue(mailClient.state.identityUoid);
+                const signature = mailClient.signature(identity.currentValue ?? 0);
+                if (signature.length > 0 && mailComposition.initialBody.endsWith("\n\n" + signature)) {
+                    mailComposition.insertedSignature = "\n\n" + signature;
+                }
+            }
+        } else {
+            mailClient.headerModel.setRecipients([mailComposition.initialTo], [mailComposition.initialCc], [], []);
+            mailComposition.updateSignature();
+        }
+        mailClient.captureInitialDraft(identity.currentValue ?? 0, subjectText.text, mailContent.text);
+    }
+
+    function showNotification(message: string): void {
+        const window = (mailComposition.appWindow?.transientParent as Kirigami.ApplicationWindow) ?? mailComposition.appWindow;
+        window?.showPassiveNotification(message);
     }
 
     MailClient {
         id: mailClient
 
         onDraftSaved: function(folderName: string): void {
-            const window = (mailComposition.appWindow?.transientParent as Kirigami.ApplicationWindow) ?? mailComposition.appWindow;
-            const message = folderName.length > 0
+            mailComposition.showNotification(folderName.length > 0
                 ? KI18n.i18nc("@info", "Draft saved to %1", folderName)
-                : KI18n.i18nc("@info", "Draft saved");
-            window?.showPassiveNotification(message);
+                : KI18n.i18nc("@info", "Draft saved"));
+            mailComposition.draftChanged();
+        }
+
+        onDraftRemoved: mailComposition.draftChanged()
+        onDraftCleanupFailed: function(error: string): void {
+            mailComposition.showNotification(error);
         }
 
         onFinished: function(result: int, errorString: string): void {
@@ -158,7 +191,7 @@ Kirigami.ScrollablePage {
     }
 
     GridLayout {
-        enabled: !mailClient.busy
+        enabled: !mailClient.busy && !mailComposition.draftLoadFailed
         columns: 2
         anchors.fill: parent
 
@@ -192,13 +225,14 @@ Kirigami.ScrollablePage {
             QQC2.ComboBox {
                 id: control
                 required property int index
+                required property int type
                 Layout.row: control.index + 1
                 Layout.column: 0
                 Layout.leftMargin: Kirigami.Units.largeSpacing
                 textRole: "text"
                 valueRole: "value"
-                Component.onCompleted: currentIndex = Math.min(mailClient.headerModel.rowCount() - 1, 1);
-                onCurrentValueChanged: mailClient.headerModel.setType(control.index, currentValue);
+                Component.onCompleted: control.currentIndex = control.indexOfValue(control.type)
+                onActivated: mailClient.headerModel.setType(control.index, control.currentValue)
                 model: [
                     { value: MailHeaderModel.To, text: KI18n.i18n("To:") },
                     { value: MailHeaderModel.CC, text: KI18n.i18n("CC:") },
@@ -212,20 +246,15 @@ Kirigami.ScrollablePage {
             MerkuroComponents.RecipientField {
                 id: controlsText
                 required property int index
+                required property string value
                 Layout.row: controlsText.index + 1
                 Layout.column: 1
                 Layout.fillWidth: true
                 Layout.rightMargin: Kirigami.Units.largeSpacing
                 Accessible.name: KI18n.i18nc("@label", "Recipient")
                 KeyNavigation.priority: KeyNavigation.BeforeItem
-                onTextChanged: mailClient.headerModel.setValue(controlsText.index, text)
-                Component.onCompleted: {
-                    if (controlsText.index === 0 && mailComposition.initialTo.length > 0) {
-                        text = mailComposition.initialTo;
-                    } else if (controlsText.index === 1 && mailComposition.initialCc.length > 0) {
-                        text = mailComposition.initialCc;
-                    }
-                }
+                onTextChanged: mailClient.headerModel.setValue(controlsText.index, controlsText.text)
+                Component.onCompleted: controlsText.text = controlsText.value
             }
         }
 
@@ -348,11 +377,13 @@ Kirigami.ScrollablePage {
                         text: fileName
 
                         onRemoved: mailClient.attachmentModel.remove(index)
-                        onClicked: Qt.openUrlExternally(url)
+                        onClicked: if (url.toString().length > 0) Qt.openUrlExternally(url)
                     }
                 }
             }
             RowLayout {
+                enabled: !mailComposition.draftLoadFailed
+
                 QQC2.ToolButton {
                     id: attachment
                     enabled: !mailClient.busy

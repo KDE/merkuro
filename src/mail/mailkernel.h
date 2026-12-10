@@ -10,6 +10,7 @@ namespace Akonadi
 {
 class AgentInstance;
 class EntityTreeModel;
+class Item;
 class ChangeRecorder;
 }
 
@@ -43,6 +44,8 @@ public:
     void initializeSpecialMailCollections();
     [[nodiscard]] Akonadi::Collection trashCollectionFor(const Akonadi::Collection &collection) const;
     [[nodiscard]] bool isTrashCollection(const Akonadi::Collection &collection) const;
+    [[nodiscard]] static bool isDraft(const Akonadi::Item &item);
+    [[nodiscard]] bool isDraftCollection(const Akonadi::Collection &collection) const;
     [[nodiscard]] bool isDraftOrOutboxCollection(const Akonadi::Collection &collection) const;
 
     [[nodiscard]] KIdentityManagementCore::IdentityManager *identityManager() const;
