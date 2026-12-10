@@ -57,8 +57,13 @@ StatefulApp.StatefulWindow {
         shortcut: "Escape"
         enabled: root.pageStack.layers.depth > 1 || (root.contextDrawer?.visible ?? false)
         onTriggered: {
-            if(root.pageStack.layers.depth > 1) {
-                root.pageStack.layers.pop();
+            if (root.pageStack.layers.depth > 1) {
+                const page = root.pageStack.layers.currentItem as Kirigami.Page;
+                const event = { accepted: false };
+                page?.backRequested(event);
+                if (!event.accepted) {
+                    root.pageStack.layers.pop();
+                }
                 return;
             }
             if(root.contextDrawer?.visible) {

@@ -48,6 +48,7 @@ public:
     ~MimeMessageBuilder() override;
 
     void start() override;
+    void setDraft(bool draft);
     [[nodiscard]] QList<PreparedMessage> messages() const;
 
 protected:
@@ -66,6 +67,7 @@ private:
     const ComposerState::Snapshot m_snapshot;
     const QString m_from;
     bool m_started = false;
+    bool m_draft = false;
     std::unique_ptr<KMime::Content> m_content;
     struct Variant {
         PreparedMessage message;

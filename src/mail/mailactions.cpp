@@ -217,7 +217,7 @@ void MailActions::setActionState()
     bool allImportant = true;
     bool allUnimportant = true;
     bool allInTrash = true;
-    bool allInDraftOrOutbox = true;
+    bool allQueued = true;
 
     const auto items = selectionToItems();
     for (const auto &item : items) {
@@ -229,7 +229,7 @@ void MailActions::setActionState()
         allImportant = allImportant && state.isImportant();
         allUnimportant = allUnimportant && !state.isImportant();
         allInTrash = allInTrash && MailKernel::self().isTrashCollection(item.parentCollection());
-        allInDraftOrOutbox = allInDraftOrOutbox && MailKernel::self().isDraftOrOutboxCollection(item.parentCollection());
+        allQueued = allQueued && state.isQueued() && MailKernel::self().isDraftOrOutboxCollection(item.parentCollection());
     }
     m_markReadAction->setEnabled(!allRead);
     m_markUnreadAction->setEnabled(!allUnread);
@@ -238,8 +238,8 @@ void MailActions::setActionState()
     m_mailSaveAsAction->setVisible(items.size() == 1);
     m_mailDeleteAction->setVisible(allInTrash);
     m_mailTrashAction->setVisible(!allInTrash);
-    m_sendNowAction->setVisible(allInDraftOrOutbox);
-    m_mailRescheduleAction->setVisible(allInDraftOrOutbox && items.size() == 1);
+    m_sendNowAction->setVisible(!items.isEmpty() && allQueued);
+    m_mailRescheduleAction->setVisible(allQueued && items.size() == 1);
 }
 
 void MailActions::modifyStatus(const std::function<Akonadi::MessageStatus(Akonadi::MessageStatus)> &f)

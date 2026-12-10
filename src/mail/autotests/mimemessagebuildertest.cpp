@@ -122,6 +122,43 @@ private Q_SLOTS:
         QCOMPARE(snapshot.bcc, QStringList{u"hidden@example.org"_s});
     }
 
+    void draft()
+    {
+        ComposerState::Snapshot snapshot;
+        snapshot.identityUoid = 42;
+        snapshot.subject = u"Work in progress"_s;
+        snapshot.body = u"Draft text"_s;
+        snapshot.to = {u"unfinished"_s};
+        snapshot.bcc = {u"hidden@example.org"_s};
+        snapshot.attachments = {{u"notes.txt"_s, "text/plain", "notes", {}}};
+        snapshot.cryptography.sign = true;
+        snapshot.cryptography.encrypt = true;
+
+        MimeMessageBuilder builder(snapshot, u"sender@example.org"_s);
+        builder.setDraft(true);
+        builder.setAutoDelete(false);
+        QSignalSpy finished(&builder, &KJob::result);
+        builder.start();
+        QVERIFY(finished.wait());
+        QCOMPARE(builder.error(), 0);
+        const auto messages = builder.messages();
+        QCOMPARE(messages.size(), 1);
+        QVERIFY(messages.constFirst().bcc.isEmpty());
+
+        KMime::Message parsed;
+        parsed.setContent(messages.constFirst().message->encodedContent());
+        parsed.parse();
+        QCOMPARE(parsed.subject()->asUnicodeString(), snapshot.subject);
+        QCOMPARE(parsed.bcc()->mailboxes().constFirst().address(), "hidden@example.org");
+        QCOMPARE(parsed.headerByType("X-KMail-UnExpanded-To")->asUnicodeString(), u"unfinished"_s);
+        QCOMPARE(parsed.headerByType("X-KMail-Identity")->asUnicodeString(), u"42"_s);
+        QCOMPARE(parsed.headerByType("X-KMail-EncryptActionEnabled")->asUnicodeString(), u"true"_s);
+        QCOMPARE(parsed.contentType()->mimeType(), "multipart/mixed");
+        QCOMPARE(parsed.contents().size(), 2);
+        QCOMPARE(parsed.contents().front()->decodedText(), snapshot.body);
+        QCOMPARE(parsed.contents().back()->decodedBody(), "notes");
+    }
+
     void attachments()
     {
         ComposerState::Snapshot snapshot;

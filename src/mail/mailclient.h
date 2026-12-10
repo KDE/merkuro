@@ -53,6 +53,7 @@ public:
         Idle,
         Preparing,
         Queueing,
+        SavingDraft,
     };
     Q_ENUM(SendState)
 
@@ -68,6 +69,7 @@ public:
         ResultInvalidRecipients,
         ResultInvalidIdentity,
         ResultCancelled,
+        ResultDraftSaveError,
     };
     Q_ENUM(Result)
 
@@ -83,6 +85,9 @@ public:
     [[nodiscard]] QString statusMessage() const;
 
     Q_INVOKABLE void send(uint senderUoid, const QString &subject, const QString &body);
+    Q_INVOKABLE void captureInitialDraft(uint senderUoid, const QString &subject, const QString &body);
+    Q_INVOKABLE bool hasDraftChanges(uint senderUoid, const QString &subject, const QString &body) const;
+    Q_INVOKABLE void saveDraft(uint senderUoid, const QString &subject, const QString &body);
     Q_INVOKABLE void cancel();
     Q_INVOKABLE QString signature(uint senderUoid) const;
     Q_INVOKABLE void setDeliveryMode(const DeliveryMode mode, const QDateTime &sendAfter = QDateTime());
@@ -101,6 +106,7 @@ private:
     void setStatusMessage(const QString &message);
 
     ComposerState *const m_state;
+    std::optional<ComposerState::Snapshot> m_initialDraft;
     DeliveryMode m_deliveryMode;
     QDateTime m_sendAfter;
     SendState m_sendState = Idle;
@@ -109,6 +115,7 @@ private:
 
 Q_SIGNALS:
     void finished(int result, const QString &errorString);
+    void draftSaved(const QString &folderName);
     void sendStateChanged();
     void statusMessageChanged();
 };

@@ -8,6 +8,7 @@
 */
 
 #include "mailclient.h"
+#include "mailkernel.h"
 #include "merkuro_mail_debug.h"
 #include "mimemessagebuilder.h"
 
@@ -19,7 +20,10 @@
 
 #include <Akonadi/AddressAttribute>
 #include <Akonadi/DispatchModeAttribute>
+#include <Akonadi/EntityTreeModel>
+#include <Akonadi/ItemCreateJob>
 #include <Akonadi/SentBehaviourAttribute>
+#include <Akonadi/SpecialMailCollections>
 #include <Akonadi/TransportAttribute>
 
 #include <KMime/HeaderParsing>
@@ -239,6 +243,73 @@ void MailClient::send(uint uoid, const QString &subject, const QString &body)
             builder->start();
         }
     }
+}
+
+void MailClient::captureInitialDraft(uint uoid, const QString &subject, const QString &body)
+{
+    m_initialDraft = m_state->snapshot();
+    m_initialDraft->identityUoid = uoid;
+    m_initialDraft->subject = subject;
+    m_initialDraft->body = body;
+}
+
+bool MailClient::hasDraftChanges(uint uoid, const QString &subject, const QString &body) const
+{
+    if (!m_initialDraft) {
+        return false;
+    }
+
+    const auto &initial = *m_initialDraft;
+    const auto current = m_state->snapshot();
+    return uoid != initial.identityUoid || subject != initial.subject || body != initial.body || current.to != initial.to || current.cc != initial.cc
+        || current.bcc != initial.bcc || current.replyTo != initial.replyTo || !current.attachments.isEmpty()
+        || current.cryptography.sign != initial.cryptography.sign || current.cryptography.encrypt != initial.cryptography.encrypt
+        || ((current.cryptography.sign || current.cryptography.encrypt) && current.cryptography.protocol != initial.cryptography.protocol);
+}
+
+void MailClient::saveDraft(uint uoid, const QString &subject, const QString &body)
+{
+    if (busy()) {
+        return;
+    }
+
+    const auto identity = KIdentityManagementCore::IdentityManager::self()->identityForUoid(uoid);
+    const auto drafts = identity.drafts().toLongLong();
+    const auto collection = drafts > 0 ? Collection(drafts) : SpecialMailCollections::self()->defaultCollection(SpecialMailCollections::Drafts);
+    if (!collection.isValid()) {
+        complete(ResultDraftSaveError, i18n("No Drafts folder is available."));
+        return;
+    }
+
+    m_state->setIdentityUoid(uoid);
+    m_state->setSubject(subject);
+    m_state->setBody(body);
+    auto builder = new MimeMessageBuilder(m_state->snapshot(), identity.fullEmailAddr(), this);
+    builder->setDraft(true);
+    connect(builder, &KJob::result, this, [this, builder, collection](KJob *job) {
+        if (job->error()) {
+            complete(ResultDraftSaveError, i18n("Could not save the draft: %1", job->errorString()));
+            return;
+        }
+
+        Item item(u"message/rfc822"_s);
+        item.setPayload(builder->messages().constFirst().message);
+        item.setFlag(QByteArrayLiteral("\\Draft"));
+        auto create = new ItemCreateJob(item, collection, this);
+        connect(create, &KJob::result, this, [this, collection](KJob *job) {
+            if (job->error()) {
+                complete(ResultDraftSaveError, i18n("Could not save the draft: %1", job->errorString()));
+            } else {
+                const auto index = EntityTreeModel::modelIndexForCollection(MailKernel::self().entityTreeModel(), collection);
+                const auto folderName = index.data(Qt::DisplayRole).toString();
+                Q_EMIT draftSaved(folderName.isEmpty() ? collection.name() : folderName);
+                complete(ResultSuccess);
+            }
+        });
+    });
+    setSendState(SavingDraft);
+    setStatusMessage(i18n("Saving draft…"));
+    builder->start();
 }
 
 void MailClient::cancel()

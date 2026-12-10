@@ -33,7 +33,60 @@ Kirigami.ScrollablePage {
     property string initialBody: ""
     property string insertedSignature: ""
     property string errorMessage: ""
+    property bool closeApproved: false
     readonly property Kirigami.ApplicationWindow appWindow: mailComposition.QQC2.ApplicationWindow.window as Kirigami.ApplicationWindow
+
+    function finishClosing(): void {
+        mailComposition.closeApproved = true;
+        mailComposition.Kirigami.PageStack.closeDialog();
+    }
+
+    function hasDraftChanges(): bool {
+        return mailClient.hasDraftChanges(identity.currentValue ?? 0, subjectText.text, mailContent.text);
+    }
+
+    function requestClose(): void {
+        if (mailClient.busy || closeWarning.visible) {
+            return;
+        }
+        if (mailComposition.hasDraftChanges()) {
+            closeWarning.openDialog();
+        } else {
+            mailComposition.finishClosing();
+        }
+    }
+
+    onBackRequested: function(event: var): void {
+        if (Kirigami.Settings.isMobile) {
+            event.accepted = true;
+            mailComposition.requestClose();
+        }
+    }
+
+    // PageRow also connects Escape directly to closing the layer.
+    Keys.forwardTo: Kirigami.Settings.isMobile ? [backKeys] : []
+
+    Item {
+        id: backKeys
+
+        Keys.onPressed: function(event: KeyEvent): void {
+            if (event.key === Qt.Key_Escape || event.key === Qt.Key_Back) {
+                event.accepted = true;
+                mailComposition.requestClose();
+            }
+        }
+    }
+
+    Connections {
+        target: Kirigami.Settings.isMobile ? null : mailComposition.appWindow
+
+        function onClosing(event: CloseEvent): void {
+            if (!mailComposition.closeApproved && (mailClient.busy || mailComposition.hasDraftChanges())) {
+                event.accepted = false;
+                mailComposition.requestClose();
+            }
+        }
+    }
 
     function updateSignature(): void {
         const cursorPosition = mailContent.cursorPosition;
@@ -73,13 +126,26 @@ Kirigami.ScrollablePage {
         }
     }
 
-    Component.onCompleted: mailComposition.updateSignature()
+    Component.onCompleted: {
+        mailComposition.updateSignature();
+        // Wait for the recipient delegates to apply the initial To and Cc values.
+        Qt.callLater(() => mailClient.captureInitialDraft(identity.currentValue ?? 0, subjectText.text, mailContent.text));
+    }
 
     MailClient {
         id: mailClient
+
+        onDraftSaved: function(folderName: string): void {
+            const window = (mailComposition.appWindow?.transientParent as Kirigami.ApplicationWindow) ?? mailComposition.appWindow;
+            const message = folderName.length > 0
+                ? KI18n.i18nc("@info", "Draft saved to %1", folderName)
+                : KI18n.i18nc("@info", "Draft saved");
+            window?.showPassiveNotification(message);
+        }
+
         onFinished: function(result: int, errorString: string): void {
             if (result === MailClient.ResultSuccess) {
-                mailComposition.Kirigami.PageStack.closeDialog();
+                mailComposition.finishClosing();
             } else if (result !== MailClient.ResultCancelled) {
                 mailComposition.errorMessage = errorString;
             }
@@ -321,6 +387,33 @@ Kirigami.ScrollablePage {
                     onClicked: mailComposition.requestSend(true)
                 }
             }
+        }
+    }
+
+    Components.MessageDialog {
+        id: closeWarning
+
+        parent: QQC2.Overlay.overlay
+        anchors.centerIn: parent
+        width: Math.min(parent.width - 2 * Kirigami.Units.largeSpacing, Kirigami.Units.gridUnit * 26)
+        closePolicy: QQC2.Popup.CloseOnEscape
+        dialogType: Components.MessageDialog.Warning
+        title: KI18n.i18nc("@title:dialog", "Save Draft?")
+        subtitle: mailClient.state.encrypt
+            ? KI18n.i18nc("@info", "Save this message to Drafts without encryption before closing?")
+            : KI18n.i18nc("@info", "Save this message to Drafts before closing?")
+        standardButtons: QQC2.Dialog.Save | QQC2.Dialog.Discard | QQC2.Dialog.Cancel
+
+        Component.onCompleted: {
+            closeWarning.standardButton(QQC2.Dialog.Save).text = KI18n.i18nc("@action:button", "Save Draft");
+            closeWarning.standardButton(QQC2.Dialog.Cancel).text = KI18n.i18nc("@action:button", "Keep Editing");
+        }
+
+        onOpened: closeWarning.standardButton(QQC2.Dialog.Cancel).forceActiveFocus()
+        onAccepted: mailClient.saveDraft(identity.currentValue, subjectText.text, mailContent.text)
+        onDiscarded: {
+            closeWarning.close();
+            mailComposition.finishClosing();
         }
     }
 

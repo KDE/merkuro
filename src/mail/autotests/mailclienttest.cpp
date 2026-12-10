@@ -53,6 +53,32 @@ private Q_SLOTS:
         MailTransport::TransportManager::self()->removeTransport(m_transport);
     }
 
+    void draftChanges()
+    {
+        MailClient client;
+        const auto signature = u"\n\n-- \nSender"_s;
+        client.captureInitialDraft(m_identity, {}, signature);
+        QVERIFY(!client.hasDraftChanges(m_identity, {}, signature));
+        QVERIFY(client.hasDraftChanges(m_identity, {}, u"Body"_s + signature));
+
+        const auto subject = u"Re: Original message"_s;
+        const auto body = u"> Original text"_s + signature;
+        auto headers = client.headerModel();
+        const auto recipient = u"sender@example.org"_s;
+        headers->setValue(0, recipient);
+        headers->setValue(1, u"copy@example.org"_s);
+        client.captureInitialDraft(m_identity, subject, body);
+
+        QVERIFY(!client.hasDraftChanges(m_identity, subject, body));
+        QVERIFY(client.hasDraftChanges(m_identity, {}, body));
+        QVERIFY(client.hasDraftChanges(m_identity, subject, u"Reply\n"_s + body));
+
+        headers->setValue(0, {});
+        QVERIFY(client.hasDraftChanges(m_identity, subject, body));
+        headers->setValue(0, recipient);
+        QVERIFY(!client.hasDraftChanges(m_identity, subject, body));
+    }
+
     void recipients_data()
     {
         QTest::addColumn<QString>("input");

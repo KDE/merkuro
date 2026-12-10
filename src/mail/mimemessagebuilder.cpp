@@ -6,6 +6,7 @@
 #include <KLocalizedString>
 #include <KMime/Headers>
 #include <KMime/Util>
+#include <Libkleo/Enum>
 #include <Libkleo/Formatting>
 #include <Libkleo/KeyCache>
 #include <Libkleo/KeyResolverCore>
@@ -20,6 +21,8 @@
 #include <QDateTime>
 #include <QSet>
 #include <QTimer>
+
+#include <algorithm>
 
 using namespace Qt::Literals::StringLiterals;
 
@@ -118,6 +121,12 @@ MimeMessageBuilder::~MimeMessageBuilder()
     doKill();
 }
 
+void MimeMessageBuilder::setDraft(bool draft)
+{
+    Q_ASSERT(!m_started);
+    m_draft = draft;
+}
+
 void MimeMessageBuilder::start()
 {
     if (m_started || isFinished()) {
@@ -157,12 +166,17 @@ void MimeMessageBuilder::prepare()
     if (!reportActivity(i18n("Preparing message…"))) {
         return;
     }
-    const auto &crypto = m_snapshot.cryptography;
-    if (!prepareVariants()) {
+    if (!m_draft && !prepareVariants()) {
         return;
     }
     m_date = QDateTime::currentDateTime();
     m_content = makeBody(m_snapshot);
+    const auto &crypto = m_snapshot.cryptography;
+    if (m_draft) {
+        m_variants.append(Variant{});
+        finishMessage();
+        return;
+    }
     if (!crypto.sign && !crypto.encrypt) {
         finishMessage();
         return;
@@ -406,16 +420,46 @@ void MimeMessageBuilder::finishMessage()
     message->parse();
     message->setFrozen(false);
     message->from()->fromUnicodeString(m_from);
-    if (!m_snapshot.to.isEmpty()) {
-        message->to()->fromUnicodeString(m_snapshot.to.join(u", "_s));
+    const auto setHeader = [&message](const char *name, const QString &value) {
+        auto header = std::make_unique<KMime::Headers::Generic>(name);
+        header->fromUnicodeString(value);
+        message->setHeader(std::move(header));
+    };
+    const auto setRecipients = [this, &setHeader](auto *header, const QStringList &recipients, const char *unexpandedHeader) {
+        QStringList addresses;
+        QStringList unexpanded;
+        for (auto recipient : recipients) {
+            if (m_draft) {
+                recipient.replace(u'\r', u' ');
+                recipient.replace(u'\n', u' ');
+                const auto mailboxes = KMime::Types::Mailbox::listFromUnicodeString(recipient);
+                if (mailboxes.isEmpty() || std::ranges::any_of(mailboxes, [](const auto &mailbox) {
+                        return mailbox.addrSpec().localPart.isEmpty() || mailbox.addrSpec().domain.isEmpty();
+                    })) {
+                    unexpanded.append(recipient);
+                    continue;
+                }
+            }
+            addresses.append(recipient);
+        }
+        if (!addresses.isEmpty()) {
+            header->fromUnicodeString(addresses.join(u", "_s));
+        }
+        if (!unexpanded.isEmpty()) {
+            setHeader(unexpandedHeader, unexpanded.join(u", "_s));
+        }
+    };
+    setRecipients(message->to(), m_snapshot.to, "X-KMail-UnExpanded-To");
+    setRecipients(message->cc(), m_snapshot.cc, "X-KMail-UnExpanded-CC");
+    setRecipients(message->replyTo(), m_snapshot.replyTo, "X-KMail-UnExpanded-Reply-To");
+    if (m_draft) {
+        setRecipients(message->bcc(), m_snapshot.bcc, "X-KMail-UnExpanded-BCC");
+        setHeader("X-KMail-Identity", QString::number(m_snapshot.identityUoid));
+        setHeader("X-KMail-SignatureActionEnabled", m_snapshot.cryptography.sign ? u"true"_s : u"false"_s);
+        setHeader("X-KMail-EncryptActionEnabled", m_snapshot.cryptography.encrypt ? u"true"_s : u"false"_s);
+        const auto format = m_snapshot.cryptography.protocol == ComposerState::SMime ? Kleo::SMIMEFormat : Kleo::OpenPGPMIMEFormat;
+        setHeader("X-KMail-CryptoMessageFormat", QString::number(format));
     }
-    if (!m_snapshot.cc.isEmpty()) {
-        message->cc()->fromUnicodeString(m_snapshot.cc.join(u", "_s));
-    }
-    if (!m_snapshot.replyTo.isEmpty()) {
-        message->replyTo()->fromUnicodeString(m_snapshot.replyTo.join(u", "_s));
-    }
-    // Bcc and local identity/transport settings belong to delivery, never to the wire headers.
     auto subject = m_snapshot.subject;
     subject.replace(u'\r', u' ');
     subject.replace(u'\n', u' ');
