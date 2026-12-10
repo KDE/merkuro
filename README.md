@@ -6,6 +6,8 @@ SPDX-License-Identifier: CC0-1.0
 
 # Merkuro
 
+<a href='https://flathub.org/apps/details/org.kde.flathub'><img width='190px' alt='Download on Flathub' src='https://flathub.org/assets/badges/flathub-badge-i-en.png'/></a>
+
 Merkuro is a application suite designed to make handling your emails, calendars, contacts, and tasks simple. Merkuro handles local and remote accounts of your choice, keeping changes synchronised across your Plasma desktop or phone.
 
 Merkuro was formerly known as Kalendar.
@@ -22,28 +24,11 @@ Merkuro was formerly known as Kalendar.
 
 ## Get it
 
-Merkuro will soon be available on most major distributions with the release of KDE Gear 23.08.
-
-If not, you can get prior versions of Merkuro (previously known as Kalendar) from most major distributions.
+Merkuro is available on most major distributions. A Flathub package is also available but it is missing some desktop integrations.
 
 ## Build
 
-**Merkuro requires up-to-date KFrameworks and KDE PIM-related dependencies (e.g. Akonadi, kdepim-runtime) to be installed.** These may not yet be available in your distribution of choice, meaning Merkuro might not build. **We therefore recommend the use of kdesrc-build to build Merkuro easily and correctly.**
-
-**We also strongly recommend you install the `kdepim-runtime` package before starting Merkuro** as without functionality of certain components, such as the calendar component, will be heavily restricted.
-
-If you have already installed and started Merkuro and are now installing `kdepim-runtime`, make sure to run `akonadictl restart`; this will enable online resources after installing `kdepim-runtime`.
-
-KDE Neon dependencies:
-```
-git cmake build-essential gettext extra-cmake-modules qtbase5-dev qtdeclarative5-dev libqt5svg5-dev qtquickcontrols2-5-dev qml-module-org-kde-kirigami2 kirigami2-dev libkf5i18n-dev gettext libkf5coreaddons-dev qml-module-qtquick-layouts qml-module-qtlocation qml-module-qt-labs-qmlmodels qtlocation5-dev qml-module-qtpositioning qtpositioning5-dev libkf5mime-dev libkf5calendarsupport-dev libkf5akonadicontact-dev libkf5akonadi-dev libkf5windowsystem-dev libkf5package-dev libkf5calendarcore-dev libkf5configwidgets-dev libkf5contacts-dev libkf5people-dev libkf5eventviews-dev libkf5notifications-dev libkf5qqc2desktopstyle-dev kdepim-runtime ninja-build
-```
-
-```
-mkdir build && cd build
-cmake .. -DCMAKE_INSTALL_PREFIX=~/.local/kde -GNinja
-ninja
-```
+**Merkuro requires up-to-date KFrameworks and KDE PIM-related dependencies (e.g. Akonadi, kdepim-runtime) to be installed.** These may not yet be available in your distribution of choice, meaning Merkuro might not build. **We therefore recommend the use of kde-builder to build Merkuro easily and correctly.**
 
 ## Frequently asked questions
 
@@ -56,7 +41,6 @@ Yes. We support:
 - Exchange calendars
 - iCal calendar files (.ics)
 - iCal calendar folders
-- Kolab groupware servers
 - Open-Xchange groupware servers
 
 #### Will support for Todoist/Proton Calendar/etc. be added?
@@ -88,10 +72,6 @@ For the time being, no.
 Kontact has an incredibly expansive feature set, which makes it a powerful tool for power users. Merkuro is instead focused on providing an approachable PIM suite for Plasma. You can expect great usability and a visually appealing interface that works on both desktop and mobile.
 
 The intention is for the two suites to co-exist and for you to have the choice of using the one best suited to your needs. If you really need the advanced and expansive feature-set of Kontact, you will want to use that. If you want a versatile app set that is nice to use and you can comfortably use on your desktop and on your phone, Merkuro will fill that role well!
-
-#### Will there be a flatpak?
-
-Yes, Merkuro is part of the [org.kde.kontact flatpak](https://flathub.org/apps/details/org.kde.kontact). Please note that this package is missing some desktop integration features (e.g. the calendar applet plugin), and we generally recommend the use of the distro package if the version provided in the repositories is recent.
 
 #### How can I install Merkuro on distro "X"?
 
