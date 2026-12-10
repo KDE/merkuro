@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: kalendar\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-09 01:07+0000\n"
-"PO-Revision-Date: 2026-11-30 14:28+0100\n"
+"PO-Revision-Date: 2026-12-09 07:12+0100\n"
 "Last-Translator: Vincenzo Reale <smart2128vr@gmail.com>\n"
 "Language-Team: Italian <kde-i18n-it@kde.org>\n"
 "Language: it\n"
@@ -4027,11 +4027,10 @@ msgid "Add New Address Book Source…"
 msgstr "Aggiungi nuova fonte della rubrica..."
 
 #: contacts/qml/Sidebar.qml:42
-#, fuzzy, kde-format
-#| msgid "Contacts View"
+#, kde-format
 msgctxt "@info:accessible"
 msgid "Contacts sidebar"
-msgstr "Vista dei contatti"
+msgstr "Barra laterale dei contatti"
 
 #: contacts/qml/Sidebar.qml:123
 #, kde-format
@@ -4043,13 +4042,13 @@ msgstr "Date di nascita"
 #, kde-format
 msgctxt "@info:accessible Address book group state"
 msgid "Expanded"
-msgstr ""
+msgstr "Espansa"
 
 #: contacts/qml/Sidebar.qml:209
 #, kde-format
 msgctxt "@info:accessible Address book group state"
 msgid "Collapsed"
-msgstr ""
+msgstr "Contratta"
 
 #: launcher/main.cpp:36
 #, kde-format
@@ -4110,76 +4109,69 @@ msgid "You declined this invitation. A response has been queued."
 msgstr "Hai rifiutato questo invito. Una risposta è stata accodata."
 
 #: mail/composerhelper.cpp:52
-#, fuzzy, kde-format
-#| msgid "The incidence could not be changed."
+#, kde-format
 msgid "The original message could not be decrypted."
-msgstr "Non è stato modificare salvare l'occorrenza."
+msgstr "Impossibile decifrare il messaggio originale."
 
 #: mail/composerhelper.cpp:134
 #, kde-format
 msgctxt "%1 is the original sender"
 msgid "%1 wrote:\n"
-msgstr ""
+msgstr "%1 ha scritto:\n"
 
 #: mail/composerhelper.cpp:144
 #, kde-format
 msgid "---------- Forwarded message ----------\n"
-msgstr ""
+msgstr "---------- Messaggio inoltrato ----------\n"
 
 #: mail/composerhelper.cpp:144
-#, fuzzy, kde-format
-#| msgid "From:"
+#, kde-format
 msgid "From: %1\n"
-msgstr "Da:"
+msgstr "Da: %1\n"
 
 #: mail/composerhelper.cpp:145
 #, kde-format
 msgid "Date: %1\n"
-msgstr ""
+msgstr "Data: %1\n"
 
 #: mail/composerhelper.cpp:145
-#, fuzzy, kde-format
-#| msgid "Subject:"
+#, kde-format
 msgid "Subject: %1\n"
-msgstr "Oggetto:"
+msgstr "Oggetto: %1\n"
 
 #: mail/composerhelper.cpp:145
-#, fuzzy, kde-format
-#| msgctxt "@action:inmenu %1 is the name of the action getting reverted"
-#| msgid "Undo: %1"
+#, kde-format
 msgid "To: %1\n"
-msgstr "Annulla: %1"
+msgstr "A: %1\n"
 
 #: mail/composerhelper.cpp:147
 #, kde-format
 msgid "CC: %1\n"
-msgstr ""
+msgstr "CC: %1\n"
 
 #: mail/composerstate.cpp:17
 #, kde-format
 msgctxt "Comma-separated words or phrases indicating an email attachment"
 msgid "attachment,attachments,attached"
-msgstr ""
+msgstr "allegato,allegati,allegato"
 
 #: mail/composerstate.cpp:108
-#, fuzzy, kde-format
-#| msgid "This message has been signed using the key %1."
+#, kde-format
 msgctxt "@info"
 msgid "This message has no subject."
-msgstr "Questo messaggio è stato firmato utilizzando la chiave %1."
+msgstr "Questo messaggio non ha oggetto."
 
 #: mail/composerstate.cpp:117
-#, fuzzy, kde-format
-#| msgid "This message has been signed using the key %1."
+#, kde-format
 msgctxt "@info"
 msgid "This message has no body text."
-msgstr "Questo messaggio è stato firmato utilizzando la chiave %1."
+msgstr "Questo messaggio non contiene alcun testo."
 
 #: mail/composerstate.cpp:121
 #, kde-format
 msgctxt "@info"
 msgid "This message mentions an attachment, but no files are attached."
-msgstr ""
+msgstr "Questo messaggio menziona un allegato, ma non ci sono file allegati."
 
 #: mail/identity/identitykeylistmodel.cpp:34
 #, kde-format
@@ -4306,59 +4298,52 @@ msgid "Reschedule"
 msgstr "Cambia la pianificazione"
 
 #: mail/mailclient.cpp:149
-#, fuzzy, kde-format
-#| msgid "Use full email address for retrieval"
+#, kde-format
 msgid "The email address is not valid: %1"
-msgstr "Usa indirizzo di posta elettronica completo per il recupero"
+msgstr "L'indirizzo di posta elettronica non è valido: %1"
 
 #: mail/mailclient.cpp:155 mail/mimemessagebuilder.cpp:211
-#, fuzzy, kde-format
-#| msgid "There are no recipients to e-mail"
+#, kde-format
 msgid "There are no recipients to e-mail."
-msgstr "Non ci sono partecipanti ai quali inviare un messaggio di posta"
+msgstr "Non ci sono destinatari per il messaggio di posta."
 
 #: mail/mailclient.cpp:162
 #, kde-format
 msgid "Select a valid sender identity before sending."
-msgstr ""
+msgstr "Seleziona un'identità mittente valida prima dell'invio."
 
 #: mail/mailclient.cpp:168
 #, kde-format
 msgid "Choose a send date and time in the future."
-msgstr ""
+msgstr "Scegli una data e un orario di invio futuri."
 
 #: mail/mailclient.cpp:173
-#, fuzzy, kde-format
-#| msgid ""
-#| "Configure an outgoing mail account before responding to this invitation."
+#, kde-format
 msgid ""
 "Configure a valid outgoing mail account for this identity before sending."
 msgstr ""
-"Configura un account di posta in uscita prima di rispondere a questo invito."
+"Configura un account di posta in uscita valido per questa identità prima di "
+"inviare."
 
 #: mail/mailclient.cpp:180
-#, fuzzy, kde-format
-#| msgid ""
-#| "Configure an outgoing mail account before responding to this invitation."
+#, kde-format
 msgid "The outgoing mail account's sender address is not valid."
-msgstr ""
-"Configura un account di posta in uscita prima di rispondere a questo invito."
+msgstr "L'indirizzo del mittente dell'account di posta in uscita non è valido."
 
 #: mail/mailclient.cpp:209
-#, fuzzy, kde-format
-#| msgid "The contact is no longer available."
+#, kde-format
 msgid "The outgoing mail account is no longer available."
-msgstr "Il contatto non è più disponibile."
+msgstr "L'account di posta in uscita non è più disponibile."
 
 #: mail/mailclient.cpp:232
 #, kde-format
 msgid "Queueing message…"
-msgstr ""
+msgstr "Accodamento del messaggio…"
 
 #: mail/mailclient.cpp:237 mail/mimemessagebuilder.cpp:157
 #, kde-format
 msgid "Preparing message…"
-msgstr ""
+msgstr "Preparazione del messaggio…"
 
 #: mail/mailclient.cpp:314
 #, kde-format
@@ -4369,6 +4354,8 @@ msgstr "Errore durante l'accodamento dei messaggi in uscita: %1"
 #, kde-format
 msgid "You do not have read/write permission to your mail folders."
 msgstr ""
+"Non disponi dell'autorizzazione di lettura/scrittura per le tue cartelle di "
+"posta."
 
 #: mail/mailkernel.cpp:199
 #, kde-format
@@ -4387,66 +4374,65 @@ msgstr "Apri un messaggio Akonadi tramite ID."
 #: mail/mimemessagebuilder.cpp:171
 #, kde-format
 msgid "The selected cryptography protocol is not supported."
-msgstr ""
+msgstr "Il protocollo di crittografia selezionato non è supportato."
 
 #: mail/mimemessagebuilder.cpp:220
 #, kde-format
 msgid "Finding signing and encryption keys…"
-msgstr ""
+msgstr "Ricerca delle chiavi di firma e di cifratura…"
 
 #: mail/mimemessagebuilder.cpp:239
 #, kde-format
 msgid ""
 "Suitable signing or encryption keys could not be found for all addresses."
 msgstr ""
+"Impossibile trovare chiavi di firma o di cifratura idonee per tutti gli "
+"indirizzi."
 
 #: mail/mimemessagebuilder.cpp:244
 #, kde-format
 msgid "No suitable signing or encryption keys are available."
-msgstr ""
+msgstr "Non sono disponibili chiavi di firma o di cifratura idonee."
 
 #: mail/mimemessagebuilder.cpp:254
 #, kde-format
 msgid "No suitable encryption key is available for %1."
-msgstr ""
+msgstr "Non è disponibile alcuna chiave di cifratura idonea per %1."
 
 #: mail/mimemessagebuilder.cpp:276
 #, kde-format
 msgid "Signing message…"
-msgstr ""
+msgstr "Firma del messaggio…"
 
 #: mail/mimemessagebuilder.cpp:282 mail/mimemessagebuilder.cpp:348
-#, fuzzy, kde-format
-#| msgid "The incidence is not available."
+#, kde-format
 msgid "The cryptography backend is not available."
-msgstr "L'occorrenza non è più disponibile."
+msgstr "Il backend di crittografia non è disponibile."
 
 #: mail/mimemessagebuilder.cpp:287
-#, fuzzy, kde-format
-#| msgid "The incidence is not available."
+#, kde-format
 msgid "The signing backend is not available."
-msgstr "L'occorrenza non è più disponibile."
+msgstr "Il motore di firma non è disponibile."
 
 #: mail/mimemessagebuilder.cpp:299
 #, kde-format
 msgid "The cryptography backend did not produce a signature."
-msgstr ""
+msgstr "Il motore di crittografia non ha prodotto una firma."
 
 #: mail/mimemessagebuilder.cpp:339
 #, kde-format
 msgid "Encrypting message…"
-msgstr ""
+msgstr "Cifratura del messaggio..."
 
 #: mail/mimemessagebuilder.cpp:353
-#, fuzzy, kde-format
-#| msgid "The incidence is not available."
+#, kde-format
 msgid "The encryption backend is not available."
-msgstr "L'occorrenza non è più disponibile."
+msgstr "Il motore di cifratura non è disponibile."
 
 #: mail/mimemessagebuilder.cpp:364
 #, kde-format
 msgid "The cryptography backend did not produce an encrypted message."
-msgstr ""
+msgstr "Il motore di crittografia non ha prodotto un messaggio cifrato."
 
 #: mail/qml/actions/DeleteFolderAction.qml:23
 #: mail/qml/actions/DeleteFolderAction.qml:28
@@ -4675,41 +4661,37 @@ msgstr "Oggetto:"
 #, kde-format
 msgctxt "@label"
 msgid "Security:"
-msgstr ""
+msgstr "Sicurezza:"
 
 #: mail/qml/MailComposer.qml:191
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "New Message"
+#, kde-format
 msgctxt "@option:check"
 msgid "Sign message"
-msgstr "Nuovo messaggio"
+msgstr "Firma il messaggio"
 
 #: mail/qml/MailComposer.qml:197
 #, kde-format
 msgctxt "@option:check"
 msgid "Encrypt message"
-msgstr ""
+msgstr "Cifra il messaggio"
 
 #: mail/qml/MailComposer.qml:204
-#, fuzzy, kde-format
-#| msgctxt "@title:group"
-#| msgid "Cryptographic Certificates"
+#, kde-format
 msgctxt "@label"
 msgid "Cryptography protocol"
-msgstr "Certificati"
+msgstr "Protocollo di crittografia"
 
 #: mail/qml/MailComposer.qml:208
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "OpenPGP"
-msgstr ""
+msgstr "OpenPGP"
 
 #: mail/qml/MailComposer.qml:209
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "S/MIME"
-msgstr ""
+msgstr "S/MIME"
 
 #: mail/qml/MailComposer.qml:297
 #, kde-format
@@ -4727,28 +4709,25 @@ msgstr "Invia più tardi"
 #, kde-format
 msgctxt "@title:dialog"
 msgid "Review Message Before Sending"
-msgstr ""
+msgstr "Controlla il messaggio prima dell'invio"
 
 #: mail/qml/MailComposer.qml:353
-#, fuzzy, kde-format
-#| msgid "Configure Schedule"
+#, kde-format
 msgctxt "@action:button"
 msgid "Continue to Schedule"
-msgstr "Configura pianificazione"
+msgstr "Prosegui alla pianificazione"
 
 #: mail/qml/MailComposer.qml:354
-#, fuzzy, kde-format
-#| msgctxt "@action"
-#| msgid "Send now"
+#, kde-format
 msgctxt "@action:button"
 msgid "Send Anyway"
-msgstr "Invia ora"
+msgstr "Invia comunque"
 
 #: mail/qml/MailComposer.qml:355
 #, kde-format
 msgctxt "@action:button"
 msgid "Keep Editing"
-msgstr ""
+msgstr "Continua a modificare"
 
 #: mail/qml/MailComposer.qml:371
 #, kde-format
