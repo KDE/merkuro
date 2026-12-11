@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kalendar\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-09 01:07+0000\n"
+"POT-Creation-Date: 2026-12-11 01:07+0000\n"
 "PO-Revision-Date: 2025-07-09 22:38+0200\n"
 "Last-Translator: Kristof Kiszel <ulysses@fsf.hu>\n"
 "Language-Team: Hungarian <kde-l10n-hu@kde.org>\n"
@@ -287,7 +287,7 @@ msgstr ""
 msgid "An error occurred: %1"
 msgstr "Hiba történt: %1"
 
-#: calendar/incidencewrapper.cpp:192
+#: calendar/incidencewrapper.cpp:207
 #: calendar/models/incidenceoccurrencemodel.cpp:325
 #: calendar/models/todosortfilterproxymodel.cpp:150
 #, kde-format
@@ -339,7 +339,7 @@ msgid "Default from locale"
 msgstr "Területi beállítások alapértelmezése"
 
 #: calendar/models/todosortfilterproxymodel.cpp:162
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:973
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1056
 #, kde-format
 msgctxt "List separator"
 msgid ", "
@@ -494,7 +494,7 @@ msgctxt "@action:button Create new calendar"
 msgid "Create New"
 msgstr "Új létrehozása"
 
-#: calendar/qml/Controls/ImportHandler.qml:149 mail/qml/MailComposer.qml:265
+#: calendar/qml/Controls/ImportHandler.qml:149 mail/qml/MailComposer.qml:360
 #, kde-format
 msgctxt "@action:button"
 msgid "Cancel"
@@ -928,96 +928,111 @@ msgstr "Csak ezt törölje"
 msgid "Delete All"
 msgstr "Összes törlése"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:88
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:108
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:696
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:785
+#, fuzzy, kde-format
+#| msgid "Timezone:"
+msgid "Timezone"
+msgstr "Időzóna:"
+
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:108
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:785
+#, fuzzy, kde-format
+#| msgid "Timezone:"
+msgid "End timezone"
+msgstr "Időzóna:"
+
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:148
 #, kde-format
 msgctxt "@title:window"
 msgid "Reload Incidence"
 msgstr ""
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:89
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:149
 #, kde-format
 msgid ""
 "Reloading will discard your unsaved changes and load the latest version."
 msgstr ""
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:106
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:166
 #, kde-format
 msgctxt "%1 is incidence type"
 msgid "Edit %1"
 msgstr "A(z) %1 szerkesztése"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:107
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:167
 #, kde-format
 msgctxt "%1 is incidence type"
 msgid "Add %1"
 msgstr "A(z) %1 hozzáadása"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:121
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:181
 #, kde-format
 msgid "This incidence was deleted. Your unsaved changes have been kept."
 msgstr ""
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:122
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:182
 #, kde-format
 msgid ""
 "This incidence changed outside this editor. Your unsaved changes have been "
 "kept. Reload the latest version before saving."
 msgstr ""
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:124
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:184
 #, kde-format
 msgctxt "@action:button"
 msgid "Reload"
 msgstr ""
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:151
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:154
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:211
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:214
 #, kde-format
 msgid "Invalid dates provided."
 msgstr "Érvénytelen dátumok."
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:156
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:216
 #, kde-format
 msgid "End date cannot be before start date."
 msgstr "A záró dátum nem lehet korábbi, mint a kezdő dátum."
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:178
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:238
 #: contacts/qml/private/contact_editor/ContactEditorPage.qml:212
 #: contacts/qml/private/contact_editor/ContactGroupEditorPage.qml:188
 #, kde-format
 msgid "Save"
 msgstr "Mentés"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:178
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:238
 #: contacts/qml/private/contact_editor/ContactEditorPage.qml:212
 #: contacts/qml/private/contact_editor/ContactGroupEditorPage.qml:188
 #, kde-format
 msgid "Add"
 msgstr "Hozzáadás"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:335
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:395
 #, fuzzy, kde-format
 #| msgid "Summary:"
 msgid "Summary"
 msgstr "Összefoglaló:"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:338
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:398
 #, kde-format
 msgid "Add a title for your task"
 msgstr "Adjon címet a feladatának"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:340
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:400
 #, kde-format
 msgid "Add a title for your event"
 msgstr "Adjon címet az eseményének"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:342
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:402
 #, kde-format
 msgid "Add a title for your journal entry"
 msgstr "Adjon címet a naplóbejegyzésének"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:353
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:362
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:413
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:422
 #: mail/qml/mailpartview/ICalPart.qml:94
 #, fuzzy, kde-format
 #| msgid "Location:"
@@ -1025,227 +1040,219 @@ msgctxt "@label"
 msgid "Location"
 msgstr "Hely:"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:439
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:499
 #, fuzzy, kde-format
 #| msgid "Calendar"
 msgctxt "@label"
 msgid "Calendar"
 msgstr "Naptár"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:466
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:526
 #, fuzzy, kde-format
 #| msgid "Task"
 msgctxt "@title:group"
 msgid "Task"
 msgstr "Feladat"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:484
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:544
 #, fuzzy, kde-format
 #| msgid "Completion:"
 msgid "Completion"
 msgstr "Befejezettség:"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:494
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:554
 #, fuzzy, kde-format
 #| msgctxt "%1 is month name, %2 is year"
 #| msgid "%1 %2"
 msgid "%1%"
 msgstr "%2 %1"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:513
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:573
 #, fuzzy, kde-format
 #| msgid "Priority:"
 msgid "Priority"
 msgstr "Prioritás:"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:515
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:575
 #: calendar/qml/incidenceeditor/PriorityComboBox.qml:21
 #, kde-format
 msgid "Unassigned"
 msgstr "Nincs hozzárendelve"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:516
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:576
 #: calendar/qml/incidenceeditor/PriorityComboBox.qml:22
 #, kde-format
 msgid "1 (Highest Priority)"
 msgstr "1 (legmagasabb prioritás)"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:517
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:577
 #: calendar/qml/incidenceeditor/PriorityComboBox.qml:23
 #, kde-format
 msgid "2"
 msgstr "2"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:518
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:578
 #: calendar/qml/incidenceeditor/PriorityComboBox.qml:24
 #, kde-format
 msgid "3"
 msgstr "3"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:519
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:579
 #: calendar/qml/incidenceeditor/PriorityComboBox.qml:25
 #, kde-format
 msgid "4"
 msgstr "4"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:520
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:580
 #: calendar/qml/incidenceeditor/PriorityComboBox.qml:26
 #, kde-format
 msgid "5 (Medium Priority)"
 msgstr "5 (közepes prioritás)"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:521
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:581
 #: calendar/qml/incidenceeditor/PriorityComboBox.qml:27
 #, kde-format
 msgid "6"
 msgstr "6"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:522
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:582
 #: calendar/qml/incidenceeditor/PriorityComboBox.qml:28
 #, kde-format
 msgid "7"
 msgstr "7"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:523
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:583
 #: calendar/qml/incidenceeditor/PriorityComboBox.qml:29
 #, kde-format
 msgid "8"
 msgstr "8"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:524
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:584
 #: calendar/qml/incidenceeditor/PriorityComboBox.qml:30
 #, kde-format
 msgid "9 (Lowest Priority)"
 msgstr "9 (legalacsonyabb prioritás)"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:537
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:597
 #, fuzzy, kde-format
 #| msgid "Start:"
 msgctxt "@title:group"
 msgid "Start"
 msgstr "Kezdés:"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:542
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:602
 #, kde-format
 msgid "All day"
 msgstr "Egész napos"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:629
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:705
 #, fuzzy, kde-format
 #| msgid "Due:"
 msgctxt "@title:group"
 msgid "Due"
 msgstr "Határidő:"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:629
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:705
 #, fuzzy, kde-format
 #| msgid "End:"
 msgctxt "@title:group"
 msgid "End"
 msgstr "Befejezés:"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:690
-#, fuzzy, kde-format
-#| msgid "Timezone:"
-msgctxt "@title"
-msgid "Timezone"
-msgstr "Időzóna:"
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:767
+#, kde-format
+msgid "Different end timezone"
+msgstr ""
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:698
-#, fuzzy, kde-format
-#| msgid "Timezone:"
-msgid "Timezone:"
-msgstr "Időzóna:"
-
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:711
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:794
 #, fuzzy, kde-format
 #| msgid "Repeat:"
 msgctxt "@title"
 msgid "Repeat"
 msgstr "Ismétlődés:"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:719
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:802
 #, fuzzy, kde-format
 #| msgid "Attendees:"
 msgctxt "@title:group"
 msgid "Attendees"
 msgstr "Résztvevők:"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:725
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:808
 #, kde-format
 msgid "Add Attendee"
 msgstr "Résztvevő hozzáadása"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:752
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:835
 #, kde-format
 msgid "Choose from Contacts"
 msgstr "Kiválasztás a névjegyekből"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:757
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:840
 #, kde-format
 msgid "Fill in Manually"
 msgstr "Kitöltés kézzel"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:770
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:853
 #, fuzzy, kde-format
 #| msgid "<b>Organizer:</b>"
 msgctxt "@label:listbox"
 msgid "Organizer:"
 msgstr "<b>Szervező:</b>"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:782
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:865
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "There are no attendees"
 msgstr ""
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:826
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:909
 #: contacts/qml/private/contact_editor/ContactGroupEditorPage.qml:92
 #: contacts/qml/private/ContactPage.qml:191
 #, kde-format
 msgid "Name:"
 msgstr "Név:"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:833
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:916
 #, kde-format
 msgid "Optional"
 msgstr "Nem kötelező"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:852
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:935
 #, kde-format
 msgid "Email:"
 msgstr "E-mail:"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:861
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:944
 #, fuzzy, kde-format
 #| msgid "Send email"
 msgctxt "@label"
 msgid "Attendee email"
 msgstr "E-mail küldése"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:883
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:966
 #, kde-format
 msgid "Status:"
 msgstr "Állapot:"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:908
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:991
 #, kde-format
 msgid "Request RSVP"
 msgstr "Választ kérek"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:923
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1006
 #, fuzzy, kde-format
 #| msgid "Reminders:"
 msgctxt "@title:group"
 msgid "Reminders"
 msgstr "Emlékeztetők:"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:925
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1008
 #, kde-format
 msgid "Add Reminder"
 msgstr "Emlékeztető hozzáadása"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:935
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1018
 #, fuzzy, kde-format
 #| msgid "This event has reminder"
 #| msgid_plural "This event has reminders"
@@ -1253,53 +1260,53 @@ msgctxt "@info:placeholder"
 msgid "There are no reminders"
 msgstr "Az eseményhez tartozik emlékeztető"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:955
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1038
 #, fuzzy, kde-format
 #| msgid "Tags"
 msgctxt "@title:group"
 msgid "Tags"
 msgstr "Címkék"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:957
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1040
 #, kde-format
 msgid "Manage tags…"
 msgstr "Címkék kezelése…"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:974
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1057
 #, kde-format
 msgid "Tap to set tags…"
 msgstr "Koppintson címkék megadásához…"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:974
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1057
 #, kde-format
 msgid "Click to set tags…"
 msgstr "Kattintson címkék megadásához…"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1021
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1104
 #, fuzzy, kde-format
 #| msgid "Attachments:"
 msgctxt "@title:group"
 msgid "Attachments"
 msgstr "Mellékletek:"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1023
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1106
 #, kde-format
 msgid "Add Attachment"
 msgstr "Melléklet hozzáadása"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1030
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1113
 #, kde-format
 msgid "Add an attachment"
 msgstr "Melléklet hozzáadása"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1041
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1124
 #, fuzzy, kde-format
 #| msgid "Add an attachment"
 msgctxt "@info:placeholder"
 msgid "There are no attachments"
 msgstr "Melléklet hozzáadása"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1076
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1159
 #, kde-format
 msgctxt "@title:group"
 msgid "Note"
@@ -1335,6 +1342,12 @@ msgstr "A jövőbeli előfordulásokat is"
 #, kde-format
 msgid "All Occurrences"
 msgstr "Minden előfordulást"
+
+#: calendar/qml/Dialogs/TimeZonePickerDialog.qml:18
+#, fuzzy, kde-format
+#| msgid "No results found"
+msgid "No timezones found"
+msgstr "Nincs találat"
 
 #: calendar/qml/Drawers/IncidenceInfoDrawer.qml:70
 #, kde-format
@@ -2108,7 +2121,7 @@ msgid "Enter email of recipient…"
 msgstr "Adja meg az e-mail címzettjét…"
 
 #: calendar/qml/Settings/FreeBusySettingsPage.qml:219
-#: mail/qml/MailComposer.qml:312
+#: mail/qml/MailComposer.qml:409
 #, kde-format
 msgid "Send"
 msgstr "Küldés"
@@ -4401,21 +4414,21 @@ msgctxt "@action"
 msgid "Save as…"
 msgstr "Mentés másként…"
 
-#: mail/mailapplication.cpp:70 mail/qml/ConversationViewer.qml:42
+#: mail/mailapplication.cpp:70 mail/qml/ConversationViewer.qml:61
 #, fuzzy, kde-format
 #| msgid "Reply-To:"
 msgctxt "@action"
 msgid "Reply"
 msgstr "Válaszcím:"
 
-#: mail/mailapplication.cpp:74 mail/qml/ConversationViewer.qml:48
+#: mail/mailapplication.cpp:74 mail/qml/ConversationViewer.qml:68
 #, fuzzy, kde-format
 #| msgid "Delete All"
 msgctxt "@action"
 msgid "Reply to All"
 msgstr "Összes törlése"
 
-#: mail/mailapplication.cpp:78 mail/qml/ConversationViewer.qml:54
+#: mail/mailapplication.cpp:78 mail/qml/ConversationViewer.qml:75
 #, fuzzy, kde-format
 #| msgid "Forwards"
 msgctxt "@action"
@@ -4437,66 +4450,103 @@ msgctxt "@action"
 msgid "Reschedule"
 msgstr "Ütemezés"
 
-#: mail/mailclient.cpp:149
+#: mail/mailclient.cpp:159
 #, fuzzy, kde-format
 #| msgid "Use full email address for retrieval"
 msgid "The email address is not valid: %1"
 msgstr "Teljes e-mail-cím használata a lekéréshez"
 
-#: mail/mailclient.cpp:155 mail/mimemessagebuilder.cpp:211
+#: mail/mailclient.cpp:165 mail/mimemessagebuilder.cpp:225
 #, fuzzy, kde-format
 #| msgid "There are no recipients to e-mail"
 msgid "There are no recipients to e-mail."
 msgstr "Nincsenek résztvevők az e-mailhez"
 
-#: mail/mailclient.cpp:162
+#: mail/mailclient.cpp:172
 #, kde-format
 msgid "Select a valid sender identity before sending."
 msgstr ""
 
-#: mail/mailclient.cpp:168
+#: mail/mailclient.cpp:178
 #, kde-format
 msgid "Choose a send date and time in the future."
 msgstr ""
 
-#: mail/mailclient.cpp:173
+#: mail/mailclient.cpp:183
 #, kde-format
 msgid ""
 "Configure a valid outgoing mail account for this identity before sending."
 msgstr ""
 
-#: mail/mailclient.cpp:180
+#: mail/mailclient.cpp:190
 #, kde-format
 msgid "The outgoing mail account's sender address is not valid."
 msgstr ""
 
-#: mail/mailclient.cpp:209
+#: mail/mailclient.cpp:219
 #, fuzzy, kde-format
 #| msgid "Calendar is not enabled"
 msgid "The outgoing mail account is no longer available."
 msgstr "A naptár nincs bekapcsolva"
 
-#: mail/mailclient.cpp:232
+#: mail/mailclient.cpp:243
 #, kde-format
 msgid "Queueing message…"
 msgstr ""
 
-#: mail/mailclient.cpp:237 mail/mimemessagebuilder.cpp:157
+#: mail/mailclient.cpp:248 mail/mimemessagebuilder.cpp:166
 #, kde-format
 msgid "Preparing message…"
 msgstr ""
 
-#: mail/mailclient.cpp:314
+#: mail/mailclient.cpp:258 mail/mailclient.cpp:262
+#, kde-format
+msgid "Could not load the draft."
+msgstr ""
+
+#: mail/mailclient.cpp:266
+#, kde-format
+msgid "This encrypted draft cannot be edited."
+msgstr ""
+
+#: mail/mailclient.cpp:325
+#, fuzzy, kde-format
+#| msgid "Attachments:"
+msgctxt "@item:inlistbox"
+msgid "Attachment"
+msgstr "Mellékletek:"
+
+#: mail/mailclient.cpp:379
+#, kde-format
+msgid "No Drafts folder is available."
+msgstr ""
+
+#: mail/mailclient.cpp:390 mail/mailclient.cpp:409
+#, kde-format
+msgid "Could not save the draft: %1"
+msgstr ""
+
+#: mail/mailclient.cpp:419
+#, kde-format
+msgid "Saving draft…"
+msgstr ""
+
+#: mail/mailclient.cpp:493
 #, kde-format
 msgid "Error queuing message in outbox: %1"
 msgstr "Hiba az üzenet sorba állításakor a kimenő fiókban: %1"
 
-#: mail/mailkernel.cpp:100
+#: mail/mailclient.cpp:505
+#, kde-format
+msgid "The message was queued, but the original draft could not be removed: %1"
+msgstr ""
+
+#: mail/mailkernel.cpp:104
 #, kde-format
 msgid "You do not have read/write permission to your mail folders."
 msgstr ""
 
-#: mail/mailkernel.cpp:199
+#: mail/mailkernel.cpp:223
 #, kde-format
 msgid ""
 "Resource %1 is broken.\n"
@@ -4510,66 +4560,66 @@ msgstr ""
 msgid "Open an Akonadi message by ID."
 msgstr ""
 
-#: mail/mimemessagebuilder.cpp:171
+#: mail/mimemessagebuilder.cpp:185
 #, kde-format
 msgid "The selected cryptography protocol is not supported."
 msgstr ""
 
-#: mail/mimemessagebuilder.cpp:220
+#: mail/mimemessagebuilder.cpp:234
 #, kde-format
 msgid "Finding signing and encryption keys…"
 msgstr ""
 
-#: mail/mimemessagebuilder.cpp:239
+#: mail/mimemessagebuilder.cpp:253
 #, kde-format
 msgid ""
 "Suitable signing or encryption keys could not be found for all addresses."
 msgstr ""
 
-#: mail/mimemessagebuilder.cpp:244
+#: mail/mimemessagebuilder.cpp:258
 #, kde-format
 msgid "No suitable signing or encryption keys are available."
 msgstr ""
 
-#: mail/mimemessagebuilder.cpp:254
+#: mail/mimemessagebuilder.cpp:268
 #, kde-format
 msgid "No suitable encryption key is available for %1."
 msgstr ""
 
-#: mail/mimemessagebuilder.cpp:276
+#: mail/mimemessagebuilder.cpp:290
 #, kde-format
 msgid "Signing message…"
 msgstr ""
 
-#: mail/mimemessagebuilder.cpp:282 mail/mimemessagebuilder.cpp:348
+#: mail/mimemessagebuilder.cpp:296 mail/mimemessagebuilder.cpp:362
 #, fuzzy, kde-format
 #| msgid "Calendar is not enabled"
 msgid "The cryptography backend is not available."
 msgstr "A naptár nincs bekapcsolva"
 
-#: mail/mimemessagebuilder.cpp:287
+#: mail/mimemessagebuilder.cpp:301
 #, fuzzy, kde-format
 #| msgid "Calendar is not enabled"
 msgid "The signing backend is not available."
 msgstr "A naptár nincs bekapcsolva"
 
-#: mail/mimemessagebuilder.cpp:299
+#: mail/mimemessagebuilder.cpp:313
 #, kde-format
 msgid "The cryptography backend did not produce a signature."
 msgstr ""
 
-#: mail/mimemessagebuilder.cpp:339
+#: mail/mimemessagebuilder.cpp:353
 #, kde-format
 msgid "Encrypting message…"
 msgstr ""
 
-#: mail/mimemessagebuilder.cpp:353
+#: mail/mimemessagebuilder.cpp:367
 #, fuzzy, kde-format
 #| msgid "Calendar is not enabled"
 msgid "The encryption backend is not available."
 msgstr "A naptár nincs bekapcsolva"
 
-#: mail/mimemessagebuilder.cpp:364
+#: mail/mimemessagebuilder.cpp:378
 #, kde-format
 msgid "The cryptography backend did not produce an encrypted message."
 msgstr ""
@@ -4676,6 +4726,12 @@ msgstr "Mappa létrehozása"
 msgid "Folder Name…"
 msgstr "Mappa neve…"
 
+#: mail/qml/ConversationViewer.qml:53
+#, kde-format
+msgctxt "@action"
+msgid "Continue Editing"
+msgstr ""
+
 #: mail/qml/desktopactions/OpenMbox.qml:19
 #, kde-format
 msgid "Open File"
@@ -4732,7 +4788,7 @@ msgctxt "@title:dialog"
 msgid "Reschedule Message"
 msgstr "Új üzenet"
 
-#: mail/qml/FolderView.qml:234 mail/qml/MailComposer.qml:390
+#: mail/qml/FolderView.qml:234 mail/qml/MailComposer.qml:514
 #, kde-format
 msgctxt "@label"
 msgid "Send Date and Time"
@@ -4764,55 +4820,74 @@ msgstr "A postafiók üres"
 msgid "Mailboxes"
 msgstr "Postafiókok"
 
-#: mail/qml/MailComposer.qml:24
+#: mail/qml/MailComposer.qml:26
+#, fuzzy, kde-format
+#| msgid "Edit Contact"
+msgctxt "@title:window"
+msgid "Edit Draft"
+msgstr "Névjegy szerkesztése"
+
+#: mail/qml/MailComposer.qml:27
 #, kde-format
 msgctxt "@title:window"
 msgid "New Message"
 msgstr "Új üzenet"
 
-#: mail/qml/MailComposer.qml:100
+#: mail/qml/MailComposer.qml:169
+#, kde-format
+msgctxt "@info"
+msgid "Draft saved to %1"
+msgstr ""
+
+#: mail/qml/MailComposer.qml:170
+#, kde-format
+msgctxt "@info"
+msgid "Draft saved"
+msgstr ""
+
+#: mail/qml/MailComposer.qml:199
 #, kde-format
 msgid "From:"
 msgstr "Feladó:"
 
-#: mail/qml/MailComposer.qml:137
+#: mail/qml/MailComposer.qml:237
 #, kde-format
 msgid "To:"
 msgstr "Címzett:"
 
-#: mail/qml/MailComposer.qml:138
+#: mail/qml/MailComposer.qml:238
 #, kde-format
 msgid "CC:"
 msgstr "Másolat:"
 
-#: mail/qml/MailComposer.qml:139
+#: mail/qml/MailComposer.qml:239
 #, kde-format
 msgid "BCC:"
 msgstr "Titkos másolat:"
 
-#: mail/qml/MailComposer.qml:140
+#: mail/qml/MailComposer.qml:240
 #, kde-format
 msgid "Reply-To:"
 msgstr "Válaszcím:"
 
-#: mail/qml/MailComposer.qml:153
+#: mail/qml/MailComposer.qml:254
 #, kde-format
 msgctxt "@label"
 msgid "Recipient"
 msgstr ""
 
-#: mail/qml/MailComposer.qml:168
+#: mail/qml/MailComposer.qml:263
 #, kde-format
 msgid "Subject:"
 msgstr "Tárgy:"
 
-#: mail/qml/MailComposer.qml:182
+#: mail/qml/MailComposer.qml:277
 #, kde-format
 msgctxt "@label"
 msgid "Security:"
 msgstr ""
 
-#: mail/qml/MailComposer.qml:191
+#: mail/qml/MailComposer.qml:286
 #, fuzzy, kde-format
 #| msgctxt "@title:window"
 #| msgid "New Message"
@@ -4820,13 +4895,13 @@ msgctxt "@option:check"
 msgid "Sign message"
 msgstr "Új üzenet"
 
-#: mail/qml/MailComposer.qml:197
+#: mail/qml/MailComposer.qml:292
 #, kde-format
 msgctxt "@option:check"
 msgid "Encrypt message"
 msgstr ""
 
-#: mail/qml/MailComposer.qml:204
+#: mail/qml/MailComposer.qml:299
 #, fuzzy, kde-format
 #| msgctxt "@title:group"
 #| msgid "Cryptographic Certificates"
@@ -4834,66 +4909,90 @@ msgctxt "@label"
 msgid "Cryptography protocol"
 msgstr "Titkosítási tanúsítványok"
 
-#: mail/qml/MailComposer.qml:208
+#: mail/qml/MailComposer.qml:303
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "OpenPGP"
 msgstr ""
 
-#: mail/qml/MailComposer.qml:209
+#: mail/qml/MailComposer.qml:304
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "S/MIME"
 msgstr ""
 
-#: mail/qml/MailComposer.qml:297
+#: mail/qml/MailComposer.qml:394
 #, fuzzy, kde-format
 #| msgid "Attachments:"
 msgctxt "@action:button"
 msgid "Attach Document"
 msgstr "Mellékletek:"
 
-#: mail/qml/MailComposer.qml:319
+#: mail/qml/MailComposer.qml:416
 #, fuzzy, kde-format
 #| msgid "Reminders:"
 msgctxt "@action:button"
 msgid "Send Later"
 msgstr "Emlékeztetők:"
 
-#: mail/qml/MailComposer.qml:347
+#: mail/qml/MailComposer.qml:432
+#, kde-format
+msgctxt "@title:dialog"
+msgid "Save Draft?"
+msgstr ""
+
+#: mail/qml/MailComposer.qml:434
+#, kde-format
+msgctxt "@info"
+msgid "Save this message to Drafts without encryption before closing?"
+msgstr ""
+
+#: mail/qml/MailComposer.qml:435
+#, kde-format
+msgctxt "@info"
+msgid "Save this message to Drafts before closing?"
+msgstr ""
+
+#: mail/qml/MailComposer.qml:439
+#, kde-format
+msgctxt "@action:button"
+msgid "Save Draft"
+msgstr ""
+
+#: mail/qml/MailComposer.qml:440 mail/qml/MailComposer.qml:479
+#, kde-format
+msgctxt "@action:button"
+msgid "Keep Editing"
+msgstr ""
+
+#: mail/qml/MailComposer.qml:471
 #, kde-format
 msgctxt "@title:dialog"
 msgid "Review Message Before Sending"
 msgstr ""
 
-#: mail/qml/MailComposer.qml:353
+#: mail/qml/MailComposer.qml:477
 #, fuzzy, kde-format
 #| msgid "Configure Schedule"
 msgctxt "@action:button"
 msgid "Continue to Schedule"
 msgstr "Ütemezés beállítása"
 
-#: mail/qml/MailComposer.qml:354
+#: mail/qml/MailComposer.qml:478
 #, fuzzy, kde-format
 #| msgid "Send"
 msgctxt "@action:button"
 msgid "Send Anyway"
 msgstr "Küldés"
 
-#: mail/qml/MailComposer.qml:355
-#, kde-format
-msgctxt "@action:button"
-msgid "Keep Editing"
-msgstr ""
-
-#: mail/qml/MailComposer.qml:371
+#: mail/qml/MailComposer.qml:495
 #, fuzzy, kde-format
 #| msgid "Schedule View"
 msgctxt "@title:dialog"
 msgid "Schedule Send"
 msgstr "Ütemezés nézet"
 
-#: mail/qml/MailComposer.qml:384
+#: mail/qml/MailComposer.qml:508
 #, kde-format
 msgctxt "@label"
 msgid "Manual mode"
@@ -5134,9 +5233,9 @@ msgid "Select the account type"
 msgstr ""
 
 #, fuzzy
-#~| msgid "No results found"
-#~ msgid "No transport found"
-#~ msgstr "Nincs találat"
+#~| msgid "Timezone:"
+#~ msgid "Timezone:"
+#~ msgstr "Időzóna:"
 
 #~ msgid "Error creating transport"
 #~ msgstr "Hiba az átvitel létrehozásakor"

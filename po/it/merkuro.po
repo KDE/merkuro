@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kalendar\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-09 01:07+0000\n"
+"POT-Creation-Date: 2026-12-11 01:07+0000\n"
 "PO-Revision-Date: 2026-12-09 07:12+0100\n"
 "Last-Translator: Vincenzo Reale <smart2128vr@gmail.com>\n"
 "Language-Team: Italian <kde-i18n-it@kde.org>\n"
@@ -286,7 +286,7 @@ msgstr "Non è stato possibile spostare l'incidenza: %1"
 msgid "An error occurred: %1"
 msgstr "Si è verificato un errore: %1"
 
-#: calendar/incidencewrapper.cpp:192
+#: calendar/incidencewrapper.cpp:207
 #: calendar/models/incidenceoccurrencemodel.cpp:325
 #: calendar/models/todosortfilterproxymodel.cpp:150
 #, kde-format
@@ -338,7 +338,7 @@ msgid "Default from locale"
 msgstr "Predefinita dalla localizzazione"
 
 #: calendar/models/todosortfilterproxymodel.cpp:162
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:973
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1056
 #, kde-format
 msgctxt "List separator"
 msgid ", "
@@ -494,7 +494,7 @@ msgctxt "@action:button Create new calendar"
 msgid "Create New"
 msgstr "Crea nuovo"
 
-#: calendar/qml/Controls/ImportHandler.qml:149 mail/qml/MailComposer.qml:265
+#: calendar/qml/Controls/ImportHandler.qml:149 mail/qml/MailComposer.qml:360
 #, kde-format
 msgctxt "@action:button"
 msgid "Cancel"
@@ -924,13 +924,30 @@ msgstr "Elimina solo questo"
 msgid "Delete All"
 msgstr "Elimina tutte"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:88
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:108
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:696
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:785
+#, fuzzy, kde-format
+#| msgctxt "@title"
+#| msgid "Timezone"
+msgid "Timezone"
+msgstr "Fuso orario"
+
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:108
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:785
+#, fuzzy, kde-format
+#| msgctxt "@title"
+#| msgid "Timezone"
+msgid "End timezone"
+msgstr "Fuso orario"
+
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:148
 #, kde-format
 msgctxt "@title:window"
 msgid "Reload Incidence"
 msgstr "Ricarica l'occorrenza"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:89
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:149
 #, kde-format
 msgid ""
 "Reloading will discard your unsaved changes and load the latest version."
@@ -938,26 +955,26 @@ msgstr ""
 "Ricaricare comporterà la perdita delle modifiche non salvate e il "
 "caricamento della versione più recente."
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:106
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:166
 #, kde-format
 msgctxt "%1 is incidence type"
 msgid "Edit %1"
 msgstr "Modifica %1"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:107
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:167
 #, kde-format
 msgctxt "%1 is incidence type"
 msgid "Add %1"
 msgstr "Aggiungi %1"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:121
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:181
 #, kde-format
 msgid "This incidence was deleted. Your unsaved changes have been kept."
 msgstr ""
 "Questa occorrenza è stata eliminata. Le modifiche non salvate sono state "
 "conservate."
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:122
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:182
 #, kde-format
 msgid ""
 "This incidence changed outside this editor. Your unsaved changes have been "
@@ -967,319 +984,313 @@ msgstr ""
 "modifiche non salvate sono state conservate. Ricarica la versione più "
 "recente prima di salvare."
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:124
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:184
 #, kde-format
 msgctxt "@action:button"
 msgid "Reload"
 msgstr "Ricarica"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:151
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:154
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:211
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:214
 #, kde-format
 msgid "Invalid dates provided."
 msgstr "Date fornite non valide."
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:156
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:216
 #, kde-format
 msgid "End date cannot be before start date."
 msgstr "La data di fine non può precedere la data di inizio."
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:178
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:238
 #: contacts/qml/private/contact_editor/ContactEditorPage.qml:212
 #: contacts/qml/private/contact_editor/ContactGroupEditorPage.qml:188
 #, kde-format
 msgid "Save"
 msgstr "Salva"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:178
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:238
 #: contacts/qml/private/contact_editor/ContactEditorPage.qml:212
 #: contacts/qml/private/contact_editor/ContactGroupEditorPage.qml:188
 #, kde-format
 msgid "Add"
 msgstr "Aggiungi"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:335
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:395
 #, kde-format
 msgid "Summary"
 msgstr "Riepilogo"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:338
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:398
 #, kde-format
 msgid "Add a title for your task"
 msgstr "Aggiungi un titolo per la tua attività"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:340
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:400
 #, kde-format
 msgid "Add a title for your event"
 msgstr "Aggiungi un titolo per il tuo evento"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:342
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:402
 #, kde-format
 msgid "Add a title for your journal entry"
 msgstr "Aggiungi un titolo per la voce del tuo diario"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:353
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:362
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:413
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:422
 #: mail/qml/mailpartview/ICalPart.qml:94
 #, kde-format
 msgctxt "@label"
 msgid "Location"
 msgstr "Posizione"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:439
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:499
 #, kde-format
 msgctxt "@label"
 msgid "Calendar"
 msgstr "Calendario"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:466
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:526
 #, kde-format
 msgctxt "@title:group"
 msgid "Task"
 msgstr "Attività"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:484
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:544
 #, kde-format
 msgid "Completion"
 msgstr "Completamento"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:494
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:554
 #, kde-format
 msgid "%1%"
 msgstr "%1%"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:513
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:573
 #, kde-format
 msgid "Priority"
 msgstr "Priorità"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:515
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:575
 #: calendar/qml/incidenceeditor/PriorityComboBox.qml:21
 #, kde-format
 msgid "Unassigned"
 msgstr "Non assegnato"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:516
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:576
 #: calendar/qml/incidenceeditor/PriorityComboBox.qml:22
 #, kde-format
 msgid "1 (Highest Priority)"
 msgstr "1 (Priorità più alta)"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:517
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:577
 #: calendar/qml/incidenceeditor/PriorityComboBox.qml:23
 #, kde-format
 msgid "2"
 msgstr "2"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:518
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:578
 #: calendar/qml/incidenceeditor/PriorityComboBox.qml:24
 #, kde-format
 msgid "3"
 msgstr "3"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:519
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:579
 #: calendar/qml/incidenceeditor/PriorityComboBox.qml:25
 #, kde-format
 msgid "4"
 msgstr "4"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:520
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:580
 #: calendar/qml/incidenceeditor/PriorityComboBox.qml:26
 #, kde-format
 msgid "5 (Medium Priority)"
 msgstr "5 (Priorità media)"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:521
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:581
 #: calendar/qml/incidenceeditor/PriorityComboBox.qml:27
 #, kde-format
 msgid "6"
 msgstr "6"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:522
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:582
 #: calendar/qml/incidenceeditor/PriorityComboBox.qml:28
 #, kde-format
 msgid "7"
 msgstr "7"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:523
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:583
 #: calendar/qml/incidenceeditor/PriorityComboBox.qml:29
 #, kde-format
 msgid "8"
 msgstr "8"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:524
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:584
 #: calendar/qml/incidenceeditor/PriorityComboBox.qml:30
 #, kde-format
 msgid "9 (Lowest Priority)"
 msgstr "9 (Priorità più bassa)"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:537
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:597
 #, kde-format
 msgctxt "@title:group"
 msgid "Start"
 msgstr "Inizio"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:542
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:602
 #, kde-format
 msgid "All day"
 msgstr "Tutto il giorno"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:629
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:705
 #, kde-format
 msgctxt "@title:group"
 msgid "Due"
 msgstr "Scaduta"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:629
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:705
 #, kde-format
 msgctxt "@title:group"
 msgid "End"
 msgstr "Fine"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:690
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:767
 #, kde-format
-msgctxt "@title"
-msgid "Timezone"
-msgstr "Fuso orario"
+msgid "Different end timezone"
+msgstr ""
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:698
-#, kde-format
-msgid "Timezone:"
-msgstr "Fuso orario:"
-
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:711
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:794
 #, kde-format
 msgctxt "@title"
 msgid "Repeat"
 msgstr "Ripeti"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:719
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:802
 #, kde-format
 msgctxt "@title:group"
 msgid "Attendees"
 msgstr "Partecipanti"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:725
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:808
 #, kde-format
 msgid "Add Attendee"
 msgstr "Aggiungi partecipante"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:752
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:835
 #, kde-format
 msgid "Choose from Contacts"
 msgstr "Scegli dai contatti"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:757
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:840
 #, kde-format
 msgid "Fill in Manually"
 msgstr "Inserisci manualmente"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:770
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:853
 #, kde-format
 msgctxt "@label:listbox"
 msgid "Organizer:"
 msgstr "Organizzatore:"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:782
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:865
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "There are no attendees"
 msgstr "Non ci sono partecipanti"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:826
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:909
 #: contacts/qml/private/contact_editor/ContactGroupEditorPage.qml:92
 #: contacts/qml/private/ContactPage.qml:191
 #, kde-format
 msgid "Name:"
 msgstr "Nome:"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:833
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:916
 #, kde-format
 msgid "Optional"
 msgstr "Facoltativo"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:852
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:935
 #, kde-format
 msgid "Email:"
 msgstr "Posta elettronica:"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:861
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:944
 #, kde-format
 msgctxt "@label"
 msgid "Attendee email"
 msgstr "Indirizzo di posta del partecipante"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:883
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:966
 #, kde-format
 msgid "Status:"
 msgstr "Stato:"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:908
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:991
 #, kde-format
 msgid "Request RSVP"
 msgstr "Richiesto RSVP"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:923
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1006
 #, kde-format
 msgctxt "@title:group"
 msgid "Reminders"
 msgstr "Promemoria"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:925
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1008
 #, kde-format
 msgid "Add Reminder"
 msgstr "Aggiungi promemoria"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:935
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1018
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "There are no reminders"
 msgstr "Non ci sono promemoria"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:955
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1038
 #, kde-format
 msgctxt "@title:group"
 msgid "Tags"
 msgstr "Etichette"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:957
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1040
 #, kde-format
 msgid "Manage tags…"
 msgstr "Gestisci le etichette…"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:974
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1057
 #, kde-format
 msgid "Tap to set tags…"
 msgstr "Tocca per impostare le etichette..."
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:974
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1057
 #, kde-format
 msgid "Click to set tags…"
 msgstr "Clic per impostare le etichette…"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1021
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1104
 #, kde-format
 msgctxt "@title:group"
 msgid "Attachments"
 msgstr "Allegati"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1023
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1106
 #, kde-format
 msgid "Add Attachment"
 msgstr "Aggiungi allegato"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1030
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1113
 #, kde-format
 msgid "Add an attachment"
 msgstr "Aggiungi un allegato"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1041
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1124
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "There are no attachments"
 msgstr "Non ci sono allegati"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1076
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1159
 #, kde-format
 msgctxt "@title:group"
 msgid "Note"
@@ -1315,6 +1326,12 @@ msgstr "Anche gli elementi futuri"
 #, kde-format
 msgid "All Occurrences"
 msgstr "Tutte le occorrenze"
+
+#: calendar/qml/Dialogs/TimeZonePickerDialog.qml:18
+#, fuzzy, kde-format
+#| msgid "No transport found"
+msgid "No timezones found"
+msgstr "Nessun trasporto trovato"
 
 #: calendar/qml/Drawers/IncidenceInfoDrawer.qml:70
 #, kde-format
@@ -2058,7 +2075,7 @@ msgid "Enter email of recipient…"
 msgstr "Digita l'indirizzo di posta del destinatario…"
 
 #: calendar/qml/Settings/FreeBusySettingsPage.qml:219
-#: mail/qml/MailComposer.qml:312
+#: mail/qml/MailComposer.qml:409
 #, kde-format
 msgid "Send"
 msgstr "Invia"
@@ -4267,19 +4284,19 @@ msgctxt "@action"
 msgid "Save as…"
 msgstr "Salva come…"
 
-#: mail/mailapplication.cpp:70 mail/qml/ConversationViewer.qml:42
+#: mail/mailapplication.cpp:70 mail/qml/ConversationViewer.qml:61
 #, kde-format
 msgctxt "@action"
 msgid "Reply"
 msgstr "Rispondi"
 
-#: mail/mailapplication.cpp:74 mail/qml/ConversationViewer.qml:48
+#: mail/mailapplication.cpp:74 mail/qml/ConversationViewer.qml:68
 #, kde-format
 msgctxt "@action"
 msgid "Reply to All"
 msgstr "Rispondi a tutti"
 
-#: mail/mailapplication.cpp:78 mail/qml/ConversationViewer.qml:54
+#: mail/mailapplication.cpp:78 mail/qml/ConversationViewer.qml:75
 #, kde-format
 msgctxt "@action"
 msgid "Forward"
@@ -4297,27 +4314,27 @@ msgctxt "@action"
 msgid "Reschedule"
 msgstr "Cambia la pianificazione"
 
-#: mail/mailclient.cpp:149
+#: mail/mailclient.cpp:159
 #, kde-format
 msgid "The email address is not valid: %1"
 msgstr "L'indirizzo di posta elettronica non è valido: %1"
 
-#: mail/mailclient.cpp:155 mail/mimemessagebuilder.cpp:211
+#: mail/mailclient.cpp:165 mail/mimemessagebuilder.cpp:225
 #, kde-format
 msgid "There are no recipients to e-mail."
 msgstr "Non ci sono destinatari per il messaggio di posta."
 
-#: mail/mailclient.cpp:162
+#: mail/mailclient.cpp:172
 #, kde-format
 msgid "Select a valid sender identity before sending."
 msgstr "Seleziona un'identità mittente valida prima dell'invio."
 
-#: mail/mailclient.cpp:168
+#: mail/mailclient.cpp:178
 #, kde-format
 msgid "Choose a send date and time in the future."
 msgstr "Scegli una data e un orario di invio futuri."
 
-#: mail/mailclient.cpp:173
+#: mail/mailclient.cpp:183
 #, kde-format
 msgid ""
 "Configure a valid outgoing mail account for this identity before sending."
@@ -4325,39 +4342,84 @@ msgstr ""
 "Configura un account di posta in uscita valido per questa identità prima di "
 "inviare."
 
-#: mail/mailclient.cpp:180
+#: mail/mailclient.cpp:190
 #, kde-format
 msgid "The outgoing mail account's sender address is not valid."
 msgstr "L'indirizzo del mittente dell'account di posta in uscita non è valido."
 
-#: mail/mailclient.cpp:209
+#: mail/mailclient.cpp:219
 #, kde-format
 msgid "The outgoing mail account is no longer available."
 msgstr "L'account di posta in uscita non è più disponibile."
 
-#: mail/mailclient.cpp:232
+#: mail/mailclient.cpp:243
 #, kde-format
 msgid "Queueing message…"
 msgstr "Accodamento del messaggio…"
 
-#: mail/mailclient.cpp:237 mail/mimemessagebuilder.cpp:157
+#: mail/mailclient.cpp:248 mail/mimemessagebuilder.cpp:166
 #, kde-format
 msgid "Preparing message…"
 msgstr "Preparazione del messaggio…"
 
-#: mail/mailclient.cpp:314
+#: mail/mailclient.cpp:258 mail/mailclient.cpp:262
+#, fuzzy, kde-format
+#| msgctxt "@info"
+#| msgid "Could not read the vCard file."
+msgid "Could not load the draft."
+msgstr "Impossibile leggere il file vCard."
+
+#: mail/mailclient.cpp:266
+#, kde-format
+msgid "This encrypted draft cannot be edited."
+msgstr ""
+
+#: mail/mailclient.cpp:325
+#, fuzzy, kde-format
+#| msgctxt "@title:group"
+#| msgid "Attachments"
+msgctxt "@item:inlistbox"
+msgid "Attachment"
+msgstr "Allegati"
+
+#: mail/mailclient.cpp:379
+#, fuzzy, kde-format
+#| msgid "No key available."
+msgid "No Drafts folder is available."
+msgstr "Nessuna chiave disponibile."
+
+#: mail/mailclient.cpp:390 mail/mailclient.cpp:409
+#, fuzzy, kde-format
+#| msgid "Could not share contact: %1"
+msgid "Could not save the draft: %1"
+msgstr "Impossibile condividere il contatto: %1"
+
+#: mail/mailclient.cpp:419
+#, kde-format
+msgid "Saving draft…"
+msgstr ""
+
+#: mail/mailclient.cpp:493
 #, kde-format
 msgid "Error queuing message in outbox: %1"
 msgstr "Errore durante l'accodamento dei messaggi in uscita: %1"
 
-#: mail/mailkernel.cpp:100
+#: mail/mailclient.cpp:505
+#, fuzzy, kde-format
+#| msgid "The calendar was updated, but the response could not be queued: %1"
+msgid "The message was queued, but the original draft could not be removed: %1"
+msgstr ""
+"Il calendario è stato aggiornato, ma non è stato possibile accodare la "
+"risposta: %1"
+
+#: mail/mailkernel.cpp:104
 #, kde-format
 msgid "You do not have read/write permission to your mail folders."
 msgstr ""
 "Non disponi dell'autorizzazione di lettura/scrittura per le tue cartelle di "
 "posta."
 
-#: mail/mailkernel.cpp:199
+#: mail/mailkernel.cpp:223
 #, kde-format
 msgid ""
 "Resource %1 is broken.\n"
@@ -4371,17 +4433,17 @@ msgstr ""
 msgid "Open an Akonadi message by ID."
 msgstr "Apri un messaggio Akonadi tramite ID."
 
-#: mail/mimemessagebuilder.cpp:171
+#: mail/mimemessagebuilder.cpp:185
 #, kde-format
 msgid "The selected cryptography protocol is not supported."
 msgstr "Il protocollo di crittografia selezionato non è supportato."
 
-#: mail/mimemessagebuilder.cpp:220
+#: mail/mimemessagebuilder.cpp:234
 #, kde-format
 msgid "Finding signing and encryption keys…"
 msgstr "Ricerca delle chiavi di firma e di cifratura…"
 
-#: mail/mimemessagebuilder.cpp:239
+#: mail/mimemessagebuilder.cpp:253
 #, kde-format
 msgid ""
 "Suitable signing or encryption keys could not be found for all addresses."
@@ -4389,47 +4451,47 @@ msgstr ""
 "Impossibile trovare chiavi di firma o di cifratura idonee per tutti gli "
 "indirizzi."
 
-#: mail/mimemessagebuilder.cpp:244
+#: mail/mimemessagebuilder.cpp:258
 #, kde-format
 msgid "No suitable signing or encryption keys are available."
 msgstr "Non sono disponibili chiavi di firma o di cifratura idonee."
 
-#: mail/mimemessagebuilder.cpp:254
+#: mail/mimemessagebuilder.cpp:268
 #, kde-format
 msgid "No suitable encryption key is available for %1."
 msgstr "Non è disponibile alcuna chiave di cifratura idonea per %1."
 
-#: mail/mimemessagebuilder.cpp:276
+#: mail/mimemessagebuilder.cpp:290
 #, kde-format
 msgid "Signing message…"
 msgstr "Firma del messaggio…"
 
-#: mail/mimemessagebuilder.cpp:282 mail/mimemessagebuilder.cpp:348
+#: mail/mimemessagebuilder.cpp:296 mail/mimemessagebuilder.cpp:362
 #, kde-format
 msgid "The cryptography backend is not available."
 msgstr "Il backend di crittografia non è disponibile."
 
-#: mail/mimemessagebuilder.cpp:287
+#: mail/mimemessagebuilder.cpp:301
 #, kde-format
 msgid "The signing backend is not available."
 msgstr "Il motore di firma non è disponibile."
 
-#: mail/mimemessagebuilder.cpp:299
+#: mail/mimemessagebuilder.cpp:313
 #, kde-format
 msgid "The cryptography backend did not produce a signature."
 msgstr "Il motore di crittografia non ha prodotto una firma."
 
-#: mail/mimemessagebuilder.cpp:339
+#: mail/mimemessagebuilder.cpp:353
 #, kde-format
 msgid "Encrypting message…"
 msgstr "Cifratura del messaggio..."
 
-#: mail/mimemessagebuilder.cpp:353
+#: mail/mimemessagebuilder.cpp:367
 #, kde-format
 msgid "The encryption backend is not available."
 msgstr "Il motore di cifratura non è disponibile."
 
-#: mail/mimemessagebuilder.cpp:364
+#: mail/mimemessagebuilder.cpp:378
 #, kde-format
 msgid "The cryptography backend did not produce an encrypted message."
 msgstr "Il motore di crittografia non ha prodotto un messaggio cifrato."
@@ -4531,6 +4593,14 @@ msgstr "Crea cartella"
 msgid "Folder Name…"
 msgstr "Nome della cartella…"
 
+#: mail/qml/ConversationViewer.qml:53
+#, fuzzy, kde-format
+#| msgctxt "@action:button"
+#| msgid "Keep Editing"
+msgctxt "@action"
+msgid "Continue Editing"
+msgstr "Continua a modificare"
+
 #: mail/qml/desktopactions/OpenMbox.qml:19
 #, kde-format
 msgid "Open File"
@@ -4583,7 +4653,7 @@ msgctxt "@title:dialog"
 msgid "Reschedule Message"
 msgstr "Nuova pianificazione messaggio"
 
-#: mail/qml/FolderView.qml:234 mail/qml/MailComposer.qml:390
+#: mail/qml/FolderView.qml:234 mail/qml/MailComposer.qml:514
 #, kde-format
 msgctxt "@label"
 msgid "Send Date and Time"
@@ -4615,127 +4685,170 @@ msgstr "La casella di posta è vuota"
 msgid "Mailboxes"
 msgstr "Caselle di posta"
 
-#: mail/qml/MailComposer.qml:24
+#: mail/qml/MailComposer.qml:26
+#, fuzzy, kde-format
+#| msgid "Edit Contact"
+msgctxt "@title:window"
+msgid "Edit Draft"
+msgstr "Modifica contatto"
+
+#: mail/qml/MailComposer.qml:27
 #, kde-format
 msgctxt "@title:window"
 msgid "New Message"
 msgstr "Nuovo messaggio"
 
-#: mail/qml/MailComposer.qml:100
+#: mail/qml/MailComposer.qml:169
+#, kde-format
+msgctxt "@info"
+msgid "Draft saved to %1"
+msgstr ""
+
+#: mail/qml/MailComposer.qml:170
+#, kde-format
+msgctxt "@info"
+msgid "Draft saved"
+msgstr ""
+
+#: mail/qml/MailComposer.qml:199
 #, kde-format
 msgid "From:"
 msgstr "Da:"
 
-#: mail/qml/MailComposer.qml:137
+#: mail/qml/MailComposer.qml:237
 #, kde-format
 msgid "To:"
 msgstr "A:"
 
-#: mail/qml/MailComposer.qml:138
+#: mail/qml/MailComposer.qml:238
 #, kde-format
 msgid "CC:"
 msgstr "CC:"
 
-#: mail/qml/MailComposer.qml:139
+#: mail/qml/MailComposer.qml:239
 #, kde-format
 msgid "BCC:"
 msgstr "CCN:"
 
-#: mail/qml/MailComposer.qml:140
+#: mail/qml/MailComposer.qml:240
 #, kde-format
 msgid "Reply-To:"
 msgstr "Rispondi a:"
 
-#: mail/qml/MailComposer.qml:153
+#: mail/qml/MailComposer.qml:254
 #, kde-format
 msgctxt "@label"
 msgid "Recipient"
 msgstr "Destinatario"
 
-#: mail/qml/MailComposer.qml:168
+#: mail/qml/MailComposer.qml:263
 #, kde-format
 msgid "Subject:"
 msgstr "Oggetto:"
 
-#: mail/qml/MailComposer.qml:182
+#: mail/qml/MailComposer.qml:277
 #, kde-format
 msgctxt "@label"
 msgid "Security:"
 msgstr "Sicurezza:"
 
-#: mail/qml/MailComposer.qml:191
+#: mail/qml/MailComposer.qml:286
 #, kde-format
 msgctxt "@option:check"
 msgid "Sign message"
 msgstr "Firma il messaggio"
 
-#: mail/qml/MailComposer.qml:197
+#: mail/qml/MailComposer.qml:292
 #, kde-format
 msgctxt "@option:check"
 msgid "Encrypt message"
 msgstr "Cifra il messaggio"
 
-#: mail/qml/MailComposer.qml:204
+#: mail/qml/MailComposer.qml:299
 #, kde-format
 msgctxt "@label"
 msgid "Cryptography protocol"
 msgstr "Protocollo di crittografia"
 
-#: mail/qml/MailComposer.qml:208
+#: mail/qml/MailComposer.qml:303
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "OpenPGP"
 msgstr "OpenPGP"
 
-#: mail/qml/MailComposer.qml:209
+#: mail/qml/MailComposer.qml:304
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "S/MIME"
 msgstr "S/MIME"
 
-#: mail/qml/MailComposer.qml:297
+#: mail/qml/MailComposer.qml:394
 #, kde-format
 msgctxt "@action:button"
 msgid "Attach Document"
 msgstr "Allega documento"
 
-#: mail/qml/MailComposer.qml:319
+#: mail/qml/MailComposer.qml:416
 #, kde-format
 msgctxt "@action:button"
 msgid "Send Later"
 msgstr "Invia più tardi"
 
-#: mail/qml/MailComposer.qml:347
+#: mail/qml/MailComposer.qml:432
 #, kde-format
 msgctxt "@title:dialog"
-msgid "Review Message Before Sending"
-msgstr "Controlla il messaggio prima dell'invio"
+msgid "Save Draft?"
+msgstr ""
 
-#: mail/qml/MailComposer.qml:353
+#: mail/qml/MailComposer.qml:434
+#, kde-format
+msgctxt "@info"
+msgid "Save this message to Drafts without encryption before closing?"
+msgstr ""
+
+#: mail/qml/MailComposer.qml:435
+#, kde-format
+msgctxt "@info"
+msgid "Save this message to Drafts before closing?"
+msgstr ""
+
+#: mail/qml/MailComposer.qml:439
 #, kde-format
 msgctxt "@action:button"
-msgid "Continue to Schedule"
-msgstr "Prosegui alla pianificazione"
+msgid "Save Draft"
+msgstr ""
 
-#: mail/qml/MailComposer.qml:354
-#, kde-format
-msgctxt "@action:button"
-msgid "Send Anyway"
-msgstr "Invia comunque"
-
-#: mail/qml/MailComposer.qml:355
+#: mail/qml/MailComposer.qml:440 mail/qml/MailComposer.qml:479
 #, kde-format
 msgctxt "@action:button"
 msgid "Keep Editing"
 msgstr "Continua a modificare"
 
-#: mail/qml/MailComposer.qml:371
+#: mail/qml/MailComposer.qml:471
+#, kde-format
+msgctxt "@title:dialog"
+msgid "Review Message Before Sending"
+msgstr "Controlla il messaggio prima dell'invio"
+
+#: mail/qml/MailComposer.qml:477
+#, kde-format
+msgctxt "@action:button"
+msgid "Continue to Schedule"
+msgstr "Prosegui alla pianificazione"
+
+#: mail/qml/MailComposer.qml:478
+#, kde-format
+msgctxt "@action:button"
+msgid "Send Anyway"
+msgstr "Invia comunque"
+
+#: mail/qml/MailComposer.qml:495
 #, kde-format
 msgctxt "@title:dialog"
 msgid "Schedule Send"
 msgstr "Pianifica l'invio"
 
-#: mail/qml/MailComposer.qml:384
+#: mail/qml/MailComposer.qml:508
 #, kde-format
 msgctxt "@label"
 msgid "Manual mode"
@@ -4957,8 +5070,8 @@ msgctxt ""
 msgid "Select the account type"
 msgstr "Seleziona il tipo di account"
 
-#~ msgid "No transport found"
-#~ msgstr "Nessun trasporto trovato"
+#~ msgid "Timezone:"
+#~ msgstr "Fuso orario:"
 
 #~ msgid "Error creating transport"
 #~ msgstr "Errore durante la creazione del trasporto"
@@ -5461,9 +5574,6 @@ msgstr "Seleziona il tipo di account"
 
 #~ msgid "re"
 #~ msgstr "re"
-
-#~ msgid "No key available."
-#~ msgstr "Nessuna chiave disponibile."
 
 #~ msgid "Wrong passphrase."
 #~ msgstr "Frase segreta errata."

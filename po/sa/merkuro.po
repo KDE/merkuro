@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: merkuro\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-09 01:07+0000\n"
+"POT-Creation-Date: 2026-12-11 01:07+0000\n"
 "PO-Revision-Date: 2024-12-25 19:45+0530\n"
 "Last-Translator: kali <shreekantkalwar@gmail.com>\n"
 "Language-Team: Sanskrit <kde-i18n-doc@kde.org>\n"
@@ -291,7 +291,7 @@ msgstr ""
 msgid "An error occurred: %1"
 msgstr "त्रुटिः अभवत्: %1"
 
-#: calendar/incidencewrapper.cpp:192
+#: calendar/incidencewrapper.cpp:207
 #: calendar/models/incidenceoccurrencemodel.cpp:325
 #: calendar/models/todosortfilterproxymodel.cpp:150
 #, kde-format
@@ -343,7 +343,7 @@ msgid "Default from locale"
 msgstr ""
 
 #: calendar/models/todosortfilterproxymodel.cpp:162
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:973
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1056
 #, kde-format
 msgctxt "List separator"
 msgid ", "
@@ -498,7 +498,7 @@ msgctxt "@action:button Create new calendar"
 msgid "Create New"
 msgstr "New रचयतु"
 
-#: calendar/qml/Controls/ImportHandler.qml:149 mail/qml/MailComposer.qml:265
+#: calendar/qml/Controls/ImportHandler.qml:149 mail/qml/MailComposer.qml:360
 #, kde-format
 msgctxt "@action:button"
 msgid "Cancel"
@@ -932,96 +932,111 @@ msgstr "केवलं एतत् विलोपयतु"
 msgid "Delete All"
 msgstr "सर्वं विलोपयतु"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:88
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:108
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:696
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:785
+#, fuzzy, kde-format
+#| msgid "Timezone:"
+msgid "Timezone"
+msgstr "समयक्षेत्रम् :"
+
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:108
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:785
+#, fuzzy, kde-format
+#| msgid "Timezone:"
+msgid "End timezone"
+msgstr "समयक्षेत्रम् :"
+
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:148
 #, kde-format
 msgctxt "@title:window"
 msgid "Reload Incidence"
 msgstr ""
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:89
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:149
 #, kde-format
 msgid ""
 "Reloading will discard your unsaved changes and load the latest version."
 msgstr ""
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:106
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:166
 #, kde-format
 msgctxt "%1 is incidence type"
 msgid "Edit %1"
 msgstr "%1 सम्पादयतु"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:107
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:167
 #, kde-format
 msgctxt "%1 is incidence type"
 msgid "Add %1"
 msgstr "%1 योजयन्तु"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:121
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:181
 #, kde-format
 msgid "This incidence was deleted. Your unsaved changes have been kept."
 msgstr ""
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:122
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:182
 #, kde-format
 msgid ""
 "This incidence changed outside this editor. Your unsaved changes have been "
 "kept. Reload the latest version before saving."
 msgstr ""
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:124
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:184
 #, kde-format
 msgctxt "@action:button"
 msgid "Reload"
 msgstr ""
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:151
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:154
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:211
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:214
 #, kde-format
 msgid "Invalid dates provided."
 msgstr "अमान्य तिथयः प्रदत्ताः।"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:156
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:216
 #, kde-format
 msgid "End date cannot be before start date."
 msgstr "समाप्तितिथिः आरम्भतिथितः पूर्वं न भवितुम् अर्हति ।"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:178
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:238
 #: contacts/qml/private/contact_editor/ContactEditorPage.qml:212
 #: contacts/qml/private/contact_editor/ContactGroupEditorPage.qml:188
 #, kde-format
 msgid "Save"
 msgstr "रक्ष्"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:178
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:238
 #: contacts/qml/private/contact_editor/ContactEditorPage.qml:212
 #: contacts/qml/private/contact_editor/ContactGroupEditorPage.qml:188
 #, kde-format
 msgid "Add"
 msgstr "संयोजयति"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:335
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:395
 #, fuzzy, kde-format
 #| msgid "Summary:"
 msgid "Summary"
 msgstr "संक्षेपः:"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:338
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:398
 #, kde-format
 msgid "Add a title for your task"
 msgstr "स्वकार्यस्य कृते शीर्षकं योजयन्तु"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:340
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:400
 #, kde-format
 msgid "Add a title for your event"
 msgstr "स्वस्य आयोजनस्य शीर्षकं योजयन्तु"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:342
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:402
 #, kde-format
 msgid "Add a title for your journal entry"
 msgstr "स्वस्य पत्रिकाप्रविष्ट्यर्थं शीर्षकं योजयन्तु"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:353
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:362
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:413
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:422
 #: mail/qml/mailpartview/ICalPart.qml:94
 #, fuzzy, kde-format
 #| msgid "Location:"
@@ -1029,227 +1044,219 @@ msgctxt "@label"
 msgid "Location"
 msgstr "स्थानीय:"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:439
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:499
 #, fuzzy, kde-format
 #| msgid "Calendar"
 msgctxt "@label"
 msgid "Calendar"
 msgstr "पञ्चाङ्गम्"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:466
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:526
 #, fuzzy, kde-format
 #| msgid "Task"
 msgctxt "@title:group"
 msgid "Task"
 msgstr "कार्य"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:484
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:544
 #, fuzzy, kde-format
 #| msgid "Completion:"
 msgid "Completion"
 msgstr "समापनम् :"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:494
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:554
 #, fuzzy, kde-format
 #| msgctxt "Label for a phone number type"
 #| msgid "%1:"
 msgid "%1%"
 msgstr "%1:"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:513
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:573
 #, fuzzy, kde-format
 #| msgid "Priority:"
 msgid "Priority"
 msgstr "पूर्ववर्तिता:"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:515
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:575
 #: calendar/qml/incidenceeditor/PriorityComboBox.qml:21
 #, kde-format
 msgid "Unassigned"
 msgstr "अनिर्दिष्टः"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:516
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:576
 #: calendar/qml/incidenceeditor/PriorityComboBox.qml:22
 #, kde-format
 msgid "1 (Highest Priority)"
 msgstr "१ (उच्चप्राथमिकता)"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:517
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:577
 #: calendar/qml/incidenceeditor/PriorityComboBox.qml:23
 #, kde-format
 msgid "2"
 msgstr "२"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:518
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:578
 #: calendar/qml/incidenceeditor/PriorityComboBox.qml:24
 #, kde-format
 msgid "3"
 msgstr "३"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:519
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:579
 #: calendar/qml/incidenceeditor/PriorityComboBox.qml:25
 #, kde-format
 msgid "4"
 msgstr "४"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:520
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:580
 #: calendar/qml/incidenceeditor/PriorityComboBox.qml:26
 #, kde-format
 msgid "5 (Medium Priority)"
 msgstr "५ (मध्यमप्राथमिकता)"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:521
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:581
 #: calendar/qml/incidenceeditor/PriorityComboBox.qml:27
 #, kde-format
 msgid "6"
 msgstr "६"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:522
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:582
 #: calendar/qml/incidenceeditor/PriorityComboBox.qml:28
 #, kde-format
 msgid "7"
 msgstr "७"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:523
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:583
 #: calendar/qml/incidenceeditor/PriorityComboBox.qml:29
 #, kde-format
 msgid "8"
 msgstr "८"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:524
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:584
 #: calendar/qml/incidenceeditor/PriorityComboBox.qml:30
 #, kde-format
 msgid "9 (Lowest Priority)"
 msgstr "९ (अल्पप्राथमिकता)"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:537
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:597
 #, fuzzy, kde-format
 #| msgid "Start:"
 msgctxt "@title:group"
 msgid "Start"
 msgstr "प्रारंभः:"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:542
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:602
 #, kde-format
 msgid "All day"
 msgstr "सर्वं दिवसम्"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:629
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:705
 #, fuzzy, kde-format
 #| msgid "Due:"
 msgctxt "@title:group"
 msgid "Due"
 msgstr "देय:"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:629
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:705
 #, fuzzy, kde-format
 #| msgid "End:"
 msgctxt "@title:group"
 msgid "End"
 msgstr "अंत:"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:690
-#, fuzzy, kde-format
-#| msgid "Timezone:"
-msgctxt "@title"
-msgid "Timezone"
-msgstr "समयक्षेत्रम् :"
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:767
+#, kde-format
+msgid "Different end timezone"
+msgstr ""
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:698
-#, fuzzy, kde-format
-#| msgid "Timezone:"
-msgid "Timezone:"
-msgstr "समयक्षेत्रम् :"
-
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:711
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:794
 #, fuzzy, kde-format
 #| msgid "Repeat:"
 msgctxt "@title"
 msgid "Repeat"
 msgstr "परिहरन:"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:719
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:802
 #, fuzzy, kde-format
 #| msgid "Attendees:"
 msgctxt "@title:group"
 msgid "Attendees"
 msgstr "उपस्थिताः :"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:725
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:808
 #, kde-format
 msgid "Add Attendee"
 msgstr "Attendee इति योजयतु"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:752
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:835
 #, kde-format
 msgid "Choose from Contacts"
 msgstr "सम्पर्कात् चयनं कुर्वन्तु"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:757
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:840
 #, kde-format
 msgid "Fill in Manually"
 msgstr "Manually पूरयन्तु"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:770
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:853
 #, fuzzy, kde-format
 #| msgid "<b>Organizer:</b>"
 msgctxt "@label:listbox"
 msgid "Organizer:"
 msgstr "<b>आयोजकः : १.</b>"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:782
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:865
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "There are no attendees"
 msgstr ""
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:826
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:909
 #: contacts/qml/private/contact_editor/ContactGroupEditorPage.qml:92
 #: contacts/qml/private/ContactPage.qml:191
 #, kde-format
 msgid "Name:"
 msgstr "नामः:"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:833
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:916
 #, kde-format
 msgid "Optional"
 msgstr "वैकल्पिक"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:852
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:935
 #, kde-format
 msgid "Email:"
 msgstr "ईमेल :"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:861
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:944
 #, fuzzy, kde-format
 #| msgid "Send email"
 msgctxt "@label"
 msgid "Attendee email"
 msgstr "ईमेल प्रेषयन्तु"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:883
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:966
 #, kde-format
 msgid "Status:"
 msgstr "स्थितिः:"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:908
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:991
 #, kde-format
 msgid "Request RSVP"
 msgstr "RSVP अनुरोध करें"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:923
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1006
 #, fuzzy, kde-format
 #| msgid "Reminders:"
 msgctxt "@title:group"
 msgid "Reminders"
 msgstr "स्मरणम् :"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:925
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1008
 #, kde-format
 msgid "Add Reminder"
 msgstr "स्मरणं योजयतु"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:935
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1018
 #, fuzzy, kde-format
 #| msgid "This event has reminder"
 #| msgid_plural "This event has reminders"
@@ -1257,53 +1264,53 @@ msgctxt "@info:placeholder"
 msgid "There are no reminders"
 msgstr "अस्मिन् आयोजने स्मारकं वर्तते"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:955
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1038
 #, fuzzy, kde-format
 #| msgid "Tags"
 msgctxt "@title:group"
 msgid "Tags"
 msgstr "टैग्स"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:957
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1040
 #, kde-format
 msgid "Manage tags…"
 msgstr "टैग्स् प्रबन्धयन्तु..."
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:974
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1057
 #, kde-format
 msgid "Tap to set tags…"
 msgstr "टैग्स् सेट् कर्तुं ट्याप् कुर्वन्तु..."
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:974
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1057
 #, kde-format
 msgid "Click to set tags…"
 msgstr "टैग्स् सेट् कर्तुं क्लिक् कुर्वन्तु..."
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1021
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1104
 #, fuzzy, kde-format
 #| msgid "Attachments:"
 msgctxt "@title:group"
 msgid "Attachments"
 msgstr "संलग्नकाः :"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1023
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1106
 #, kde-format
 msgid "Add Attachment"
 msgstr "संलग्नकं योजयतु"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1030
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1113
 #, kde-format
 msgid "Add an attachment"
 msgstr "एकं आसक्तिं योजयन्तु"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1041
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1124
 #, fuzzy, kde-format
 #| msgid "Add an attachment"
 msgctxt "@info:placeholder"
 msgid "There are no attachments"
 msgstr "एकं आसक्तिं योजयन्तु"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1076
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1159
 #, kde-format
 msgctxt "@title:group"
 msgid "Note"
@@ -1338,6 +1345,11 @@ msgstr "अपि च भविष्यस्य वस्तूनि"
 #, kde-format
 msgid "All Occurrences"
 msgstr "सर्वाणि वृत्तयः"
+
+#: calendar/qml/Dialogs/TimeZonePickerDialog.qml:18
+#, kde-format
+msgid "No timezones found"
+msgstr ""
 
 #: calendar/qml/Drawers/IncidenceInfoDrawer.qml:70
 #, kde-format
@@ -2132,7 +2144,7 @@ msgid "Enter email of recipient…"
 msgstr "प्राप्तकर्तायाः ईमेल प्रविष्टं कुर्वन्तु..."
 
 #: calendar/qml/Settings/FreeBusySettingsPage.qml:219
-#: mail/qml/MailComposer.qml:312
+#: mail/qml/MailComposer.qml:409
 #, kde-format
 msgid "Send"
 msgstr "प्रेषयतु"
@@ -4446,21 +4458,21 @@ msgctxt "@action"
 msgid "Save as…"
 msgstr "यथा रक्षन्तु..."
 
-#: mail/mailapplication.cpp:70 mail/qml/ConversationViewer.qml:42
+#: mail/mailapplication.cpp:70 mail/qml/ConversationViewer.qml:61
 #, fuzzy, kde-format
 #| msgid "Reply-To:"
 msgctxt "@action"
 msgid "Reply"
 msgstr "उत्तरम्-To:"
 
-#: mail/mailapplication.cpp:74 mail/qml/ConversationViewer.qml:48
+#: mail/mailapplication.cpp:74 mail/qml/ConversationViewer.qml:68
 #, fuzzy, kde-format
 #| msgid "Delete All"
 msgctxt "@action"
 msgid "Reply to All"
 msgstr "सर्वं विलोपयतु"
 
-#: mail/mailapplication.cpp:78 mail/qml/ConversationViewer.qml:54
+#: mail/mailapplication.cpp:78 mail/qml/ConversationViewer.qml:75
 #, fuzzy, kde-format
 #| msgid "Forwards"
 msgctxt "@action"
@@ -4481,66 +4493,103 @@ msgctxt "@action"
 msgid "Reschedule"
 msgstr "कार्यक्रमः"
 
-#: mail/mailclient.cpp:149
+#: mail/mailclient.cpp:159
 #, fuzzy, kde-format
 #| msgid "Use full email address for retrieval"
 msgid "The email address is not valid: %1"
 msgstr "पुनः प्राप्त्यर्थं पूर्णं ईमेल-सङ्केतं उपयुज्यताम्"
 
-#: mail/mailclient.cpp:155 mail/mimemessagebuilder.cpp:211
+#: mail/mailclient.cpp:165 mail/mimemessagebuilder.cpp:225
 #, fuzzy, kde-format
 #| msgid "There are no recipients to e-mail"
 msgid "There are no recipients to e-mail."
 msgstr "ई-मेल-पत्रस्य प्राप्तकर्ताः नास्ति"
 
-#: mail/mailclient.cpp:162
+#: mail/mailclient.cpp:172
 #, kde-format
 msgid "Select a valid sender identity before sending."
 msgstr ""
 
-#: mail/mailclient.cpp:168
+#: mail/mailclient.cpp:178
 #, kde-format
 msgid "Choose a send date and time in the future."
 msgstr ""
 
-#: mail/mailclient.cpp:173
+#: mail/mailclient.cpp:183
 #, kde-format
 msgid ""
 "Configure a valid outgoing mail account for this identity before sending."
 msgstr ""
 
-#: mail/mailclient.cpp:180
+#: mail/mailclient.cpp:190
 #, kde-format
 msgid "The outgoing mail account's sender address is not valid."
 msgstr ""
 
-#: mail/mailclient.cpp:209
+#: mail/mailclient.cpp:219
 #, fuzzy, kde-format
 #| msgid "Calendar is not enabled"
 msgid "The outgoing mail account is no longer available."
 msgstr "पञ्चाङ्गं सक्षमं न भवति"
 
-#: mail/mailclient.cpp:232
+#: mail/mailclient.cpp:243
 #, kde-format
 msgid "Queueing message…"
 msgstr ""
 
-#: mail/mailclient.cpp:237 mail/mimemessagebuilder.cpp:157
+#: mail/mailclient.cpp:248 mail/mimemessagebuilder.cpp:166
 #, kde-format
 msgid "Preparing message…"
 msgstr ""
 
-#: mail/mailclient.cpp:314
+#: mail/mailclient.cpp:258 mail/mailclient.cpp:262
+#, kde-format
+msgid "Could not load the draft."
+msgstr ""
+
+#: mail/mailclient.cpp:266
+#, kde-format
+msgid "This encrypted draft cannot be edited."
+msgstr ""
+
+#: mail/mailclient.cpp:325
+#, fuzzy, kde-format
+#| msgid "Attachments:"
+msgctxt "@item:inlistbox"
+msgid "Attachment"
+msgstr "संलग्नकाः :"
+
+#: mail/mailclient.cpp:379
+#, kde-format
+msgid "No Drafts folder is available."
+msgstr ""
+
+#: mail/mailclient.cpp:390 mail/mailclient.cpp:409
+#, kde-format
+msgid "Could not save the draft: %1"
+msgstr ""
+
+#: mail/mailclient.cpp:419
+#, kde-format
+msgid "Saving draft…"
+msgstr ""
+
+#: mail/mailclient.cpp:493
 #, kde-format
 msgid "Error queuing message in outbox: %1"
 msgstr "बहिःपेटिकायां सन्देशस्य पङ्क्तिकरणं त्रुटिः: %1"
 
-#: mail/mailkernel.cpp:100
+#: mail/mailclient.cpp:505
+#, kde-format
+msgid "The message was queued, but the original draft could not be removed: %1"
+msgstr ""
+
+#: mail/mailkernel.cpp:104
 #, kde-format
 msgid "You do not have read/write permission to your mail folders."
 msgstr ""
 
-#: mail/mailkernel.cpp:199
+#: mail/mailkernel.cpp:223
 #, kde-format
 msgid ""
 "Resource %1 is broken.\n"
@@ -4554,66 +4603,66 @@ msgstr ""
 msgid "Open an Akonadi message by ID."
 msgstr ""
 
-#: mail/mimemessagebuilder.cpp:171
+#: mail/mimemessagebuilder.cpp:185
 #, kde-format
 msgid "The selected cryptography protocol is not supported."
 msgstr ""
 
-#: mail/mimemessagebuilder.cpp:220
+#: mail/mimemessagebuilder.cpp:234
 #, kde-format
 msgid "Finding signing and encryption keys…"
 msgstr ""
 
-#: mail/mimemessagebuilder.cpp:239
+#: mail/mimemessagebuilder.cpp:253
 #, kde-format
 msgid ""
 "Suitable signing or encryption keys could not be found for all addresses."
 msgstr ""
 
-#: mail/mimemessagebuilder.cpp:244
+#: mail/mimemessagebuilder.cpp:258
 #, kde-format
 msgid "No suitable signing or encryption keys are available."
 msgstr ""
 
-#: mail/mimemessagebuilder.cpp:254
+#: mail/mimemessagebuilder.cpp:268
 #, kde-format
 msgid "No suitable encryption key is available for %1."
 msgstr ""
 
-#: mail/mimemessagebuilder.cpp:276
+#: mail/mimemessagebuilder.cpp:290
 #, kde-format
 msgid "Signing message…"
 msgstr ""
 
-#: mail/mimemessagebuilder.cpp:282 mail/mimemessagebuilder.cpp:348
+#: mail/mimemessagebuilder.cpp:296 mail/mimemessagebuilder.cpp:362
 #, fuzzy, kde-format
 #| msgid "Calendar is not enabled"
 msgid "The cryptography backend is not available."
 msgstr "पञ्चाङ्गं सक्षमं न भवति"
 
-#: mail/mimemessagebuilder.cpp:287
+#: mail/mimemessagebuilder.cpp:301
 #, fuzzy, kde-format
 #| msgid "Calendar is not enabled"
 msgid "The signing backend is not available."
 msgstr "पञ्चाङ्गं सक्षमं न भवति"
 
-#: mail/mimemessagebuilder.cpp:299
+#: mail/mimemessagebuilder.cpp:313
 #, kde-format
 msgid "The cryptography backend did not produce a signature."
 msgstr ""
 
-#: mail/mimemessagebuilder.cpp:339
+#: mail/mimemessagebuilder.cpp:353
 #, kde-format
 msgid "Encrypting message…"
 msgstr ""
 
-#: mail/mimemessagebuilder.cpp:353
+#: mail/mimemessagebuilder.cpp:367
 #, fuzzy, kde-format
 #| msgid "Calendar is not enabled"
 msgid "The encryption backend is not available."
 msgstr "पञ्चाङ्गं सक्षमं न भवति"
 
-#: mail/mimemessagebuilder.cpp:364
+#: mail/mimemessagebuilder.cpp:378
 #, kde-format
 msgid "The cryptography backend did not produce an encrypted message."
 msgstr ""
@@ -4726,6 +4775,12 @@ msgstr "Folder रचयन्तु"
 msgid "Folder Name…"
 msgstr "पुटस्य नाम..."
 
+#: mail/qml/ConversationViewer.qml:53
+#, kde-format
+msgctxt "@action"
+msgid "Continue Editing"
+msgstr ""
+
 #: mail/qml/desktopactions/OpenMbox.qml:19
 #, kde-format
 msgid "Open File"
@@ -4785,7 +4840,7 @@ msgctxt "@title:dialog"
 msgid "Reschedule Message"
 msgstr "नवीन सन्देश"
 
-#: mail/qml/FolderView.qml:234 mail/qml/MailComposer.qml:390
+#: mail/qml/FolderView.qml:234 mail/qml/MailComposer.qml:514
 #, kde-format
 msgctxt "@label"
 msgid "Send Date and Time"
@@ -4817,55 +4872,74 @@ msgstr "मेलबॉक्स रिक्तम् अस्ति"
 msgid "Mailboxes"
 msgstr "मेलबॉक्साः"
 
-#: mail/qml/MailComposer.qml:24
+#: mail/qml/MailComposer.qml:26
+#, fuzzy, kde-format
+#| msgid "Edit Contact"
+msgctxt "@title:window"
+msgid "Edit Draft"
+msgstr "सम्पादन सम्पर्क"
+
+#: mail/qml/MailComposer.qml:27
 #, kde-format
 msgctxt "@title:window"
 msgid "New Message"
 msgstr "नवीन सन्देश"
 
-#: mail/qml/MailComposer.qml:100
+#: mail/qml/MailComposer.qml:169
+#, kde-format
+msgctxt "@info"
+msgid "Draft saved to %1"
+msgstr ""
+
+#: mail/qml/MailComposer.qml:170
+#, kde-format
+msgctxt "@info"
+msgid "Draft saved"
+msgstr ""
+
+#: mail/qml/MailComposer.qml:199
 #, kde-format
 msgid "From:"
 msgstr "इत्यस्मात्‌:"
 
-#: mail/qml/MailComposer.qml:137
+#: mail/qml/MailComposer.qml:237
 #, kde-format
 msgid "To:"
 msgstr "इत्यस्मै:"
 
-#: mail/qml/MailComposer.qml:138
+#: mail/qml/MailComposer.qml:238
 #, kde-format
 msgid "CC:"
 msgstr "सी. सी."
 
-#: mail/qml/MailComposer.qml:139
+#: mail/qml/MailComposer.qml:239
 #, kde-format
 msgid "BCC:"
 msgstr "बीसीसी :"
 
-#: mail/qml/MailComposer.qml:140
+#: mail/qml/MailComposer.qml:240
 #, kde-format
 msgid "Reply-To:"
 msgstr "उत्तरम्-To:"
 
-#: mail/qml/MailComposer.qml:153
+#: mail/qml/MailComposer.qml:254
 #, kde-format
 msgctxt "@label"
 msgid "Recipient"
 msgstr ""
 
-#: mail/qml/MailComposer.qml:168
+#: mail/qml/MailComposer.qml:263
 #, kde-format
 msgid "Subject:"
 msgstr "विषयः:"
 
-#: mail/qml/MailComposer.qml:182
+#: mail/qml/MailComposer.qml:277
 #, kde-format
 msgctxt "@label"
 msgid "Security:"
 msgstr ""
 
-#: mail/qml/MailComposer.qml:191
+#: mail/qml/MailComposer.qml:286
 #, fuzzy, kde-format
 #| msgctxt "@title:window"
 #| msgid "New Message"
@@ -4873,13 +4947,13 @@ msgctxt "@option:check"
 msgid "Sign message"
 msgstr "नवीन सन्देश"
 
-#: mail/qml/MailComposer.qml:197
+#: mail/qml/MailComposer.qml:292
 #, kde-format
 msgctxt "@option:check"
 msgid "Encrypt message"
 msgstr ""
 
-#: mail/qml/MailComposer.qml:204
+#: mail/qml/MailComposer.qml:299
 #, fuzzy, kde-format
 #| msgctxt "@title:group"
 #| msgid "Cryptographic Certificates"
@@ -4887,65 +4961,89 @@ msgctxt "@label"
 msgid "Cryptography protocol"
 msgstr "क्रिप्टोग्राफिक प्रमाणपत्र"
 
-#: mail/qml/MailComposer.qml:208
+#: mail/qml/MailComposer.qml:303
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "OpenPGP"
 msgstr ""
 
-#: mail/qml/MailComposer.qml:209
+#: mail/qml/MailComposer.qml:304
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "S/MIME"
 msgstr ""
 
-#: mail/qml/MailComposer.qml:297
+#: mail/qml/MailComposer.qml:394
 #, fuzzy, kde-format
 #| msgid "Attachments:"
 msgctxt "@action:button"
 msgid "Attach Document"
 msgstr "संलग्नकाः :"
 
-#: mail/qml/MailComposer.qml:319
+#: mail/qml/MailComposer.qml:416
 #, fuzzy, kde-format
 #| msgid "Send email"
 msgctxt "@action:button"
 msgid "Send Later"
 msgstr "ईमेल प्रेषयन्तु"
 
-#: mail/qml/MailComposer.qml:347
+#: mail/qml/MailComposer.qml:432
+#, kde-format
+msgctxt "@title:dialog"
+msgid "Save Draft?"
+msgstr ""
+
+#: mail/qml/MailComposer.qml:434
+#, kde-format
+msgctxt "@info"
+msgid "Save this message to Drafts without encryption before closing?"
+msgstr ""
+
+#: mail/qml/MailComposer.qml:435
+#, kde-format
+msgctxt "@info"
+msgid "Save this message to Drafts before closing?"
+msgstr ""
+
+#: mail/qml/MailComposer.qml:439
+#, kde-format
+msgctxt "@action:button"
+msgid "Save Draft"
+msgstr ""
+
+#: mail/qml/MailComposer.qml:440 mail/qml/MailComposer.qml:479
+#, kde-format
+msgctxt "@action:button"
+msgid "Keep Editing"
+msgstr ""
+
+#: mail/qml/MailComposer.qml:471
 #, kde-format
 msgctxt "@title:dialog"
 msgid "Review Message Before Sending"
 msgstr ""
 
-#: mail/qml/MailComposer.qml:353
+#: mail/qml/MailComposer.qml:477
 #, kde-format
 msgctxt "@action:button"
 msgid "Continue to Schedule"
 msgstr ""
 
-#: mail/qml/MailComposer.qml:354
+#: mail/qml/MailComposer.qml:478
 #, fuzzy, kde-format
 #| msgid "Send"
 msgctxt "@action:button"
 msgid "Send Anyway"
 msgstr "प्रेषयतु"
 
-#: mail/qml/MailComposer.qml:355
-#, kde-format
-msgctxt "@action:button"
-msgid "Keep Editing"
-msgstr ""
-
-#: mail/qml/MailComposer.qml:371
+#: mail/qml/MailComposer.qml:495
 #, fuzzy, kde-format
 #| msgid "Schedule View"
 msgctxt "@title:dialog"
 msgid "Schedule Send"
 msgstr "अनुसूची दृश्यम्"
 
-#: mail/qml/MailComposer.qml:384
+#: mail/qml/MailComposer.qml:508
 #, kde-format
 msgctxt "@label"
 msgid "Manual mode"
@@ -5183,6 +5281,11 @@ msgctxt ""
 "etc.)"
 msgid "Select the account type"
 msgstr ""
+
+#, fuzzy
+#~| msgid "Timezone:"
+#~ msgid "Timezone:"
+#~ msgstr "समयक्षेत्रम् :"
 
 #~ msgid "Error creating transport"
 #~ msgstr "परिवहनस्य निर्माणे त्रुटिः"
