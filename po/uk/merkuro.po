@@ -7,9 +7,9 @@ msgstr ""
 "Project-Id-Version: PACKAGE\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-11 01:07+0000\n"
-"PO-Revision-Date: 2026-12-08 13:52+0200\n"
+"PO-Revision-Date: 2026-12-11 13:19+0200\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
-"Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
+"Language-Team: Ukrainian <kde-i18n-uk@kde.org>\n"
 "Language: uk\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -932,19 +932,15 @@ msgstr "Вилучити все"
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:108
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:696
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:785
-#, fuzzy, kde-format
-#| msgctxt "@title"
-#| msgid "Timezone"
+#, kde-format
 msgid "Timezone"
 msgstr "Часовий пояс"
 
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:108
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:785
-#, fuzzy, kde-format
-#| msgctxt "@title"
-#| msgid "Timezone"
+#, kde-format
 msgid "End timezone"
-msgstr "Часовий пояс"
+msgstr "Кінцевий часовий пояс"
 
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:148
 #, kde-format
@@ -1160,7 +1156,7 @@ msgstr "Кінець"
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:767
 #, kde-format
 msgid "Different end timezone"
-msgstr ""
+msgstr "Інший кінцевий часовий пояс"
 
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:794
 #, kde-format
@@ -1332,10 +1328,9 @@ msgid "All Occurrences"
 msgstr "Всі випадки"
 
 #: calendar/qml/Dialogs/TimeZonePickerDialog.qml:18
-#, fuzzy, kde-format
-#| msgid "No transport found"
+#, kde-format
 msgid "No timezones found"
-msgstr "Не знайдено засобу передавання"
+msgstr "Не знайдено часових поясів"
 
 #: calendar/qml/Drawers/IncidenceInfoDrawer.qml:70
 #, kde-format
@@ -4419,41 +4414,35 @@ msgid "Preparing message…"
 msgstr "Приготування повідомлення…"
 
 #: mail/mailclient.cpp:258 mail/mailclient.cpp:262
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid "Could not read the vCard file."
+#, kde-format
 msgid "Could not load the draft."
-msgstr "Не вдалося прочитати файл vCard."
+msgstr "Не вдалося завантажити чернетку."
 
 #: mail/mailclient.cpp:266
 #, kde-format
 msgid "This encrypted draft cannot be edited."
-msgstr ""
+msgstr "Цю зашифровану чернетку не можна редагувати."
 
 #: mail/mailclient.cpp:325
-#, fuzzy, kde-format
-#| msgctxt "@title:group"
-#| msgid "Attachments"
+#, kde-format
 msgctxt "@item:inlistbox"
 msgid "Attachment"
 msgstr "Долучення"
 
 #: mail/mailclient.cpp:379
-#, fuzzy, kde-format
-#| msgid "No key available."
+#, kde-format
 msgid "No Drafts folder is available."
-msgstr "Немає доступного ключа."
+msgstr "Немає доступною теки «Чернетки»."
 
 #: mail/mailclient.cpp:390 mail/mailclient.cpp:409
-#, fuzzy, kde-format
-#| msgid "Could not share contact: %1"
+#, kde-format
 msgid "Could not save the draft: %1"
-msgstr "Не вдалося оприлюднити контакт: %1"
+msgstr "Не вдалося зберегти чернетку: %1"
 
 #: mail/mailclient.cpp:419
 #, kde-format
 msgid "Saving draft…"
-msgstr ""
+msgstr "Збереження чернетки…"
 
 #: mail/mailclient.cpp:493
 #, kde-format
@@ -4461,11 +4450,11 @@ msgid "Error queuing message in outbox: %1"
 msgstr "Помилка під час додавання повідомлення до черги надсилання: %1"
 
 #: mail/mailclient.cpp:505
-#, fuzzy, kde-format
-#| msgid "The calendar was updated, but the response could not be queued: %1"
+#, kde-format
 msgid "The message was queued, but the original draft could not be removed: %1"
 msgstr ""
-"Календар оновлено, але не вдалося додати відповідь до черги надсилання: %1"
+"Повідомлення було додано до черги надсилання, але початкову чернетку не "
+"вдалося вилучити: %1"
 
 #: mail/mailkernel.cpp:104
 #, kde-format
@@ -4647,9 +4636,7 @@ msgid "Folder Name…"
 msgstr "Назва теки…"
 
 #: mail/qml/ConversationViewer.qml:53
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Keep Editing"
+#, kde-format
 msgctxt "@action"
 msgid "Continue Editing"
 msgstr "Продовжити редагування"
@@ -4741,11 +4728,10 @@ msgid "Mailboxes"
 msgstr "Поштові скриньки"
 
 #: mail/qml/MailComposer.qml:26
-#, fuzzy, kde-format
-#| msgid "Edit Contact"
+#, kde-format
 msgctxt "@title:window"
 msgid "Edit Draft"
-msgstr "Редагувати контакт"
+msgstr "Редагувати чернетку"
 
 #: mail/qml/MailComposer.qml:27
 #, kde-format
@@ -4757,13 +4743,13 @@ msgstr "Нове повідомлення"
 #, kde-format
 msgctxt "@info"
 msgid "Draft saved to %1"
-msgstr ""
+msgstr "Чернетку збережено до %1"
 
 #: mail/qml/MailComposer.qml:170
 #, kde-format
 msgctxt "@info"
 msgid "Draft saved"
-msgstr ""
+msgstr "Чернетку збережено"
 
 #: mail/qml/MailComposer.qml:199
 #, kde-format
@@ -4853,27 +4839,26 @@ msgstr "Надіслати пізніше"
 #, kde-format
 msgctxt "@title:dialog"
 msgid "Save Draft?"
-msgstr ""
+msgstr "Зберегти чернетку?"
 
 #: mail/qml/MailComposer.qml:434
 #, kde-format
 msgctxt "@info"
 msgid "Save this message to Drafts without encryption before closing?"
 msgstr ""
+"Зберегти це повідомлення до теки «Чернетки» без шифрування перед закриттям?"
 
 #: mail/qml/MailComposer.qml:435
 #, kde-format
 msgctxt "@info"
 msgid "Save this message to Drafts before closing?"
-msgstr ""
+msgstr "Зберегти це повідомлення до теки «Чернетки» перед закриттям?"
 
 #: mail/qml/MailComposer.qml:439
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Discard Draft"
+#, kde-format
 msgctxt "@action:button"
 msgid "Save Draft"
-msgstr "Відкинути чернетку"
+msgstr "Зберегти чернетку"
 
 #: mail/qml/MailComposer.qml:440 mail/qml/MailComposer.qml:479
 #, kde-format

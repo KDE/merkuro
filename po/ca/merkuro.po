@@ -10,7 +10,7 @@ msgstr ""
 "Project-Id-Version: merkuro\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-11 01:07+0000\n"
-"PO-Revision-Date: 2026-12-08 09:55+0100\n"
+"PO-Revision-Date: 2026-12-11 12:16+0100\n"
 "Last-Translator: Josep M. Ferrer <txemaq@gmail.com>\n"
 "Language-Team: Catalan <kde-i18n-ca@kde.org>\n"
 "Language: ca\n"
@@ -929,19 +929,15 @@ msgstr "Suprimeix-ho tot"
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:108
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:696
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:785
-#, fuzzy, kde-format
-#| msgctxt "@title"
-#| msgid "Timezone"
+#, kde-format
 msgid "Timezone"
 msgstr "Fus horari"
 
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:108
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:785
-#, fuzzy, kde-format
-#| msgctxt "@title"
-#| msgid "Timezone"
+#, kde-format
 msgid "End timezone"
-msgstr "Fus horari"
+msgstr "Final de fus horari"
 
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:148
 #, kde-format
@@ -1156,7 +1152,7 @@ msgstr "Final"
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:767
 #, kde-format
 msgid "Different end timezone"
-msgstr ""
+msgstr "Final de fus horari diferent"
 
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:794
 #, kde-format
@@ -1328,10 +1324,9 @@ msgid "All Occurrences"
 msgstr "Totes les ocurrències"
 
 #: calendar/qml/Dialogs/TimeZonePickerDialog.qml:18
-#, fuzzy, kde-format
-#| msgid "No transport found"
+#, kde-format
 msgid "No timezones found"
-msgstr "S'ha trobat cap transport"
+msgstr "No s'ha trobat cap fus horari"
 
 #: calendar/qml/Drawers/IncidenceInfoDrawer.qml:70
 #, kde-format
@@ -4368,41 +4363,35 @@ msgid "Preparing message…"
 msgstr "S'està preparant el missatge…"
 
 #: mail/mailclient.cpp:258 mail/mailclient.cpp:262
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid "Could not read the vCard file."
+#, kde-format
 msgid "Could not load the draft."
-msgstr "No s'ha pogut llegir el fitxer vCard."
+msgstr "No s'ha pogut carregar l'esborrany."
 
 #: mail/mailclient.cpp:266
 #, kde-format
 msgid "This encrypted draft cannot be edited."
-msgstr ""
+msgstr "No es pot editar aquest esborrany encriptat."
 
 #: mail/mailclient.cpp:325
-#, fuzzy, kde-format
-#| msgctxt "@title:group"
-#| msgid "Attachments"
+#, kde-format
 msgctxt "@item:inlistbox"
 msgid "Attachment"
-msgstr "Adjunts"
+msgstr "Adjunt"
 
 #: mail/mailclient.cpp:379
-#, fuzzy, kde-format
-#| msgid "The contact is no longer available."
+#, kde-format
 msgid "No Drafts folder is available."
-msgstr "El contacte ja no està disponible."
+msgstr "No hi ha disponible cap carpeta d'Esborranys."
 
 #: mail/mailclient.cpp:390 mail/mailclient.cpp:409
-#, fuzzy, kde-format
-#| msgid "Could not share contact: %1"
+#, kde-format
 msgid "Could not save the draft: %1"
-msgstr "No s'ha pogut compartir el contacte: %1"
+msgstr "No s'ha pogut desar l'esborrany: %1"
 
 #: mail/mailclient.cpp:419
 #, kde-format
 msgid "Saving draft…"
-msgstr ""
+msgstr "S'està desant l'esborrany…"
 
 #: mail/mailclient.cpp:493
 #, kde-format
@@ -4410,12 +4399,11 @@ msgid "Error queuing message in outbox: %1"
 msgstr "Error en enviar el missatge a la cua de la safata de sortida: %1"
 
 #: mail/mailclient.cpp:505
-#, fuzzy, kde-format
-#| msgid "The calendar was updated, but the response could not be queued: %1"
+#, kde-format
 msgid "The message was queued, but the original draft could not be removed: %1"
 msgstr ""
-"S'ha actualitzat el calendari, però la resposta no s'ha pogut posar a la "
-"cua: %1"
+"El missatge s'ha posat a la cua, però no s'ha pogut eliminar l'esborrany "
+"original: %1"
 
 #: mail/mailkernel.cpp:104
 #, kde-format
@@ -4598,9 +4586,7 @@ msgid "Folder Name…"
 msgstr "Nom de la carpeta…"
 
 #: mail/qml/ConversationViewer.qml:53
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Keep Editing"
+#, kde-format
 msgctxt "@action"
 msgid "Continue Editing"
 msgstr "Continua l'edició"
@@ -4690,11 +4676,10 @@ msgid "Mailboxes"
 msgstr "Bústies"
 
 #: mail/qml/MailComposer.qml:26
-#, fuzzy, kde-format
-#| msgid "Edit Contact"
+#, kde-format
 msgctxt "@title:window"
 msgid "Edit Draft"
-msgstr "Edita el contacte"
+msgstr "Edita l'esborrany"
 
 #: mail/qml/MailComposer.qml:27
 #, kde-format
@@ -4706,13 +4691,13 @@ msgstr "Missatge nou"
 #, kde-format
 msgctxt "@info"
 msgid "Draft saved to %1"
-msgstr ""
+msgstr "L'esborrany s'ha desat a %1"
 
 #: mail/qml/MailComposer.qml:170
 #, kde-format
 msgctxt "@info"
 msgid "Draft saved"
-msgstr ""
+msgstr "L'esborrany s'ha desat"
 
 #: mail/qml/MailComposer.qml:199
 #, kde-format
@@ -4802,27 +4787,25 @@ msgstr "Envia més tard"
 #, kde-format
 msgctxt "@title:dialog"
 msgid "Save Draft?"
-msgstr ""
+msgstr "Deso l'esborrany?"
 
 #: mail/qml/MailComposer.qml:434
 #, kde-format
 msgctxt "@info"
 msgid "Save this message to Drafts without encryption before closing?"
-msgstr ""
+msgstr "Deso aquest missatge als esborranys sense encriptatge abans de tancar?"
 
 #: mail/qml/MailComposer.qml:435
 #, kde-format
 msgctxt "@info"
 msgid "Save this message to Drafts before closing?"
-msgstr ""
+msgstr "Deso aquest missatge als esborranys abans de tancar?"
 
 #: mail/qml/MailComposer.qml:439
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Discard Draft"
+#, kde-format
 msgctxt "@action:button"
 msgid "Save Draft"
-msgstr "Descarta l'esborrany"
+msgstr "Desa l'esborrany"
 
 #: mail/qml/MailComposer.qml:440 mail/qml/MailComposer.qml:479
 #, kde-format
@@ -5074,347 +5057,3 @@ msgctxt ""
 "etc.)"
 msgid "Select the account type"
 msgstr "Selecció del tipus de compte"
-
-#~ msgid "Timezone:"
-#~ msgstr "Fus horari:"
-
-#~ msgid "Error creating transport"
-#~ msgstr "Error en crear el transport"
-
-#~ msgid "Send date is not valid."
-#~ msgstr "La data d'enviament no és vàlida."
-
-#~ msgctxt "Separator between identity name and email address"
-#~ msgid " — "
-#~ msgstr " — "
-
-#~ msgid "Error loading transport"
-#~ msgstr "Error en carregar el transport"
-
-#~ msgctxt "@info"
-#~ msgid "Domain authentication (DKIM): %1"
-#~ msgstr "Autenticació de domini (DKIM): %1"
-
-#~ msgctxt "@info"
-#~ msgid "Valid signature with warnings from domain %1"
-#~ msgstr "Signatura vàlida amb avisos del domini %1"
-
-#~ msgctxt "@info"
-#~ msgid "Valid signature from domain %1"
-#~ msgstr "Signatura vàlida del domini %1"
-
-#~ msgctxt "@info"
-#~ msgid "Invalid domain signature"
-#~ msgstr "Signatura no vàlida del domini"
-
-#~ msgctxt "@info"
-#~ msgid "No domain signature"
-#~ msgstr "Sense signatura del domini"
-
-#~ msgctxt "@info"
-#~ msgid "Expected signature from domain %1"
-#~ msgstr "Signatura esperada del domini %1"
-
-#~ msgid "Identity:"
-#~ msgstr "Identitat:"
-
-#~ msgctxt ""
-#~ "A date format, adapt formatting to locale conventions (see https://doc.qt."
-#~ "io/qt-6/qml-qtqml-qt.html#formatDate-method). The month & year are "
-#~ "specified above this in the UI, and should be omitted."
-#~ msgid "ddd d"
-#~ msgstr "ddd d"
-
-#~ msgctxt ""
-#~ "%1 & %2 are two localised short dates indicating the start & end of a "
-#~ "week (e.g. Mon 2–Sun 9). %1 is the start, %2 the end."
-#~ msgid "%1–%2"
-#~ msgstr "%1–%2"
-
-#~ msgctxt ""
-#~ "A date format, adapt formatting to locale conventions (see https://doc.qt."
-#~ "io/qt-6/qml-qtqml-qt.html#formatDate-method). The month & year are "
-#~ "specified above this in the UI, and should be omitted. Will be read by a "
-#~ "screen reader."
-#~ msgid "dddd d"
-#~ msgstr "dddd d"
-
-#~ msgctxt ""
-#~ "%1 & %2 are two localised dates indicating the start & end of a week (e."
-#~ "g. From Monday 2 to Sunday 9). %1 is the start, %2 the end. This string "
-#~ "is intended to be read by a screen reader."
-#~ msgid "From %1 to %2"
-#~ msgstr "Des de %1 a %2"
-
-#~ msgctxt ""
-#~ "Short date format, adapt formatting to locale conventions (see https://"
-#~ "doc.qt.io/qt-6/qml-qtqml-qt.html#formatDate-method). Will be read by a "
-#~ "screen reader."
-#~ msgid "dddd d"
-#~ msgstr "dddd d"
-
-#~ msgctxt ""
-#~ "Short date format, adapt formatting to locale conventions (see https://"
-#~ "doc.qt.io/qt-6/qml-qtqml-qt.html#formatDate-method)."
-#~ msgid "ddd <b>dd</b>"
-#~ msgstr "ddd <b>dd</b>"
-
-#~ msgctxt ""
-#~ "Short date format, adapt formatting to locale conventions (see https://"
-#~ "doc.qt.io/qt-6/qml-qtqml-qt.html#formatDate-method). Name of month and "
-#~ "year is shown in the section title."
-#~ msgid "ddd<br><b>dd</b>"
-#~ msgstr "ddd<br><b>dd</b>"
-
-#~ msgctxt "Date has no events or tasks set"
-#~ msgid "Clear day."
-#~ msgstr "Neteja el dia."
-
-#~ msgid "Show week headers"
-#~ msgstr "Mostra les capçaleres de la setmana"
-
-#~ msgid "Schedule view"
-#~ msgstr "Vista de la planificació"
-
-#~ msgid "Required"
-#~ msgstr "Requerit"
-
-#~ msgid "Appearance"
-#~ msgstr "Aparença"
-
-#~ msgid "Accounts"
-#~ msgstr "Comptes"
-
-#~ msgid "Configure Availability"
-#~ msgstr "Configura la disponibilitat"
-
-#~ msgid "Availability Publishing settings"
-#~ msgstr "Configuració de publicació de la disponibilitat"
-
-#~ msgid "Minimum time (in minutes) between uploads"
-#~ msgstr "Temps mínim entre pujades (en minuts)"
-
-#~ msgid "Server information"
-#~ msgstr "Informació del servidor"
-
-#~ msgid "Click here to publish availability information manually"
-#~ msgstr ""
-#~ "Feu clic aquí per a publicar manualment la informació de la disponibilitat"
-
-#~ msgid "Availability Retrieval settings"
-#~ msgstr "Configuració de recuperació de la disponibilitat"
-
-#~ msgid "General settings"
-#~ msgstr "Configuració general"
-
-#~ msgid "Use popup to show incidence information"
-#~ msgstr "Usa una finestra emergent per a mostrar informació de la incidència"
-
-#~ msgid "Month view settings"
-#~ msgstr "Configuració de la vista mensual"
-
-#~ msgid "Month view mode"
-#~ msgstr "Mode de vista mensual"
-
-#~ msgid "Swipeable month grid"
-#~ msgstr "Quadrícula de mes que es pot lliscar"
-
-#~ msgid "Basic month grid"
-#~ msgstr "Quadrícula bàsica de mes"
-
-#~ msgid "Swipeable month grid requires higher system performance."
-#~ msgstr ""
-#~ "La quadrícula de mes que es pot lliscar requereix un rendiment més gran "
-#~ "del sistema."
-
-#~ msgid "Week view settings"
-#~ msgstr "Configuració de la vista de setmana"
-
-#~ msgid "Week view mode"
-#~ msgstr "Mode de vista de setmana"
-
-#~ msgid "Basic week view"
-#~ msgstr "Vista bàsica de setmana"
-
-#~ msgid "Schedule View settings"
-#~ msgstr "Configuració de la vista de planificació"
-
-#~ msgid "Schedule view mode"
-#~ msgstr "Mode de vista de planificació"
-
-#~ msgid "Swipeable schedule view"
-#~ msgstr "Vista de planificació que es pot lliscar"
-
-#~ msgid "Basic schedule view"
-#~ msgstr "Vista bàsica de planificació"
-
-#~ msgid "Swipeable schedule view requires higher system performance."
-#~ msgstr ""
-#~ "La vista de planificació que es pot lliscar requereix un rendiment més "
-#~ "gran del sistema."
-
-#~ msgid "Tasks View settings"
-#~ msgstr "Configuració de la vista tasques"
-
-#~ msgid "Maps"
-#~ msgstr "Mapes"
-
-#~ msgid "Enable maps"
-#~ msgstr "Activa els mapes"
-
-#~ msgid "Move occurrence(s)"
-#~ msgstr "Mou la/es ocurrència/es"
-
-#~ msgid ""
-#~ "Unable to add the exception item to the calendar. No change will be done."
-#~ msgstr ""
-#~ "No s'ha pogut afegir l'element d'excepció al calendari. No es farà cap "
-#~ "canvi."
-
-#~ msgid "Delete task and its sub-tasks"
-#~ msgstr "Suprimeix la tasca i les seves subtasques"
-
-#~ msgid "Delete task and make sub-tasks independent"
-#~ msgstr "Suprimeix la tasca i crea subtasques independents"
-
-#~ msgctxt "@title"
-#~ msgid "Merkuro Calendar"
-#~ msgstr "Calendari del Merkuro"
-
-#~ msgid "Calendar Application"
-#~ msgstr "Aplicació de calendari"
-
-#~ msgid "© KDE Community 2021–2026"
-#~ msgstr "© KDE Community 2021–2026"
-
-#~ msgctxt "@title"
-#~ msgid "Merkuro Contact"
-#~ msgstr "Merkuro Contact"
-
-#~ msgid "Address Book Application"
-#~ msgstr "Aplicació de llibreta d'adreces"
-
-#~ msgctxt "@title"
-#~ msgid "Merkuro Launcher"
-#~ msgstr "Llançador del Merkuro"
-
-#~ msgid "merkuro Launcher"
-#~ msgstr "Llançador del Merkuro"
-
-#~ msgid "© 2024"
-#~ msgstr "© 2024"
-
-#~ msgctxt "@title"
-#~ msgid "Merkuro Mail"
-#~ msgstr "Merkuro Mail"
-
-#~ msgid "Email Client"
-#~ msgstr "Client de correu"
-
-#~ msgctxt "@info:placeholder"
-#~ msgid "No Name"
-#~ msgstr "Sense nom"
-
-#~ msgctxt "@title:window"
-#~ msgid "Properties of Address Book %1"
-#~ msgstr "Propietats de la llibreta d'adreces %1"
-
-#~ msgctxt "@title:dialog"
-#~ msgid "Configure %1"
-#~ msgstr "Configura %1"
-
-#~ msgctxt "@info"
-#~ msgid "Modify or delete this account transport."
-#~ msgstr "Modifica o suprimeix aquest transport de compte."
-
-#~ msgctxt "@action:button"
-#~ msgid "Modify"
-#~ msgstr "Modifica"
-
-#~ msgctxt ""
-#~ "Short date format, indicating name of day of week and number of day of "
-#~ "month. "
-#~ msgid "dddd d"
-#~ msgstr "dddd d"
-
-#~ msgid "Tap"
-#~ msgstr "Toca"
-
-#~ msgid "Click"
-#~ msgstr "Clic"
-
-#~ msgctxt "Separator between identity name and email address"
-#~ msgid " - "
-#~ msgstr " - "
-
-#~ msgid "Calendar:"
-#~ msgstr "Calendari:"
-
-#~ msgid "Add Recurrence Exception"
-#~ msgstr "Afegeix una excepció de recurrència"
-
-#~ msgid "Description:"
-#~ msgstr "Descripció:"
-
-#~ msgid "Tags:"
-#~ msgstr "Etiquetes:"
-
-#~ msgctxt "@item this is the default calendar"
-#~ msgid "%1 (Offline)"
-#~ msgstr "%1 (desconnectat)"
-
-#~ msgctxt "@item this is the default calendar"
-#~ msgid "%1 (Default)"
-#~ msgstr "%1 (predeterminat)"
-
-#~ msgid "Remove filtering tag"
-#~ msgstr "Elimina l'etiqueta filtrada"
-
-#~ msgctxt "As in 'Never synchronize this calendar'"
-#~ msgid "Never"
-#~ msgstr "Mai"
-
-#~ msgctxt "@title:window"
-#~ msgid "Choose Address Book Color"
-#~ msgstr "Escolliu el color de la llibreta d'adreces"
-
-#~ msgctxt "@title:window"
-#~ msgid "Account Configuration: %1"
-#~ msgstr "Configuració del compte: %1"
-
-#~ msgctxt "@action:inmenu"
-#~ msgid "Folder Properties"
-#~ msgstr "Propietats de la carpeta"
-
-#~ msgid "Mail"
-#~ msgstr "Correu"
-
-#~ msgctxt "@action:button"
-#~ msgid "Import key"
-#~ msgstr "Importa la clau"
-
-#~ msgid "Free/Busy"
-#~ msgstr "Lliure/ocupat"
-
-#~ msgid "Configure Free/Busy"
-#~ msgstr "Configura lliure/ocupat"
-
-#~ msgid "Email Free/Busy"
-#~ msgstr "Adreça lliure/ocupat"
-
-#~ msgid "Manage Tags"
-#~ msgstr "Gestió de les etiquetes"
-
-#~ msgctxt "@title:dialog"
-#~ msgid "Confirm Tag Deletion"
-#~ msgstr "Confirmació de la supressió de l'etiqueta"
-
-#~ msgid "Are you sure you want to delete tag <b>%1</b>?"
-#~ msgstr "Segur que voleu suprimir l'etiqueta <b>%1</b>?"
-
-#~ msgid "Create a New Tag…"
-#~ msgstr "Crea una etiqueta nova…"
-
-#~ msgctxt "@action:button"
-#~ msgid "Add Tag"
-#~ msgstr "Afegeix una etiqueta"

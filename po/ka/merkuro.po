@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: kalendar\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-11 01:07+0000\n"
-"PO-Revision-Date: 2026-12-08 06:03+0100\n"
+"PO-Revision-Date: 2026-12-11 06:01+0100\n"
 "Last-Translator: Temuri Doghonadze <temuri.doghonadze@gmail.com>\n"
 "Language-Team: Georgian <kde-i18n-doc@kde.org>\n"
 "Language: ka\n"
@@ -922,19 +922,15 @@ msgstr "ყველას წაშლა"
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:108
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:696
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:785
-#, fuzzy, kde-format
-#| msgctxt "@title"
-#| msgid "Timezone"
+#, kde-format
 msgid "Timezone"
 msgstr "დროის სარტყელი"
 
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:108
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:785
-#, fuzzy, kde-format
-#| msgctxt "@title"
-#| msgid "Timezone"
+#, kde-format
 msgid "End timezone"
-msgstr "დროის სარტყელი"
+msgstr "დასრულების დროის სარტყელი"
 
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:148
 #, kde-format
@@ -1148,7 +1144,7 @@ msgstr "დასასრული"
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:767
 #, kde-format
 msgid "Different end timezone"
-msgstr ""
+msgstr "სხვა დასრულების დროის სარტყელი"
 
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:794
 #, kde-format
@@ -1319,10 +1315,9 @@ msgid "All Occurrences"
 msgstr "ყველა შემთხვევა"
 
 #: calendar/qml/Dialogs/TimeZonePickerDialog.qml:18
-#, fuzzy, kde-format
-#| msgid "No transport found"
+#, kde-format
 msgid "No timezones found"
-msgstr "ტრანსპორტი აღმოჩენილი არაა"
+msgstr "დროის სარტყლები აღმოჩენილი არაა"
 
 #: calendar/qml/Drawers/IncidenceInfoDrawer.qml:70
 #, kde-format
@@ -4348,41 +4343,35 @@ msgid "Preparing message…"
 msgstr "შეტყობინების მომზადება…"
 
 #: mail/mailclient.cpp:258 mail/mailclient.cpp:262
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid "Could not read the vCard file."
+#, kde-format
 msgid "Could not load the draft."
-msgstr "vCard ფაილის წაკითხვა შეუძლებელია."
+msgstr "მონახაზის ჩატვირთვა შეუძლებელია."
 
 #: mail/mailclient.cpp:266
 #, kde-format
 msgid "This encrypted draft cannot be edited."
-msgstr ""
+msgstr "ამ დაშიფრული მონახაზის ჩასწორება შეუძლებელია."
 
 #: mail/mailclient.cpp:325
-#, fuzzy, kde-format
-#| msgctxt "@title:group"
-#| msgid "Attachments"
+#, kde-format
 msgctxt "@item:inlistbox"
 msgid "Attachment"
-msgstr "მიმაგრებული ფაილები"
+msgstr "მიმაგრებული ფაილი"
 
 #: mail/mailclient.cpp:379
-#, fuzzy, kde-format
-#| msgid "No key available."
+#, kde-format
 msgid "No Drafts folder is available."
-msgstr "გასაღები ხელმიუწვდომელია."
+msgstr "მონახაზების საქაღალდე ხელმისაწვდომი არაა."
 
 #: mail/mailclient.cpp:390 mail/mailclient.cpp:409
-#, fuzzy, kde-format
-#| msgid "Could not share contact: %1"
+#, kde-format
 msgid "Could not save the draft: %1"
-msgstr "კონტაქტის გაზიარება შეუძლებელია: %1"
+msgstr "მონახაზის შენახვა შეუძლებელია: %1"
 
 #: mail/mailclient.cpp:419
 #, kde-format
 msgid "Saving draft…"
-msgstr ""
+msgstr "მონახაზის შენახვა…"
 
 #: mail/mailclient.cpp:493
 #, kde-format
@@ -4390,10 +4379,9 @@ msgid "Error queuing message in outbox: %1"
 msgstr "ელფოსტის გამავლების სიაში ჩასმის შეცდომა: %1"
 
 #: mail/mailclient.cpp:505
-#, fuzzy, kde-format
-#| msgid "The calendar was updated, but the response could not be queued: %1"
+#, kde-format
 msgid "The message was queued, but the original draft could not be removed: %1"
-msgstr "კალენდარი განახლდა, მაგრამ პასუხის რიგში ჩასმა შეუძლებელია: %1"
+msgstr "შეტყობინება რიგშია, მაგრამ ორიგინალი მონახაზის წაშლა შეუძლებელია: %1"
 
 #: mail/mailkernel.cpp:104
 #, kde-format
@@ -4577,9 +4565,7 @@ msgid "Folder Name…"
 msgstr "საქაღალდის სახელი…"
 
 #: mail/qml/ConversationViewer.qml:53
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Keep Editing"
+#, kde-format
 msgctxt "@action"
 msgid "Continue Editing"
 msgstr "ჩასწორების გაგრძელება"
@@ -4669,11 +4655,10 @@ msgid "Mailboxes"
 msgstr "საფოსტო ყუთები"
 
 #: mail/qml/MailComposer.qml:26
-#, fuzzy, kde-format
-#| msgid "Edit Contact"
+#, kde-format
 msgctxt "@title:window"
 msgid "Edit Draft"
-msgstr "კოტაქტის ჩასწორება"
+msgstr "მონახაზის ჩასწორება"
 
 #: mail/qml/MailComposer.qml:27
 #, kde-format
@@ -4685,13 +4670,13 @@ msgstr "ახალი შეტყობინება"
 #, kde-format
 msgctxt "@info"
 msgid "Draft saved to %1"
-msgstr ""
+msgstr "მონახაზი შენახულია %1-ში"
 
 #: mail/qml/MailComposer.qml:170
 #, kde-format
 msgctxt "@info"
 msgid "Draft saved"
-msgstr ""
+msgstr "მონახაზი შენახულია"
 
 #: mail/qml/MailComposer.qml:199
 #, kde-format
@@ -4781,27 +4766,26 @@ msgstr "მოგვიანებით გაგზავნა"
 #, kde-format
 msgctxt "@title:dialog"
 msgid "Save Draft?"
-msgstr ""
+msgstr "შევინახო მონახაზი?"
 
 #: mail/qml/MailComposer.qml:434
 #, kde-format
 msgctxt "@info"
 msgid "Save this message to Drafts without encryption before closing?"
 msgstr ""
+"გნებავთ ამ შეტყობინების შენახვა მონახაზებში დაშიფვრის გარეშე მის დახურვამდე?"
 
 #: mail/qml/MailComposer.qml:435
 #, kde-format
 msgctxt "@info"
 msgid "Save this message to Drafts before closing?"
-msgstr ""
+msgstr "გნებავთ ამ შეტყობინების შენახვა მონახაზებში მის დახურვამდე?"
 
 #: mail/qml/MailComposer.qml:439
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Discard Draft"
+#, kde-format
 msgctxt "@action:button"
 msgid "Save Draft"
-msgstr "მონახაზის მოცილება"
+msgstr "მონახაზის შენახვა"
 
 #: mail/qml/MailComposer.qml:440 mail/qml/MailComposer.qml:479
 #, kde-format

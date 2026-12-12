@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: merkuro\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-11 01:07+0000\n"
-"PO-Revision-Date: 2026-12-08 19:14+0100\n"
+"PO-Revision-Date: 2026-12-11 12:10+0100\n"
 "Last-Translator: Mincho Kondarev <mkondarev@yahoo.de>\n"
 "Language-Team: Bulgarian <kde-i18n-doc@kde.org>\n"
 "Language: bg\n"
@@ -923,19 +923,15 @@ msgstr "Изтриване на всички"
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:108
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:696
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:785
-#, fuzzy, kde-format
-#| msgctxt "@title"
-#| msgid "Timezone"
+#, kde-format
 msgid "Timezone"
 msgstr "Часова зона"
 
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:108
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:785
-#, fuzzy, kde-format
-#| msgctxt "@title"
-#| msgid "Timezone"
+#, kde-format
 msgid "End timezone"
-msgstr "Часова зона"
+msgstr "Крайна часова зона"
 
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:148
 #, kde-format
@@ -1148,7 +1144,7 @@ msgstr "Край"
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:767
 #, kde-format
 msgid "Different end timezone"
-msgstr ""
+msgstr "Различна крайна часова зона"
 
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:794
 #, kde-format
@@ -1322,7 +1318,7 @@ msgstr "Всички събития"
 #: calendar/qml/Dialogs/TimeZonePickerDialog.qml:18
 #, kde-format
 msgid "No timezones found"
-msgstr ""
+msgstr "Няма намерени часови зони"
 
 #: calendar/qml/Drawers/IncidenceInfoDrawer.qml:70
 #, kde-format
@@ -4350,41 +4346,35 @@ msgid "Preparing message…"
 msgstr "Подготовка на съобщение…"
 
 #: mail/mailclient.cpp:258 mail/mailclient.cpp:262
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid "Could not read the vCard file."
+#, kde-format
 msgid "Could not load the draft."
-msgstr "Неуспешно четене на vCard файла."
+msgstr "Неуспешно зареждане на черновата."
 
 #: mail/mailclient.cpp:266
 #, kde-format
 msgid "This encrypted draft cannot be edited."
-msgstr ""
+msgstr "Този криптиран чернова не може да бъде редактиран."
 
 #: mail/mailclient.cpp:325
-#, fuzzy, kde-format
-#| msgctxt "@title:group"
-#| msgid "Attachments"
+#, kde-format
 msgctxt "@item:inlistbox"
 msgid "Attachment"
-msgstr "Прикачени файлове"
+msgstr "Прикачен файл"
 
 #: mail/mailclient.cpp:379
-#, fuzzy, kde-format
-#| msgid "The contact is no longer available."
+#, kde-format
 msgid "No Drafts folder is available."
-msgstr "Контактът вече не е наличен."
+msgstr "Папка „Чернови“ не е налична."
 
 #: mail/mailclient.cpp:390 mail/mailclient.cpp:409
-#, fuzzy, kde-format
-#| msgid "Could not share contact: %1"
+#, kde-format
 msgid "Could not save the draft: %1"
-msgstr "Грешка при споделяне на контакт: %1"
+msgstr "Грешка при запазване на черновата: %1"
 
 #: mail/mailclient.cpp:419
 #, kde-format
 msgid "Saving draft…"
-msgstr ""
+msgstr "Запазване на чернова…"
 
 #: mail/mailclient.cpp:493
 #, kde-format
@@ -4392,12 +4382,11 @@ msgid "Error queuing message in outbox: %1"
 msgstr "Грешка при поставяне на съобщението в изходящата кутия: %1"
 
 #: mail/mailclient.cpp:505
-#, fuzzy, kde-format
-#| msgid "The calendar was updated, but the response could not be queued: %1"
+#, kde-format
 msgid "The message was queued, but the original draft could not be removed: %1"
 msgstr ""
-"Календарът беше актуализиран, но отговорът не можа да бъде добавен в "
-"опашката: %1"
+"Съобщението беше добавено в опашката, но оригиналната чернова не можа да "
+"бъде премахната: %1"
 
 #: mail/mailkernel.cpp:104
 #, kde-format
@@ -4579,9 +4568,7 @@ msgid "Folder Name…"
 msgstr "Име на директория…"
 
 #: mail/qml/ConversationViewer.qml:53
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Keep Editing"
+#, kde-format
 msgctxt "@action"
 msgid "Continue Editing"
 msgstr "Продължаване на редактирането"
@@ -4671,11 +4658,10 @@ msgid "Mailboxes"
 msgstr "Пощенски кутии"
 
 #: mail/qml/MailComposer.qml:26
-#, fuzzy, kde-format
-#| msgid "Edit Contact"
+#, kde-format
 msgctxt "@title:window"
 msgid "Edit Draft"
-msgstr "Редактиране на контакт"
+msgstr "Редактиране на чернова"
 
 #: mail/qml/MailComposer.qml:27
 #, kde-format
@@ -4687,13 +4673,13 @@ msgstr "Ново съобщение"
 #, kde-format
 msgctxt "@info"
 msgid "Draft saved to %1"
-msgstr ""
+msgstr "Черновата е запазена в %1"
 
 #: mail/qml/MailComposer.qml:170
 #, kde-format
 msgctxt "@info"
 msgid "Draft saved"
-msgstr ""
+msgstr "Черновата е запазена"
 
 #: mail/qml/MailComposer.qml:199
 #, kde-format
@@ -4783,25 +4769,26 @@ msgstr "Изпращане по-късно"
 #, kde-format
 msgctxt "@title:dialog"
 msgid "Save Draft?"
-msgstr ""
+msgstr "Да се запази ли чернова?"
 
 #: mail/qml/MailComposer.qml:434
 #, kde-format
 msgctxt "@info"
 msgid "Save this message to Drafts without encryption before closing?"
 msgstr ""
+"Да се Запази ли това съобщение в Чернови без криптиране преди затваряне?"
 
 #: mail/qml/MailComposer.qml:435
 #, kde-format
 msgctxt "@info"
 msgid "Save this message to Drafts before closing?"
-msgstr ""
+msgstr "Да се запази ли това съобщение в Чернови преди затваряне?"
 
 #: mail/qml/MailComposer.qml:439
 #, kde-format
 msgctxt "@action:button"
 msgid "Save Draft"
-msgstr ""
+msgstr "Запазване на чернова"
 
 #: mail/qml/MailComposer.qml:440 mail/qml/MailComposer.qml:479
 #, kde-format
@@ -5054,6 +5041,3 @@ msgctxt ""
 "etc.)"
 msgid "Select the account type"
 msgstr "Избиране на вида на акаунта"
-
-#~ msgid "Timezone:"
-#~ msgstr "Часова зона:"

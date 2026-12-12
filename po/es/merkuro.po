@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: merkuro\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-11 01:07+0000\n"
-"PO-Revision-Date: 2026-12-08 13:33+0100\n"
+"PO-Revision-Date: 2026-12-11 17:05+0100\n"
 "Last-Translator: Eloy Cuadra <ecuadra@eloihr.net>\n"
 "Language-Team: Spanish <kde-l10n-es@kde.org>\n"
 "Language: es\n"
@@ -928,19 +928,15 @@ msgstr "Borrar todas"
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:108
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:696
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:785
-#, fuzzy, kde-format
-#| msgctxt "@title"
-#| msgid "Timezone"
+#, kde-format
 msgid "Timezone"
 msgstr "Zona horaria"
 
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:108
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:785
-#, fuzzy, kde-format
-#| msgctxt "@title"
-#| msgid "Timezone"
+#, kde-format
 msgid "End timezone"
-msgstr "Zona horaria"
+msgstr "Zona horaria final"
 
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:148
 #, kde-format
@@ -1155,7 +1151,7 @@ msgstr "Final"
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:767
 #, kde-format
 msgid "Different end timezone"
-msgstr ""
+msgstr "La zona horaria final es diferente"
 
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:794
 #, kde-format
@@ -1329,7 +1325,7 @@ msgstr "A todas las ocurrencias"
 #: calendar/qml/Dialogs/TimeZonePickerDialog.qml:18
 #, kde-format
 msgid "No timezones found"
-msgstr ""
+msgstr "No se han encontrado zonas horarias"
 
 #: calendar/qml/Drawers/IncidenceInfoDrawer.qml:70
 #, kde-format
@@ -4361,41 +4357,35 @@ msgid "Preparing message…"
 msgstr "Preparando el mensaje…"
 
 #: mail/mailclient.cpp:258 mail/mailclient.cpp:262
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid "Could not read the vCard file."
+#, kde-format
 msgid "Could not load the draft."
-msgstr "No se ha podido leer el archivo vCard."
+msgstr "No se ha podido cargar el borrador."
 
 #: mail/mailclient.cpp:266
 #, kde-format
 msgid "This encrypted draft cannot be edited."
-msgstr ""
+msgstr "Este borrador cifrado no se puede editar."
 
 #: mail/mailclient.cpp:325
-#, fuzzy, kde-format
-#| msgctxt "@title:group"
-#| msgid "Attachments"
+#, kde-format
 msgctxt "@item:inlistbox"
 msgid "Attachment"
-msgstr "Adjuntos"
+msgstr "Adjunto"
 
 #: mail/mailclient.cpp:379
-#, fuzzy, kde-format
-#| msgid "The contact is no longer available."
+#, kde-format
 msgid "No Drafts folder is available."
-msgstr "El contacto ya no está disponible."
+msgstr "No hay disponible ninguna carpeta «Borradores»."
 
 #: mail/mailclient.cpp:390 mail/mailclient.cpp:409
-#, fuzzy, kde-format
-#| msgid "Could not share contact: %1"
+#, kde-format
 msgid "Could not save the draft: %1"
-msgstr "No se ha podido compartir el contacto: %1"
+msgstr "No se ha podido guardar el borrador: %1"
 
 #: mail/mailclient.cpp:419
 #, kde-format
 msgid "Saving draft…"
-msgstr ""
+msgstr "Guardando borrador…"
 
 #: mail/mailclient.cpp:493
 #, kde-format
@@ -4404,12 +4394,11 @@ msgstr ""
 "Ha ocurrido un error al poner en cola el mensaje en la bandeja de salida: %1"
 
 #: mail/mailclient.cpp:505
-#, fuzzy, kde-format
-#| msgid "The calendar was updated, but the response could not be queued: %1"
+#, kde-format
 msgid "The message was queued, but the original draft could not be removed: %1"
 msgstr ""
-"El calendario se ha actualizado, pero la respuesta no se ha podido poner en "
-"cola: %1"
+"El mensaje se ha puesto en cola, pero el borrador original no se ha podido "
+"eliminar: %1"
 
 #: mail/mailkernel.cpp:104
 #, kde-format
@@ -4591,9 +4580,7 @@ msgid "Folder Name…"
 msgstr "Nombre de carpeta…"
 
 #: mail/qml/ConversationViewer.qml:53
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Keep Editing"
+#, kde-format
 msgctxt "@action"
 msgid "Continue Editing"
 msgstr "Continuar la edición"
@@ -4683,11 +4670,10 @@ msgid "Mailboxes"
 msgstr "Buzones"
 
 #: mail/qml/MailComposer.qml:26
-#, fuzzy, kde-format
-#| msgid "Edit Contact"
+#, kde-format
 msgctxt "@title:window"
 msgid "Edit Draft"
-msgstr "Editar contacto"
+msgstr "Editar borrador"
 
 #: mail/qml/MailComposer.qml:27
 #, kde-format
@@ -4699,13 +4685,13 @@ msgstr "Nuevo mensaje"
 #, kde-format
 msgctxt "@info"
 msgid "Draft saved to %1"
-msgstr ""
+msgstr "Borrador guardado en %1"
 
 #: mail/qml/MailComposer.qml:170
 #, kde-format
 msgctxt "@info"
 msgid "Draft saved"
-msgstr ""
+msgstr "Borrador guardado"
 
 #: mail/qml/MailComposer.qml:199
 #, kde-format
@@ -4795,25 +4781,25 @@ msgstr "Enviar más tarde"
 #, kde-format
 msgctxt "@title:dialog"
 msgid "Save Draft?"
-msgstr ""
+msgstr "¿Guardar borrador?"
 
 #: mail/qml/MailComposer.qml:434
 #, kde-format
 msgctxt "@info"
 msgid "Save this message to Drafts without encryption before closing?"
-msgstr ""
+msgstr "¿Guardar este mensaje en «Borradores» sin cifrar antes de cerrar?"
 
 #: mail/qml/MailComposer.qml:435
 #, kde-format
 msgctxt "@info"
 msgid "Save this message to Drafts before closing?"
-msgstr ""
+msgstr "¿Guardar este mensaje en «Borradores» antes de cerrar?"
 
 #: mail/qml/MailComposer.qml:439
 #, kde-format
 msgctxt "@action:button"
 msgid "Save Draft"
-msgstr ""
+msgstr "Guardar borrador"
 
 #: mail/qml/MailComposer.qml:440 mail/qml/MailComposer.qml:479
 #, kde-format
@@ -5065,6 +5051,3 @@ msgctxt ""
 "etc.)"
 msgid "Select the account type"
 msgstr "Seleccionar el tipo de cuenta cuenta"
-
-#~ msgid "Timezone:"
-#~ msgstr "Zona horaria:"

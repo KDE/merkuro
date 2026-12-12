@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: kalendar\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-11 01:07+0000\n"
-"PO-Revision-Date: 2026-12-08 17:23+0300\n"
+"PO-Revision-Date: 2026-12-11 17:24+0300\n"
 "Last-Translator: Emir SARI <emir_sari@icloud.com>\n"
 "Language-Team: Turkish <kde-l10n-tr@kde.org>\n"
 "Language: tr\n"
@@ -923,19 +923,15 @@ msgstr "Tümünü Sil"
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:108
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:696
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:785
-#, fuzzy, kde-format
-#| msgctxt "@title"
-#| msgid "Timezone"
+#, kde-format
 msgid "Timezone"
-msgstr "Zaman Dilimi"
+msgstr "Zaman dilimi"
 
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:108
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:785
-#, fuzzy, kde-format
-#| msgctxt "@title"
-#| msgid "Timezone"
+#, kde-format
 msgid "End timezone"
-msgstr "Zaman Dilimi"
+msgstr "Bitiş zaman dilimi"
 
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:148
 #, kde-format
@@ -1149,7 +1145,7 @@ msgstr "Bitiş"
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:767
 #, kde-format
 msgid "Different end timezone"
-msgstr ""
+msgstr "Farklı bitiş zaman dilimi"
 
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:794
 #, kde-format
@@ -1321,10 +1317,9 @@ msgid "All Occurrences"
 msgstr "Tüm Oluşlar"
 
 #: calendar/qml/Dialogs/TimeZonePickerDialog.qml:18
-#, fuzzy, kde-format
-#| msgid "No transport found"
+#, kde-format
 msgid "No timezones found"
-msgstr "Bulunan taşıma yok"
+msgstr "Bulunan zaman dilimi yok"
 
 #: calendar/qml/Drawers/IncidenceInfoDrawer.qml:70
 #, kde-format
@@ -4350,41 +4345,35 @@ msgid "Preparing message…"
 msgstr "İleti hazırlanıyor…"
 
 #: mail/mailclient.cpp:258 mail/mailclient.cpp:262
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid "Could not read the vCard file."
+#, kde-format
 msgid "Could not load the draft."
-msgstr "vCard dosyası okunamadı."
+msgstr "Taslak yüklenemedi."
 
 #: mail/mailclient.cpp:266
 #, kde-format
 msgid "This encrypted draft cannot be edited."
-msgstr ""
+msgstr "Bu şifrelenmiş taslak düzenlenemez."
 
 #: mail/mailclient.cpp:325
-#, fuzzy, kde-format
-#| msgctxt "@title:group"
-#| msgid "Attachments"
+#, kde-format
 msgctxt "@item:inlistbox"
 msgid "Attachment"
-msgstr "Ekler"
+msgstr "Ek"
 
 #: mail/mailclient.cpp:379
-#, fuzzy, kde-format
-#| msgid "The contact is no longer available."
+#, kde-format
 msgid "No Drafts folder is available."
-msgstr "Kişi artık kullanılabilir değil."
+msgstr "Kullanılabilir Taslaklar klasörü yok."
 
 #: mail/mailclient.cpp:390 mail/mailclient.cpp:409
-#, fuzzy, kde-format
-#| msgid "Could not share contact: %1"
+#, kde-format
 msgid "Could not save the draft: %1"
-msgstr "Kişi paylaşılamadı: %1"
+msgstr "Taslak kaydedilemedi: %1"
 
 #: mail/mailclient.cpp:419
 #, kde-format
 msgid "Saving draft…"
-msgstr ""
+msgstr "Taslak kaydediliyor…"
 
 #: mail/mailclient.cpp:493
 #, kde-format
@@ -4392,10 +4381,9 @@ msgid "Error queuing message in outbox: %1"
 msgstr "İleti giden kutusunda kuyruğa eklenirken hata: %1"
 
 #: mail/mailclient.cpp:505
-#, fuzzy, kde-format
-#| msgid "The calendar was updated, but the response could not be queued: %1"
+#, kde-format
 msgid "The message was queued, but the original draft could not be removed: %1"
-msgstr "Takvim güncellendi; ancak bir yanıt sıraya konulamadı: %1"
+msgstr "İletiyi sıraya konuldu; ancak özgün taslak kaldırılamadı: %1"
 
 #: mail/mailkernel.cpp:104
 #, kde-format
@@ -4575,9 +4563,7 @@ msgid "Folder Name…"
 msgstr "Klasör Adı…"
 
 #: mail/qml/ConversationViewer.qml:53
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Keep Editing"
+#, kde-format
 msgctxt "@action"
 msgid "Continue Editing"
 msgstr "Düzenlemeyi Sürdür"
@@ -4667,11 +4653,10 @@ msgid "Mailboxes"
 msgstr "Posta Kutuları"
 
 #: mail/qml/MailComposer.qml:26
-#, fuzzy, kde-format
-#| msgid "Edit Contact"
+#, kde-format
 msgctxt "@title:window"
 msgid "Edit Draft"
-msgstr "Kişiyi Düzenle"
+msgstr "Taslağı Düzenle"
 
 #: mail/qml/MailComposer.qml:27
 #, kde-format
@@ -4683,13 +4668,13 @@ msgstr "Yeni İleti"
 #, kde-format
 msgctxt "@info"
 msgid "Draft saved to %1"
-msgstr ""
+msgstr "Taslak, %1 klasörüne kaydedildi"
 
 #: mail/qml/MailComposer.qml:170
 #, kde-format
 msgctxt "@info"
 msgid "Draft saved"
-msgstr ""
+msgstr "Taslak kaydedildi"
 
 #: mail/qml/MailComposer.qml:199
 #, kde-format
@@ -4779,25 +4764,27 @@ msgstr "Daha Sonra Gönder"
 #, kde-format
 msgctxt "@title:dialog"
 msgid "Save Draft?"
-msgstr ""
+msgstr "Taslağı Kaydet?"
 
 #: mail/qml/MailComposer.qml:434
 #, kde-format
 msgctxt "@info"
 msgid "Save this message to Drafts without encryption before closing?"
 msgstr ""
+"Kapatmadan önce bu iletiyi şifreleme olmadan Taslaklar klasörüne kaydedilsin "
+"mi?"
 
 #: mail/qml/MailComposer.qml:435
 #, kde-format
 msgctxt "@info"
 msgid "Save this message to Drafts before closing?"
-msgstr ""
+msgstr "Kapatmadan önce bu ileti Taslaklar klasörüne kaydedilsin mi?"
 
 #: mail/qml/MailComposer.qml:439
 #, kde-format
 msgctxt "@action:button"
 msgid "Save Draft"
-msgstr ""
+msgstr "Taslağı Kaydet"
 
 #: mail/qml/MailComposer.qml:440 mail/qml/MailComposer.qml:479
 #, kde-format
@@ -5041,7 +5028,7 @@ msgstr "Hesap Ekle"
 #, kde-format
 msgctxt "@action:button Set the outgoing account as the default"
 msgid "Set as default"
-msgstr "Varsayılan olarak ayarla"
+msgstr "Varsayılan Olarak Ayarla"
 
 #: mail/settings/TransportConfigurationForm.qml:153
 #, kde-format

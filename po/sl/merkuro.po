@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: kalendar\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-11 01:07+0000\n"
-"PO-Revision-Date: 2026-12-08 07:44+0100\n"
+"PO-Revision-Date: 2026-12-11 19:45+0100\n"
 "Last-Translator: Matjaž Jeran <matjaz.jeran@amis.net>\n"
 "Language-Team: Slovenian <lugos-slo@lugos.si>\n"
 "Language: sl\n"
@@ -928,19 +928,15 @@ msgstr "Zbriši vse"
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:108
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:696
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:785
-#, fuzzy, kde-format
-#| msgctxt "@title"
-#| msgid "Timezone"
+#, kde-format
 msgid "Timezone"
 msgstr "Časovni pas"
 
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:108
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:785
-#, fuzzy, kde-format
-#| msgctxt "@title"
-#| msgid "Timezone"
+#, kde-format
 msgid "End timezone"
-msgstr "Časovni pas"
+msgstr "Končni časovni pas"
 
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:148
 #, kde-format
@@ -1156,7 +1152,7 @@ msgstr "Konec"
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:767
 #, kde-format
 msgid "Different end timezone"
-msgstr ""
+msgstr "Različen končni časovni pas"
 
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:794
 #, kde-format
@@ -1328,10 +1324,9 @@ msgid "All Occurrences"
 msgstr "Vse postavke"
 
 #: calendar/qml/Dialogs/TimeZonePickerDialog.qml:18
-#, fuzzy, kde-format
-#| msgid "No transport found"
+#, kde-format
 msgid "No timezones found"
-msgstr "Ni najdenega transporta"
+msgstr "Ni najdenih časovnih pasov"
 
 #: calendar/qml/Drawers/IncidenceInfoDrawer.qml:70
 #, kde-format
@@ -4407,41 +4402,35 @@ msgid "Preparing message…"
 msgstr "Priprava sporočila…"
 
 #: mail/mailclient.cpp:258 mail/mailclient.cpp:262
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid "Could not read the vCard file."
+#, kde-format
 msgid "Could not load the draft."
-msgstr "Ni bilo mogoče prebrati datoteke vCard."
+msgstr "Osnutka ni bilo mogoče naložiti."
 
 #: mail/mailclient.cpp:266
 #, kde-format
 msgid "This encrypted draft cannot be edited."
-msgstr ""
+msgstr "Tega šifriranega osnutka ni mogoče urejati."
 
 #: mail/mailclient.cpp:325
-#, fuzzy, kde-format
-#| msgctxt "@title:group"
-#| msgid "Attachments"
+#, kde-format
 msgctxt "@item:inlistbox"
 msgid "Attachment"
-msgstr "Priloge"
+msgstr "Priloga"
 
 #: mail/mailclient.cpp:379
-#, fuzzy, kde-format
-#| msgid "No key available."
+#, kde-format
 msgid "No Drafts folder is available."
-msgstr "Ključa ni na voljo."
+msgstr "Nobene mape Osnutki ni na voljo."
 
 #: mail/mailclient.cpp:390 mail/mailclient.cpp:409
-#, fuzzy, kde-format
-#| msgid "Could not share contact: %1"
+#, kde-format
 msgid "Could not save the draft: %1"
-msgstr "Ni bilo mogoče deliti stika: %1"
+msgstr "Osnutka ni bilo mogoče shraniti: %1"
 
 #: mail/mailclient.cpp:419
 #, kde-format
 msgid "Saving draft…"
-msgstr ""
+msgstr "Shranjevanje osnutka…"
 
 #: mail/mailclient.cpp:493
 #, kde-format
@@ -4449,12 +4438,11 @@ msgid "Error queuing message in outbox: %1"
 msgstr "Napaka pri uvrščanju sporočila v čakalno vrsto za pošiljanje: %1"
 
 #: mail/mailclient.cpp:505
-#, fuzzy, kde-format
-#| msgid "The calendar was updated, but the response could not be queued: %1"
+#, kde-format
 msgid "The message was queued, but the original draft could not be removed: %1"
 msgstr ""
-"Koledar je bil posodobljen, vendar odgovora ni bilo mogoče uvrstiti v "
-"čakalno vrsto: %1"
+"Sporočilo je bilo postavljeno v čakalno vrsto, vendar prvotnega osnutka ni "
+"bilo mogoče odstraniti: %1"
 
 #: mail/mailkernel.cpp:104
 #, kde-format
@@ -4636,9 +4624,7 @@ msgid "Folder Name…"
 msgstr "Ime mape…"
 
 #: mail/qml/ConversationViewer.qml:53
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Keep Editing"
+#, kde-format
 msgctxt "@action"
 msgid "Continue Editing"
 msgstr "Nadaljujte z urejanjem"
@@ -4730,11 +4716,10 @@ msgid "Mailboxes"
 msgstr "Poštni nabiralniki"
 
 #: mail/qml/MailComposer.qml:26
-#, fuzzy, kde-format
-#| msgid "Edit Contact"
+#, kde-format
 msgctxt "@title:window"
 msgid "Edit Draft"
-msgstr "Uredi stik"
+msgstr "Uredi osnutek"
 
 #: mail/qml/MailComposer.qml:27
 #, kde-format
@@ -4746,13 +4731,13 @@ msgstr "Novo sporočilo"
 #, kde-format
 msgctxt "@info"
 msgid "Draft saved to %1"
-msgstr ""
+msgstr "Osnutek shranjen na %1"
 
 #: mail/qml/MailComposer.qml:170
 #, kde-format
 msgctxt "@info"
 msgid "Draft saved"
-msgstr ""
+msgstr "Osnutek shranjen"
 
 #: mail/qml/MailComposer.qml:199
 #, kde-format
@@ -4842,27 +4827,26 @@ msgstr "Pošlji kasneje"
 #, kde-format
 msgctxt "@title:dialog"
 msgid "Save Draft?"
-msgstr ""
+msgstr "Naj shranim osnutek?"
 
 #: mail/qml/MailComposer.qml:434
 #, kde-format
 msgctxt "@info"
 msgid "Save this message to Drafts without encryption before closing?"
 msgstr ""
+"Ali naj to sporočilo shranim med osnutke brez šifriranja pred zapiranjem?"
 
 #: mail/qml/MailComposer.qml:435
 #, kde-format
 msgctxt "@info"
 msgid "Save this message to Drafts before closing?"
-msgstr ""
+msgstr "Ali naj to sporočilo shranim med osnutke pred zapiranjem?"
 
 #: mail/qml/MailComposer.qml:439
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Discard Draft"
+#, kde-format
 msgctxt "@action:button"
 msgid "Save Draft"
-msgstr "Zavrzi osnutek"
+msgstr "Shrani osnutek"
 
 #: mail/qml/MailComposer.qml:440 mail/qml/MailComposer.qml:479
 #, kde-format
