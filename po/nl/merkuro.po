@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: kalendar\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-11 01:07+0000\n"
-"PO-Revision-Date: 2026-12-08 11:40+0100\n"
+"PO-Revision-Date: 2026-12-12 18:02+0100\n"
 "Last-Translator: freek <freekdekruijf@kde.nl>\n"
 "Language-Team: \n"
 "Language: nl\n"
@@ -923,19 +923,15 @@ msgstr "Alles verwijderen"
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:108
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:696
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:785
-#, fuzzy, kde-format
-#| msgctxt "@title"
-#| msgid "Timezone"
+#, kde-format
 msgid "Timezone"
 msgstr "Tijdzone"
 
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:108
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:785
-#, fuzzy, kde-format
-#| msgctxt "@title"
-#| msgid "Timezone"
+#, kde-format
 msgid "End timezone"
-msgstr "Tijdzone"
+msgstr "Einde tijdzone"
 
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:148
 #, kde-format
@@ -1149,7 +1145,7 @@ msgstr "Einde"
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:767
 #, kde-format
 msgid "Different end timezone"
-msgstr ""
+msgstr "Verschillende einden tijdzone"
 
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:794
 #, kde-format
@@ -1321,10 +1317,9 @@ msgid "All Occurrences"
 msgstr "Alle herhalingen"
 
 #: calendar/qml/Dialogs/TimeZonePickerDialog.qml:18
-#, fuzzy, kde-format
-#| msgid "No transport found"
+#, kde-format
 msgid "No timezones found"
-msgstr "Geen transport gevonden"
+msgstr "Geen tijdzones gevonden"
 
 #: calendar/qml/Drawers/IncidenceInfoDrawer.qml:70
 #, kde-format
@@ -4358,41 +4353,35 @@ msgid "Preparing message…"
 msgstr "Bericht voorbereiden…"
 
 #: mail/mailclient.cpp:258 mail/mailclient.cpp:262
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid "Could not read the vCard file."
+#, kde-format
 msgid "Could not load the draft."
-msgstr "Kon het vCard-bestand niet lezen."
+msgstr "Kon het concept niet laden."
 
 #: mail/mailclient.cpp:266
 #, kde-format
 msgid "This encrypted draft cannot be edited."
-msgstr ""
+msgstr "Dit versleutelde concept kan niet worden bewerkt."
 
 #: mail/mailclient.cpp:325
-#, fuzzy, kde-format
-#| msgctxt "@title:group"
-#| msgid "Attachments"
+#, kde-format
 msgctxt "@item:inlistbox"
 msgid "Attachment"
-msgstr "Bijlagen"
+msgstr "Bijlage"
 
 #: mail/mailclient.cpp:379
-#, fuzzy, kde-format
-#| msgid "No key available."
+#, kde-format
 msgid "No Drafts folder is available."
-msgstr "Geen sleutel beschikbaar."
+msgstr "Geen map Concepten beschikbaar."
 
 #: mail/mailclient.cpp:390 mail/mailclient.cpp:409
-#, fuzzy, kde-format
-#| msgid "Could not share contact: %1"
+#, kde-format
 msgid "Could not save the draft: %1"
-msgstr "Kon contactpersoon niet delen: %1"
+msgstr "Kon concept niet opslaan: %1"
 
 #: mail/mailclient.cpp:419
 #, kde-format
 msgid "Saving draft…"
-msgstr ""
+msgstr "Concept wordt opgeslagen…"
 
 #: mail/mailclient.cpp:493
 #, kde-format
@@ -4400,12 +4389,11 @@ msgid "Error queuing message in outbox: %1"
 msgstr "Fout bij het bericht in de wachtrij van postvak uit zetten: %1"
 
 #: mail/mailclient.cpp:505
-#, fuzzy, kde-format
-#| msgid "The calendar was updated, but the response could not be queued: %1"
+#, kde-format
 msgid "The message was queued, but the original draft could not be removed: %1"
 msgstr ""
-"De agenda is bijgewerkt, maar de reactie kon niet in de wachtrij worden "
-"geplaatst: %1"
+"Het bericht is in de wachtrij geplaatst, maar het oorspronkelijke concept "
+"kon niet worden verwijderd: %1"
 
 #: mail/mailkernel.cpp:104
 #, kde-format
@@ -4588,12 +4576,10 @@ msgid "Folder Name…"
 msgstr "Mapnaam…"
 
 #: mail/qml/ConversationViewer.qml:53
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Keep Editing"
+#, kde-format
 msgctxt "@action"
 msgid "Continue Editing"
-msgstr "Blijf bewerken"
+msgstr "Doorgaan met bewerken"
 
 #: mail/qml/desktopactions/OpenMbox.qml:19
 #, kde-format
@@ -4680,11 +4666,10 @@ msgid "Mailboxes"
 msgstr "E-mailvakken"
 
 #: mail/qml/MailComposer.qml:26
-#, fuzzy, kde-format
-#| msgid "Edit Contact"
+#, kde-format
 msgctxt "@title:window"
 msgid "Edit Draft"
-msgstr "Contactpersoon bewerken"
+msgstr "Concept bewerken"
 
 #: mail/qml/MailComposer.qml:27
 #, kde-format
@@ -4696,13 +4681,13 @@ msgstr "Nieuw bericht"
 #, kde-format
 msgctxt "@info"
 msgid "Draft saved to %1"
-msgstr ""
+msgstr "Concept opgeslagen naar %1"
 
 #: mail/qml/MailComposer.qml:170
 #, kde-format
 msgctxt "@info"
 msgid "Draft saved"
-msgstr ""
+msgstr "Concept opgeslagen"
 
 #: mail/qml/MailComposer.qml:199
 #, kde-format
@@ -4792,27 +4777,27 @@ msgstr "Later verzenden"
 #, kde-format
 msgctxt "@title:dialog"
 msgid "Save Draft?"
-msgstr ""
+msgstr "Concept opslaan?"
 
 #: mail/qml/MailComposer.qml:434
 #, kde-format
 msgctxt "@info"
 msgid "Save this message to Drafts without encryption before closing?"
 msgstr ""
+"Dit bericht zonder versleuteling opslaan in Concepten voordat u het venster "
+"sluit?"
 
 #: mail/qml/MailComposer.qml:435
 #, kde-format
 msgctxt "@info"
 msgid "Save this message to Drafts before closing?"
-msgstr ""
+msgstr "Dit bericht opslaan in Concepten voordat u het venster sluit?"
 
 #: mail/qml/MailComposer.qml:439
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Discard Draft"
+#, kde-format
 msgctxt "@action:button"
 msgid "Save Draft"
-msgstr "Concept verwerpen"
+msgstr "Concept opslaan"
 
 #: mail/qml/MailComposer.qml:440 mail/qml/MailComposer.qml:479
 #, kde-format

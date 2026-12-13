@@ -923,19 +923,15 @@ msgstr "Vymazať všetko"
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:108
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:696
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:785
-#, fuzzy, kde-format
-#| msgctxt "@title"
-#| msgid "Timezone"
+#, kde-format
 msgid "Timezone"
 msgstr "Časové pásmo"
 
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:108
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:785
-#, fuzzy, kde-format
-#| msgctxt "@title"
-#| msgid "Timezone"
+#, kde-format
 msgid "End timezone"
-msgstr "Časové pásmo"
+msgstr "Časové pásmo konca"
 
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:148
 #, kde-format
@@ -1149,7 +1145,7 @@ msgstr "Koniec:"
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:767
 #, kde-format
 msgid "Different end timezone"
-msgstr ""
+msgstr "Iné časové pásmo konca"
 
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:794
 #, kde-format
@@ -1321,10 +1317,9 @@ msgid "All Occurrences"
 msgstr "Všetky výskyty"
 
 #: calendar/qml/Dialogs/TimeZonePickerDialog.qml:18
-#, fuzzy, kde-format
-#| msgid "No transport found"
+#, kde-format
 msgid "No timezones found"
-msgstr "Nenašiel sa žiadny prenos"
+msgstr "Nenašli sa žiadne časové pásma"
 
 #: calendar/qml/Drawers/IncidenceInfoDrawer.qml:70
 #, kde-format
@@ -1730,11 +1725,9 @@ msgid "Next Month"
 msgstr "Nasledujúci mesiac"
 
 #: calendar/qml/MainViews/SchedulePage.qml:359
-#, fuzzy, kde-format
-#| msgctxt "@title:group"
-#| msgid "Recent events"
+#, kde-format
 msgid "No events"
-msgstr "Nedávne udalosti"
+msgstr "Žiadne udalosti"
 
 #: calendar/qml/MainViews/SchedulePage.qml:361
 #, kde-format
@@ -4057,11 +4050,10 @@ msgid "Add New Address Book Source…"
 msgstr "Pridať nový zdroj adresára..."
 
 #: contacts/qml/Sidebar.qml:42
-#, fuzzy, kde-format
-#| msgid "Contacts View"
+#, kde-format
 msgctxt "@info:accessible"
 msgid "Contacts sidebar"
-msgstr "Zobrazenie kontaktov"
+msgstr "Bočný panel kontaktov"
 
 #: contacts/qml/Sidebar.qml:123
 #, kde-format
@@ -4073,13 +4065,13 @@ msgstr "Narodeniny"
 #, kde-format
 msgctxt "@info:accessible Address book group state"
 msgid "Expanded"
-msgstr ""
+msgstr "Rozšírené"
 
 #: contacts/qml/Sidebar.qml:209
 #, kde-format
 msgctxt "@info:accessible Address book group state"
 msgid "Collapsed"
-msgstr ""
+msgstr "Zbalené"
 
 #: launcher/main.cpp:36
 #, kde-format
@@ -4140,76 +4132,71 @@ msgid "You declined this invitation. A response has been queued."
 msgstr "Odmietli ste toto pozvanie. Odpoveď bola zaradená do frontu."
 
 #: mail/composerhelper.cpp:52
-#, fuzzy, kde-format
-#| msgid "The incidence could not be changed."
+#, kde-format
 msgid "The original message could not be decrypted."
-msgstr "Udalosť sa nepodarilo zmeniť."
+msgstr "Pôvodnú správu sa nepodarilo dešifrovať."
 
 #: mail/composerhelper.cpp:134
 #, kde-format
 msgctxt "%1 is the original sender"
 msgid "%1 wrote:\n"
-msgstr ""
+msgstr "%1 napísal(a):\n"
 
 #: mail/composerhelper.cpp:144
 #, kde-format
 msgid "---------- Forwarded message ----------\n"
-msgstr ""
+msgstr "---------- Preposlaná správa ----------\n"
 
 #: mail/composerhelper.cpp:144
-#, fuzzy, kde-format
-#| msgid "From:"
+#, kde-format
 msgid "From: %1\n"
-msgstr "Od:"
+msgstr "Od: %1\n"
 
 #: mail/composerhelper.cpp:145
 #, kde-format
 msgid "Date: %1\n"
-msgstr ""
+msgstr "Dátum: %1\n"
 
 #: mail/composerhelper.cpp:145
-#, fuzzy, kde-format
-#| msgid "Subject:"
+#, kde-format
 msgid "Subject: %1\n"
-msgstr "Predmet:"
+msgstr "Predmet: %1\n"
 
 #: mail/composerhelper.cpp:145
-#, fuzzy, kde-format
-#| msgctxt "@action:inmenu %1 is the name of the action getting reverted"
-#| msgid "Undo: %1"
+#, kde-format
 msgid "To: %1\n"
-msgstr "Späť: %1"
+msgstr "Komu: %1\n"
 
 #: mail/composerhelper.cpp:147
 #, kde-format
 msgid "CC: %1\n"
-msgstr ""
+msgstr "Kópia: %1\n"
 
 #: mail/composerstate.cpp:17
 #, kde-format
 msgctxt "Comma-separated words or phrases indicating an email attachment"
 msgid "attachment,attachments,attached"
 msgstr ""
+"príloha,prílohy,prílohe,príloh,priložené,priložený,priložená,prikladám,"
+"attachment,attachments,attached"
 
 #: mail/composerstate.cpp:108
-#, fuzzy, kde-format
-#| msgid "This message has been signed using the key %1."
+#, kde-format
 msgctxt "@info"
 msgid "This message has no subject."
-msgstr "Táto správa bola podpísaná pomocou kľúča %1."
+msgstr "Táto správa nemá predmet."
 
 #: mail/composerstate.cpp:117
-#, fuzzy, kde-format
-#| msgid "This message has been signed using the key %1."
+#, kde-format
 msgctxt "@info"
 msgid "This message has no body text."
-msgstr "Táto správa bola podpísaná pomocou kľúča %1."
+msgstr "Táto správa nemá text tela."
 
 #: mail/composerstate.cpp:121
 #, kde-format
 msgctxt "@info"
 msgid "This message mentions an attachment, but no files are attached."
-msgstr ""
+msgstr "Táto správa spomína prílohu, ale nie sú priložené žiadne súbory."
 
 #: mail/identity/identitykeylistmodel.cpp:34
 #, kde-format
@@ -4334,94 +4321,82 @@ msgid "Reschedule"
 msgstr "Preplánovať"
 
 #: mail/mailclient.cpp:159
-#, fuzzy, kde-format
-#| msgid "Use full email address for retrieval"
+#, kde-format
 msgid "The email address is not valid: %1"
-msgstr "Použiť úplnú e-mailovú adresu na získanie"
+msgstr "E-mailová adresa nie je platná: %1"
 
 #: mail/mailclient.cpp:165 mail/mimemessagebuilder.cpp:225
-#, fuzzy, kde-format
-#| msgid "There are no recipients to e-mail"
+#, kde-format
 msgid "There are no recipients to e-mail."
-msgstr "Nie sú žiadni príjemcovia e-mailu"
+msgstr "Nie sú žiadni príjemcovia e-mailu."
 
 #: mail/mailclient.cpp:172
 #, kde-format
 msgid "Select a valid sender identity before sending."
-msgstr ""
+msgstr "Pred odoslaním vyberte platnú identitu odosielateľa."
 
 #: mail/mailclient.cpp:178
 #, kde-format
 msgid "Choose a send date and time in the future."
-msgstr ""
+msgstr "Vyberte dátum a čas odoslania v budúcnosti."
 
 #: mail/mailclient.cpp:183
-#, fuzzy, kde-format
-#| msgid ""
-#| "Configure an outgoing mail account before responding to this invitation."
+#, kde-format
 msgid ""
 "Configure a valid outgoing mail account for this identity before sending."
-msgstr "Pred odpovedaním na toto pozvanie nastavte účet odchádzajúcej pošty."
+msgstr ""
+"Pred odoslaním nastavte pre túto identitu platný účet odchádzajúcej pošty."
 
 #: mail/mailclient.cpp:190
-#, fuzzy, kde-format
-#| msgid ""
-#| "Configure an outgoing mail account before responding to this invitation."
+#, kde-format
 msgid "The outgoing mail account's sender address is not valid."
-msgstr "Pred odpovedaním na toto pozvanie nastavte účet odchádzajúcej pošty."
+msgstr "Adresa odosielateľa účtu odchádzajúcej pošty nie je platná."
 
 #: mail/mailclient.cpp:219
-#, fuzzy, kde-format
-#| msgid "The contact is no longer available."
+#, kde-format
 msgid "The outgoing mail account is no longer available."
-msgstr "Kontakt už nie je k dispozícii."
+msgstr "Účet odchádzajúcej pošty už nie je k dispozícii."
 
 #: mail/mailclient.cpp:243
 #, kde-format
 msgid "Queueing message…"
-msgstr ""
+msgstr "Správa sa zaraďuje do frontu…"
 
 #: mail/mailclient.cpp:248 mail/mimemessagebuilder.cpp:166
 #, kde-format
 msgid "Preparing message…"
-msgstr ""
+msgstr "Pripravuje sa správa…"
 
 #: mail/mailclient.cpp:258 mail/mailclient.cpp:262
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid "Could not read the vCard file."
+#, kde-format
 msgid "Could not load the draft."
-msgstr "Súbor vCard sa nepodarilo prečítať."
+msgstr "Koncept sa nepodarilo načítať."
 
 #: mail/mailclient.cpp:266
 #, kde-format
 msgid "This encrypted draft cannot be edited."
-msgstr ""
+msgstr "Tento zašifrovaný koncept nemožno upravovať."
 
 #: mail/mailclient.cpp:325
-#, fuzzy, kde-format
-#| msgctxt "@title:group"
-#| msgid "Attachments"
+#, kde-format
 msgctxt "@item:inlistbox"
 msgid "Attachment"
-msgstr "Prílohy:"
+msgstr "Príloha"
 
 #: mail/mailclient.cpp:379
-#, fuzzy, kde-format
-#| msgid "No key available."
+#, kde-format
 msgid "No Drafts folder is available."
-msgstr "Nie je dostupný žiadny kľúč."
+msgstr "Nie je dostupný žiadny priečinok Koncepty."
 
 #: mail/mailclient.cpp:390 mail/mailclient.cpp:409
-#, fuzzy, kde-format
-#| msgid "Could not share contact: %1"
+#, kde-format
 msgid "Could not save the draft: %1"
-msgstr "Kontakt sa nepodarilo zdieľať: %1"
+msgstr "Koncept sa nepodarilo uložiť: %1"
 
 #: mail/mailclient.cpp:419
 #, kde-format
 msgid "Saving draft…"
-msgstr ""
+msgstr "Ukladá sa koncept…"
 
 #: mail/mailclient.cpp:493
 #, kde-format
@@ -4429,16 +4404,16 @@ msgid "Error queuing message in outbox: %1"
 msgstr "Chyba pri zaradení správy do pošty na odoslanie: %1"
 
 #: mail/mailclient.cpp:505
-#, fuzzy, kde-format
-#| msgid "The calendar was updated, but the response could not be queued: %1"
+#, kde-format
 msgid "The message was queued, but the original draft could not be removed: %1"
 msgstr ""
-"Kalendár bol aktualizovaný, ale odpoveď sa nepodarilo zaradiť do frontu: %1"
+"Správa bola zaradená do frontu, ale pôvodný koncept sa nepodarilo odstrániť: "
+"%1"
 
 #: mail/mailkernel.cpp:104
 #, kde-format
 msgid "You do not have read/write permission to your mail folders."
-msgstr ""
+msgstr "Nemáte oprávnenie na čítanie/zápis do poštových priečinkov."
 
 #: mail/mailkernel.cpp:223
 #, kde-format
@@ -4457,66 +4432,65 @@ msgstr "Otvoriť správu Akonadi podľa ID."
 #: mail/mimemessagebuilder.cpp:185
 #, kde-format
 msgid "The selected cryptography protocol is not supported."
-msgstr ""
+msgstr "Vybraný kryptografický protokol nie je podporovaný."
 
 #: mail/mimemessagebuilder.cpp:234
 #, kde-format
 msgid "Finding signing and encryption keys…"
-msgstr ""
+msgstr "Hľadajú sa kľúče na podpisovanie a šifrovanie…"
 
 #: mail/mimemessagebuilder.cpp:253
 #, kde-format
 msgid ""
 "Suitable signing or encryption keys could not be found for all addresses."
 msgstr ""
+"Pre všetky adresy sa nepodarilo nájsť vhodné kľúče na podpisovanie alebo "
+"šifrovanie."
 
 #: mail/mimemessagebuilder.cpp:258
 #, kde-format
 msgid "No suitable signing or encryption keys are available."
-msgstr ""
+msgstr "Nie sú dostupné žiadne vhodné kľúče na podpisovanie alebo šifrovanie."
 
 #: mail/mimemessagebuilder.cpp:268
 #, kde-format
 msgid "No suitable encryption key is available for %1."
-msgstr ""
+msgstr "Pre %1 nie je dostupný žiadny vhodný šifrovací kľúč."
 
 #: mail/mimemessagebuilder.cpp:290
 #, kde-format
 msgid "Signing message…"
-msgstr ""
+msgstr "Podpisuje sa správa…"
 
 #: mail/mimemessagebuilder.cpp:296 mail/mimemessagebuilder.cpp:362
-#, fuzzy, kde-format
-#| msgid "The incidence is not available."
+#, kde-format
 msgid "The cryptography backend is not available."
-msgstr "Udalosť nie je k dispozícii."
+msgstr "Kryptografický backend nie je k dispozícii."
 
 #: mail/mimemessagebuilder.cpp:301
-#, fuzzy, kde-format
-#| msgid "The incidence is not available."
+#, kde-format
 msgid "The signing backend is not available."
-msgstr "Udalosť nie je k dispozícii."
+msgstr "Podpisovací backend nie je k dispozícii."
 
 #: mail/mimemessagebuilder.cpp:313
 #, kde-format
 msgid "The cryptography backend did not produce a signature."
-msgstr ""
+msgstr "Kryptografický backend nevytvoril podpis."
 
 #: mail/mimemessagebuilder.cpp:353
 #, kde-format
 msgid "Encrypting message…"
-msgstr ""
+msgstr "Šifruje sa správa…"
 
 #: mail/mimemessagebuilder.cpp:367
-#, fuzzy, kde-format
-#| msgid "The incidence is not available."
+#, kde-format
 msgid "The encryption backend is not available."
-msgstr "Udalosť nie je k dispozícii."
+msgstr "Šifrovací backend nie je k dispozícii."
 
 #: mail/mimemessagebuilder.cpp:378
 #, kde-format
 msgid "The cryptography backend did not produce an encrypted message."
-msgstr ""
+msgstr "Kryptografický backend nevytvoril zašifrovanú správu."
 
 #: mail/qml/actions/DeleteFolderAction.qml:23
 #: mail/qml/actions/DeleteFolderAction.qml:28
@@ -4617,7 +4591,7 @@ msgstr "Názov priečinka…"
 #, kde-format
 msgctxt "@action"
 msgid "Continue Editing"
-msgstr ""
+msgstr "Pokračovať editovanie"
 
 #: mail/qml/desktopactions/OpenMbox.qml:19
 #, kde-format
@@ -4705,11 +4679,10 @@ msgid "Mailboxes"
 msgstr "E-mailové schránky"
 
 #: mail/qml/MailComposer.qml:26
-#, fuzzy, kde-format
-#| msgid "Edit Contact"
+#, kde-format
 msgctxt "@title:window"
 msgid "Edit Draft"
-msgstr "Upraviť kontakt"
+msgstr "Upraviť koncept"
 
 #: mail/qml/MailComposer.qml:27
 #, kde-format
@@ -4721,13 +4694,13 @@ msgstr "Nová správa"
 #, kde-format
 msgctxt "@info"
 msgid "Draft saved to %1"
-msgstr ""
+msgstr "Koncept bol uložený do %1"
 
 #: mail/qml/MailComposer.qml:170
 #, kde-format
 msgctxt "@info"
 msgid "Draft saved"
-msgstr ""
+msgstr "Koncept bol uložený"
 
 #: mail/qml/MailComposer.qml:199
 #, kde-format
@@ -4769,41 +4742,37 @@ msgstr "Predmet:"
 #, kde-format
 msgctxt "@label"
 msgid "Security:"
-msgstr ""
+msgstr "Zabezpečenie:"
 
 #: mail/qml/MailComposer.qml:286
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "New Message"
+#, kde-format
 msgctxt "@option:check"
 msgid "Sign message"
-msgstr "Nová správa"
+msgstr "Podpísať správu"
 
 #: mail/qml/MailComposer.qml:292
 #, kde-format
 msgctxt "@option:check"
 msgid "Encrypt message"
-msgstr ""
+msgstr "Zašifrovať správu"
 
 #: mail/qml/MailComposer.qml:299
-#, fuzzy, kde-format
-#| msgctxt "@title:group"
-#| msgid "Cryptographic Certificates"
+#, kde-format
 msgctxt "@label"
 msgid "Cryptography protocol"
-msgstr "Kryptografické certifikáty"
+msgstr "Kryptografický protokol"
 
 #: mail/qml/MailComposer.qml:303
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "OpenPGP"
-msgstr ""
+msgstr "OpenPGP"
 
 #: mail/qml/MailComposer.qml:304
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "S/MIME"
-msgstr ""
+msgstr "S/MIME"
 
 #: mail/qml/MailComposer.qml:394
 #, kde-format
@@ -4821,51 +4790,49 @@ msgstr "Odoslať neskôr"
 #, kde-format
 msgctxt "@title:dialog"
 msgid "Save Draft?"
-msgstr ""
+msgstr "Uložiť koncept?"
 
 #: mail/qml/MailComposer.qml:434
 #, kde-format
 msgctxt "@info"
 msgid "Save this message to Drafts without encryption before closing?"
-msgstr ""
+msgstr "Uložiť túto správu pred zatvorením do Konceptov bez šifrovania?"
 
 #: mail/qml/MailComposer.qml:435
 #, kde-format
 msgctxt "@info"
 msgid "Save this message to Drafts before closing?"
-msgstr ""
+msgstr "Uložiť túto správu pred zatvorením do Konceptov?"
 
 #: mail/qml/MailComposer.qml:439
 #, kde-format
 msgctxt "@action:button"
 msgid "Save Draft"
-msgstr ""
+msgstr "Uložiť koncept"
 
 #: mail/qml/MailComposer.qml:440 mail/qml/MailComposer.qml:479
 #, kde-format
 msgctxt "@action:button"
 msgid "Keep Editing"
-msgstr ""
+msgstr "Pokračovať v úpravách"
 
 #: mail/qml/MailComposer.qml:471
 #, kde-format
 msgctxt "@title:dialog"
 msgid "Review Message Before Sending"
-msgstr ""
+msgstr "Skontrolovať správu pred odoslaním"
 
 #: mail/qml/MailComposer.qml:477
-#, fuzzy, kde-format
+#, kde-format
 msgctxt "@action:button"
 msgid "Continue to Schedule"
-msgstr "Konfigurovať %1"
+msgstr "Pokračovať k naplánovaniu"
 
 #: mail/qml/MailComposer.qml:478
-#, fuzzy, kde-format
-#| msgctxt "@action"
-#| msgid "Send now"
+#, kde-format
 msgctxt "@action:button"
 msgid "Send Anyway"
-msgstr "Odoslať teraz"
+msgstr "Napriek tomu odoslať"
 
 #: mail/qml/MailComposer.qml:495
 #, kde-format
