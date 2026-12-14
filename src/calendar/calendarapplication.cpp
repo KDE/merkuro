@@ -397,6 +397,14 @@ void CalendarApplication::saveWindowGeometry(QQuickWindow *window)
 #endif
 }
 
+void CalendarApplication::openIncidenceEditor(bool todo, const QString &summary, const QString &description, const QString &xdgActivationToken)
+{
+    if (!xdgActivationToken.isEmpty()) {
+        KWindowSystem::setCurrentXdgActivationToken(xdgActivationToken);
+    }
+    Q_EMIT incidenceEditorRequested(todo, summary, description);
+}
+
 void CalendarApplication::showIncidenceByUid(const QString &uid, const QDateTime &occurrence, const QString &xdgActivationToken)
 {
     const auto incidence = m_calendar->incidence(uid);

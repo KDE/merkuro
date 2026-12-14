@@ -100,6 +100,9 @@ int main(int argc, char *argv[])
         return -1;
     }
 
+    // Make the editor reachable only after the Calendar object and QML handlers are ready.
+    QDBusConnection::sessionBus().registerService(u"org.kde.merkuro.calendar.Editor"_s);
+
     const auto rootObjects = engine.rootObjects();
     for (auto obj : rootObjects) {
         const auto view = qobject_cast<QQuickWindow *>(obj);

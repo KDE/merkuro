@@ -49,6 +49,7 @@ public:
     void setWindow(QWindow *window);
 
     // D-Bus interface
+    void openIncidenceEditor(bool todo, const QString &summary, const QString &description, const QString &xdgActivationToken);
     void showIncidenceByUid(const QString &uid, const QDateTime &occurrence, const QString &xdgActivationToken);
 
 Q_SIGNALS:
@@ -65,6 +66,7 @@ Q_SIGNALS:
     void openDateChanger();
     void createNewEvent();
     void createNewTodo();
+    void incidenceEditorRequested(bool todo, const QString &summary, const QString &description);
     void windowChanged();
     void importCalendar();
     void openLanguageSwitcher();

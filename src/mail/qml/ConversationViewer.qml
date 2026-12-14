@@ -79,6 +79,22 @@ MimeTreeParser.MailViewer {
             onTriggered: root.mailActions.forward(root.actionItem)
         },
         Kirigami.Action {
+            text: KI18n.i18nc("@action", "Create To-do…")
+            icon.name: "view-task-add-symbolic"
+            displayHint: Kirigami.DisplayHint.AlwaysHide
+            visible: !messageLoader.draft
+            enabled: Boolean(root.message)
+            onTriggered: root.mailActions.createCalendarEntry(messageLoader.item, true, root.QQC2.ApplicationWindow.window)
+        },
+        Kirigami.Action {
+            text: KI18n.i18nc("@action", "Create Event…")
+            icon.name: "resource-calendar-insert-symbolic"
+            displayHint: Kirigami.DisplayHint.AlwaysHide
+            visible: !messageLoader.draft
+            enabled: Boolean(root.message)
+            onTriggered: root.mailActions.createCalendarEntry(messageLoader.item, false, root.QQC2.ApplicationWindow.window)
+        },
+        Kirigami.Action {
             fromQAction: MailApplication.action('mail_trash')
             enabled: root.hasLoadedItem && MailApplication.action('mail_trash').enabled
             onTriggered: {

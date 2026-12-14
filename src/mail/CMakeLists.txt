@@ -122,6 +122,8 @@ target_link_libraries(merkuro_mail_static
         KF6::Crash
         KF6::IconThemes
         KF6::Notifications
+        KF6::WindowSystem
+        Qt::DBus
         MerkuroComponents
         MerkuroContactImageProvider
         KF6::I18nQml

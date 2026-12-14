@@ -16,6 +16,7 @@ struct Message {
     QString error;
 };
 
+[[nodiscard]] QString bodyText(KMime::Message &message, QString &error);
 [[nodiscard]] Message reply(KMime::Message &message, const QStringList &ownAddresses, bool replyAll);
 [[nodiscard]] Message forward(KMime::Message &message);
 }

@@ -6,6 +6,12 @@
 -->
 <node>
   <interface name="org.kde.calendar.Calendar">
+    <method name="openIncidenceEditor">
+      <arg name="todo" type="b" direction="in"/>
+      <arg name="summary" type="s" direction="in"/>
+      <arg name="description" type="s" direction="in"/>
+      <arg name="xdgActivationToken" type="s" direction="in"/>
+    </method>
     <method name="showIncidenceByUid">
       <arg name="uid" type="s" direction="in"/>
       <arg name="occurrence" type="((iii)(iiii)i)" direction="in"/>

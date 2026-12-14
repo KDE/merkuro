@@ -9,6 +9,7 @@
 
 #include <QItemSelectionModel>
 #include <QObject>
+#include <QWindow>
 #include <qqmlregistration.h>
 
 namespace Akonadi
@@ -46,6 +47,7 @@ public:
     Q_INVOKABLE void replyToSender(const Akonadi::Item &item);
     Q_INVOKABLE void replyToAll(const Akonadi::Item &item);
     Q_INVOKABLE void forward(const Akonadi::Item &item);
+    Q_INVOKABLE void createCalendarEntry(const Akonadi::Item &item, bool todo, QWindow *window);
 
     Q_INVOKABLE QList<Akonadi::Item> selectionToItems() const;
 

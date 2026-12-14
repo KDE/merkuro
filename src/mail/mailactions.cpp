@@ -23,9 +23,19 @@
 
 #include <KAuthorized>
 #include <KLocalizedString>
+#include <KWindowSystem>
+#include <QDBusConnection>
+#include <QDBusMessage>
+#include <QDBusPendingCallWatcher>
+
+#if __has_include(<KWaylandExtras>)
+#include <KWaylandExtras>
+#define MERKURO_HAVE_KWAYLANDEXTRAS
+#endif
 
 #include <akonadi/dispatchmodeattribute.h>
 #include <memory>
+#include <utility>
 
 using namespace Qt::StringLiterals;
 
@@ -353,6 +363,55 @@ void MailActions::replyToAll(const Akonadi::Item &item)
 void MailActions::forward(const Akonadi::Item &item)
 {
     prepareComposer(item, true);
+}
+
+void MailActions::createCalendarEntry(const Akonadi::Item &item, bool todo, QWindow *window)
+{
+    if (!item.hasPayload<std::shared_ptr<KMime::Message>>()) {
+        return;
+    }
+    const auto message = item.payload<std::shared_ptr<KMime::Message>>();
+    if (!message) {
+        return;
+    }
+
+    auto openEditor = [this, message, todo](const QString &token) {
+        QString error;
+        auto description = ComposerHelper::bodyText(*message, error);
+        if (!error.isEmpty()) {
+            if (m_mailApplication) {
+                Q_EMIT m_mailApplication->errorOccurred(error);
+            }
+            return;
+        }
+        const auto subject = std::as_const(*message).subject();
+        auto summary = subject ? subject->asUnicodeString() : QString();
+        // D-Bus strings cannot contain NUL characters.
+        summary.remove(QChar::Null);
+        description.remove(QChar::Null);
+
+        auto request =
+            QDBusMessage::createMethodCall(u"org.kde.merkuro.calendar.Editor"_s, u"/Calendar"_s, u"org.kde.calendar.Calendar"_s, u"openIncidenceEditor"_s);
+        request.setArguments({todo, summary, description, token});
+        auto watcher = new QDBusPendingCallWatcher(QDBusConnection::sessionBus().asyncCall(request), this);
+        connect(watcher, &QDBusPendingCallWatcher::finished, this, [this](QDBusPendingCallWatcher *watcher) {
+            if (watcher->isError() && m_mailApplication) {
+                Q_EMIT m_mailApplication->errorOccurred(i18nc("@info", "Could not open the calendar editor: %1", watcher->error().message()));
+            }
+            watcher->deleteLater();
+        });
+    };
+
+#ifdef MERKURO_HAVE_KWAYLANDEXTRAS
+    if (window && KWindowSystem::isPlatformWayland()) {
+        KWaylandExtras::xdgActivationToken(window, KWaylandExtras::lastInputSerial(window), QString()).then(this, std::move(openEditor));
+        return;
+    }
+#else
+    Q_UNUSED(window)
+#endif
+
+    openEditor({});
 }
 
 void MailActions::prepareComposer(const Akonadi::Item &item, bool forward, bool replyAll)

@@ -201,6 +201,13 @@ BaseApplication {
             IncidenceEditorManager.openNewIncidenceEditorDialog(root, IncidenceWrapper.TypeTodo);
         }
 
+        function onIncidenceEditorRequested(todo: bool, summary: string, description: string): void {
+            root.show();
+            const type = todo ? IncidenceWrapper.TypeTodo : IncidenceWrapper.TypeEvent;
+            const editor = IncidenceEditorManager.openNewIncidenceEditor(root, type, KDateTimeFactory.invalid(), 0, false, summary, description);
+            editor?.Window.window?.requestActivate();
+        }
+
         function onUndo(): void {
             CalendarManager.undoAction();
         }

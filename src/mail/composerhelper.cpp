@@ -42,8 +42,9 @@ bool decryptionFailed(const QSharedPointer<MimeTreeParser::Core::MessagePart> &p
     }
     return false;
 }
+}
 
-QString bodyText(KMime::Message &message, QString &error)
+QString ComposerHelper::bodyText(KMime::Message &message, QString &error)
 {
     MimeTreeParser::Core::ObjectTreeParser parser;
     parser.parseObjectTree(message.encodedContent());
@@ -59,7 +60,6 @@ QString bodyText(KMime::Message &message, QString &error)
     QTextDocument document;
     document.setHtml(parser.htmlContent());
     return document.toPlainText();
-}
 }
 
 ComposerHelper::Message ComposerHelper::reply(KMime::Message &message, const QStringList &ownAddresses, bool replyAll)

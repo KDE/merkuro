@@ -70,9 +70,13 @@ QtObject {
     }
 
     function openNewIncidenceEditorDialog(window: Kirigami.ApplicationWindow, type: int, eventDate: MerkuroComponents.KDateTime, collectionId: int, includeTime: bool): void {
+        openNewIncidenceEditor(window, type, eventDate, collectionId, includeTime, "", "");
+    }
+
+    function openNewIncidenceEditor(window: Kirigami.ApplicationWindow, type: int, eventDate: MerkuroComponents.KDateTime, collectionId: int, includeTime: bool, summary: string, description: string): Calendar.IncidenceEditorPage {
         const editor = getEditor(window);
         if (!editor) {
-            return;
+            return null;
         }
 
         let wrapper = Calendar.CalendarManager.createIncidenceWrapper();
@@ -82,8 +86,11 @@ QtObject {
             wrapper.setNewTodo();
         } else {
             console.error("Trying to open editor with an unsupported type", type);
-            return;
+            return null;
         }
+
+        wrapper.summary = summary;
+        wrapper.description = description;
 
         const eventDateTime = eventDate !== undefined ? eventDate : MerkuroComponents.KDateTimeFactory.invalid();
         if(eventDateTime.isValid) {
@@ -122,5 +129,6 @@ QtObject {
             editor.incidenceWrapper = wrapper;
             editor.editMode = false;
         });
+        return editor;
     }
 }

@@ -72,6 +72,19 @@ private Q_SLOTS:
         QVERIFY(!reply.body.contains(u"Attachment text"_s));
     }
 
+    void htmlBodyText()
+    {
+        KMime::Message message;
+        message.setContent(
+            "From: author@example.org\nSubject: HTML\n"
+            "Content-Type: text/html; charset=utf-8\n\n<p>Hello <b>world</b></p>\n");
+        message.parse();
+
+        QString error;
+        QCOMPARE(ComposerHelper::bodyText(message, error).trimmed(), u"Hello world"_s);
+        QVERIFY(error.isEmpty());
+    }
+
     void htmlForward()
     {
         KMime::Message message;

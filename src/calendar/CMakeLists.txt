@@ -221,6 +221,9 @@ target_link_libraries(merkuro-calendar
         KirigamiApp
 )
 
+configure_file(org.kde.merkuro.calendar.Editor.service.in org.kde.merkuro.calendar.Editor.service @ONLY)
+install(FILES ${CMAKE_CURRENT_BINARY_DIR}/org.kde.merkuro.calendar.Editor.service DESTINATION ${KDE_INSTALL_DBUSSERVICEDIR})
+
 install(TARGETS merkuro-calendar ${KDE_INSTALL_TARGETS_DEFAULT_ARGS})
 install(PROGRAMS org.kde.merkuro.calendar.desktop DESTINATION ${KDE_INSTALL_APPDIR})
 install(FILES org.kde.merkuro.calendar.metainfo.xml DESTINATION ${KDE_INSTALL_METAINFODIR})
