@@ -145,6 +145,7 @@ ecm_add_qml_module(merkuro_mail_static
         org.kde.merkuro.components
         org.kde.kidentitymanagement
         org.kde.pim.mimetreeparser
+        org.kde.pim.accountwizard
         org.kde.mailtransport
 )
 
@@ -156,6 +157,7 @@ ecm_target_qml_sources(merkuro_mail_static SOURCES
 
     qml/MailSidebar.qml
     qml/FolderView.qml
+    qml/AccountWizardLoader.qml
     qml/MailComposer.qml
     qml/ConversationViewer.qml
     qml/ProgressStatusBar.qml

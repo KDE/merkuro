@@ -14,7 +14,7 @@ KirigamiSettings.ConfigurationView {
             moduleId: "accounts"
             text: KI18n.i18nc("@title", "Accounts")
             icon.name: "preferences-system-users"
-	        page: function(): Compoennt {
+            page: function(): Component {
                 return Qt.createComponent("AccountSettingsPage.qml");
             }
         },

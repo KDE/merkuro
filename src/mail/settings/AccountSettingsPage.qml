@@ -3,6 +3,9 @@
 
 pragma ComponentBehavior: Bound
 
+import QtQuick.Layouts
+import QtQuick.Controls as QQC2
+import org.kde.kirigami as Kirigami
 import org.kde.kirigamiaddons.formcard as FormCard
 import org.kde.akonadi as Akonadi
 import org.kde.akonadi.mime as AkonadiMime
@@ -13,6 +16,21 @@ import org.kde.ki18n
 
 FormCard.FormCardPage {
     id: accountsSettingsPage
+
+    AccountWizardLoader {
+        id: accountWizard
+        hostWindow: accountsSettingsPage.QQC2.ApplicationWindow.window
+    }
+
+    FormCard.FormCard {
+        Layout.topMargin: Kirigami.Units.gridUnit
+
+        FormCard.FormButtonDelegate {
+            text: KI18n.i18nc("@action:button", "Set Up Email Account…")
+            icon.name: "list-add-symbolic"
+            onClicked: accountWizard.active = true
+        }
+    }
 
     FormCard.FormHeader {
         title: KI18n.i18nc("@action:group", "Identities")

@@ -57,6 +57,7 @@ include(ECMPoQmTools)
 include(ECMDeprecationSettings)
 include(ECMFeatureSummary)
 include(ECMQmlModule)
+include(ECMFindQmlModule)
 include(ECMInstallIcons)
 
 file(GLOB_RECURSE ALL_CLANG_FORMAT_SOURCE_FILES *.cpp *.h *.c)
@@ -135,6 +136,7 @@ find_package(KF6Mime ${KF_MIN_VERSION} CONFIG REQUIRED)
 find_package(KPim6Libkdepim ${LIBKDEPIM_LIB_VERSION} CONFIG REQUIRED)
 find_package(KPim6PimCommonAkonadi ${PIMCOMMON_LIB_VERSION} CONFIG REQUIRED)
 find_package(KF6Holidays ${KF_MIN_VERSION} REQUIRED)
+ecm_find_qmlmodule(org.kde.pim.accountwizard REQUIRED)
 
 # qt_policy(SET QTP0004 NEW)
 

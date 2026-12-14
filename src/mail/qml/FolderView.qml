@@ -32,6 +32,11 @@ Kirigami.ScrollablePage {
 
     title: searchString.length > 0 ? KI18n.i18nc("@title", "Search: %1", searchString) : mailModel.folderName
 
+    AccountWizardLoader {
+        id: accountWizard
+        hostWindow: root.appWindow
+    }
+
     MailModel {
         id: mailModel
 
@@ -309,6 +314,11 @@ Kirigami.ScrollablePage {
             text: KI18n.i18n("No mailbox selected")
             explanation: KI18n.i18n("Select a mailbox from the sidebar.")
             icon.name: "mail-unread"
+            helpfulAction: Kirigami.Action {
+                text: KI18n.i18nc("@action:button", "Set Up Email Account…")
+                icon.name: "list-add-symbolic"
+                onTriggered: accountWizard.active = true
+            }
         }
 
         Kirigami.PlaceholderMessage {
