@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: kalendar\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-11 01:07+0000\n"
-"PO-Revision-Date: 2026-12-08 15:05+0100\n"
+"PO-Revision-Date: 2026-12-13 22:57+0100\n"
 "Last-Translator: Libor Filípek <libor.filipek@gmail.com>\n"
 "Language-Team: Czech <kde-i18n-doc@kde.org>\n"
 "Language: cs\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
-"X-Generator: Lokalize 26.08.3\n"
+"X-Generator: Lokalize 26.12.0\n"
 
 #: calendar/calendarapplication.cpp:25 calendar/calendarapplication.cpp:29
 #: calendar/qml/MainViews/TodoView.qml:66
@@ -927,19 +927,15 @@ msgstr "Smazat vše"
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:108
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:696
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:785
-#, fuzzy, kde-format
-#| msgctxt "@title"
-#| msgid "Timezone"
+#, kde-format
 msgid "Timezone"
 msgstr "Časové pásmo"
 
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:108
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:785
-#, fuzzy, kde-format
-#| msgctxt "@title"
-#| msgid "Timezone"
+#, kde-format
 msgid "End timezone"
-msgstr "Časové pásmo"
+msgstr "Časové pásmo ukončení"
 
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:148
 #, kde-format
@@ -1153,7 +1149,7 @@ msgstr "Konec"
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:767
 #, kde-format
 msgid "Different end timezone"
-msgstr ""
+msgstr "Odlišné časové pásmo pro čas ukončení"
 
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:794
 #, kde-format
@@ -1325,10 +1321,9 @@ msgid "All Occurrences"
 msgstr "Všechny výskyty"
 
 #: calendar/qml/Dialogs/TimeZonePickerDialog.qml:18
-#, fuzzy, kde-format
-#| msgid "No transport found"
+#, kde-format
 msgid "No timezones found"
-msgstr "Nebyly nalezeny žádné transporty"
+msgstr "Nebyla nalezena žádná časová pásma"
 
 #: calendar/qml/Drawers/IncidenceInfoDrawer.qml:70
 #, kde-format
@@ -4380,41 +4375,35 @@ msgid "Preparing message…"
 msgstr "Příprava zprávy…"
 
 #: mail/mailclient.cpp:258 mail/mailclient.cpp:262
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid "Could not read the vCard file."
+#, kde-format
 msgid "Could not load the draft."
-msgstr "Nepodařilo se načíst soubor vCard."
+msgstr "Koncept se nepodařilo načíst."
 
 #: mail/mailclient.cpp:266
 #, kde-format
 msgid "This encrypted draft cannot be edited."
-msgstr ""
+msgstr "Tento zašifrovaný koncept nelze upravovat."
 
 #: mail/mailclient.cpp:325
-#, fuzzy, kde-format
-#| msgctxt "@title:group"
-#| msgid "Attachments"
+#, kde-format
 msgctxt "@item:inlistbox"
 msgid "Attachment"
-msgstr "Přílohy"
+msgstr "Příloha"
 
 #: mail/mailclient.cpp:379
-#, fuzzy, kde-format
-#| msgid "The contact is no longer available."
+#, kde-format
 msgid "No Drafts folder is available."
-msgstr "Tento kontakt již není dostupný."
+msgstr "Složka Koncepty není k dispozici."
 
 #: mail/mailclient.cpp:390 mail/mailclient.cpp:409
-#, fuzzy, kde-format
-#| msgid "Could not share contact: %1"
+#, kde-format
 msgid "Could not save the draft: %1"
-msgstr "Nelze sdílet kontakt: %1"
+msgstr "Nelze uložit koncept: %1"
 
 #: mail/mailclient.cpp:419
 #, kde-format
 msgid "Saving draft…"
-msgstr ""
+msgstr "Ukládání konceptu…"
 
 #: mail/mailclient.cpp:493
 #, kde-format
@@ -4422,11 +4411,11 @@ msgid "Error queuing message in outbox: %1"
 msgstr "Chyba při zařazování zprávy do odeslané pošty: %1"
 
 #: mail/mailclient.cpp:505
-#, fuzzy, kde-format
-#| msgid "The calendar was updated, but the response could not be queued: %1"
+#, kde-format
 msgid "The message was queued, but the original draft could not be removed: %1"
 msgstr ""
-"Kalendář byl aktualizován, ale odpověď se nepodařilo zařadit do fronty: %1"
+"Zpráva byla zařazena do fronty, ale původní koncept se nepodařilo odstranit: "
+"%1"
 
 #: mail/mailkernel.cpp:104
 #, kde-format
@@ -4606,9 +4595,7 @@ msgid "Folder Name…"
 msgstr "Název složky…"
 
 #: mail/qml/ConversationViewer.qml:53
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Keep Editing"
+#, kde-format
 msgctxt "@action"
 msgid "Continue Editing"
 msgstr "Pokračovat v úpravách"
@@ -4699,11 +4686,10 @@ msgid "Mailboxes"
 msgstr "Poštovní schránky"
 
 #: mail/qml/MailComposer.qml:26
-#, fuzzy, kde-format
-#| msgid "Edit Contact"
+#, kde-format
 msgctxt "@title:window"
 msgid "Edit Draft"
-msgstr "Upravit kontakt"
+msgstr "Upravit koncept"
 
 #: mail/qml/MailComposer.qml:27
 #, kde-format
@@ -4715,13 +4701,13 @@ msgstr "Nová zpráva"
 #, kde-format
 msgctxt "@info"
 msgid "Draft saved to %1"
-msgstr ""
+msgstr "Koncept uložen do %1"
 
 #: mail/qml/MailComposer.qml:170
 #, kde-format
 msgctxt "@info"
 msgid "Draft saved"
-msgstr ""
+msgstr "Koncept uložen"
 
 #: mail/qml/MailComposer.qml:199
 #, kde-format
@@ -4811,25 +4797,26 @@ msgstr "Odeslat později"
 #, kde-format
 msgctxt "@title:dialog"
 msgid "Save Draft?"
-msgstr ""
+msgstr "Uložit koncept?"
 
 #: mail/qml/MailComposer.qml:434
 #, kde-format
 msgctxt "@info"
 msgid "Save this message to Drafts without encryption before closing?"
 msgstr ""
+"Chcete tuto zprávu před zavřením uložit do složky Koncepty bez šifrování?"
 
 #: mail/qml/MailComposer.qml:435
 #, kde-format
 msgctxt "@info"
 msgid "Save this message to Drafts before closing?"
-msgstr ""
+msgstr "Chcete tuto zprávu před zavřením uložit do složky Koncepty?"
 
 #: mail/qml/MailComposer.qml:439
 #, kde-format
 msgctxt "@action:button"
 msgid "Save Draft"
-msgstr ""
+msgstr "Uložit koncept"
 
 #: mail/qml/MailComposer.qml:440 mail/qml/MailComposer.qml:479
 #, kde-format
