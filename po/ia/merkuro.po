@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: merkuro\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-11 01:07+0000\n"
+"POT-Creation-Date: 2026-12-16 01:04+0000\n"
 "PO-Revision-Date: 2026-09-28 11:38+0200\n"
 "Last-Translator: giovanni <g.sora@tiscali.it>\n"
 "Language-Team: Interlingua <kde-i18n-doc@kde.org>\n"
@@ -1575,61 +1575,61 @@ msgstr "Remove"
 msgid "Return to Location"
 msgstr "Retorna a location"
 
-#: calendar/qml/Main.qml:282
+#: calendar/qml/Main.qml:289
 #, kde-format
 msgctxt "@action:button"
 msgid "Create"
 msgstr "Crea"
 
-#: calendar/qml/Main.qml:287
+#: calendar/qml/Main.qml:294
 #, kde-format
 msgctxt "@action:button"
 msgid "New Event…"
 msgstr "Nove evento..."
 
-#: calendar/qml/Main.qml:293
+#: calendar/qml/Main.qml:300
 #, kde-format
 msgctxt "@action:button"
 msgid "New Task…"
 msgstr "Actualisate…"
 
-#: calendar/qml/Main.qml:302
+#: calendar/qml/Main.qml:309
 #, kde-format
 msgctxt "@title"
 msgid "Month"
 msgstr "Mense"
 
-#: calendar/qml/Main.qml:305
+#: calendar/qml/Main.qml:312
 #, kde-format
 msgctxt "@title"
 msgid "Week"
 msgstr "Septimana"
 
-#: calendar/qml/Main.qml:308
+#: calendar/qml/Main.qml:315
 #, kde-format
 msgctxt "@title"
 msgid "Work Week"
 msgstr "Septimana de labor"
 
-#: calendar/qml/Main.qml:311
+#: calendar/qml/Main.qml:318
 #, kde-format
 msgctxt "@title"
 msgid "3 Days"
 msgstr "3 Dies"
 
-#: calendar/qml/Main.qml:314
+#: calendar/qml/Main.qml:321
 #, kde-format
 msgctxt "@title"
 msgid "Day"
 msgstr "Die"
 
-#: calendar/qml/Main.qml:317
+#: calendar/qml/Main.qml:324
 #, kde-format
 msgctxt "@title"
 msgid "Schedule"
 msgstr "Planifica"
 
-#: calendar/qml/Main.qml:320
+#: calendar/qml/Main.qml:327
 #, kde-format
 msgctxt "@title"
 msgid "Tasks"
@@ -1929,7 +1929,7 @@ msgstr "Vade"
 #: calendar/qml/Menus/GlobalMenuBar.qml:161 calendar/qml/Menus/MenuBar.qml:136
 #: contacts/qml/GlobalMenuBar.qml:45 contacts/qml/MenuBar.qml:40
 #: mail/qml/app/GlobalMenuBar.qml:33 mail/qml/app/MenuBar.qml:29
-#: mail/qml/FolderView.qml:60
+#: mail/qml/FolderView.qml:65
 #, kde-format
 msgctxt "@action:menu"
 msgid "Create"
@@ -3023,13 +3023,13 @@ msgstr "Exporta contactos"
 msgid "vCard files (*.vcf)"
 msgstr "Files de vCard (*.vcf )"
 
-#: contacts/qml/ContactView.qml:201 mail/qml/FolderView.qml:179
+#: contacts/qml/ContactView.qml:201 mail/qml/FolderView.qml:184
 #, kde-format
 msgctxt "@title:dialog"
 msgid "Move Selection To:"
 msgstr "Move selection A:"
 
-#: contacts/qml/ContactView.qml:218 mail/qml/FolderView.qml:196
+#: contacts/qml/ContactView.qml:218 mail/qml/FolderView.qml:201
 #, kde-format
 msgctxt "@title:dialog"
 msgid "Copy Selection To:"
@@ -4157,7 +4157,7 @@ msgstr ""
 msgid "You declined this invitation. A response has been queued."
 msgstr ""
 
-#: mail/composerhelper.cpp:52
+#: mail/composerhelper.cpp:53
 #, fuzzy, kde-format
 #| msgid "The contact could not be found."
 msgid "The original message could not be decrypted."
@@ -4275,6 +4275,13 @@ msgstr ""
 #| msgid "The contact address book could not be found."
 msgid "The calendar was updated, but the response could not be queued: %1"
 msgstr "Le adressario de contacto non poteva esser trovate."
+
+#: mail/mailactions.cpp:399
+#, fuzzy, kde-format
+#| msgid "Could not share contact: %1"
+msgctxt "@info"
+msgid "Could not open the calendar editor: %1"
+msgstr "Non  poteva compartir contacto: %1"
 
 #: mail/mailapplication.cpp:26
 #, kde-format
@@ -4635,6 +4642,20 @@ msgctxt "@action"
 msgid "Continue Editing"
 msgstr ""
 
+#: mail/qml/ConversationViewer.qml:82
+#, fuzzy, kde-format
+#| msgid "Create a New Tag…"
+msgctxt "@action"
+msgid "Create To-do…"
+msgstr "Crea un nove  etiquetta..."
+
+#: mail/qml/ConversationViewer.qml:90
+#, fuzzy, kde-format
+#| msgid "New Event…"
+msgctxt "@action"
+msgid "Create Event…"
+msgstr "Nove evento..."
+
 #: mail/qml/desktopactions/OpenMbox.qml:19
 #, kde-format
 msgid "Open File"
@@ -4651,19 +4672,19 @@ msgctxt "@title"
 msgid "Search: %1"
 msgstr "Cerca: %1"
 
-#: mail/qml/FolderView.qml:68
+#: mail/qml/FolderView.qml:73
 #, kde-format
 msgctxt "@action"
 msgid "Thread Messages"
 msgstr "Message de topico (thread)"
 
-#: mail/qml/FolderView.qml:69
+#: mail/qml/FolderView.qml:74
 #, kde-format
 msgctxt "@tooltip"
 msgid "Toggle threaded message view"
 msgstr "Commuta le vista de messages in topicos (threads)"
 
-#: mail/qml/FolderView.qml:110
+#: mail/qml/FolderView.qml:115
 #, kde-format
 msgctxt "Number of selected emails"
 msgid "%1 selected"
@@ -4671,45 +4692,51 @@ msgid_plural "%1 selected"
 msgstr[0] "%1 selectionate"
 msgstr[1] "%1 selectionate"
 
-#: mail/qml/FolderView.qml:156
+#: mail/qml/FolderView.qml:161
 #, kde-format
 msgid "Save Message - Merkuro Mail"
 msgstr "Salveguarda Message - Merkuro-Mail"
 
-#: mail/qml/FolderView.qml:157
+#: mail/qml/FolderView.qml:162
 #, kde-format
 msgid "Email messages (*.mbox)"
 msgstr "Messages de eposta (email) (*.mbox)"
 
-#: mail/qml/FolderView.qml:226
+#: mail/qml/FolderView.qml:231
 #, kde-format
 msgctxt "@title:dialog"
 msgid "Reschedule Message"
 msgstr "Replanifica message"
 
-#: mail/qml/FolderView.qml:234 mail/qml/MailComposer.qml:514
+#: mail/qml/FolderView.qml:239 mail/qml/MailComposer.qml:514
 #, kde-format
 msgctxt "@label"
 msgid "Send Date and Time"
 msgstr "Data e Tempore de Invio"
 
-#: mail/qml/FolderView.qml:243
+#: mail/qml/FolderView.qml:248
 #, kde-format
 msgctxt "@action:menu"
 msgid "Mark Message"
 msgstr "Marca message"
 
-#: mail/qml/FolderView.qml:309
+#: mail/qml/FolderView.qml:314
 #, kde-format
 msgid "No mailbox selected"
 msgstr "Nulle cassa postal seligite"
 
-#: mail/qml/FolderView.qml:310
+#: mail/qml/FolderView.qml:315
 #, kde-format
 msgid "Select a mailbox from the sidebar."
 msgstr "Selige un cassa postal ab le barra lateral."
 
-#: mail/qml/FolderView.qml:317
+#: mail/qml/FolderView.qml:318 mail/settings/AccountSettingsPage.qml:29
+#, kde-format
+msgctxt "@action:button"
+msgid "Set Up Email Account…"
+msgstr ""
+
+#: mail/qml/FolderView.qml:327
 #, kde-format
 msgid "Mailbox is empty"
 msgstr "Cassa postal es vacue"
@@ -5026,13 +5053,13 @@ msgstr ""
 msgid "Manual"
 msgstr "Manual"
 
-#: mail/settings/AccountSettingsPage.qml:18
+#: mail/settings/AccountSettingsPage.qml:36
 #, kde-format
 msgctxt "@action:group"
 msgid "Identities"
 msgstr "Identitates"
 
-#: mail/settings/AccountSettingsPage.qml:32
+#: mail/settings/AccountSettingsPage.qml:50
 #, kde-format
 msgctxt ""
 "@title:group Title for the list of receiving accounts which are imap or pop3 "
@@ -5040,13 +5067,13 @@ msgctxt ""
 msgid "Receiving Accounts"
 msgstr "Recipente Contos"
 
-#: mail/settings/AccountSettingsPage.qml:36
-#: mail/settings/AccountSettingsPage.qml:49
+#: mail/settings/AccountSettingsPage.qml:54
+#: mail/settings/AccountSettingsPage.qml:67
 #, kde-format
 msgid "Mail Account Configuration"
 msgstr "Configuration de Conto de Posta"
 
-#: mail/settings/AccountSettingsPage.qml:45
+#: mail/settings/AccountSettingsPage.qml:63
 #, kde-format
 msgctxt ""
 "@title:group Title for the list of sending accounts which are SMTP email "
@@ -5445,9 +5472,6 @@ msgstr "Selige le typo de conto"
 
 #~ msgid "Are you sure you want to delete tag <b>%1</b>?"
 #~ msgstr "Tu es secur que tu vole deler etiquetta <b>%1</b>?"
-
-#~ msgid "Create a New Tag…"
-#~ msgstr "Crea un nove  etiquetta..."
 
 #~ msgctxt "@action:button"
 #~ msgid "Add Tag"
