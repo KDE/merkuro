@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: kalendar\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-16 01:04+0000\n"
-"PO-Revision-Date: 2026-12-10 10:03+0400\n"
+"PO-Revision-Date: 2026-12-17 11:02+0400\n"
 "Last-Translator: Zayed Al-Saidi <zayed.alsaidi@gmail.com>\n"
 "Language-Team: ar\n"
 "Language: ar\n"
@@ -932,19 +932,15 @@ msgstr "احذف الكل"
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:108
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:696
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:785
-#, fuzzy, kde-format
-#| msgctxt "@title"
-#| msgid "Timezone"
+#, kde-format
 msgid "Timezone"
 msgstr "المنطقة الزمنية"
 
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:108
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:785
-#, fuzzy, kde-format
-#| msgctxt "@title"
-#| msgid "Timezone"
+#, kde-format
 msgid "End timezone"
-msgstr "المنطقة الزمنية"
+msgstr "المنطقة الزمنية للنهاية"
 
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:148
 #, kde-format
@@ -1156,7 +1152,7 @@ msgstr "النهاية"
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:767
 #, kde-format
 msgid "Different end timezone"
-msgstr ""
+msgstr "منطقة زمنية مختلفة للنهاية"
 
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:794
 #, kde-format
@@ -1327,10 +1323,9 @@ msgid "All Occurrences"
 msgstr "كل التكرارات"
 
 #: calendar/qml/Dialogs/TimeZonePickerDialog.qml:18
-#, fuzzy, kde-format
-#| msgid "No transport found"
+#, kde-format
 msgid "No timezones found"
-msgstr "لم يعثر على ناقل"
+msgstr "لم يُعثر على مناطق زمنية"
 
 #: calendar/qml/Drawers/IncidenceInfoDrawer.qml:70
 #, kde-format
@@ -4454,41 +4449,35 @@ msgid "Preparing message…"
 msgstr "تحضّر الرسالة…"
 
 #: mail/mailclient.cpp:258 mail/mailclient.cpp:262
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid "Could not read the vCard file."
+#, kde-format
 msgid "Could not load the draft."
-msgstr "تعذّرت قراءة ملف vCard."
+msgstr "تعذّر تحميل المسودة."
 
 #: mail/mailclient.cpp:266
 #, kde-format
 msgid "This encrypted draft cannot be edited."
-msgstr ""
+msgstr "لا يمكن تحرير هذه المسودة المشفّرة."
 
 #: mail/mailclient.cpp:325
-#, fuzzy, kde-format
-#| msgctxt "@title:group"
-#| msgid "Attachments"
+#, kde-format
 msgctxt "@item:inlistbox"
 msgid "Attachment"
-msgstr "المرفقات"
+msgstr "مرفق"
 
 #: mail/mailclient.cpp:379
-#, fuzzy, kde-format
-#| msgid "No key available."
+#, kde-format
 msgid "No Drafts folder is available."
-msgstr "لا يوجد مفتاح"
+msgstr "لا يتوفر مجلد المسودات."
 
 #: mail/mailclient.cpp:390 mail/mailclient.cpp:409
-#, fuzzy, kde-format
-#| msgid "Could not share contact: %1"
+#, kde-format
 msgid "Could not save the draft: %1"
-msgstr "تعذّرت مشاركة المتراسل: %1"
+msgstr "تعذّر حفظ المسودة: %1"
 
 #: mail/mailclient.cpp:419
 #, kde-format
 msgid "Saving draft…"
-msgstr ""
+msgstr "يجري حفظ المسودة…"
 
 #: mail/mailclient.cpp:493
 #, kde-format
@@ -4496,10 +4485,9 @@ msgid "Error queuing message in outbox: %1"
 msgstr "خطأ أثناء الاستعلام عن الرّسالة في صندوق الصّادر: %1"
 
 #: mail/mailclient.cpp:505
-#, fuzzy, kde-format
-#| msgid "The calendar was updated, but the response could not be queued: %1"
+#, kde-format
 msgid "The message was queued, but the original draft could not be removed: %1"
-msgstr "حُدّث التقويم، لكن تعذر وضع الرد في قائمة الانتظار: %1"
+msgstr "أُدرجت الرسالة في قائمة الانتظار، لكن تعذّرت إزالة المسودة الأصلية: %1"
 
 #: mail/mailkernel.cpp:104
 #, kde-format
@@ -4678,12 +4666,10 @@ msgid "Folder Name…"
 msgstr "اسم المجلد…"
 
 #: mail/qml/ConversationViewer.qml:53
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Keep Editing"
+#, kde-format
 msgctxt "@action"
 msgid "Continue Editing"
-msgstr "واصل التحرير"
+msgstr "متابعة التحرير"
 
 #: mail/qml/ConversationViewer.qml:82
 #, fuzzy, kde-format
@@ -4795,11 +4781,10 @@ msgid "Mailboxes"
 msgstr "صناديق البريد"
 
 #: mail/qml/MailComposer.qml:26
-#, fuzzy, kde-format
-#| msgid "Edit Contact"
+#, kde-format
 msgctxt "@title:window"
 msgid "Edit Draft"
-msgstr "حرّر المتراسل"
+msgstr "تحرير المسودة"
 
 #: mail/qml/MailComposer.qml:27
 #, kde-format
@@ -4811,13 +4796,13 @@ msgstr "رسالة جديدة"
 #, kde-format
 msgctxt "@info"
 msgid "Draft saved to %1"
-msgstr ""
+msgstr "حُفظت المسودة في %1"
 
 #: mail/qml/MailComposer.qml:170
 #, kde-format
 msgctxt "@info"
 msgid "Draft saved"
-msgstr ""
+msgstr "حُفظت المسودة"
 
 #: mail/qml/MailComposer.qml:199
 #, kde-format
@@ -4907,25 +4892,25 @@ msgstr "أرسل لاحقًا"
 #, kde-format
 msgctxt "@title:dialog"
 msgid "Save Draft?"
-msgstr ""
+msgstr "حفظ المسودة؟"
 
 #: mail/qml/MailComposer.qml:434
 #, kde-format
 msgctxt "@info"
 msgid "Save this message to Drafts without encryption before closing?"
-msgstr ""
+msgstr "هل تريد حفظ هذه الرسالة في المسودات دون تعمية قبل الإغلاق؟"
 
 #: mail/qml/MailComposer.qml:435
 #, kde-format
 msgctxt "@info"
 msgid "Save this message to Drafts before closing?"
-msgstr ""
+msgstr "هل تريد حفظ هذه الرسالة في المسودات قبل الإغلاق؟"
 
 #: mail/qml/MailComposer.qml:439
 #, kde-format
 msgctxt "@action:button"
 msgid "Save Draft"
-msgstr ""
+msgstr "حفظ المسودة"
 
 #: mail/qml/MailComposer.qml:440 mail/qml/MailComposer.qml:479
 #, kde-format
