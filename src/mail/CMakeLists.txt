@@ -149,6 +149,10 @@ ecm_add_qml_module(merkuro_mail_static
         org.kde.mailtransport
 )
 
+if(COMPILE_WITH_UNITY_CMAKE_SUPPORT)
+    set_target_properties(merkuro_mail_static PROPERTIES UNITY_BUILD ON UNITY_BUILD_MODE BATCH)
+endif()
+
 ecm_target_qml_sources(merkuro_mail_static SOURCES
     qml/app/Main.qml
     qml/app/MenuBar.qml

@@ -82,6 +82,10 @@ ecm_add_qml_module(MerkuroComponents
         org.kde.ki18n
 )
 
+if(COMPILE_WITH_UNITY_CMAKE_SUPPORT)
+    set_target_properties(MerkuroComponents PROPERTIES UNITY_BUILD ON UNITY_BUILD_MODE BATCH)
+endif()
+
 ecm_target_qml_sources(MerkuroComponents SOURCES
     QML_FILES
         # Shell components

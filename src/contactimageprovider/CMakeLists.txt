@@ -5,6 +5,9 @@ add_library(MerkuroContactImageProvider STATIC
     contactimageprovider.cpp
     contactimageprovider.h
 )
+if(COMPILE_WITH_UNITY_CMAKE_SUPPORT)
+    set_target_properties(MerkuroContactImageProvider PROPERTIES UNITY_BUILD ON)
+endif()
 set_target_properties(MerkuroContactImageProvider PROPERTIES POSITION_INDEPENDENT_CODE ON)
 target_include_directories(MerkuroContactImageProvider PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
 target_link_libraries(MerkuroContactImageProvider

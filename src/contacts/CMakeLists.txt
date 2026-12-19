@@ -132,6 +132,10 @@ ecm_add_qml_module(merkuro_contact
         resources/fallbackBackground.png
 )
 
+if(COMPILE_WITH_UNITY_CMAKE_SUPPORT)
+    set_target_properties(merkuro_contact PROPERTIES UNITY_BUILD ON UNITY_BUILD_MODE BATCH)
+endif()
+
 ecm_target_qml_sources(merkuro_contact SOURCES
     qml/ContactChooserPage.qml
     qml/ContactView.qml
