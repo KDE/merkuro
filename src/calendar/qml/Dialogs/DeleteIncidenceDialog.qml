@@ -22,6 +22,8 @@ Components.MessageDialog {
     property var incidenceWrapper
     property bool incidenceHasChildren: incidenceWrapper !== undefined ? CalendarManager.hasChildren(incidenceWrapper.incidencePtr) : false
     property MerkuroComponents.KDateTime deleteDate
+    // Set for an event that is in several calendars
+    property string calendarName
 
     modal: true
     focus: true
@@ -55,6 +57,14 @@ Components.MessageDialog {
         } else if (incidenceWrapper.recurrenceData.type > 0) {
             return i18n("The calendar item \"%1\" recurs over multiple dates. Do you want to delete the selected occurrence on %2, also future occurrences, or all of its occurrences?", incidenceWrapper.summary, deleteDate.toLocaleDateString(Locale.NarrowFormat))
         }
+        wrapMode: Text.Wrap
+    }
+
+    Controls.Label {
+        Layout.fillWidth: true
+        horizontalAlignment: Qt.AlignHCenter
+        visible: deletePage.calendarName.length > 0
+        text: i18n("This event is in several calendars. Only the copy in %1 will be deleted.", deletePage.calendarName)
         wrapMode: Text.Wrap
     }
 

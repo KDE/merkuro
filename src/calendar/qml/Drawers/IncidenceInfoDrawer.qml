@@ -85,7 +85,7 @@ Kirigami.OverlayDrawer {
                                 text: i18n("Delete")
                                 enabled: incidenceInfoContents.collectionData && !incidenceInfoContents.collectionData.readOnly
                                 onTriggered: {
-                                    CalendarUiUtils.setUpDelete(incidenceInfoContents.incidenceData.incidencePtr, incidenceInfoContents.incidenceData.startTime);
+                                    CalendarUiUtils.setUpDelete(incidenceInfoContents.incidenceData.incidencePtr, incidenceInfoContents.incidenceData.startTime, incidenceInfoContents.incidenceData);
 
                                     if(Kirigami.Settings.isMobile) {
                                         root.close();

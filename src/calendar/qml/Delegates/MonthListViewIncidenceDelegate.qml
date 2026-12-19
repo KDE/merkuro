@@ -49,11 +49,14 @@ Kirigami.AbstractCard {
 
     topPadding: paddingSize
     bottomPadding: paddingSize
+    leftPadding: Kirigami.Units.largeSpacing + incidenceBackground.contentInset
 
     showClickFeedback: true
     background: Calendar.IncidenceDelegateBackground {
+        id: incidenceBackground
         isOpenOccurrence: incidenceCard.isOpenOccurrence
         isDark: incidenceCard.isDark
+        calendarColors: incidenceCard.modelData.calendarColors
     }
 
     Behavior on opacity { NumberAnimation { duration: Kirigami.Units.longDuration; easing.type: Easing.OutCubic } }
@@ -243,7 +246,7 @@ Kirigami.AbstractCard {
 
         onViewClicked: incidenceCard.schedulePage.viewIncidence(incidenceCard.modelData, incidenceCard)
         onDeleteClicked: function(incidencePtr: var, deleteDate: MerkuroComponents.KDateTime): void {
-            incidenceCard.schedulePage.deleteIncidence(incidencePtr, deleteDate);
+            incidenceCard.schedulePage.deleteIncidence(incidencePtr, deleteDate, incidenceCard.modelData);
         }
         onTodoCompletedClicked: incidenceCard.schedulePage.completeTodo(incidenceCard.incidencePtr)
     }

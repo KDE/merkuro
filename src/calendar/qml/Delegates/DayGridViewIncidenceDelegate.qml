@@ -105,6 +105,7 @@ Item {
     ]
 
     Loader {
+        id: backgroundLoader
         anchors.fill: parent
         active: incidenceDelegate.backgroundShown
         sourceComponent: IncidenceDelegateBackground {
@@ -114,6 +115,7 @@ Item {
             isInCurrentMonth: incidenceDelegate.isInCurrentMonth
             isDark: incidenceDelegate.isDark
             allDay: incidenceDelegate.allDay
+            calendarColors: modelData.calendarColors
         }
     }
 
@@ -147,7 +149,7 @@ Item {
 
         anchors {
             fill: parent
-            leftMargin: spaceRestricted ? Kirigami.Units.smallSpacing / 2 : Kirigami.Units.smallSpacing
+            leftMargin: (spaceRestricted ? Kirigami.Units.smallSpacing / 2 : Kirigami.Units.smallSpacing) + ((backgroundLoader.item as Calendar.IncidenceDelegateBackground)?.contentInset ?? 0)
             rightMargin: spaceRestricted ? Kirigami.Units.smallSpacing / 2 : Kirigami.Units.smallSpacing
         }
 
@@ -163,6 +165,14 @@ Item {
             color: incidenceDelegate.allDay ? "transparent" :
             incidenceDelegate.isOpenOccurrence ? incidenceContents.selectedContentColor : modelData.color
             Behavior on color { ColorAnimation { duration: Kirigami.Units.shortDuration; easing.type: Easing.OutCubic } }
+
+            Loader {
+                anchors.fill: parent
+                active: !incidenceDelegate.allDay && !incidenceDelegate.isOpenOccurrence && modelData.calendarColors.length > 1
+                sourceComponent: Calendar.CalendarColorDot {
+                    colors: modelData.calendarColors
+                }
+            }
         }
 
         Text {
@@ -217,7 +227,7 @@ Item {
         onReleased: parent.Drag.drop()
 
         onViewClicked: Calendar.CalendarUiUtils.setUpView(modelData, incidenceDelegate)
-        onDeleteClicked: Calendar.CalendarUiUtils.setUpDelete(incidenceDelegate.incidencePtr, deleteDate)
+        onDeleteClicked: Calendar.CalendarUiUtils.setUpDelete(incidenceDelegate.incidencePtr, deleteDate, modelData)
         onTodoCompletedClicked: Calendar.CalendarUiUtils.completeTodo(incidenceDelegate.incidencePtr)
     }
 }

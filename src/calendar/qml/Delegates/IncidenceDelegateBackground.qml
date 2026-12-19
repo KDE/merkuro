@@ -14,6 +14,9 @@ Kirigami.ShadowedRectangle {
     property bool isInCurrentMonth: true
     property bool isDark: Calendar.CalendarUiUtils.darkMode
     property bool allDay: false
+    property list<color> calendarColors
+    // Width of the calendar color bar, for the delegate's left margin
+    readonly property real contentInset: colorBar.active ? Kirigami.Units.smallSpacing : 0
     
     anchors.fill: parent
     color: isOpenOccurrence ? modelData.color :
@@ -30,4 +33,20 @@ Kirigami.ShadowedRectangle {
 
     border.width: 1
     border.color: Kirigami.ColorUtils.tintWithAlpha(color, Kirigami.Theme.textColor, 0.2)
+
+    Loader {
+        id: colorBar
+        anchors {
+            left: parent.left
+            top: parent.top
+            bottom: parent.bottom
+            margins: root.border.width
+        }
+        width: root.contentInset
+        active: root.calendarColors.length > 1
+        sourceComponent: Calendar.CalendarColorBar {
+            colors: root.calendarColors
+            radius: Math.max(0, root.radius - root.border.width)
+        }
+    }
 }

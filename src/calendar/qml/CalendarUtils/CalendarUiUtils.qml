@@ -83,13 +83,16 @@ QtObject {
         editorToUse.editMode = true;
     }
 
-    function setUpDelete(incidencePtr, deleteDate) {
+    // occurrence: the view's row, if any. Only the main copy of a merged event is deleted.
+    function setUpDelete(incidencePtr, deleteDate, occurrence = null) {
         let incidenceWrapper = CalendarManager.createIncidenceWrapper();
         incidenceWrapper.incidenceItem = CalendarManager.incidenceItem(incidencePtr);
 
+        const inSeveralCalendars = (occurrence?.collectionIds?.length ?? 0) > 1;
         const dialog = appMain.deleteIncidenceDialogComponent.createObject(appMain.contentItem, {
             incidenceWrapper: incidenceWrapper,
-            deleteDate: deleteDate
+            deleteDate: deleteDate,
+            calendarName: inSeveralCalendars ? CalendarManager.getCollectionDetails(incidenceWrapper.collectionId).displayName : ""
         });
 
         dialog.open();
@@ -134,6 +137,14 @@ QtObject {
 
             openDialogWindow.Keys.escapePressed.connect(function(): void { openDialogWindow.Kirigami.PageStack.closeDialog() });
         }
+    }
+
+    // A calendar that already holds a copy of the event is no drop target.
+    function canMoveToCollection(incidencePtr, occurrence, collection, collectionId): bool {
+        if ((occurrence?.collectionIds ?? []).includes(collectionId)) {
+            return false;
+        }
+        return CalendarManager.canMoveIncidenceToCollection(incidencePtr, collection);
     }
 
     function reenableDragOnCurrentView() {

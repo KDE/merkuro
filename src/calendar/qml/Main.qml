@@ -124,7 +124,8 @@ BaseApplication {
         onTriggered: {
             if(root.openOccurrence) {
                 CalendarUiUtils.setUpDelete(root.openOccurrence.incidencePtr,
-                                            root.openOccurrence.startTime);
+                                            root.openOccurrence.startTime,
+                                            root.openOccurrence);
             }
         }
     }

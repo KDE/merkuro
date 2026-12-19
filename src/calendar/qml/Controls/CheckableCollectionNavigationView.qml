@@ -186,7 +186,7 @@ QQC2.ScrollView {
                         id: collectionSourceItem
 
                         readonly property bool acceptsDraggedIncidence: !CalendarUiUtils.dragSource
-                            || CalendarManager.canMoveIncidenceToCollection(CalendarUiUtils.dragSource.incidenceData.incidencePtr, collection)
+                            || CalendarUiUtils.canMoveToCollection(CalendarUiUtils.dragSource.incidenceData.incidencePtr, CalendarUiUtils.dragSource.incidenceData, collection, collectionId)
 
                         required property int index
                         required property var model
@@ -342,7 +342,7 @@ QQC2.ScrollView {
                             z: 9999
                             enabled: !!CalendarUiUtils.dragSource && collectionSourceItem.acceptsDraggedIncidence
                             onDropped: function(drop: DragEvent): void {
-                                if (!drop.source || !CalendarManager.canMoveIncidenceToCollection(drop.source.incidencePtr, collectionSourceItem.collection))
+                                if (!drop.source || !CalendarUiUtils.canMoveToCollection(drop.source.incidencePtr, drop.source.mouseArea?.incidenceData, collectionSourceItem.collection, collectionSourceItem.collectionId))
                                     return;
                                 CalendarManager.changeIncidenceCollection(drop.source.incidencePtr, collectionSourceItem.collectionId);
 
@@ -363,7 +363,7 @@ QQC2.ScrollView {
                         id: collectionItem
 
                         readonly property bool acceptsDraggedIncidence: !CalendarUiUtils.dragSource
-                            || CalendarManager.canMoveIncidenceToCollection(CalendarUiUtils.dragSource.incidenceData.incidencePtr, collection)
+                            || CalendarUiUtils.canMoveToCollection(CalendarUiUtils.dragSource.incidenceData.incidencePtr, CalendarUiUtils.dragSource.incidenceData, collection, collectionId)
 
                         required property int index
                         required property var model
@@ -452,7 +452,7 @@ QQC2.ScrollView {
                             z: 9999
                             enabled: !!CalendarUiUtils.dragSource && collectionItem.acceptsDraggedIncidence
                             onDropped: function(drop: DragEvent): void {
-                                if (!drop.source || !CalendarManager.canMoveIncidenceToCollection(drop.source.incidencePtr, collectionItem.collection))
+                                if (!drop.source || !CalendarUiUtils.canMoveToCollection(drop.source.incidencePtr, drop.source.mouseArea?.incidenceData, collectionItem.collection, collectionItem.collectionId))
                                     return;
                                 CalendarManager.changeIncidenceCollection(drop.source.incidencePtr, collectionItem.collectionId);
 

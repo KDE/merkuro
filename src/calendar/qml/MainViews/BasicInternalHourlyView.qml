@@ -859,6 +859,7 @@ Column {
                                             id: incidenceDelegateBackground
                                             isOpenOccurrence: parent.isOpenOccurrence
                                             isDark: viewColumn.isDark
+                                            calendarColors: modelData.calendarColors
                                         }
 
                                         ColumnLayout {
@@ -873,7 +874,7 @@ Column {
 
                                             anchors {
                                                 fill: parent
-                                                leftMargin: Kirigami.Units.smallSpacing
+                                                leftMargin: Kirigami.Units.smallSpacing + incidenceDelegateBackground.contentInset
                                                 rightMargin: Kirigami.Units.smallSpacing
                                                 topMargin: !isTinyHeight ? Kirigami.Units.smallSpacing : 0
                                                 bottomMargin: !isTinyHeight ? Kirigami.Units.smallSpacing : 0
@@ -936,7 +937,7 @@ Column {
                                             onReleased: parent.Drag.drop()
 
                                             onViewClicked: Calendar.CalendarUiUtils.setUpView(modelData, hourlyIncidenceDelegateBackgroundBackground)
-                                            onDeleteClicked: Calendar.CalendarUiUtils.setUpDelete(incidencePtr, deleteDate)
+                                            onDeleteClicked: Calendar.CalendarUiUtils.setUpDelete(incidencePtr, deleteDate, modelData)
                                             onTodoCompletedClicked: Calendar.CalendarUiUtils.completeTodo(incidencePtr)
                                         }
 

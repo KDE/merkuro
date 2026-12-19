@@ -83,8 +83,8 @@ Kirigami.Page {
         Calendar.CalendarUiUtils.setUpView(incidence, item);
     }
 
-    function deleteIncidence(incidence: var, occurrenceDate: MerkuroComponents.KDateTime): void {
-        Calendar.CalendarUiUtils.setUpDelete(incidence, occurrenceDate);
+    function deleteIncidence(incidence: var, occurrenceDate: MerkuroComponents.KDateTime, occurrence: var): void {
+        Calendar.CalendarUiUtils.setUpDelete(incidence, occurrenceDate, occurrence);
     }
 
     function completeTodo(incidence: var): void {
