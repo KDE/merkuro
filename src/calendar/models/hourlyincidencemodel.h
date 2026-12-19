@@ -48,6 +48,8 @@ class IncidenceData
     Q_PROPERTY(double widthShare MEMBER widthShare)
     Q_PROPERTY(double priorTakenWidthShare MEMBER priorTakenWidthShare)
     Q_PROPERTY(bool resizeable MEMBER resizeable)
+    Q_PROPERTY(QList<QColor> calendarColors MEMBER calendarColors)
+    Q_PROPERTY(QList<qint64> collectionIds MEMBER collectionIds)
 
 public:
     QString text;
@@ -77,6 +79,8 @@ public:
     double widthShare;
     double priorTakenWidthShare;
     bool resizeable;
+    QList<QColor> calendarColors;
+    QList<qint64> collectionIds;
 };
 
 /**

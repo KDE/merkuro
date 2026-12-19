@@ -223,6 +223,8 @@ void AgendaModel::rebuild()
             {IncidenceOccurrenceModel::IncidencePtr, u"incidencePtr"},
             {IncidenceOccurrenceModel::IncidenceOccurrence, u"incidenceOccurrence"},
             {IncidenceOccurrenceModel::Resizeable, u"resizeable"},
+            {IncidenceOccurrenceModel::CalendarColors, u"calendarColors"},
+            {IncidenceOccurrenceModel::CollectionIds, u"collectionIds"},
         });
         for (int i = 0; i < m_source->rowCount(); ++i) {
             const auto idx = m_source->index(i, 0);

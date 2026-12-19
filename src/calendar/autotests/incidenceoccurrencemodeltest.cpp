@@ -5,13 +5,19 @@
 
 #include "filter.h"
 #include "utils.h"
+#include <Akonadi/CollectionCreateJob>
+#include <Akonadi/CollectionFetchJob>
 #include <Akonadi/IncidenceChanger>
+#include <Akonadi/ItemCreateJob>
+#include <KCalendarCore/Event>
 #include <KCalendarCore/Incidence>
+#include <KCalendarCore/Todo>
 #include <KCheckableProxyModel>
 #include <KFormat>
 #include <QAbstractItemModelTester>
 #include <QSignalSpy>
 #include <QTest>
+#include <QTimeZone>
 #include <akonadi/qtest_akonadi.h>
 using namespace Qt::Literals::StringLiterals;
 class IncidenceOccurrenceModelTest : public QObject
@@ -69,7 +75,88 @@ public Q_SLOTS:
         }
     }
 
+    Akonadi::Collection createKnutCollection(const QString &name, Akonadi::Collection::Rights rights)
+    {
+        auto fetch = new Akonadi::CollectionFetchJob(Akonadi::Collection::root(), Akonadi::CollectionFetchJob::Recursive, this);
+        if (!fetch->exec()) {
+            return {};
+        }
+        Akonadi::Collection root;
+        for (const auto &collection : fetch->collections()) {
+            if (collection.resource().startsWith("akonadi_knut_resource"_L1) && collection.parentCollection() == Akonadi::Collection::root()) {
+                root = collection;
+                break;
+            }
+        }
+        if (!root.isValid()) {
+            return {};
+        }
+
+        Akonadi::Collection proposed;
+        proposed.setParentCollection(root);
+        proposed.setName(name);
+        proposed.setContentMimeTypes({KCalendarCore::Event::eventMimeType()});
+        proposed.setRights(rights);
+        auto create = new Akonadi::CollectionCreateJob(proposed, this);
+        if (!create->exec()) {
+            return {};
+        }
+        return create->collection();
+    }
+
+    // uid is unique per copy; copies of one event share schedulingId
+    bool createEvent(const Akonadi::Collection &collection, const QString &uid, const QString &summary, const QString &schedulingId)
+    {
+        KCalendarCore::Event::Ptr event(new KCalendarCore::Event);
+        event->setSchedulingID(schedulingId, uid);
+        event->setSummary(summary);
+        event->setDtStart(m_now.addDays(2).addSecs(10 * 3600));
+        event->setDtEnd(m_now.addDays(2).addSecs(11 * 3600));
+
+        Akonadi::Item item;
+        item.setMimeType(event->mimeType());
+        item.setPayload<KCalendarCore::Incidence::Ptr>(event);
+        auto create = new Akonadi::ItemCreateJob(item, collection, this);
+        return create->exec();
+    }
+
 private:
+    // uid is unique per copy; copies of one event share schedulingId
+    static IncidenceOccurrenceModel::Occurrence
+    copyOf(const QString &uid, const QString &schedulingId, qint64 collectionId, const QColor &color = Qt::blue, int startHour = 10, int endHour = 11)
+    {
+        auto incidence = KCalendarCore::Event::Ptr::create();
+        incidence->setSchedulingID(schedulingId, uid);
+        incidence->setSummary(u"Meeting"_s);
+        const QDate day(2040, 1, 5);
+        return {.start = QDateTime(day, QTime(startHour, 0)),
+                .end = QDateTime(day, QTime(endHour, 0)),
+                .incidence = incidence,
+                .color = color,
+                .collectionId = collectionId,
+                .allDay = false,
+                .collectionIds = {collectionId},
+                .calendarColor = color};
+    }
+
+    static IncidenceOccurrenceModel::Occurrence allDayCopyOf(const QString &uid, qint64 collectionId, const QDate &day, const QTimeZone &zone)
+    {
+        auto occurrence = copyOf(uid, u"holiday"_s, collectionId);
+        occurrence.allDay = true;
+        occurrence.start = QDateTime(day, QTime(0, 0), zone);
+        occurrence.end = QDateTime(day, QTime(0, 0), zone);
+        return occurrence;
+    }
+
+    static QStringList uids(const QList<IncidenceOccurrenceModel::Occurrence> &occurrences)
+    {
+        QStringList result;
+        for (const auto &occurrence : occurrences) {
+            result.append(occurrence.incidence->uid());
+        }
+        return result;
+    }
+
     Akonadi::ETMCalendar::Ptr m_calendar;
     KCalendarCore::Todo::Ptr m_testTodo;
     Akonadi::Collection m_testCollection;
@@ -389,6 +476,193 @@ private Q_SLOTS:
         QVERIFY(loadingChanged.wait(3000));
         QVERIFY(!model.loading());
         QCOMPARE(model.rowCount(), m_expectedIncidenceCount + 1);
+    }
+
+    void testMergeCopiesFromDifferentCalendars()
+    {
+        // Lowest id but read-only: a writable copy must still win
+        const auto readOnly = copyOf(u"ro"_s, u"shared"_s, 5, Qt::red);
+        // Last: a read-only incidence ignores changes
+        readOnly.incidence->setReadOnly(true);
+
+        const QList<IncidenceOccurrenceModel::Occurrence> input{
+            copyOf(u"before"_s, u"before"_s, 10),
+            readOnly,
+            copyOf(u"w20"_s, u"shared"_s, 20, Qt::green),
+            copyOf(u"middle"_s, u"middle"_s, 10, Qt::blue, 12, 13),
+            copyOf(u"w10"_s, u"shared"_s, 10, Qt::yellow),
+        };
+
+        const auto merged = IncidenceOccurrenceModel::mergeOccurrences(input);
+
+        // The merged row stays where its earliest copy was
+        QCOMPARE(uids(merged), (QStringList{u"before"_s, u"w10"_s, u"middle"_s}));
+        const auto &shared = merged.at(1);
+        QCOMPARE(shared.collectionId, 10);
+        QCOMPARE(shared.collectionIds, (QList<qint64>{10, 20, 5}));
+        QCOMPARE(shared.color, QColor(Qt::yellow));
+        QCOMPARE(shared.calendarColors, (QList<QColor>{Qt::yellow, Qt::green, Qt::red}));
+
+        QCOMPARE(merged.at(0).collectionIds, (QList<qint64>{10}));
+        QVERIFY(merged.at(0).calendarColors.isEmpty());
+    }
+
+    void testMergeKeepsOtherSchedulingIdsApart()
+    {
+        // Unrelated events with the same title and time
+        const QList<IncidenceOccurrenceModel::Occurrence> input{copyOf(u"a"_s, u"lunch-a"_s, 10), copyOf(u"b"_s, u"lunch-b"_s, 20)};
+        QCOMPARE(uids(IncidenceOccurrenceModel::mergeOccurrences(input)), (QStringList{u"a"_s, u"b"_s}));
+    }
+
+    void testMergeKeepsOtherOccurrencesApart()
+    {
+        // Other occurrences of a recurring event
+        const QList<IncidenceOccurrenceModel::Occurrence> input{copyOf(u"a"_s, u"shared"_s, 10), copyOf(u"b"_s, u"shared"_s, 20, Qt::blue, 9, 11)};
+        QCOMPARE(IncidenceOccurrenceModel::mergeOccurrences(input).size(), 2);
+    }
+
+    void testMergePairsSameOccurrenceOfSeries()
+    {
+        // Calendar 10 moved Monday's occurrence onto Tuesday's slot: not a copy of Tuesday
+        const QDateTime monday(QDate(2040, 1, 2), QTime(10, 0));
+        const QDateTime tuesday(QDate(2040, 1, 3), QTime(10, 0));
+        const auto occurrenceOf = [&tuesday](const QString &label, qint64 collectionId, const QDateTime &recurrenceId) {
+            auto occurrence = copyOf(label, u"weekly"_s, collectionId);
+            occurrence.start = tuesday;
+            occurrence.end = tuesday.addSecs(3600);
+            occurrence.recurrenceId = recurrenceId;
+            return occurrence;
+        };
+        const QList<IncidenceOccurrenceModel::Occurrence> input{
+            occurrenceOf(u"moved monday 10"_s, 10, monday),
+            occurrenceOf(u"tuesday 10"_s, 10, tuesday),
+            occurrenceOf(u"tuesday 20"_s, 20, tuesday),
+        };
+
+        const auto merged = IncidenceOccurrenceModel::mergeOccurrences(input);
+        QCOMPARE(uids(merged), (QStringList{u"moved monday 10"_s, u"tuesday 10"_s}));
+        QCOMPARE(merged.at(0).collectionIds, (QList<qint64>{10}));
+        QCOMPARE(merged.at(1).collectionIds, (QList<qint64>{10, 20}));
+    }
+
+    void testMergeSegmentsUseCalendarColors()
+    {
+        // Segments use the calendar colors, not the event color
+        auto a = copyOf(u"a"_s, u"shared"_s, 10, Qt::green);
+        a.calendarColor = Qt::red;
+        auto b = copyOf(u"b"_s, u"shared"_s, 20, Qt::green);
+        b.calendarColor = Qt::blue;
+        // A calendar without a color: gray
+        auto c = copyOf(u"c"_s, u"shared"_s, 30, QColor());
+        const auto merged = IncidenceOccurrenceModel::mergeOccurrences({a, b, c});
+        QCOMPARE(merged.size(), 1);
+        QCOMPARE(merged.first().color, QColor(Qt::green));
+        QCOMPARE(merged.first().calendarColors, (QList<QColor>{Qt::red, Qt::blue, Qt::gray}));
+    }
+
+    void testMergeNeverWithinOneCalendar()
+    {
+        // a and b share a calendar and stay apart
+        const QList<IncidenceOccurrenceModel::Occurrence> input{
+            copyOf(u"a"_s, u"shared"_s, 10),
+            copyOf(u"b"_s, u"shared"_s, 10),
+            copyOf(u"c"_s, u"shared"_s, 20),
+        };
+        const auto merged = IncidenceOccurrenceModel::mergeOccurrences(input);
+        QCOMPARE(uids(merged), (QStringList{u"a"_s, u"b"_s}));
+        QCOMPARE(merged.at(0).collectionIds, (QList<qint64>{10, 20}));
+        QCOMPARE(merged.at(1).collectionIds, (QList<qint64>{10}));
+    }
+
+    void testMergeNeverMergesTasks()
+    {
+        // A completed and an open copy of a task both stay visible
+        const QDateTime due(QDate(2040, 1, 5), QTime(10, 0));
+        QList<IncidenceOccurrenceModel::Occurrence> input;
+        for (const auto &[uid, collectionId, completed] : {std::tuple{u"done"_s, 10, true}, std::tuple{u"open"_s, 20, false}}) {
+            auto todo = KCalendarCore::Todo::Ptr::create();
+            todo->setSchedulingID(u"shared"_s, uid);
+            todo->setDtDue(due);
+            todo->setCompleted(completed);
+            input.append({.start = due,
+                          .end = due,
+                          .incidence = todo,
+                          .color = Qt::blue,
+                          .collectionId = collectionId,
+                          .allDay = false,
+                          .collectionIds = {collectionId},
+                          .calendarColor = Qt::blue});
+        }
+        QCOMPARE(uids(IncidenceOccurrenceModel::mergeOccurrences(input)), (QStringList{u"done"_s, u"open"_s}));
+    }
+
+    void testMergeAllDayEventsCompareDates()
+    {
+        // Same date, different time zones
+        const QList<IncidenceOccurrenceModel::Occurrence> sameDate{
+            allDayCopyOf(u"a"_s, 10, QDate(2040, 1, 5), QTimeZone("Europe/Berlin"_ba)),
+            allDayCopyOf(u"b"_s, 20, QDate(2040, 1, 5), QTimeZone("America/New_York"_ba)),
+        };
+        QCOMPARE(IncidenceOccurrenceModel::mergeOccurrences(sameDate).size(), 1);
+
+        // Same instant, different dates
+        const QList<IncidenceOccurrenceModel::Occurrence> sameInstant{
+            allDayCopyOf(u"a"_s, 10, QDate(2040, 1, 5), QTimeZone("Pacific/Honolulu"_ba)),
+            allDayCopyOf(u"b"_s, 20, QDate(2040, 1, 6), QTimeZone("Pacific/Kiritimati"_ba)),
+        };
+        QCOMPARE(sameInstant.at(0).start.toMSecsSinceEpoch(), sameInstant.at(1).start.toMSecsSinceEpoch());
+        QCOMPARE(IncidenceOccurrenceModel::mergeOccurrences(sameInstant).size(), 2);
+    }
+
+    // Must run last: it adds calendars and events in the range the other tests count.
+    void testMergeDuplicates()
+    {
+        resetCalendar();
+
+        // Lowest id, read-only (no CanChangeItem): the writable copies must still win
+        const auto readOnly = createKnutCollection(u"Merge read-only"_s, Akonadi::Collection::CanCreateItem);
+        const auto writable1 = createKnutCollection(u"Merge writable 1"_s, Akonadi::Collection::AllRights);
+        const auto writable2 = createKnutCollection(u"Merge writable 2"_s, Akonadi::Collection::AllRights);
+        QVERIFY(readOnly.isValid());
+        QVERIFY(writable1.isValid());
+        QVERIFY(writable2.isValid());
+        QVERIFY(readOnly.id() < writable1.id() && writable1.id() < writable2.id());
+
+        // New calendars start unchecked
+        QTRY_VERIFY_WITH_TIMEOUT(m_calendar->collection(writable2.id()).isValid(), 10000);
+        checkAllItems(m_calendar->checkableProxyModel());
+
+        // One event in three calendars: one scheduling ID, three internal UIDs
+        QVERIFY(createEvent(readOnly, u"__shared_ro__"_s, u"Shared meeting"_s, u"__shared__"_s));
+        QVERIFY(createEvent(writable1, u"__shared_w1__"_s, u"Shared meeting"_s, u"__shared__"_s));
+        QVERIFY(createEvent(writable2, u"__shared_w2__"_s, u"Shared meeting"_s, u"__shared__"_s));
+        QTRY_VERIFY_WITH_TIMEOUT(m_calendar->incidence(u"__shared_ro__"_s) && m_calendar->incidence(u"__shared_w1__"_s)
+                                     && m_calendar->incidence(u"__shared_w2__"_s),
+                                 10000);
+
+        IncidenceOccurrenceModel model;
+        QAbstractItemModelTester modelTester(&model);
+        model.setStart(Merkuro::KDateTime(m_now));
+        model.setLength(m_testModelLength);
+        model.setCalendar(m_calendar);
+
+        const auto rowsWithSummary = [&model](const QString &summary) {
+            QList<QModelIndex> rows;
+            for (int row = 0; row < model.rowCount(); ++row) {
+                const auto index = model.index(row, 0);
+                if (index.data(IncidenceOccurrenceModel::Summary).toString() == summary) {
+                    rows.append(index);
+                }
+            }
+            return rows;
+        };
+
+        QTRY_COMPARE_WITH_TIMEOUT(rowsWithSummary(u"Shared meeting"_s).size(), 1, 5000);
+
+        const auto merged = rowsWithSummary(u"Shared meeting"_s).first();
+        const auto expectedIds = QList<qint64>{writable1.id(), writable2.id(), readOnly.id()};
+        QCOMPARE(merged.data(IncidenceOccurrenceModel::CollectionIds).value<QList<qint64>>(), expectedIds);
+        QCOMPARE(merged.data(IncidenceOccurrenceModel::IncidenceId).toString(), u"__shared_w1__"_s);
     }
 };
 

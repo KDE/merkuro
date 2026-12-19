@@ -75,6 +75,8 @@ public:
         IncidencePtr,
         IncidenceOccurrence,
         Resizeable,
+        CollectionIds,
+        CalendarColors,
         LastRole
     };
     Q_ENUM(Roles)
@@ -98,7 +100,17 @@ public:
         QColor color;
         qint64 collectionId;
         bool allDay;
+        // Calendars holding a copy, main one first
+        QList<qint64> collectionIds{};
+        // Merged rows only: one color per entry of collectionIds
+        QList<QColor> calendarColors{};
+        // The calendar's color, ignoring the event's own
+        QColor calendarColor{};
+        QDateTime recurrenceId{};
     };
+
+    // Merges copies of an event that is in several calendars into one row
+    [[nodiscard]] static QList<Occurrence> mergeOccurrences(const QList<Occurrence> &occurrences);
 
 Q_SIGNALS:
     void startChanged();
@@ -126,8 +138,7 @@ private:
     static std::pair<QDateTime, QDateTime> incidenceOccurrenceStartEnd(const QDateTime &ocStart, const KCalendarCore::Incidence::Ptr &incidence);
     [[nodiscard]] bool incidencePassesFilter(const KCalendarCore::Incidence::Ptr &incidence);
 
-    [[nodiscard]] QColor getColor(const KCalendarCore::Incidence::Ptr &incidence);
-    [[nodiscard]] qint64 getCollectionId(const KCalendarCore::Incidence::Ptr &incidence);
+    [[nodiscard]] QColor getCollectionColor(qint64 collectionId);
 
     QSharedPointer<QAbstractItemModel> mSourceModel;
     QDate mStart;

@@ -16,6 +16,8 @@
 #include <KConfigGroup>
 #include <KLocalizedString>
 #include <KSharedConfig>
+
+#include <algorithm>
 using namespace Qt::Literals::StringLiterals;
 IncidenceOccurrenceModel::IncidenceOccurrenceModel(QObject *parent)
     : QAbstractListModel(parent)
@@ -161,6 +163,8 @@ void IncidenceOccurrenceModel::resetFromSource()
 
     m_incidences.clear();
 
+    QHash<qint64, QColor> collectionColors;
+
     KCalendarCore::OccurrenceIterator occurrenceIterator(*m_coreCalendar, QDateTime(mStart, {0, 0, 0}), QDateTime(mEnd, {12, 59, 59}));
 
     while (occurrenceIterator.hasNext()) {
@@ -175,21 +179,124 @@ void IncidenceOccurrenceModel::resetFromSource()
         const auto start = occurrenceStartEnd.first;
         const auto end = occurrenceStartEnd.second;
 
+        const auto item = m_coreCalendar->item(incidence);
+        const auto collectionId = item.isValid() && item.parentCollection().isValid() ? item.parentCollection().id() : qint64{};
+        auto colorIt = collectionColors.constFind(collectionId);
+        if (colorIt == collectionColors.cend()) {
+            colorIt = collectionColors.insert(collectionId, getCollectionColor(collectionId));
+        }
+        const auto collectionColor = *colorIt;
         const Occurrence occurrence{
-            start,
-            end,
-            incidence,
-            getColor(incidence),
-            getCollectionId(incidence),
-            incidence->allDay(),
+            .start = start,
+            .end = end,
+            .incidence = incidence,
+            .color = incidence->color().isEmpty() ? collectionColor : QColor(incidence->color()),
+            .collectionId = collectionId,
+            .allDay = incidence->allDay(),
+            .collectionIds = {collectionId},
+            .calendarColor = collectionColor,
+            .recurrenceId = occurrenceIterator.recurrenceId(),
         };
 
         m_incidences.append(occurrence);
     }
 
+    m_incidences = mergeOccurrences(m_incidences);
+
     endResetModel();
 
     setLoading(false);
+}
+
+// Copies of an event share its scheduling ID (the iTIP UID); their internal UIDs differ.
+// Only events from different calendars are merged. The main copy is a writable one if
+// there is one, and the row stays where its earliest copy was.
+QList<IncidenceOccurrenceModel::Occurrence> IncidenceOccurrenceModel::mergeOccurrences(const QList<Occurrence> &occurrences)
+{
+    const auto keyFor = [](const Occurrence &occurrence) -> QString {
+        // All-day events compare by date, whatever their time zone
+        const auto point = [&occurrence](const QDateTime &dateTime) {
+            if (!dateTime.isValid()) {
+                return QString();
+            }
+            return occurrence.allDay ? dateTime.date().toString(Qt::ISODate) : QString::number(dateTime.toMSecsSinceEpoch());
+        };
+        return QStringList{occurrence.incidence->schedulingID(), point(occurrence.recurrenceId), point(occurrence.start)}.join(QChar(0x1f));
+    };
+
+    QList<QList<qsizetype>> groups; // indices into occurrences
+    QHash<QString, QList<qsizetype>> groupsByKey; // key -> indices into groups
+
+    for (qsizetype i = 0; i < occurrences.size(); ++i) {
+        const auto &occurrence = occurrences.at(i);
+        if (occurrence.incidence->type() != KCalendarCore::IncidenceBase::TypeEvent) {
+            groups.append(QList<qsizetype>{i});
+            continue;
+        }
+
+        auto &candidateGroups = groupsByKey[keyFor(occurrence)];
+        const auto target = std::find_if(candidateGroups.cbegin(), candidateGroups.cend(), [&](qsizetype groupIndex) {
+            const auto &members = groups.at(groupIndex);
+            return std::none_of(members.cbegin(), members.cend(), [&](qsizetype member) {
+                return occurrences.at(member).collectionId == occurrence.collectionId;
+            });
+        });
+        if (target == candidateGroups.cend()) {
+            candidateGroups.append(groups.size());
+            groups.append(QList<qsizetype>{i});
+        } else {
+            groups[*target].append(i);
+        }
+    }
+
+    if (groups.size() == occurrences.size()) {
+        return occurrences; // Nothing to merge
+    }
+
+    QList<Occurrence> merged;
+    merged.reserve(groups.size());
+    for (auto members : std::as_const(groups)) {
+        if (members.size() == 1) {
+            merged.append(occurrences.at(members.first()));
+            continue;
+        }
+
+        std::stable_sort(members.begin(), members.end(), [&occurrences](qsizetype a, qsizetype b) {
+            const auto &occurrenceA = occurrences.at(a);
+            const auto &occurrenceB = occurrences.at(b);
+            const bool readOnlyA = occurrenceA.incidence->isReadOnly();
+            const bool readOnlyB = occurrenceB.incidence->isReadOnly();
+            if (readOnlyA != readOnlyB) {
+                return !readOnlyA;
+            }
+            return occurrenceA.collectionId < occurrenceB.collectionId;
+        });
+
+        auto primary = occurrences.at(members.first());
+        primary.collectionIds.clear();
+        for (const auto member : std::as_const(members)) {
+            const auto &copy = occurrences.at(member);
+            primary.collectionIds.append(copy.collectionId);
+            const auto color = copy.calendarColor.isValid() ? copy.calendarColor : copy.color;
+            primary.calendarColors.append(color.isValid() ? color : QColor(Qt::gray));
+        }
+        merged.append(primary);
+    }
+
+    return merged;
+}
+
+QColor IncidenceOccurrenceModel::getCollectionColor(qint64 collectionId)
+{
+    const auto collection = m_coreCalendar->collection(collectionId);
+    if (collection.hasAttribute<Akonadi::CollectionColorAttribute>()) {
+        const auto colorAttr = collection.attribute<Akonadi::CollectionColorAttribute>();
+        if (colorAttr && colorAttr->color().isValid()) {
+            m_colors[collectionId] = colorAttr->color();
+            return colorAttr->color();
+        }
+    }
+    return m_colors.value(collectionId);
 }
 
 int IncidenceOccurrenceModel::rowCount(const QModelIndex &parent) const
@@ -200,57 +307,11 @@ int IncidenceOccurrenceModel::rowCount(const QModelIndex &parent) const
     return m_incidences.size();
 }
 
-qint64 IncidenceOccurrenceModel::getCollectionId(const KCalendarCore::Incidence::Ptr &incidence)
-{
-    auto item = m_coreCalendar->item(incidence);
-    if (!item.isValid()) {
-        return {};
-    }
-    auto collection = item.parentCollection();
-    if (!collection.isValid()) {
-        return {};
-    }
-    return collection.id();
-}
-
-QColor IncidenceOccurrenceModel::getColor(const KCalendarCore::Incidence::Ptr &incidence)
-{
-    if (!incidence->color().isEmpty()) {
-        return incidence->color();
-    }
-
-    const auto item = m_coreCalendar->item(incidence);
-    if (!item.isValid()) {
-        return {};
-    }
-
-    const auto collection = item.parentCollection();
-    if (!collection.isValid()) {
-        return {};
-    }
-
-    const auto id = collection.id();
-
-    if (collection.hasAttribute<Akonadi::CollectionColorAttribute>()) {
-        const auto colorAttr = collection.attribute<Akonadi::CollectionColorAttribute>();
-        if (colorAttr && colorAttr->color().isValid()) {
-            m_colors[id] = colorAttr->color();
-            return colorAttr->color();
-        }
-    }
-
-    if (m_colors.contains(id)) {
-        return m_colors[id];
-    }
-
-    return {};
-}
-
 QVariant IncidenceOccurrenceModel::data(const QModelIndex &idx, int role) const
 {
     Q_ASSERT(hasIndex(idx.row(), idx.column()));
 
-    const auto occurrence = m_incidences.at(idx.row());
+    const auto &occurrence = m_incidences.at(idx.row());
     const auto incidence = occurrence.incidence;
 
     switch (role) {
@@ -329,6 +390,10 @@ QVariant IncidenceOccurrenceModel::data(const QModelIndex &idx, int role) const
         return QVariant::fromValue(incidence);
     case IncidenceOccurrence:
         return QVariant::fromValue(occurrence);
+    case CollectionIds:
+        return QVariant::fromValue(occurrence.collectionIds);
+    case CalendarColors:
+        return QVariant::fromValue(occurrence.calendarColors);
     case Resizeable: {
         if (incidence->type() == KCalendarCore::IncidenceBase::TypeTodo) {
             auto todo = incidence.staticCast<KCalendarCore::Todo>();

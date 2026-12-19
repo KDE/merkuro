@@ -145,6 +145,8 @@ QList<IncidenceData> HourlyIncidenceModel::layoutLines(const QDateTime &rowStart
         incidenceData.incidencePtr = idx.data(IncidenceOccurrenceModel::IncidencePtr).value<KCalendarCore::Incidence::Ptr>();
         incidenceData.incidenceOccurrence = idx.data(IncidenceOccurrenceModel::IncidenceOccurrence);
         incidenceData.resizeable = idx.data(IncidenceOccurrenceModel::Resizeable).toBool();
+        incidenceData.calendarColors = idx.data(IncidenceOccurrenceModel::CalendarColors).value<QList<QColor>>();
+        incidenceData.collectionIds = idx.data(IncidenceOccurrenceModel::CollectionIds).value<QList<qint64>>();
 
         result.append(incidenceData);
     };

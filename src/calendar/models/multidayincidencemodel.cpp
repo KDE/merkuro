@@ -179,6 +179,8 @@ QVariantList MultiDayIncidenceModel::layoutLines(const QDate &rowStart) const
             incidenceData.incidenceTypeIcon = idx.data(IncidenceOccurrenceModel::IncidenceTypeIcon).toString();
             incidenceData.incidencePtr = idx.data(IncidenceOccurrenceModel::IncidencePtr).value<KCalendarCore::Incidence::Ptr>();
             incidenceData.incidenceOccurrence = idx.data(IncidenceOccurrenceModel::IncidenceOccurrence);
+            incidenceData.calendarColors = idx.data(IncidenceOccurrenceModel::CalendarColors).value<QList<QColor>>();
+            incidenceData.collectionIds = idx.data(IncidenceOccurrenceModel::CollectionIds).value<QList<qint64>>();
             currentLine.append(incidenceData);
         };
 
