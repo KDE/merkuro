@@ -22,6 +22,8 @@ TapHandler {
             y: dayTapHandler.clickY
             x: dayTapHandler.clickX
 
+            onClosed: destroy()
+
             // TODO: Add journals
             QQC2.MenuItem {
                 text: i18n("New Event…")
@@ -40,25 +42,27 @@ TapHandler {
         }
     }
 
-    acceptedButtons: Qt.LeftButton | Qt.RightButton
-
-    onSingleTapped: function(eventPoint, button) {
-        if (button & Qt.LeftButton) {
-            deselect();
-        } else if (button & Qt.RightButton) {
-            const position = eventPoint.position;
-            clickX = position.x;
-            clickY = position.y;
-            (_dayActions.createObject(dayTapHandler, {}) as QQC2.Menu).open();
+    /*
+     * The day's actions open on a context menu request for the parent item. Handling the right button
+     * here instead would accept the press, so Qt would send no context menu event, and the menus of
+     * incidences on this day would never open.
+     */
+    readonly property Connections _contextMenuConnection: Connections {
+        target: dayTapHandler.parent.QQC2.ContextMenu
+        function onRequested(position: point): void {
+            dayTapHandler.clickX = position.x;
+            dayTapHandler.clickY = position.y;
+            (dayTapHandler._dayActions.createObject(dayTapHandler, {}) as QQC2.Menu).open();
         }
     }
 
-    onDoubleTapped: function(eventPoint, button) {
-        if (button & Qt.LeftButton) {
-            const position = eventPoint.position;
-            clickX = position.x;
-            clickY = position.y;
-            Calendar.IncidenceEditorManager.openNewIncidenceEditorDialog(parent.QQC2.ApplicationWindow.window, defaultType, addDate, 0, includeTime);
-        }
+    acceptedButtons: Qt.LeftButton
+
+    onSingleTapped: deselect()
+
+    onDoubleTapped: function(eventPoint) {
+        clickX = eventPoint.position.x;
+        clickY = eventPoint.position.y;
+        Calendar.IncidenceEditorManager.openNewIncidenceEditorDialog(parent.QQC2.ApplicationWindow.window, defaultType, addDate, 0, includeTime);
     }
 }
