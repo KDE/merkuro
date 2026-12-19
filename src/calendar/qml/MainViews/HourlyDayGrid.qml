@@ -96,11 +96,7 @@ Item {
         id: tapHandler
 
         includeTime: true
-
-        // tapped is emitted before singleTapped and doubleTapped, which use addDate
-        onTapped: function(eventPoint: eventPoint, button: int): void {
-            addDate = root.dateTimeAt(root.hourAt(eventPoint.position.y), 0);
-        }
+        addDate: root.dateTimeAt(root.hourAt(clickY), 0)
         onDeselect: root.deselect()
     }
 }
