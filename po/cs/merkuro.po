@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: kalendar\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-16 01:04+0000\n"
-"PO-Revision-Date: 2026-12-13 22:57+0100\n"
+"PO-Revision-Date: 2026-12-18 00:16+0100\n"
 "Last-Translator: Libor Filípek <libor.filipek@gmail.com>\n"
 "Language-Team: Czech <kde-i18n-doc@kde.org>\n"
 "Language: cs\n"
@@ -4252,11 +4252,10 @@ msgstr ""
 "Kalendář byl aktualizován, ale odpověď se nepodařilo zařadit do fronty: %1"
 
 #: mail/mailactions.cpp:399
-#, fuzzy, kde-format
-#| msgid "Could not save the draft: %1"
+#, kde-format
 msgctxt "@info"
 msgid "Could not open the calendar editor: %1"
-msgstr "Nelze uložit koncept: %1"
+msgstr "Nepodařilo se otevřít editor kalendáře: %1"
 
 #: mail/mailapplication.cpp:26
 #, kde-format
@@ -4608,18 +4607,16 @@ msgid "Continue Editing"
 msgstr "Pokračovat v úpravách"
 
 #: mail/qml/ConversationViewer.qml:82
-#, fuzzy, kde-format
-#| msgid "Create Folder"
+#, kde-format
 msgctxt "@action"
 msgid "Create To-do…"
-msgstr "Vytvořit složku"
+msgstr "Vytvořit úkol…"
 
 #: mail/qml/ConversationViewer.qml:90
-#, fuzzy, kde-format
-#| msgid "New Event…"
+#, kde-format
 msgctxt "@action"
 msgid "Create Event…"
-msgstr "Nová událost…"
+msgstr "Vytvořit událost…"
 
 #: mail/qml/desktopactions/OpenMbox.qml:19
 #, kde-format
@@ -4700,7 +4697,7 @@ msgstr "Vyberte poštovní schránku z postranního panelu."
 #, kde-format
 msgctxt "@action:button"
 msgid "Set Up Email Account…"
-msgstr ""
+msgstr "Nastavit e-mailový účet…"
 
 #: mail/qml/FolderView.qml:327
 #, kde-format
