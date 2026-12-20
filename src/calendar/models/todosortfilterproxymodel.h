@@ -132,10 +132,8 @@ protected:
     bool lessThan(const QModelIndex &left, const QModelIndex &right) const override;
 
 private:
-    void setColorCache(const QHash<QString, QColor> &colorCache);
     void emitDateDataChanged(const QModelIndex &idx);
     void updateDateLabels();
-    void loadColors();
     [[nodiscard]] QString todoDueDateDisplayString(const KCalendarCore::Todo::Ptr todo, const DueDateDisplayFormat format) const;
 
     [[nodiscard]] int compareStartDates(const QModelIndex &left, const QModelIndex &right) const;
@@ -148,7 +146,6 @@ private:
     QScopedPointer<Akonadi::IncidenceTreeModel> m_todoTreeModel;
     QScopedPointer<Akonadi::TodoModel> m_baseTodoModel;
     Akonadi::IncidenceChanger *m_lastSetChanger = nullptr;
-    QHash<QString, QColor> m_colors;
     KConfigWatcher::Ptr m_colorWatcher;
     int m_showCompleted = ShowComplete::ShowAll;
     int m_showCompletedStore; // For when searches happen

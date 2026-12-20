@@ -9,6 +9,11 @@
 #include <merkurokdatetime.h>
 #include <qqmlregistration.h>
 
+namespace Akonadi
+{
+class Collection;
+}
+
 class CalendarUtils : public QObject
 {
     Q_OBJECT
@@ -34,6 +39,9 @@ public:
     Q_INVOKABLE int weekNumber(const Merkuro::KDateTime &date) const;
 
     [[nodiscard]] static QDate startOfWeek(const QDate &date, const QLocale &locale);
+
+    /// Akonadi color attribute, else the legacy "Resources Colors" entry
+    [[nodiscard]] static QColor collectionColor(const Akonadi::Collection &collection);
 
 private:
     QStringList m_hourlyViewLocalisedHourLabels;

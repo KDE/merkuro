@@ -10,10 +10,8 @@
 
 #include "../filter.h"
 #include "../utils.h"
-#include <Akonadi/CollectionColorAttribute>
 #include <Akonadi/EntityTreeModel>
 #include <KCalendarCore/OccurrenceIterator>
-#include <KConfigGroup>
 #include <KLocalizedString>
 #include <KSharedConfig>
 
@@ -26,9 +24,7 @@ IncidenceOccurrenceModel::IncidenceOccurrenceModel(QObject *parent)
     m_resetThrottlingTimer.setSingleShot(true);
     QObject::connect(&m_resetThrottlingTimer, &QTimer::timeout, this, &IncidenceOccurrenceModel::resetFromSource);
 
-    KSharedConfig::Ptr config = KSharedConfig::openConfig();
-    KConfigGroup rColorsConfig(config, u"Resources Colors"_s);
-    m_colorWatcher = KConfigWatcher::create(config);
+    m_colorWatcher = KConfigWatcher::create(KSharedConfig::openConfig());
 
     // This is quite slow; would be nice to find a quicker way
     connect(m_colorWatcher.data(), &KConfigWatcher::configChanged, this, &IncidenceOccurrenceModel::resetFromSource);
@@ -157,8 +153,6 @@ void IncidenceOccurrenceModel::resetFromSource()
 
     setLoading(true);
 
-    loadColors();
-
     beginResetModel();
 
     m_incidences.clear();
@@ -183,7 +177,7 @@ void IncidenceOccurrenceModel::resetFromSource()
         const auto collectionId = item.isValid() && item.parentCollection().isValid() ? item.parentCollection().id() : qint64{};
         auto colorIt = collectionColors.constFind(collectionId);
         if (colorIt == collectionColors.cend()) {
-            colorIt = collectionColors.insert(collectionId, getCollectionColor(collectionId));
+            colorIt = collectionColors.insert(collectionId, CalendarUtils::collectionColor(m_coreCalendar->collection(collectionId)));
         }
         const auto collectionColor = *colorIt;
         const Occurrence occurrence{
@@ -284,19 +278,6 @@ QList<IncidenceOccurrenceModel::Occurrence> IncidenceOccurrenceModel::mergeOccur
     }
 
     return merged;
-}
-
-QColor IncidenceOccurrenceModel::getCollectionColor(qint64 collectionId)
-{
-    const auto collection = m_coreCalendar->collection(collectionId);
-    if (collection.hasAttribute<Akonadi::CollectionColorAttribute>()) {
-        const auto colorAttr = collection.attribute<Akonadi::CollectionColorAttribute>();
-        if (colorAttr && colorAttr->color().isValid()) {
-            m_colors[collectionId] = colorAttr->color();
-            return colorAttr->color();
-        }
-    }
-    return m_colors.value(collectionId);
 }
 
 int IncidenceOccurrenceModel::rowCount(const QModelIndex &parent) const
@@ -429,19 +410,6 @@ void IncidenceOccurrenceModel::setCalendar(Akonadi::ETMCalendar::Ptr calendar)
 Akonadi::ETMCalendar::Ptr IncidenceOccurrenceModel::calendar() const
 {
     return m_coreCalendar;
-}
-
-void IncidenceOccurrenceModel::loadColors()
-{
-    KSharedConfig::Ptr config = KSharedConfig::openConfig();
-    KConfigGroup rColorsConfig(config, u"Resources Colors"_s);
-    const QStringList colorKeyList = rColorsConfig.keyList();
-
-    for (const QString &key : colorKeyList) {
-        const auto keyId = key.toLong();
-        QColor color = rColorsConfig.readEntry(key, QColor("blue"));
-        m_colors[keyId] = color;
-    }
 }
 
 std::pair<QDateTime, QDateTime> IncidenceOccurrenceModel::incidenceOccurrenceStartEnd(const QDateTime &ocStart, const KCalendarCore::Incidence::Ptr &incidence)

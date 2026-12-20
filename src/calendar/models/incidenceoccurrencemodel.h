@@ -128,7 +128,6 @@ public Q_SLOTS:
     void setResetThrottleInterval(const int resetThrottleInterval);
 
 private Q_SLOTS:
-    void loadColors();
     void scheduleReset();
     void resetFromSource();
     void setLoading(const bool loading);
@@ -137,8 +136,6 @@ private:
     void clearOccurrences();
     static std::pair<QDateTime, QDateTime> incidenceOccurrenceStartEnd(const QDateTime &ocStart, const KCalendarCore::Incidence::Ptr &incidence);
     [[nodiscard]] bool incidencePassesFilter(const KCalendarCore::Incidence::Ptr &incidence);
-
-    [[nodiscard]] QColor getCollectionColor(qint64 collectionId);
 
     QSharedPointer<QAbstractItemModel> mSourceModel;
     QDate mStart;
@@ -151,7 +148,6 @@ private:
 
     bool m_loading = false;
     QList<Occurrence> m_incidences; // We need incidences to be in a preditable order for the model
-    QHash<Akonadi::Collection::Id, QColor> m_colors;
     KConfigWatcher::Ptr m_colorWatcher;
     Filter *mFilter = nullptr;
     KFormat m_format;

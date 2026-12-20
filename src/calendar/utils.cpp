@@ -3,7 +3,11 @@
 // SPDX-License-Identifier: LGPL-2.1-or-later
 
 #include "utils.h"
+#include <Akonadi/Collection>
+#include <Akonadi/CollectionColorAttribute>
+#include <KConfigGroup>
 #include <KLocalizedString>
+#include <KSharedConfig>
 #include <QDate>
 #include <QLocale>
 #include <QRegularExpression>
@@ -128,6 +132,15 @@ QDate CalendarUtils::startOfWeek(const QDate &date, const QLocale &locale)
 int CalendarUtils::weekNumber(const Merkuro::KDateTime &date) const
 {
     return date.date().weekNumber();
+}
+
+QColor CalendarUtils::collectionColor(const Akonadi::Collection &collection)
+{
+    if (const auto attribute = collection.attribute<Akonadi::CollectionColorAttribute>(); attribute && attribute->color().isValid()) {
+        return attribute->color();
+    }
+    const KConfigGroup legacyColors(KSharedConfig::openConfig(), QStringLiteral("Resources Colors"));
+    return legacyColors.readEntry(QString::number(collection.id()), QColor());
 }
 
 QStringList CalendarUtils::hourlyViewLocalisedHourLabels() const

@@ -3,10 +3,10 @@
 
 #include "todosortfilterproxymodel.h"
 
-#include <Akonadi/CollectionColorAttribute>
 #include <merkurokdatetime.h>
 
 #include "../filter.h"
+#include "../utils.h"
 using namespace Qt::Literals::StringLiterals;
 TodoSortFilterProxyModel::TodoSortFilterProxyModel(QObject *parent)
     : QSortFilterProxyModel(parent)
@@ -21,12 +21,11 @@ TodoSortFilterProxyModel::TodoSortFilterProxyModel(QObject *parent)
     setSortCaseSensitivity(Qt::CaseInsensitive);
     setFilterCaseSensitivity(Qt::CaseInsensitive);
 
-    KSharedConfig::Ptr config = KSharedConfig::openConfig();
-    KConfigGroup rColorsConfig(config, u"Resources Colors"_s);
-    m_colorWatcher = KConfigWatcher::create(config);
-    QObject::connect(m_colorWatcher.data(), &KConfigWatcher::configChanged, this, &TodoSortFilterProxyModel::loadColors);
-
-    loadColors();
+    m_colorWatcher = KConfigWatcher::create(KSharedConfig::openConfig());
+    QObject::connect(m_colorWatcher.data(), &KConfigWatcher::configChanged, this, [this] {
+        Q_EMIT layoutAboutToBeChanged();
+        Q_EMIT layoutChanged();
+    });
 
     m_dateRefreshTimer.setInterval(m_dateRefreshTimerInterval);
     m_dateRefreshTimer.callOnTimeout(this, &TodoSortFilterProxyModel::updateDateLabels);
@@ -108,18 +107,7 @@ QVariant TodoSortFilterProxyModel::data(const QModelIndex &index, int role) cons
     } else if (role == Roles::AllDayRole) {
         return todoPtr->allDay();
     } else if (role == Roles::ColorRole) {
-        if (m_colors.contains(QString::number(collectionId))) {
-            return m_colors[QString::number(collectionId)];
-        }
-
-        // TODO: We should use the same approach as we do in calendarmanager. We can probably create a shared collection color cache
-        if (const auto collection = m_calendar->collection(collectionId); collection.hasAttribute<Akonadi::CollectionColorAttribute>()) {
-            if (const auto colorAttr = collection.attribute<Akonadi::CollectionColorAttribute>(); colorAttr->color().isValid()) {
-                return colorAttr->color();
-            }
-        }
-
-        return QColor();
+        return CalendarUtils::collectionColor(m_calendar->collection(collectionId));
     } else if (role == Roles::CompletedRole) {
         return todoPtr->isCompleted();
     } else if (role == Roles::PriorityRole) {
@@ -430,25 +418,6 @@ void TodoSortFilterProxyModel::setIncidenceChanger(Akonadi::IncidenceChanger *ch
     m_lastSetChanger = changer;
 
     Q_EMIT incidenceChangerChanged();
-}
-
-void TodoSortFilterProxyModel::setColorCache(const QHash<QString, QColor> &colorCache)
-{
-    m_colors = colorCache;
-}
-
-void TodoSortFilterProxyModel::loadColors()
-{
-    Q_EMIT layoutAboutToBeChanged();
-    KSharedConfig::Ptr config = KSharedConfig::openConfig();
-    KConfigGroup rColorsConfig(config, u"Resources Colors"_s);
-    const QStringList colorKeyList = rColorsConfig.keyList();
-
-    for (const QString &key : colorKeyList) {
-        const QColor color = rColorsConfig.readEntry(key, QColor("blue"));
-        m_colors[key] = color;
-    }
-    Q_EMIT layoutChanged();
 }
 
 int TodoSortFilterProxyModel::showCompleted() const

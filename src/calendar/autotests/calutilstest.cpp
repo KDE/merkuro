@@ -3,6 +3,11 @@
 
 #include "../utils.h"
 
+#include <Akonadi/Collection>
+#include <Akonadi/CollectionColorAttribute>
+#include <KConfigGroup>
+#include <KSharedConfig>
+#include <QStandardPaths>
 #include <QTest>
 using namespace Qt::Literals::StringLiterals;
 class CalendarUtilsTest : public QObject
@@ -20,6 +25,7 @@ private:
 private Q_SLOTS:
     void initTestCase()
     {
+        QStandardPaths::setTestModeEnabled(true);
         m_originalLocale = QLocale();
         QLocale::setDefault(QLocale(QLocale::English, QLocale::UnitedStates));
     }
@@ -88,6 +94,26 @@ private Q_SLOTS:
         QCOMPARE(CalendarUtils::startOfWeek(QDate(2024, 1, 17), locale), QDate(2024, 1, 13));
         QCOMPARE(CalendarUtils::startOfWeek(QDate(2024, 1, 13), locale), QDate(2024, 1, 13));
         QCOMPARE(CalendarUtils::startOfWeek(QDate(2024, 1, 19), locale), QDate(2024, 1, 13));
+    }
+
+    void testCollectionColor()
+    {
+        KConfigGroup legacyColors(KSharedConfig::openConfig(), u"Resources Colors"_s);
+        legacyColors.writeEntry(u"42"_s, QColor(Qt::red));
+
+        Akonadi::Collection withAttribute(42);
+        withAttribute.addAttribute(new Akonadi::CollectionColorAttribute(Qt::green));
+        QCOMPARE(CalendarUtils::collectionColor(withAttribute), QColor(Qt::green));
+
+        QCOMPARE(CalendarUtils::collectionColor(Akonadi::Collection(42)), QColor(Qt::red));
+
+        Akonadi::Collection invalidAttribute(42);
+        invalidAttribute.addAttribute(new Akonadi::CollectionColorAttribute(QColor()));
+        QCOMPARE(CalendarUtils::collectionColor(invalidAttribute), QColor(Qt::red));
+
+        QVERIFY(!CalendarUtils::collectionColor(Akonadi::Collection(43)).isValid());
+
+        legacyColors.deleteGroup();
     }
 };
 

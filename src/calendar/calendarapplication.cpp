@@ -10,7 +10,6 @@
 #include <KConfigGroup>
 #include <KFormat>
 #include <KLocalizedString>
-#include <KSharedConfig>
 #include <KWindowConfig>
 #include <KWindowSystem>
 #include <QGuiApplication>
@@ -19,6 +18,7 @@
 
 #include "calendaradaptor.h"
 #include "mousetracker.h"
+#include "utils.h"
 using namespace Qt::Literals::StringLiterals;
 CalendarApplication::CalendarApplication(QObject *parent)
     : AbstractMerkuroApplication(parent)
@@ -417,18 +417,6 @@ void CalendarApplication::showIncidenceByUid(const QString &uid, const QDateTime
     KFormat format;
     KCalendarCore::Duration duration(occurrence, incidenceEnd);
 
-    KSharedConfig::Ptr config = KSharedConfig::openConfig();
-    KConfigGroup rColorsConfig(config, u"Resources Colors"_s);
-    const QStringList colorKeyList = rColorsConfig.keyList();
-
-    QColor incidenceColor;
-
-    for (const QString &key : colorKeyList) {
-        if (key == QString::number(collection.id())) {
-            incidenceColor = rColorsConfig.readEntry(key, QColor("blue"));
-        }
-    }
-
     IncidenceData incidenceData;
     incidenceData.text = incidence->summary();
     incidenceData.description = incidence->description();
@@ -443,7 +431,8 @@ void CalendarApplication::showIncidenceByUid(const QString &uid, const QDateTime
     incidenceData.hasReminders = incidence->alarms().length() > 0;
     incidenceData.isOverdue = false;
     incidenceData.isReadOnly = collection.rights().testFlag(Akonadi::Collection::ReadOnly);
-    incidenceData.color = incidenceColor;
+    // parentCollection() may hold only the id
+    incidenceData.color = CalendarUtils::collectionColor(m_calendar->collection(collection.id()));
     incidenceData.collectionId = collection.id();
     incidenceData.incidenceId = uid;
     incidenceData.incidenceType = incidence->type();
