@@ -163,8 +163,9 @@ Q_SIGNALS:
     void itemChangedExternally();
 
 private:
-    void itemFetchDone(KJob *job);
-    void parentCollectionFetchDone(KJob *job);
+    void itemFetchDone(KJob *job, int loadId);
+    void parentCollectionFetchDone(KJob *job, const Akonadi::Item &item, int loadId);
+    void loadContact(const Akonadi::Item &item);
     void storeDone(KJob *job);
     void setupMonitor();
     void storeContact(KContacts::Addressee &contact, ContactMetaData &metaData) const;
@@ -175,6 +176,10 @@ private:
     Mode m_mode;
     bool m_readOnly = false;
     bool m_saving = false;
+    // Number of the current load; results of earlier ones are dropped
+    int m_loadId = 0;
+    // Whether the contact of m_item is loaded
+    bool m_contactLoaded = false;
     ContactMetaData m_contactMetaData;
     Akonadi::Monitor *m_monitor = nullptr;
 };

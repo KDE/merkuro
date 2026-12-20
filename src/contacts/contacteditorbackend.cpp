@@ -74,14 +74,7 @@ void ContactEditorBackend::setItem(const Akonadi::Item &item)
     m_item = item;
     Q_EMIT itemChanged();
 
-    auto job = new Akonadi::ItemFetchJob(item, this);
-    job->fetchScope().fetchFullPayload();
-    job->fetchScope().fetchAttribute<ContactMetaDataAttribute>();
-    job->fetchScope().setAncestorRetrieval(Akonadi::ItemFetchScope::Parent);
-
-    connect(job, &Akonadi::ItemFetchJob::result, this, [this](KJob *job) {
-        itemFetchDone(job);
-    });
+    fetchItem();
 
     setupMonitor();
     m_monitor->setItemMonitored(item);
@@ -102,18 +95,26 @@ void ContactEditorBackend::setupMonitor()
 
 void ContactEditorBackend::fetchItem()
 {
+    const int loadId = ++m_loadId;
+    m_contactLoaded = false;
+
     auto job = new Akonadi::ItemFetchJob(m_item, this);
     job->fetchScope().fetchFullPayload();
     job->fetchScope().fetchAttribute<ContactMetaDataAttribute>();
     job->fetchScope().setAncestorRetrieval(Akonadi::ItemFetchScope::Parent);
 
-    connect(job, &Akonadi::ItemFetchJob::result, this, [this](KJob *job) {
-        itemFetchDone(job);
+    connect(job, &Akonadi::ItemFetchJob::result, this, [this, loadId](KJob *job) {
+        itemFetchDone(job, loadId);
     });
 }
 
-void ContactEditorBackend::itemFetchDone(KJob *job)
+void ContactEditorBackend::itemFetchDone(KJob *job, int loadId)
 {
+    if (loadId != m_loadId) {
+        // A newer load has started
+        return;
+    }
+
     if (job->error() != KJob::NoError) {
         Q_EMIT errorOccured(job->errorString());
         return;
@@ -129,29 +130,32 @@ void ContactEditorBackend::itemFetchDone(KJob *job)
         return;
     }
 
-    m_item = fetchJob->items().at(0);
+    const Akonadi::Item item = fetchJob->items().at(0);
+    m_item = item;
 
     setReadOnly(false);
     if (m_mode == ContactEditorBackend::EditMode) {
         // if in edit mode we have to fetch the parent collection to find out
         // about the modify rights of the item
 
-        auto collectionFetchJob = new Akonadi::CollectionFetchJob(m_item.parentCollection(), Akonadi::CollectionFetchJob::Base, this);
-        this->connect(collectionFetchJob, &Akonadi::CollectionFetchJob::result, this, [this](KJob *job) {
-            parentCollectionFetchDone(job);
+        // Hand over the fetched item: the monitor can replace m_item meanwhile, by one without payload
+        auto collectionFetchJob = new Akonadi::CollectionFetchJob(item.parentCollection(), Akonadi::CollectionFetchJob::Base, this);
+        this->connect(collectionFetchJob, &Akonadi::CollectionFetchJob::result, this, [this, item, loadId](KJob *job) {
+            parentCollectionFetchDone(job, item, loadId);
         });
     } else {
-        const auto addr = m_item.payload<KContacts::Addressee>();
-        m_contactMetaData.load(m_item);
-        contact()->setDisplayType((AddresseeWrapper::DisplayType)m_contactMetaData.displayNameMode());
-        contact()->setAddressee(m_item.payload<KContacts::Addressee>());
-        Q_EMIT contactChanged();
+        loadContact(item);
     }
     Q_EMIT itemChanged();
 }
 
-void ContactEditorBackend::parentCollectionFetchDone(KJob *job)
+void ContactEditorBackend::parentCollectionFetchDone(KJob *job, const Akonadi::Item &item, int loadId)
 {
+    if (loadId != m_loadId) {
+        // A newer load has started
+        return;
+    }
+
     if (job->error()) {
         Q_EMIT errorOccured(job->errorString());
         return;
@@ -174,9 +178,20 @@ void ContactEditorBackend::parentCollectionFetchDone(KJob *job)
         Q_EMIT collectionChanged();
     }
 
-    m_contactMetaData.load(m_item);
+    loadContact(item);
+}
+
+void ContactEditorBackend::loadContact(const Akonadi::Item &item)
+{
+    if (!item.hasPayload<KContacts::Addressee>()) {
+        Q_EMIT errorOccured(i18n("The contact is not loaded yet."));
+        return;
+    }
+
+    m_contactMetaData.load(item);
     contact()->setDisplayType((AddresseeWrapper::DisplayType)m_contactMetaData.displayNameMode());
-    contact()->setAddressee(m_item.payload<KContacts::Addressee>());
+    contact()->setAddressee(item.payload<KContacts::Addressee>());
+    m_contactLoaded = true;
     Q_EMIT contactChanged();
 }
 
@@ -191,7 +206,7 @@ void ContactEditorBackend::saveContactInAddressBook()
         return;
     }
 
-    if (!m_addressee) {
+    if (!m_addressee || (m_mode == EditMode && !m_contactLoaded)) {
         Q_EMIT errorOccured(i18n("The contact is not loaded yet."));
         return;
     }
