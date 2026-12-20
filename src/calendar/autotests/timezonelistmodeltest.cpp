@@ -50,6 +50,12 @@ class TimeZoneListModelTest : public QObject
     Q_OBJECT
 
 private Q_SLOTS:
+    void initTestCase()
+    {
+        // The filter searches display names, which the platform localizes
+        QLocale::setDefault(QLocale(QLocale::English, QLocale::UnitedStates));
+    }
+
     void testTimezoneLookupForEveryRow()
     {
         TimeZoneListModel model;
@@ -103,9 +109,17 @@ private Q_SLOTS:
         }
         QCOMPARE(proxy.zoneIdAtRow(proxy.getTimeZoneRow("Europe/Dublin")), QByteArray("Europe/Dublin"));
 
-        proxy.setFilterText(u"est"_s);
+        // An exact zone ID shows only that zone, not every zone containing it
+        proxy.setFilterText(u"utc"_s);
         QCOMPARE(proxy.rowCount(), 1);
-        QCOMPARE(proxy.zoneIdAtRow(0), QByteArray("EST"));
+        QCOMPARE(proxy.zoneIdAtRow(0), QByteArray("UTC"));
+
+        // tzdata lists EST; macOS doesn't
+        if (QTimeZone::availableTimeZoneIds().contains("EST")) {
+            proxy.setFilterText(u"est"_s);
+            QCOMPARE(proxy.rowCount(), 1);
+            QCOMPARE(proxy.zoneIdAtRow(0), QByteArray("EST"));
+        }
 
         proxy.setFilterText(u"No such place"_s);
         QCOMPARE(proxy.rowCount(), 0);
@@ -129,6 +143,25 @@ private Q_SLOTS:
 
         proxy.setFilterText(u"Eastern"_s);
         QCOMPARE(proxy.zoneIdAtRow(proxy.getTimeZoneRow("America/New_York")), QByteArray("America/New_York"));
+    }
+
+    void testProxyDisplayNameMatching()
+    {
+        TimeZoneListModel model;
+        TimeZoneFilterProxyModel proxy;
+        proxy.setSourceModel(&model);
+
+        // Neither the ID, the territory nor tzdata's comment ("Germany (most areas)") says this
+        proxy.setFilterText(u"Central European"_s);
+        QCOMPARE(proxy.zoneIdAtRow(proxy.getTimeZoneRow("Europe/Berlin")), QByteArray("Europe/Berlin"));
+
+        // Not part of any zone's name: on macOS QTimeZone::comment() is
+        // "<id> (<abbreviation>) offset <seconds>", and zones without a territory
+        // used to match QLocale::territoryToString(AnyTerritory), "Default"
+        for (const auto &text : {u"offset"_s, u"default"_s}) {
+            proxy.setFilterText(text);
+            QCOMPARE(proxy.rowCount(), 0);
+        }
     }
 
     void testDisplayNameForZone()

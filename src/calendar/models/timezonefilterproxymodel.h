@@ -3,6 +3,7 @@
 
 #pragma once
 
+#include <QHash>
 #include <QSortFilterProxyModel>
 #include <qqmlintegration.h>
 
@@ -29,6 +30,10 @@ protected:
     bool filterAcceptsRow(int sourceRow, const QModelIndex &sourceParent) const override;
 
 private:
+    [[nodiscard]] const QString &searchText(const QByteArray &zoneId) const;
+
     QString m_filterText;
+    // Per zone: territory, display names and comment, built on first use
+    mutable QHash<QByteArray, QString> m_searchText;
     bool m_exactMatchOnly = false;
 };

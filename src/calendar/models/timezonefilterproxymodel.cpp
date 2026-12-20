@@ -56,9 +56,32 @@ bool TimeZoneFilterProxyModel::filterAcceptsRow(int sourceRow, const QModelIndex
     if (displayName.section(u'/', -1).startsWith(needle, Qt::CaseInsensitive) || displayName.contains(needle, Qt::CaseInsensitive)) {
         return true;
     }
+    return searchText(zoneId).contains(needle, Qt::CaseInsensitive);
+}
+
+const QString &TimeZoneFilterProxyModel::searchText(const QByteArray &zoneId) const
+{
+    auto it = m_searchText.constFind(zoneId);
+    if (it != m_searchText.cend()) {
+        return *it;
+    }
+
+    QStringList parts;
     const QTimeZone zone(zoneId);
-    return zone.isValid()
-        && (QLocale::territoryToString(zone.territory()).contains(needle, Qt::CaseInsensitive) || zone.comment().contains(needle, Qt::CaseInsensitive));
+    if (zone.isValid()) {
+        if (zone.territory() != QLocale::AnyTerritory) {
+            parts << QLocale::territoryToString(zone.territory());
+        }
+        // e.g. "Eastern Standard Time": the platform's names, so this works on every platform
+        parts << zone.displayName(QTimeZone::StandardTime, QTimeZone::LongName) << zone.displayName(QTimeZone::DaylightTime, QTimeZone::LongName);
+#ifndef Q_OS_DARWIN
+        // tzdata's description on Linux ("Eastern (most areas)"), the Windows display name on
+        // Windows. On Apple platforms it is NSTimeZone's debug description instead
+        // ("America/New_York (EST) offset -18000"), which matches abbreviations and "offset".
+        parts << zone.comment();
+#endif
+    }
+    return *m_searchText.insert(zoneId, parts.join(u'\n'));
 }
 
 int TimeZoneFilterProxyModel::getTimeZoneRow(const QByteArray &timeZone)
