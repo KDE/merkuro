@@ -341,7 +341,9 @@ BaseApplication {
         id: globalMenuLoader
         active: !Kirigami.Settings.isMobile
 
-        sourceComponent: GlobalMenuBar {}
+        sourceComponent: GlobalMenuBar {
+            mode: root.mode
+        }
     }
 
     footer: Loader {
