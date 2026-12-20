@@ -9,7 +9,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Controls as QQC2
 import QtQuick.Layouts
-import Qt5Compat.GraphicalEffects
+import QtQuick.Effects
 
 import org.kde.kirigami as Kirigami
 import org.kde.kirigamiaddons.components as Components
@@ -48,18 +48,12 @@ QQC2.Control {
             }
 
             layer.enabled: true
-            layer.effect: HueSaturation {
-                cached: true
-
+            layer.effect: MultiEffect {
                 saturation: 1.9
-
-                layer {
-                    enabled: true
-                    effect: FastBlur {
-                        cached: true
-                        radius: 100
-                    }
-                }
+                blurEnabled: true
+                clip: true
+                blurMax: 100
+                blur: 1.0
             }
         }
 
