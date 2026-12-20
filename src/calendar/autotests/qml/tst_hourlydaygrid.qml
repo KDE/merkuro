@@ -4,6 +4,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import QtQuick.Controls as QQC2
 import QtTest
 import org.kde.merkuro.calendar as Calendar
 import org.kde.merkuro.components as MerkuroComponents
@@ -109,13 +110,21 @@ Item {
             compare(rows[23].height, root.hourHeight);
         }
 
-        function test_tapSetsHour(): void {
+        function test_tapDeselects(): void {
             const grid = createGrid();
             const deselectSpy = createTemporaryObject(spyComponent, root, {target: grid, signalName: "deselect"}) as SignalSpy;
 
             mouseClick(grid, 50, 5 * 41 + 25);
 
             compare(deselectSpy.count, 1);
+        }
+
+        function test_contextMenuRequestSetsHour(): void {
+            const grid = createGrid();
+
+            // A single tap only deselects. The hour comes from the position of a context menu request or a double tap.
+            grid.QQC2.ContextMenu.requested(Qt.point(50, 5 * 41 + 25));
+
             const addDate = grid.tapHandler.addDate;
             verify(addDate.sameDay(grid.date));
             compare(addDate.hour, 5);
