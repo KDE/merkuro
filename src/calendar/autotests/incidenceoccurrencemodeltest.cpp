@@ -230,8 +230,10 @@ private Q_SLOTS:
 
         // It's an all day event
         QDateTime eventStartTimeToday(m_now.date().startOfDay());
-        QCOMPARE(index.data(IncidenceOccurrenceModel::StartTime).toDateTime().toMSecsSinceEpoch(), eventStartTimeToday.toMSecsSinceEpoch());
-        QCOMPARE(index.data(IncidenceOccurrenceModel::EndTime).toDateTime().toMSecsSinceEpoch(), eventStartTimeToday.addDays(1).toMSecsSinceEpoch());
+        QCOMPARE(index.data(IncidenceOccurrenceModel::StartTime).value<Merkuro::KDateTime>().dateTime().toMSecsSinceEpoch(),
+                 eventStartTimeToday.toMSecsSinceEpoch());
+        QCOMPARE(index.data(IncidenceOccurrenceModel::EndTime).value<Merkuro::KDateTime>().dateTime().toMSecsSinceEpoch(),
+                 eventStartTimeToday.addDays(1).toMSecsSinceEpoch());
 
         const auto duration = index.data(IncidenceOccurrenceModel::Duration).value<KCalendarCore::Duration>();
         QCOMPARE(duration.asDays(), 1);
@@ -358,8 +360,9 @@ private Q_SLOTS:
         const auto todoIndex = model.index(model.rowCount() - 1, 0);
         QVERIFY(todoIndex.data(IncidenceOccurrenceModel::TodoCompleted).toBool());
 
-        const auto shouldBeOverDue = todoIndex.data(IncidenceOccurrenceModel::EndTime).toDateTime() > QDateTime::currentDateTime();
-        QCOMPARE(todoIndex.data(IncidenceOccurrenceModel::IsOverdue).toBool(), shouldBeOverDue);
+        QCOMPARE(todoIndex.data(IncidenceOccurrenceModel::EndTime).value<Merkuro::KDateTime>().dateTime(), m_testTodo->dtDue());
+        // Completed, so not overdue whatever its due date
+        QVERIFY(!todoIndex.data(IncidenceOccurrenceModel::IsOverdue).toBool());
         QCOMPARE(todoIndex.data(IncidenceOccurrenceModel::Priority).toInt(), 1);
     }
 
