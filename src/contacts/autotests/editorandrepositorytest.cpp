@@ -50,10 +50,7 @@ private Q_SLOTS:
         }
         QVERIFY(m_contactCollection.isValid());
         QVERIFY(m_otherContactCollection.isValid());
-    }
 
-    void editorLoadsAndStoresContact()
-    {
         auto itemJob = new Akonadi::ItemFetchJob(m_contactCollection, this);
         itemJob->fetchScope().fetchFullPayload();
         QSignalSpy itemResult(itemJob, &KJob::result);
@@ -70,7 +67,10 @@ private Q_SLOTS:
         }
         QVERIFY(m_contactItem.isValid());
         QVERIFY(m_contactGroupItem.isValid());
+    }
 
+    void editorLoadsAndStoresContact()
+    {
         ContactEditorBackend editor;
         editor.setMode(ContactEditorBackend::EditMode);
         QSignalSpy contactChanged(&editor, &ContactEditorBackend::contactChanged);
@@ -91,6 +91,90 @@ private Q_SLOTS:
         QCOMPARE(savingChanged.count(), 2);
         QVERIFY(!editor.saving());
         QVERIFY(errors.isEmpty());
+    }
+
+    void editorSurvivesItemReplacedDuringLoad()
+    {
+        ContactEditorBackend editor;
+        editor.setMode(ContactEditorBackend::EditMode);
+        QSignalSpy itemChanged(&editor, &ContactEditorBackend::itemChanged);
+        QSignalSpy errors(&editor, &ContactEditorBackend::errorOccured);
+
+        // At the second itemChanged() the collection fetch is pending: replace the item like the monitor does
+        int emissions = 0;
+        connect(&editor, &ContactEditorBackend::itemChanged, &editor, [&editor, &emissions, this] {
+            if (++emissions == 2) {
+                editor.setItem(Akonadi::Item(m_contactItem.id()));
+            }
+        });
+        editor.setItem(m_contactItem);
+
+        QTRY_COMPARE_WITH_TIMEOUT(itemChanged.count(), 4, 3000);
+        QTRY_COMPARE_WITH_TIMEOUT(editor.contact()->formattedName(), u"Ada Lovelace"_s, 3000);
+        QVERIFY(errors.isEmpty());
+    }
+
+    void editorDropsStaleResultsWhenAnotherItemIsSet_data()
+    {
+        QTest::addColumn<Akonadi::Item>("replacement");
+        QTest::addColumn<int>("replaceAtItemChange");
+        QTest::addColumn<int>("expectedItemChanges");
+
+        // itemChanged() comes from each setItem() and from each item fetch that succeeds and is not dropped
+        QTest::newRow("by a group, during the item fetch") << m_contactGroupItem << 1 << 3;
+        QTest::newRow("by a group, during the collection fetch") << m_contactGroupItem << 2 << 4;
+        QTest::newRow("by an item without an id, during the item fetch") << Akonadi::Item() << 1 << 2;
+    }
+
+    void editorDropsStaleResultsWhenAnotherItemIsSet()
+    {
+        QFETCH(Akonadi::Item, replacement);
+        QFETCH(int, replaceAtItemChange);
+        QFETCH(int, expectedItemChanges);
+
+        ContactEditorBackend editor;
+        editor.setMode(ContactEditorBackend::EditMode);
+        QSignalSpy itemChanged(&editor, &ContactEditorBackend::itemChanged);
+        QSignalSpy errors(&editor, &ContactEditorBackend::errorOccured);
+
+        // Queued: the first itemChanged() comes from inside setItem(), before its fetch job exists
+        int emissions = 0;
+        connect(
+            &editor,
+            &ContactEditorBackend::itemChanged,
+            &editor,
+            [&editor, &emissions, replaceAtItemChange, replacement] {
+                if (++emissions == replaceAtItemChange) {
+                    editor.setItem(replacement);
+                }
+            },
+            Qt::QueuedConnection);
+        editor.setItem(m_contactItem);
+
+        QTRY_COMPARE_WITH_TIMEOUT(errors.count(), 1, 3000);
+        QCOMPARE(itemChanged.count(), expectedItemChanges);
+        QCOMPARE(editor.item().id(), replacement.id());
+        QCOMPARE(editor.contact()->formattedName(), QString());
+    }
+
+    void editorRejectsSaveAfterFailedLoad()
+    {
+        ContactEditorBackend editor;
+        editor.setMode(ContactEditorBackend::EditMode);
+        QSignalSpy errors(&editor, &ContactEditorBackend::errorOccured);
+        QSignalSpy savingChanged(&editor, &ContactEditorBackend::savingChanged);
+        editor.setItem(m_contactItem);
+        QTRY_COMPARE_WITH_TIMEOUT(editor.contact()->formattedName(), u"Ada Lovelace"_s, 3000);
+
+        // A group has no contact in it, so the editor still holds the previous one
+        editor.setItem(m_contactGroupItem);
+        QTRY_COMPARE_WITH_TIMEOUT(errors.count(), 1, 3000);
+        QCOMPARE(errors.first().first().toString(), u"The contact could not be loaded."_s);
+
+        editor.saveContactInAddressBook();
+        QCOMPARE(errors.count(), 2);
+        QCOMPARE(errors.last().first().toString(), u"The contact is not loaded yet."_s);
+        QVERIFY(savingChanged.isEmpty());
     }
 
     void editorRejectsMissingAddressBook()
