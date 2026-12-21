@@ -189,8 +189,16 @@ void AgendaModel::extendRange(bool forward)
             newEnd = newFirst.addMonths(12);
         }
     }
-    m_source->setStart(Merkuro::KDateTime(newFirst.startOfDay()));
-    m_source->setLength(newFirst.daysTo(newEnd));
+    const Merkuro::KDateTime start(newFirst.startOfDay());
+    const int length = newFirst.daysTo(newEnd);
+    // The source drops rows after each step. This order keeps the days both ranges share.
+    if (forward) {
+        m_source->setStart(start);
+        m_source->setLength(length);
+    } else {
+        m_source->setLength(length);
+        m_source->setStart(start);
+    }
     rebuild();
 }
 
