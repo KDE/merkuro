@@ -34,6 +34,8 @@ TestCase {
 
     function cleanupTestCase(): void {
         calendarWindow.destroy();
+        // destroy() is deferred: the engine must not go away with the editors' menus still alive
+        tryVerify(() => calendarWindow === null);
     }
 
     function test_prefill_data(): list<var> {
