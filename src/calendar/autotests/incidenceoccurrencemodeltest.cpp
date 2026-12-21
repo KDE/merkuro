@@ -296,8 +296,74 @@ private Q_SLOTS:
         QVERIFY(standardSetupModel(model));
         QVERIFY(model.rowCount() > 0);
 
-        model.setStart(Merkuro::KDateTime(m_now.addDays(m_testModelLength)));
+        // Far enough that no occurrence of the old range reaches into the new one
+        model.setStart(Merkuro::KDateTime(m_now.addDays(m_testModelLength * 2)));
         QCOMPARE(model.rowCount(), 0);
+    }
+
+    void testExtendingRangeKeepsOccurrences()
+    {
+        IncidenceOccurrenceModel model;
+        QVERIFY(standardSetupModel(model));
+        QSignalSpy modelReset(&model, &QAbstractItemModel::modelReset);
+
+        model.setLength(m_testModelLength * 2);
+        QCOMPARE(model.rowCount(), m_expectedIncidenceCount);
+        QCOMPARE(modelReset.count(), 0);
+
+        // The reload adds the new days
+        QTRY_COMPARE(model.rowCount(), m_testModelLength * 2 + 1);
+    }
+
+    void testMovingStartKeepsOccurrencesInRange()
+    {
+        IncidenceOccurrenceModel model;
+        QVERIFY(standardSetupModel(model));
+
+        const auto newStart = m_now.addDays(3);
+        model.setStart(Merkuro::KDateTime(newStart));
+
+        // The third day's occurrence lasts two days and reaches into the new first one
+        QCOMPARE(model.rowCount(), m_testModelLength - 1);
+        for (int row = 0; row < model.rowCount(); ++row) {
+            const auto end = model.index(row, 0).data(IncidenceOccurrenceModel::EndTime).value<Merkuro::KDateTime>().dateTime();
+            QVERIFY2(end >= newStart, qPrintable(end.toString(Qt::ISODate)));
+        }
+    }
+
+    void testOverlapsRange_data()
+    {
+        QTest::addColumn<QDateTime>("start");
+        QTest::addColumn<QDateTime>("end");
+        QTest::addColumn<bool>("allDay");
+        QTest::addColumn<bool>("overlaps");
+
+        const auto at = [](int day, int hour) {
+            return QDateTime(QDate(2040, 1, day), QTime(hour, 0));
+        };
+        // Range: 10 January 00:00 to 17 January 12:59:59
+        QTest::newRow("starts in the range") << at(12, 10) << at(12, 11) << false << true;
+        QTest::newRow("starts with the range, no duration") << at(10, 0) << at(10, 0) << false << true;
+        QTest::newRow("starts after the range") << at(17, 13) << at(17, 14) << false << false;
+        QTest::newRow("ends before the range") << at(9, 10) << at(9, 11) << false << false;
+        QTest::newRow("ends when the range starts") << at(9, 22) << at(10, 0) << false << false;
+        QTest::newRow("ends in the range") << at(9, 22) << at(10, 1) << false << true;
+        QTest::newRow("all day, last day is the first of the range") << at(9, 0) << at(10, 0) << true << true;
+        QTest::newRow("all day, last day is before the range") << at(8, 0) << at(9, 0) << true << false;
+        QTest::newRow("started before the range, no end") << at(9, 10) << QDateTime() << false << false;
+    }
+
+    void testOverlapsRange()
+    {
+        QFETCH(QDateTime, start);
+        QFETCH(QDateTime, end);
+        QFETCH(bool, allDay);
+        QFETCH(bool, overlaps);
+
+        const IncidenceOccurrenceModel::Occurrence occurrence{.start = start, .end = end, .incidence = {}, .color = {}, .collectionId = 1, .allDay = allDay};
+        const QDateTime rangeStart(QDate(2040, 1, 10), QTime(0, 0));
+        const QDateTime rangeEnd(QDate(2040, 1, 17), QTime(12, 59, 59));
+        QCOMPARE(IncidenceOccurrenceModel::overlapsRange(occurrence, rangeStart, rangeEnd), overlaps);
     }
 
     void testData()
