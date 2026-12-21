@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: merkuro\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-20 01:03+0000\n"
+"POT-Creation-Date: 2026-12-21 01:03+0000\n"
 "PO-Revision-Date: 2025-05-26 09:23+0200\n"
 "Last-Translator: Adrián Chaves (Gallaecio) <adrian@chaves.gal>\n"
 "Language-Team: Proxecto Trasno (proxecto@trasno.gal)\n"
@@ -288,8 +288,8 @@ msgid "An error occurred: %1"
 msgstr "Produciuse un erro: %1"
 
 #: calendar/incidencewrapper.cpp:207
-#: calendar/models/incidenceoccurrencemodel.cpp:325
-#: calendar/models/todosortfilterproxymodel.cpp:150
+#: calendar/models/incidenceoccurrencemodel.cpp:367
+#: calendar/models/todosortfilterproxymodel.cpp:138
 #, kde-format
 msgid "Task"
 msgstr "Tarefa"
@@ -338,25 +338,25 @@ msgctxt "@item:inlistbox"
 msgid "Default from locale"
 msgstr "Predeterminada da configuración rexional"
 
-#: calendar/models/todosortfilterproxymodel.cpp:162
+#: calendar/models/todosortfilterproxymodel.cpp:150
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:1056
 #, kde-format
 msgctxt "List separator"
 msgid ", "
 msgstr ", "
 
-#: calendar/models/todosortfilterproxymodel.cpp:180
+#: calendar/models/todosortfilterproxymodel.cpp:168
 #, kde-format
 msgid "No set date"
 msgstr "Sen data definida."
 
-#: calendar/models/todosortfilterproxymodel.cpp:184
+#: calendar/models/todosortfilterproxymodel.cpp:172
 #: calendar/qml/MainViews/TodoTreeView.qml:69
 #, kde-format
 msgid "Overdue"
 msgstr "Vencida"
 
-#: calendar/models/todosortfilterproxymodel.cpp:190
+#: calendar/models/todosortfilterproxymodel.cpp:178
 #: calendar/qml/MainViews/MonthView.qml:46
 #: calendar/qml/MainViews/SchedulePage.qml:53
 #: calendar/qml/MainViews/TodoTreeView.qml:70
@@ -364,13 +364,13 @@ msgstr "Vencida"
 msgid "Today"
 msgstr "Hoxe"
 
-#: calendar/models/todosortfilterproxymodel.cpp:213
+#: calendar/models/todosortfilterproxymodel.cpp:201
 #, kde-format
 msgctxt "Please retain space"
 msgid " at %1"
 msgstr " ás %1"
 
-#: calendar/models/todosortfilterproxymodel.cpp:214
+#: calendar/models/todosortfilterproxymodel.cpp:202
 #, kde-format
 msgctxt "Please retain parenthesis and space"
 msgid " (overdue)"
@@ -629,8 +629,8 @@ msgid "Edit"
 msgstr "Editar"
 
 #: calendar/qml/Controls/IncidenceMouseArea.qml:83
-#: calendar/qml/Dialogs/DeleteIncidenceDialog.qml:33
-#: calendar/qml/Dialogs/DeleteIncidenceDialog.qml:111
+#: calendar/qml/Dialogs/DeleteIncidenceDialog.qml:35
+#: calendar/qml/Dialogs/DeleteIncidenceDialog.qml:121
 #: calendar/qml/Drawers/IncidenceInfoDrawer.qml:85
 #, kde-format
 msgid "Delete"
@@ -767,40 +767,40 @@ msgctxt "%1 is month of range start, %2 is month + year of range end"
 msgid "<b>%1</b> – %2"
 msgstr "<b>%1</b> – %2"
 
-#: calendar/qml/Delegates/MonthListViewIncidenceDelegate.qml:135
+#: calendar/qml/Delegates/MonthListViewIncidenceDelegate.qml:138
 #, kde-format
 msgctxt "%1 is the name of the event"
 msgid "%1 (Day %2 of %3)"
 msgstr "%1 (día %2 de %3)"
 
-#: calendar/qml/Delegates/MonthListViewIncidenceDelegate.qml:154
+#: calendar/qml/Delegates/MonthListViewIncidenceDelegate.qml:157
 #, kde-format
 msgid "Runs all day"
 msgstr "Ocupa todo o día"
 
-#: calendar/qml/Delegates/MonthListViewIncidenceDelegate.qml:158
+#: calendar/qml/Delegates/MonthListViewIncidenceDelegate.qml:161
 #, kde-format
 msgctxt "Displays times between incidence start and end"
 msgid "%1 - %2"
 msgstr "%1 — %2"
 
-#: calendar/qml/Delegates/MonthListViewIncidenceDelegate.qml:161
+#: calendar/qml/Delegates/MonthListViewIncidenceDelegate.qml:164
 #, kde-format
 msgid "Starts at %1"
 msgstr "Comeza ás %1"
 
-#: calendar/qml/Delegates/MonthListViewIncidenceDelegate.qml:163
+#: calendar/qml/Delegates/MonthListViewIncidenceDelegate.qml:166
 #, kde-format
 msgid "Ends at %1"
 msgstr "Remata ás %1"
 
-#: calendar/qml/Delegates/MonthListViewIncidenceDelegate.qml:165
+#: calendar/qml/Delegates/MonthListViewIncidenceDelegate.qml:168
 #, kde-format
 msgctxt "Label for incidence in between multiday start/finish"
 msgid "Runs All Day"
 msgstr "Ocupa todo o día"
 
-#: calendar/qml/Delegates/MonthListViewIncidenceDelegate.qml:177
+#: calendar/qml/Delegates/MonthListViewIncidenceDelegate.qml:180
 #, fuzzy, kde-format
 #| msgid "<b>Location:</b>"
 msgctxt "Location indicator for incidence. %1 is the location"
@@ -845,7 +845,7 @@ msgid "You won't be able to revert this action"
 msgstr "Non poderá reverter esta acción."
 
 #: calendar/qml/Dialogs/DeleteCalendarDialog.qml:62
-#: calendar/qml/Dialogs/DeleteIncidenceDialog.qml:121
+#: calendar/qml/Dialogs/DeleteIncidenceDialog.qml:131
 #: calendar/qml/Dialogs/RecurringIncidenceChangePage.qml:86
 #: mail/qml/actions/DeleteFolderAction.qml:36
 #: mail/qml/actions/NewFolderAction.qml:35 mail/qml/ProgressStatusBar.qml:118
@@ -858,18 +858,18 @@ msgstr "Cancelar"
 msgid "Delete calendar"
 msgstr "Eliminar o calendario"
 
-#: calendar/qml/Dialogs/DeleteIncidenceDialog.qml:32
+#: calendar/qml/Dialogs/DeleteIncidenceDialog.qml:34
 #, kde-format
 msgctxt "%1 is the type of the incidence (e.g event, todo, journal entry)"
 msgid "Delete %1"
 msgstr "Eliminar %1"
 
-#: calendar/qml/Dialogs/DeleteIncidenceDialog.qml:50
+#: calendar/qml/Dialogs/DeleteIncidenceDialog.qml:52
 #, kde-format
 msgid "Do you want to delete item: \"%1\"?"
 msgstr "Quere eliminar o elemento «%1»?"
 
-#: calendar/qml/Dialogs/DeleteIncidenceDialog.qml:52
+#: calendar/qml/Dialogs/DeleteIncidenceDialog.qml:54
 #, kde-format
 msgid ""
 "Item \"%1\" has sub-items. Do you want to delete all related items, or just "
@@ -878,7 +878,7 @@ msgstr ""
 "O elemento «%1» ten subelementos. Quere eliminar todos os elementos "
 "relacionados, ou só o seleccionado?"
 
-#: calendar/qml/Dialogs/DeleteIncidenceDialog.qml:54
+#: calendar/qml/Dialogs/DeleteIncidenceDialog.qml:56
 #, kde-format
 msgid ""
 "The calendar item \"%1\" recurs over multiple dates. This item also has sub-"
@@ -895,7 +895,7 @@ msgstr ""
 "repeticións?\n"
 "Eliminalas todas eliminará tamén os subelementos!"
 
-#: calendar/qml/Dialogs/DeleteIncidenceDialog.qml:56
+#: calendar/qml/Dialogs/DeleteIncidenceDialog.qml:58
 #, kde-format
 msgid ""
 "The calendar item \"%1\" recurs over multiple dates. Do you want to delete "
@@ -905,22 +905,28 @@ msgstr ""
 "O elemento de calendario «%1» repítese en varias datas. Quere eliminar a "
 "repetición de %2, tamén as futuras, ou todas as repeticións?"
 
-#: calendar/qml/Dialogs/DeleteIncidenceDialog.qml:71
+#: calendar/qml/Dialogs/DeleteIncidenceDialog.qml:67
+#, kde-format
+msgid ""
+"This event is in several calendars. Only the copy in %1 will be deleted."
+msgstr ""
+
+#: calendar/qml/Dialogs/DeleteIncidenceDialog.qml:81
 #, kde-format
 msgid "Only Delete Current"
 msgstr "Eliminar só a actual"
 
-#: calendar/qml/Dialogs/DeleteIncidenceDialog.qml:81
+#: calendar/qml/Dialogs/DeleteIncidenceDialog.qml:91
 #, kde-format
 msgid "Also Delete Future"
 msgstr "Eliminar tamén as futuras"
 
-#: calendar/qml/Dialogs/DeleteIncidenceDialog.qml:96
+#: calendar/qml/Dialogs/DeleteIncidenceDialog.qml:106
 #, kde-format
 msgid "Delete Only This"
 msgstr "Eliminar só esta"
 
-#: calendar/qml/Dialogs/DeleteIncidenceDialog.qml:111
+#: calendar/qml/Dialogs/DeleteIncidenceDialog.qml:121
 #, kde-format
 msgid "Delete All"
 msgstr "Eliminalas todas"
@@ -1371,7 +1377,7 @@ msgid "Redo: "
 msgstr "Refacer: "
 
 #: calendar/qml/Drawers/MainDrawer.qml:176
-#: calendar/qml/Menus/GlobalMenuBar.qml:126 calendar/qml/Menus/MenuBar.qml:104
+#: calendar/qml/Menus/GlobalMenuBar.qml:133 calendar/qml/Menus/MenuBar.qml:104
 #, kde-format
 msgid "Refresh All Calendars"
 msgstr "Actualizar os calendarios"
@@ -1590,61 +1596,61 @@ msgstr "Retirar"
 msgid "Return to Location"
 msgstr "Volver á localización"
 
-#: calendar/qml/Main.qml:289
+#: calendar/qml/Main.qml:290
 #, kde-format
 msgctxt "@action:button"
 msgid "Create"
 msgstr "Crear"
 
-#: calendar/qml/Main.qml:294
+#: calendar/qml/Main.qml:295
 #, kde-format
 msgctxt "@action:button"
 msgid "New Event…"
 msgstr "Novo evento…"
 
-#: calendar/qml/Main.qml:300
+#: calendar/qml/Main.qml:301
 #, kde-format
 msgctxt "@action:button"
 msgid "New Task…"
 msgstr "Nova tarefa…"
 
-#: calendar/qml/Main.qml:309
+#: calendar/qml/Main.qml:310
 #, kde-format
 msgctxt "@title"
 msgid "Month"
 msgstr "Mes"
 
-#: calendar/qml/Main.qml:312
+#: calendar/qml/Main.qml:313
 #, kde-format
 msgctxt "@title"
 msgid "Week"
 msgstr "Semana"
 
-#: calendar/qml/Main.qml:315
+#: calendar/qml/Main.qml:316
 #, kde-format
 msgctxt "@title"
 msgid "Work Week"
 msgstr "Semana laboral"
 
-#: calendar/qml/Main.qml:318
+#: calendar/qml/Main.qml:319
 #, kde-format
 msgctxt "@title"
 msgid "3 Days"
 msgstr "3 días"
 
-#: calendar/qml/Main.qml:321
+#: calendar/qml/Main.qml:322
 #, kde-format
 msgctxt "@title"
 msgid "Day"
 msgstr "Día"
 
-#: calendar/qml/Main.qml:324
+#: calendar/qml/Main.qml:325
 #, kde-format
 msgctxt "@title"
 msgid "Schedule"
 msgstr "Planificación"
 
-#: calendar/qml/Main.qml:327
+#: calendar/qml/Main.qml:328
 #, kde-format
 msgctxt "@title"
 msgid "Tasks"
@@ -1924,7 +1930,7 @@ msgctxt "@title:window"
 msgid "Choose Calendar Color"
 msgstr "Escoller a cor do calendario"
 
-#: calendar/qml/Menus/GlobalMenuBar.qml:38 calendar/qml/Menus/MenuBar.qml:31
+#: calendar/qml/Menus/GlobalMenuBar.qml:45 calendar/qml/Menus/MenuBar.qml:31
 #: contacts/qml/GlobalMenuBar.qml:31 contacts/qml/MenuBar.qml:28
 #: mail/qml/app/GlobalMenuBar.qml:24 mail/qml/app/MenuBar.qml:21
 #, kde-format
@@ -1932,19 +1938,19 @@ msgctxt "@action:menu"
 msgid "View"
 msgstr "Vista"
 
-#: calendar/qml/Menus/GlobalMenuBar.qml:84
+#: calendar/qml/Menus/GlobalMenuBar.qml:91
 #, kde-format
 msgctxt "@action:menu"
 msgid "Sort Tasks"
 msgstr "Ordenar as tarefas"
 
-#: calendar/qml/Menus/GlobalMenuBar.qml:133 calendar/qml/Menus/MenuBar.qml:110
+#: calendar/qml/Menus/GlobalMenuBar.qml:140 calendar/qml/Menus/MenuBar.qml:110
 #, kde-format
 msgctxt "@action:menu"
 msgid "Go"
 msgstr "Ir"
 
-#: calendar/qml/Menus/GlobalMenuBar.qml:161 calendar/qml/Menus/MenuBar.qml:136
+#: calendar/qml/Menus/GlobalMenuBar.qml:168 calendar/qml/Menus/MenuBar.qml:136
 #: contacts/qml/GlobalMenuBar.qml:45 contacts/qml/MenuBar.qml:40
 #: mail/qml/app/GlobalMenuBar.qml:33 mail/qml/app/MenuBar.qml:29
 #: mail/qml/FolderView.qml:65
@@ -2411,44 +2417,44 @@ msgstr "Remata o %1"
 msgid "Ends after %1 occurrences"
 msgstr "Remata despois de %1 repeticións"
 
-#: calendar/utils.cpp:21
+#: calendar/utils.cpp:25
 #, kde-format
 msgctxt "%1 is 2 or more"
 msgid "%1 days"
 msgstr "%1 días"
 
-#: calendar/utils.cpp:23
+#: calendar/utils.cpp:27
 #, kde-format
 msgid "1 day"
 msgstr "1 día"
 
-#: calendar/utils.cpp:25
+#: calendar/utils.cpp:29
 #, kde-format
 msgctxt "%1 is 2 or more"
 msgid "%1 hours"
 msgstr "%1 horas"
 
-#: calendar/utils.cpp:27
+#: calendar/utils.cpp:31
 #, kde-format
 msgid "1 hour"
 msgstr "1 hora"
 
-#: calendar/utils.cpp:29
+#: calendar/utils.cpp:33
 #, kde-format
 msgid "%1 minutes"
 msgstr "%1 minutos"
 
-#: calendar/utils.cpp:47
+#: calendar/utils.cpp:51
 #, kde-format
 msgid "%1 before start of event"
 msgstr "%1 antes do comezo do evento"
 
-#: calendar/utils.cpp:49
+#: calendar/utils.cpp:53
 #, kde-format
 msgid "%1 after start of event"
 msgstr "%1 despois do comezo do evento"
 
-#: calendar/utils.cpp:51
+#: calendar/utils.cpp:55
 #, kde-format
 msgid "On event start"
 msgstr "No inicio do evento"
