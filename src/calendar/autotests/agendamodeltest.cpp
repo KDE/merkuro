@@ -211,6 +211,50 @@ private Q_SLOTS:
         QCOMPARE(resets.count(), 0);
     }
 
+    void extendRangeKeepsSharedDaysInRange_data()
+    {
+        QTest::addColumn<QDate>("first");
+        QTest::addColumn<int>("length");
+        QTest::addColumn<bool>("forward");
+
+        QTest::newRow("backward") << QDate(2039, 12, 1) << 91 << false;
+        QTest::newRow("forward") << QDate(2039, 12, 1) << 91 << true;
+        QTest::newRow("forward, leap day leaves the 12 month range") << QDate(2040, 2, 1) << 366 << true;
+    }
+
+    void extendRangeKeepsSharedDaysInRange()
+    {
+        QFETCH(QDate, first);
+        QFETCH(int, length);
+        QFETCH(bool, forward);
+
+        OccurrenceSource source;
+        source.setStart(Merkuro::KDateTime(first.startOfDay()));
+        source.setLength(length);
+        AgendaModel model;
+        model.setSourceModel(&source);
+
+        // Each range the source passes through, the new one last
+        QList<std::pair<QDate, QDate>> ranges;
+        const auto record = [&source, &ranges] {
+            const auto start = source.start().date();
+            ranges.append({start, start.addDays(source.length())});
+        };
+        connect(&source, &IncidenceOccurrenceModel::startChanged, &source, record);
+        connect(&source, &IncidenceOccurrenceModel::lengthChanged, &source, record);
+
+        model.extendRange(forward);
+
+        QVERIFY(!ranges.isEmpty());
+        const auto sharedFirst = std::max(first, ranges.constLast().first);
+        const auto sharedEnd = std::min(first.addDays(length), ranges.constLast().second);
+        QVERIFY(sharedFirst < sharedEnd);
+        for (const auto &[rangeFirst, rangeEnd] : std::as_const(ranges)) {
+            QVERIFY2(rangeFirst <= sharedFirst && rangeEnd >= sharedEnd,
+                     qPrintable(rangeFirst.toString(Qt::ISODate) + u" to "_s + rangeEnd.toString(Qt::ISODate)));
+        }
+    }
+
     void jumpAcrossYears()
     {
         OccurrenceSource source;
