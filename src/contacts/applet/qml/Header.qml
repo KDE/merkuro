@@ -9,12 +9,12 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
+import QtQuick.Effects
 
 import org.kde.plasma.extras as PlasmaExtras
 import org.kde.plasma.components as PlasmaComponents3
 import org.kde.kirigamiaddons.components
 import org.kde.kirigami as Kirigami
-import Qt5Compat.GraphicalEffects
 
 Control {
     id: root
@@ -34,18 +34,15 @@ Control {
             source: root.backgroundSource
         }
 
-        FastBlur {
-            id: blur
+        MultiEffect {
             source: bg
-            radius: 48
+            blurEnabled: true
+            blurMax: 48
+            blur: 1.0
+            colorization: 1.0
+            colorizationColor: "#66808080"
             width: root.width
             height: root.height
-        }
-        ColorOverlay {
-            width: root.width
-            height: root.height
-            source: blur
-            color: "#66808080"
         }
         Rectangle {
             id: strip
