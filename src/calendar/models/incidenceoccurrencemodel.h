@@ -100,6 +100,9 @@ public:
         bool allDay;
     };
 
+    // Whether the occurrence reaches into the range
+    [[nodiscard]] static bool overlapsRange(const Occurrence &occurrence, const QDateTime &rangeStart, const QDateTime &rangeEnd);
+
 Q_SIGNALS:
     void startChanged();
     void lengthChanged();
@@ -122,7 +125,9 @@ private Q_SLOTS:
     void setLoading(const bool loading);
 
 private:
-    void clearOccurrences();
+    [[nodiscard]] QDateTime rangeStart() const;
+    [[nodiscard]] QDateTime rangeEnd() const;
+    void dropOccurrencesOutsideRange();
     static std::pair<QDateTime, QDateTime> incidenceOccurrenceStartEnd(const QDateTime &ocStart, const KCalendarCore::Incidence::Ptr &incidence);
     [[nodiscard]] bool incidencePassesFilter(const KCalendarCore::Incidence::Ptr &incidence);
 

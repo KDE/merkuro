@@ -40,7 +40,7 @@ void IncidenceOccurrenceModel::setStart(const Merkuro::KDateTime &start)
 
     mStart = start.date();
     mEnd = mStart.addDays(mLength);
-    clearOccurrences();
+    dropOccurrencesOutsideRange();
     Q_EMIT startChanged();
 
     scheduleReset();
@@ -58,20 +58,45 @@ void IncidenceOccurrenceModel::setLength(int length)
     }
     mLength = length;
     mEnd = mStart.addDays(mLength);
-    clearOccurrences();
+    dropOccurrencesOutsideRange();
     Q_EMIT lengthChanged();
 
     scheduleReset();
 }
 
-void IncidenceOccurrenceModel::clearOccurrences()
+QDateTime IncidenceOccurrenceModel::rangeStart() const
 {
-    // The occurrences of the previous range must not be shown until the new range is loaded
-    if (m_incidences.isEmpty()) {
+    return QDateTime(mStart, {0, 0, 0});
+}
+
+QDateTime IncidenceOccurrenceModel::rangeEnd() const
+{
+    return QDateTime(mEnd, {12, 59, 59});
+}
+
+bool IncidenceOccurrenceModel::overlapsRange(const Occurrence &occurrence, const QDateTime &rangeStart, const QDateTime &rangeEnd)
+{
+    if (occurrence.start > rangeEnd) {
+        return false;
+    }
+    if (occurrence.start >= rangeStart) {
+        return true;
+    }
+    // KCalendarCore's all-day end dates are inclusive, timed ends are exclusive
+    return occurrence.allDay ? occurrence.end >= rangeStart : occurrence.end > rangeStart;
+}
+
+void IncidenceOccurrenceModel::dropOccurrencesOutsideRange()
+{
+    // Occurrences outside the new range must not be shown until it is loaded; the others stay
+    const auto outside = [start = rangeStart(), end = rangeEnd()](const Occurrence &occurrence) {
+        return !overlapsRange(occurrence, start, end);
+    };
+    if (std::none_of(m_incidences.cbegin(), m_incidences.cend(), outside)) {
         return;
     }
     beginResetModel();
-    m_incidences.clear();
+    m_incidences.removeIf(outside);
     endResetModel();
 }
 
@@ -161,7 +186,7 @@ void IncidenceOccurrenceModel::resetFromSource()
 
     m_incidences.clear();
 
-    KCalendarCore::OccurrenceIterator occurrenceIterator(*m_coreCalendar, QDateTime(mStart, {0, 0, 0}), QDateTime(mEnd, {12, 59, 59}));
+    KCalendarCore::OccurrenceIterator occurrenceIterator(*m_coreCalendar, rangeStart(), rangeEnd());
 
     while (occurrenceIterator.hasNext()) {
         occurrenceIterator.next();
