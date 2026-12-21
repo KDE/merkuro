@@ -93,7 +93,11 @@ Kirigami.Page {
 
     function moveToDate(date: MerkuroComponents.KDateTime): void {
         pendingDate = date;
-        waitingForLoad = agenda.loadAround(date) || occurrences.loading;
+        // During an extension the rows of the added month are not there yet.
+        waitingForLoad = agenda.loadAround(date) || occurrences.loading || extending;
+        // A queued restore must not move the view back.
+        anchorKey = "";
+        anchorDate = MerkuroComponents.KDateTimeFactory.invalid();
         restorePosition();
     }
 
@@ -157,6 +161,9 @@ Kirigami.Page {
         showSubTodos: Calendar.Config.showSubtodosInCalendarViews
 
         onAboutToRebuild: {
+            // The list has not laid out the previous rebuild yet, so its anchor stands.
+            if (root.restoringPosition)
+                return;
             root.restoringPosition = true;
             const index = scheduleListView.firstVisibleIndex();
             const item = scheduleListView.itemAtIndex(index);
