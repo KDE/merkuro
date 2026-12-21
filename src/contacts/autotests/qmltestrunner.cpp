@@ -66,20 +66,38 @@ public:
 
     // Modifies on a non-default Session so a ContactEditorBackend watching this
     // item (which ignores its own default-session changes) sees it as external.
-    Q_INVOKABLE void modifyItemNoteExternally(Akonadi::Item item, const QString &note)
+    Q_INVOKABLE void modifyItemNoteExternally(const Akonadi::Item &item, const QString &note)
     {
         static auto externalSession = new Akonadi::Session("merkuro-contact-qmltest-external-session");
 
-        auto addressee = item.payload<KContacts::Addressee>();
-        addressee.setNote(note);
-        item.setPayload(addressee);
-
-        auto job = new Akonadi::ItemModifyJob(item, externalSession);
-        connect(job, &KJob::result, this, [this](KJob *job) {
-            if (job->error()) {
-                Q_EMIT errorOccurred(QStringLiteral("Failed to modify the test contact externally: ") + job->errorString());
+        // The editor's item has no payload once its monitor has reported a change
+        auto fetchJob = new Akonadi::ItemFetchJob(item, externalSession);
+        fetchJob->fetchScope().fetchFullPayload();
+        connect(fetchJob, &KJob::result, this, [this, fetchJob, note](KJob *) {
+            if (fetchJob->error() || fetchJob->items().isEmpty()) {
+                Q_EMIT errorOccurred(QStringLiteral("Failed to fetch the test contact: ") + fetchJob->errorString());
+                return;
             }
+
+            auto item = fetchJob->items().at(0);
+            auto addressee = item.payload<KContacts::Addressee>();
+            addressee.setNote(note);
+            item.setPayload(addressee);
+
+            auto modifyJob = new Akonadi::ItemModifyJob(item, externalSession);
+            connect(modifyJob, &KJob::result, this, [this, modifyJob](KJob *) {
+                if (modifyJob->error()) {
+                    Q_EMIT errorOccurred(QStringLiteral("Failed to modify the test contact externally: ") + modifyJob->errorString());
+                    return;
+                }
+                Q_EMIT itemModifiedExternally(modifyJob->item().revision());
+            });
         });
+    }
+
+    Q_INVOKABLE int revision(const Akonadi::Item &item) const
+    {
+        return item.revision();
     }
 
     Q_INVOKABLE void checkItemExists(const Akonadi::Item &item)
@@ -94,6 +112,7 @@ public:
 Q_SIGNALS:
     void itemChanged();
     void errorOccurred(const QString &message);
+    void itemModifiedExternally(int revision);
     void itemExistenceChecked(bool exists);
 
 private:
