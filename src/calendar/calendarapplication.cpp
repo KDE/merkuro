@@ -432,7 +432,7 @@ void CalendarApplication::showIncidenceByUid(const QString &uid, const QDateTime
     incidenceData.isOverdue = false;
     incidenceData.isReadOnly = collection.rights().testFlag(Akonadi::Collection::ReadOnly);
     // parentCollection() may hold only the id
-    incidenceData.color = CalendarUtils::collectionColor(m_calendar->collection(collection.id()));
+    incidenceData.color = ::CalendarUtils::collectionColor(m_calendar->collection(collection.id()));
     incidenceData.collectionId = collection.id();
     incidenceData.incidenceId = uid;
     incidenceData.incidenceType = incidence->type();
