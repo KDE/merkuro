@@ -90,6 +90,8 @@ if(UNIX)
                 "QML2_IMPORT_PATH=$<TARGET_FILE_DIR:MerkuroComponents>:${CMAKE_INSTALL_FULL_LIBDIR}/qml"
                 "QT_QPA_PLATFORM=offscreen"
                 "QT_QUICK_BACKEND=software"
+                # The macOS style crashes on the offscreen platform
+                "QT_QUICK_CONTROLS_STYLE=Fusion"
             )
             set_tests_properties(${test_name} PROPERTIES
                 LABELS "qml;akonadi"
