@@ -12,6 +12,9 @@ TestCase {
     id: testCase
     name: "ContactEditorQmlTest"
 
+    // Revision of existingContactEditor's item at its last itemChangedExternally
+    property int externallyChangedRevision: -1
+
     ContactEditor {
         id: editor
         mode: ContactEditor.CreateMode
@@ -47,9 +50,16 @@ TestCase {
     }
 
     SignalSpy {
-        id: itemChangedExternallySpy
+        id: externalChangeSpy
+        target: contactTestItemProvider
+        signalName: "itemModifiedExternally"
+    }
+
+    Connections {
         target: existingContactEditor
-        signalName: "itemChangedExternally"
+        function onItemChangedExternally() {
+            testCase.externallyChangedRevision = contactTestItemProvider.revision(existingContactEditor.item)
+        }
     }
 
     Text {
@@ -119,10 +129,12 @@ TestCase {
         existingContactEditor.item = contactTestItemProvider.item
         tryCompare(existingContactEditor.contact, "formattedName", "QML Editor Test Contact")
 
-        itemChangedExternallySpy.clear()
+        externalChangeSpy.clear()
         contactTestItemProvider.modifyItemNoteExternally(existingContactEditor.item, "Changed by another client")
-        itemChangedExternallySpy.wait(5000)
+        externalChangeSpy.wait(5000)
         compare(itemFetchErrorSpy.count, 0)
+        // The resource writing back the new contact's remote id emits itemChangedExternally too
+        tryCompare(testCase, "externallyChangedRevision", externalChangeSpy.signalArguments[0][0])
 
         existingContactEditor.contact.note = "Kept my own edit"
         existingContactEditor.saveContactInAddressBook()
