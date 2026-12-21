@@ -11,6 +11,13 @@ import org.kde.kirigamiaddons.actions.labs as StatefulAppLabs
 Labs.MenuBar {
     id: bar
 
+    /*!
+     * The CalendarApplication.Mode of the view shown in the window of this menu bar.
+     * It enables the entries that act on that view. A window without a view, like
+     * the incidence editor, leaves it at 0, which disables them.
+     */
+    property int mode: 0
+
     NativeFileMenu {
         StatefulAppLabs.NativeMenuItem {
             actionName: "import_calendar"
@@ -82,7 +89,7 @@ Labs.MenuBar {
 
         Labs.Menu {
             title: i18nc("@action:menu", "Sort Tasks")
-            enabled: mode === CalendarApplication.Todo
+            enabled: bar.mode === CalendarApplication.Todo
 
             StatefulAppLabs.NativeMenuItem {
                 actionName: "todoview_sort_by_due_date"
@@ -116,7 +123,7 @@ Labs.MenuBar {
         StatefulAppLabs.NativeMenuItem {
             actionName: "todoview_show_completed"
             application: CalendarApplication
-            enabled: mode === CalendarApplication.Todo
+            enabled: bar.mode === CalendarApplication.Todo
         }
 
         Labs.MenuSeparator {
@@ -135,12 +142,12 @@ Labs.MenuBar {
         StatefulAppLabs.NativeMenuItem {
             actionName: "move_view_backwards"
             application: CalendarApplication
-            enabled: mode & CalendarApplication.Event
+            enabled: bar.mode & CalendarApplication.Event
         }
         StatefulAppLabs.NativeMenuItem {
             actionName: "move_view_forwards"
             application: CalendarApplication
-            enabled: mode & CalendarApplication.Event
+            enabled: bar.mode & CalendarApplication.Event
         }
 
         Labs.MenuSeparator {}
@@ -148,12 +155,12 @@ Labs.MenuBar {
         StatefulAppLabs.NativeMenuItem {
             actionName: "move_view_to_today"
             application: CalendarApplication
-            enabled: mode & CalendarApplication.Event
+            enabled: bar.mode & CalendarApplication.Event
         }
         StatefulAppLabs.NativeMenuItem {
             actionName: "open_date_changer"
             application: CalendarApplication
-            enabled: mode & CalendarApplication.Event
+            enabled: bar.mode & CalendarApplication.Event
         }
     }
 
