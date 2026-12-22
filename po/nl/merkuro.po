@@ -6,16 +6,16 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kalendar\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-08 03:24+0000\n"
-"PO-Revision-Date: 2026-11-07 16:12+0100\n"
-"Last-Translator: freek <freekdekruijf@kde.nl>\n"
+"POT-Creation-Date: 2026-12-22 03:02+0000\n"
+"PO-Revision-Date: 2026-12-21 11:26+0100\n"
+"Last-Translator: Freek de Kruijf <freekdekruijf@kde.nl>\n"
 "Language-Team: \n"
 "Language: nl\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Lokalize 26.04.1\n"
+"X-Generator: Lokalize 26.12.0\n"
 
 #: calendar/calendarapplication.cpp:24 calendar/calendarapplication.cpp:28
 #: calendar/qml/MainViews/TodoView.qml:66
@@ -114,7 +114,7 @@ msgstr "Naar datum…"
 #: calendar/qml/Controls/DayTapHandler.qml:27
 #, kde-format
 msgid "New Event…"
-msgstr "Nieuwe gebeurtenis…"
+msgstr "Nieuwe afspraak…"
 
 #: calendar/calendarapplication.cpp:220
 #: calendar/qml/Controls/DayTapHandler.qml:34
@@ -507,8 +507,8 @@ msgstr "Dit is een terugkerende afspraak"
 #, kde-format
 msgid "This event has reminder"
 msgid_plural "This event has reminders"
-msgstr[0] "Deze gebeurtenis heeft een herinnering"
-msgstr[1] "Deze gebeurtenis heeft herinneringen"
+msgstr[0] "Deze afspraak heeft een herinnering"
+msgstr[1] "Deze afspraak heeft herinneringen"
 
 #: calendar/qml/Controls/IncidenceInfoContents.qml:155
 #, kde-format
@@ -1335,7 +1335,7 @@ msgid "Redo: "
 msgstr "Opnieuw: "
 
 #: calendar/qml/Drawers/MainDrawer.qml:176
-#: calendar/qml/Menus/GlobalMenuBar.qml:126 calendar/qml/Menus/MenuBar.qml:104
+#: calendar/qml/Menus/GlobalMenuBar.qml:133 calendar/qml/Menus/MenuBar.qml:104
 #, kde-format
 msgid "Refresh All Calendars"
 msgstr "Alle agenda's vernieuwen"
@@ -1533,12 +1533,12 @@ msgstr "dagen"
 #: calendar/qml/incidenceeditor/ReminderDelegate.qml:161
 #, kde-format
 msgid "before start of event"
-msgstr "voor het begin van de gebeurtenis"
+msgstr "voor het begin van de afspraak"
 
 #: calendar/qml/incidenceeditor/ReminderDelegate.qml:162
 #, kde-format
 msgid "after start of event"
-msgstr "na het begin van de gebeurtenis"
+msgstr "na het begin van de afspraak"
 
 #: calendar/qml/incidenceeditor/ReminderDelegate.qml:172
 #, kde-format
@@ -1560,7 +1560,7 @@ msgstr "Aanmaken"
 #, kde-format
 msgctxt "@action:button"
 msgid "New Event…"
-msgstr "Nieuwe gebeurtenis…"
+msgstr "Nieuwe afspraak…"
 
 #: calendar/qml/Main.qml:293
 #, kde-format
@@ -1812,7 +1812,7 @@ msgstr "Vakantiedagen"
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Display Events"
-msgstr "Gebeurtenissen tonen"
+msgstr "Afspraken tonen"
 
 #: calendar/qml/Menus/CalendarItemMenu.qml:62
 #, kde-format
@@ -1880,7 +1880,7 @@ msgctxt "@title:window"
 msgid "Choose Calendar Color"
 msgstr "Agendakleur kiezen"
 
-#: calendar/qml/Menus/GlobalMenuBar.qml:38 calendar/qml/Menus/MenuBar.qml:31
+#: calendar/qml/Menus/GlobalMenuBar.qml:45 calendar/qml/Menus/MenuBar.qml:31
 #: contacts/qml/GlobalMenuBar.qml:31 contacts/qml/MenuBar.qml:28
 #: mail/qml/app/GlobalMenuBar.qml:24 mail/qml/app/MenuBar.qml:21
 #, kde-format
@@ -1888,19 +1888,19 @@ msgctxt "@action:menu"
 msgid "View"
 msgstr "Beeld"
 
-#: calendar/qml/Menus/GlobalMenuBar.qml:84
+#: calendar/qml/Menus/GlobalMenuBar.qml:91
 #, kde-format
 msgctxt "@action:menu"
 msgid "Sort Tasks"
 msgstr "Taken sorteren"
 
-#: calendar/qml/Menus/GlobalMenuBar.qml:133 calendar/qml/Menus/MenuBar.qml:110
+#: calendar/qml/Menus/GlobalMenuBar.qml:140 calendar/qml/Menus/MenuBar.qml:110
 #, kde-format
 msgctxt "@action:menu"
 msgid "Go"
 msgstr "Ga naar"
 
-#: calendar/qml/Menus/GlobalMenuBar.qml:161 calendar/qml/Menus/MenuBar.qml:136
+#: calendar/qml/Menus/GlobalMenuBar.qml:168 calendar/qml/Menus/MenuBar.qml:136
 #: contacts/qml/GlobalMenuBar.qml:45 contacts/qml/MenuBar.qml:40
 #: mail/qml/app/GlobalMenuBar.qml:33 mail/qml/app/MenuBar.qml:29
 #: mail/qml/FolderView.qml:86
@@ -2130,12 +2130,12 @@ msgstr "Vakantieregio's"
 #: calendar/qml/Settings/ViewSettingsPage.qml:119
 #, kde-format
 msgid "Event Details"
-msgstr "Details van gebeurtenis"
+msgstr "Details van afspraak"
 
 #: calendar/qml/Settings/ViewSettingsPage.qml:128
 #, kde-format
 msgid "Open event details in"
-msgstr "Details van gebeurtenis openen in"
+msgstr "Details van afspraak openen in"
 
 #: calendar/qml/Settings/ViewSettingsPage.qml:131
 #, kde-format
@@ -2150,7 +2150,7 @@ msgstr "Zijpaneel"
 #: calendar/qml/Settings/ViewSettingsPage.qml:145
 #, kde-format
 msgid "Past event transparency"
-msgstr "Transparantie van voorbije gebeurtenis"
+msgstr "Transparantie van voorbije afspraak"
 
 #: calendar/qml/Settings/ViewSettingsPage.qml:172
 #, kde-format
@@ -2367,7 +2367,7 @@ msgstr "%1 na het begin van de afspraak"
 #: calendar/utils.cpp:51
 #, kde-format
 msgid "On event start"
-msgstr "Bij start van gebeurtenis"
+msgstr "Bij start van de afspraak"
 
 #: components/abstractmerkuroapplication.cpp:30
 #, kde-format
