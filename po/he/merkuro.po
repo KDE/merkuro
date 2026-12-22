@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: merkuro\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-21 01:03+0000\n"
+"POT-Creation-Date: 2026-12-22 01:03+0000\n"
 "PO-Revision-Date: 2026-11-08 09:01+0200\n"
 "Last-Translator: Yaron Shahrabani <sh.yaron@gmail.com>\n"
 "Language-Team: Hebrew <kde-l10n-he@kde.org>\n"
@@ -281,7 +281,7 @@ msgid "An error occurred: %1"
 msgstr "אירעה שגיאה: %1"
 
 #: calendar/incidencewrapper.cpp:207
-#: calendar/models/incidenceoccurrencemodel.cpp:367
+#: calendar/models/incidenceoccurrencemodel.cpp:392
 #: calendar/models/todosortfilterproxymodel.cpp:138
 #, kde-format
 msgid "Task"
@@ -744,7 +744,7 @@ msgstr "סגירת המגירה הראשית"
 
 #: calendar/qml/Controls/TitleDateButton.qml:31
 #: calendar/qml/Controls/TitleDateButton.qml:36
-#: calendar/qml/MainViews/SchedulePage.qml:264
+#: calendar/qml/MainViews/SchedulePage.qml:271
 #, kde-format
 msgctxt "%1 is month name, %2 is year"
 msgid "<b>%1</b> %2"
@@ -1736,19 +1736,19 @@ msgstr "החודש הקודם"
 msgid "Next Month"
 msgstr "החודש הבא"
 
-#: calendar/qml/MainViews/SchedulePage.qml:359
+#: calendar/qml/MainViews/SchedulePage.qml:366
 #, fuzzy, kde-format
 #| msgctxt "@title:group"
 #| msgid "Recent events"
 msgid "No events"
 msgstr "אירועים אחרונים"
 
-#: calendar/qml/MainViews/SchedulePage.qml:361
+#: calendar/qml/MainViews/SchedulePage.qml:368
 #, kde-format
 msgid "Nothing on the books today. Tap to add something."
 msgstr "אין שום דבר בספרים היום. אפשר לגעת כדי להוסיף משהו."
 
-#: calendar/qml/MainViews/SchedulePage.qml:362
+#: calendar/qml/MainViews/SchedulePage.qml:369
 #, kde-format
 msgid "Nothing on the books today. Click to add something."
 msgstr "אין שום דבר בספרים היום. אפשר ללחוץ כדי להוסיף משהו."
@@ -2732,37 +2732,43 @@ msgctxt "@action:inmenu"
 msgid "Export selected contacts…"
 msgstr "ייצוא אנשי הקשר הנבחרים…"
 
-#: contacts/contacteditorbackend.cpp:128
+#: contacts/contacteditorbackend.cpp:129
 #, kde-format
 msgid "The contact could not be found."
 msgstr "לא ניתן למצוא את איש הקשר."
 
-#: contacts/contacteditorbackend.cpp:166
+#: contacts/contacteditorbackend.cpp:170
 #, kde-format
 msgid "The contact address book could not be found."
 msgstr "לא ניתן למצוא את פנקס הכתובות של איש הקשר."
 
-#: contacts/contacteditorbackend.cpp:195
+#: contacts/contacteditorbackend.cpp:187
+#, fuzzy, kde-format
+#| msgid "The contact could not be found."
+msgid "The contact could not be loaded."
+msgstr "לא ניתן למצוא את איש הקשר."
+
+#: contacts/contacteditorbackend.cpp:210
 #, kde-format
 msgid "The contact is not loaded yet."
 msgstr "איש הקשר לא נטען עדיין."
 
-#: contacts/contacteditorbackend.cpp:201
+#: contacts/contacteditorbackend.cpp:216
 #, kde-format
 msgid "The contact is read-only."
 msgstr "איש הקשר הוא לקריאה בלבד."
 
-#: contacts/contacteditorbackend.cpp:201
+#: contacts/contacteditorbackend.cpp:216
 #, kde-format
 msgid "The contact is no longer available."
 msgstr "איש הקשר לא זמין עוד."
 
-#: contacts/contacteditorbackend.cpp:207
+#: contacts/contacteditorbackend.cpp:222
 #, kde-format
 msgid "The selected address book cannot store contacts."
 msgstr "פנקס הכתובות הנבחר לא יכול לאחסן אנשי קשר."
 
-#: contacts/contacteditorbackend.cpp:238
+#: contacts/contacteditorbackend.cpp:253
 #, kde-format
 msgid "No address book selected."
 msgstr "לא נבחר פנקס כתובות."

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kalendar\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-21 01:03+0000\n"
+"POT-Creation-Date: 2026-12-22 01:03+0000\n"
 "PO-Revision-Date: 2026-10-05 20:34+0200\n"
 "Last-Translator: Shinjo Park <kde@peremen.name>\n"
 "Language-Team: Korean <kde-kr@kde.org>\n"
@@ -283,7 +283,7 @@ msgid "An error occurred: %1"
 msgstr "오류 발생: %1"
 
 #: calendar/incidencewrapper.cpp:207
-#: calendar/models/incidenceoccurrencemodel.cpp:367
+#: calendar/models/incidenceoccurrencemodel.cpp:392
 #: calendar/models/todosortfilterproxymodel.cpp:138
 #, kde-format
 msgid "Task"
@@ -737,7 +737,7 @@ msgstr "주 서랍 접기"
 
 #: calendar/qml/Controls/TitleDateButton.qml:31
 #: calendar/qml/Controls/TitleDateButton.qml:36
-#: calendar/qml/MainViews/SchedulePage.qml:264
+#: calendar/qml/MainViews/SchedulePage.qml:271
 #, kde-format
 msgctxt "%1 is month name, %2 is year"
 msgid "<b>%1</b> %2"
@@ -1721,19 +1721,19 @@ msgstr "이전 달"
 msgid "Next Month"
 msgstr "다음 달"
 
-#: calendar/qml/MainViews/SchedulePage.qml:359
+#: calendar/qml/MainViews/SchedulePage.qml:366
 #, fuzzy, kde-format
 #| msgctxt "@title:group"
 #| msgid "Recent events"
 msgid "No events"
 msgstr "최근 이벤트"
 
-#: calendar/qml/MainViews/SchedulePage.qml:361
+#: calendar/qml/MainViews/SchedulePage.qml:368
 #, kde-format
 msgid "Nothing on the books today. Tap to add something."
 msgstr "오늘은 아무것도 없습니다. 추가하려면 탭하십시오."
 
-#: calendar/qml/MainViews/SchedulePage.qml:362
+#: calendar/qml/MainViews/SchedulePage.qml:369
 #, kde-format
 msgid "Nothing on the books today. Click to add something."
 msgstr "오늘은 아무것도 없습니다. 추가하려면 클릭하십시오."
@@ -2717,37 +2717,43 @@ msgctxt "@action:inmenu"
 msgid "Export selected contacts…"
 msgstr "선택한 연락처 내보내기…"
 
-#: contacts/contacteditorbackend.cpp:128
+#: contacts/contacteditorbackend.cpp:129
 #, kde-format
 msgid "The contact could not be found."
 msgstr "연락처를 찾을 수 없습니다."
 
-#: contacts/contacteditorbackend.cpp:166
+#: contacts/contacteditorbackend.cpp:170
 #, kde-format
 msgid "The contact address book could not be found."
 msgstr "연락처 주소록을 찾을 수 없습니다."
 
-#: contacts/contacteditorbackend.cpp:195
+#: contacts/contacteditorbackend.cpp:187
+#, fuzzy, kde-format
+#| msgid "The contact could not be found."
+msgid "The contact could not be loaded."
+msgstr "연락처를 찾을 수 없습니다."
+
+#: contacts/contacteditorbackend.cpp:210
 #, kde-format
 msgid "The contact is not loaded yet."
 msgstr "연락처를 불러오지 않았습니다."
 
-#: contacts/contacteditorbackend.cpp:201
+#: contacts/contacteditorbackend.cpp:216
 #, kde-format
 msgid "The contact is read-only."
 msgstr "연락처가 읽기 전용입니다."
 
-#: contacts/contacteditorbackend.cpp:201
+#: contacts/contacteditorbackend.cpp:216
 #, kde-format
 msgid "The contact is no longer available."
 msgstr "연락처를 더 이상 사용할 수 없습니다."
 
-#: contacts/contacteditorbackend.cpp:207
+#: contacts/contacteditorbackend.cpp:222
 #, kde-format
 msgid "The selected address book cannot store contacts."
 msgstr "선택한 주소록에 연락처를 저장할 수 없습니다."
 
-#: contacts/contacteditorbackend.cpp:238
+#: contacts/contacteditorbackend.cpp:253
 #, kde-format
 msgid "No address book selected."
 msgstr "선택한 주소록이 없습니다."

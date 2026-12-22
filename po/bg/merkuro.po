@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: merkuro\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-21 01:03+0000\n"
+"POT-Creation-Date: 2026-12-22 01:03+0000\n"
 "PO-Revision-Date: 2026-12-16 21:37+0100\n"
 "Last-Translator: Mincho Kondarev <mkondarev@yahoo.de>\n"
 "Language-Team: Bulgarian <kde-i18n-doc@kde.org>\n"
@@ -284,7 +284,7 @@ msgid "An error occurred: %1"
 msgstr "Възникна грешка: %1"
 
 #: calendar/incidencewrapper.cpp:207
-#: calendar/models/incidenceoccurrencemodel.cpp:367
+#: calendar/models/incidenceoccurrencemodel.cpp:392
 #: calendar/models/todosortfilterproxymodel.cpp:138
 #, kde-format
 msgid "Task"
@@ -742,7 +742,7 @@ msgstr "Затваряне на основното чекмедже"
 
 #: calendar/qml/Controls/TitleDateButton.qml:31
 #: calendar/qml/Controls/TitleDateButton.qml:36
-#: calendar/qml/MainViews/SchedulePage.qml:264
+#: calendar/qml/MainViews/SchedulePage.qml:271
 #, kde-format
 msgctxt "%1 is month name, %2 is year"
 msgid "<b>%1</b> %2"
@@ -1724,17 +1724,17 @@ msgstr "Предишен месец"
 msgid "Next Month"
 msgstr "Следващ месец"
 
-#: calendar/qml/MainViews/SchedulePage.qml:359
+#: calendar/qml/MainViews/SchedulePage.qml:366
 #, kde-format
 msgid "No events"
 msgstr "Няма събития"
 
-#: calendar/qml/MainViews/SchedulePage.qml:361
+#: calendar/qml/MainViews/SchedulePage.qml:368
 #, kde-format
 msgid "Nothing on the books today. Tap to add something."
 msgstr "Днес няма нищо по книгите. Докоснете, за да добавите нещо."
 
-#: calendar/qml/MainViews/SchedulePage.qml:362
+#: calendar/qml/MainViews/SchedulePage.qml:369
 #, kde-format
 msgid "Nothing on the books today. Click to add something."
 msgstr "Днес няма нищо по книгите. Кликнете, за да добавите нещо."
@@ -2699,37 +2699,43 @@ msgctxt "@action:inmenu"
 msgid "Export selected contacts…"
 msgstr "Експортиране на избраните контакти…"
 
-#: contacts/contacteditorbackend.cpp:128
+#: contacts/contacteditorbackend.cpp:129
 #, kde-format
 msgid "The contact could not be found."
 msgstr "Контактът не беше намерен."
 
-#: contacts/contacteditorbackend.cpp:166
+#: contacts/contacteditorbackend.cpp:170
 #, kde-format
 msgid "The contact address book could not be found."
 msgstr "Адресната книга на контактите не можа да бъде намерена."
 
-#: contacts/contacteditorbackend.cpp:195
+#: contacts/contacteditorbackend.cpp:187
+#, fuzzy, kde-format
+#| msgid "The contact could not be found."
+msgid "The contact could not be loaded."
+msgstr "Контактът не беше намерен."
+
+#: contacts/contacteditorbackend.cpp:210
 #, kde-format
 msgid "The contact is not loaded yet."
 msgstr "Контактът още не е зареден."
 
-#: contacts/contacteditorbackend.cpp:201
+#: contacts/contacteditorbackend.cpp:216
 #, kde-format
 msgid "The contact is read-only."
 msgstr "Контактът е само за четене."
 
-#: contacts/contacteditorbackend.cpp:201
+#: contacts/contacteditorbackend.cpp:216
 #, kde-format
 msgid "The contact is no longer available."
 msgstr "Контактът вече не е наличен."
 
-#: contacts/contacteditorbackend.cpp:207
+#: contacts/contacteditorbackend.cpp:222
 #, kde-format
 msgid "The selected address book cannot store contacts."
 msgstr "Избраната адресна книга не може да съхранява контакти."
 
-#: contacts/contacteditorbackend.cpp:238
+#: contacts/contacteditorbackend.cpp:253
 #, kde-format
 msgid "No address book selected."
 msgstr "Няма избрана адресна книга."

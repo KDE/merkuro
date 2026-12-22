@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kalendar\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-21 01:03+0000\n"
-"PO-Revision-Date: 2026-12-16 15:02+0100\n"
+"POT-Creation-Date: 2026-12-22 01:03+0000\n"
+"PO-Revision-Date: 2026-12-21 11:26+0100\n"
 "Last-Translator: Freek de Kruijf <freekdekruijf@kde.nl>\n"
 "Language-Team: \n"
 "Language: nl\n"
@@ -15,7 +15,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Lokalize 26.08.3\n"
+"X-Generator: Lokalize 26.12.0\n"
 
 #: calendar/calendarapplication.cpp:25 calendar/calendarapplication.cpp:29
 #: calendar/qml/MainViews/TodoView.qml:66
@@ -114,7 +114,7 @@ msgstr "Naar datum…"
 #: calendar/qml/Controls/DayTapHandler.qml:29
 #, kde-format
 msgid "New Event…"
-msgstr "Nieuwe gebeurtenis…"
+msgstr "Nieuwe afspraak…"
 
 #: calendar/calendarapplication.cpp:221
 #: calendar/qml/Controls/DayTapHandler.qml:36
@@ -285,7 +285,7 @@ msgid "An error occurred: %1"
 msgstr "Er is een fout opgetreden: %1"
 
 #: calendar/incidencewrapper.cpp:207
-#: calendar/models/incidenceoccurrencemodel.cpp:367
+#: calendar/models/incidenceoccurrencemodel.cpp:392
 #: calendar/models/todosortfilterproxymodel.cpp:138
 #, kde-format
 msgid "Task"
@@ -507,8 +507,8 @@ msgstr "Dit is een terugkerende afspraak"
 #, kde-format
 msgid "This event has reminder"
 msgid_plural "This event has reminders"
-msgstr[0] "Deze gebeurtenis heeft een herinnering"
-msgstr[1] "Deze gebeurtenis heeft herinneringen"
+msgstr[0] "Deze afspraak heeft een herinnering"
+msgstr[1] "Deze afspraak heeft herinneringen"
 
 #: calendar/qml/Controls/IncidenceInfoContents.qml:155
 #, kde-format
@@ -743,7 +743,7 @@ msgstr "Hoofdschuiflade invouwen"
 
 #: calendar/qml/Controls/TitleDateButton.qml:31
 #: calendar/qml/Controls/TitleDateButton.qml:36
-#: calendar/qml/MainViews/SchedulePage.qml:264
+#: calendar/qml/MainViews/SchedulePage.qml:271
 #, kde-format
 msgctxt "%1 is month name, %2 is year"
 msgid "<b>%1</b> %2"
@@ -905,6 +905,8 @@ msgstr ""
 msgid ""
 "This event is in several calendars. Only the copy in %1 will be deleted."
 msgstr ""
+"Deze afspraak staat in meerdere agenda's. Alleen het exemplaar in %1 wordt "
+"verwijderd."
 
 #: calendar/qml/Dialogs/DeleteIncidenceDialog.qml:81
 #, kde-format
@@ -1551,12 +1553,12 @@ msgstr "dagen"
 #: calendar/qml/incidenceeditor/ReminderDelegate.qml:161
 #, kde-format
 msgid "before start of event"
-msgstr "voor het begin van de gebeurtenis"
+msgstr "voor het begin van de afspraak"
 
 #: calendar/qml/incidenceeditor/ReminderDelegate.qml:162
 #, kde-format
 msgid "after start of event"
-msgstr "na het begin van de gebeurtenis"
+msgstr "na het begin van de afspraak"
 
 #: calendar/qml/incidenceeditor/ReminderDelegate.qml:172
 #, kde-format
@@ -1578,7 +1580,7 @@ msgstr "Aanmaken"
 #, kde-format
 msgctxt "@action:button"
 msgid "New Event…"
-msgstr "Nieuwe gebeurtenis…"
+msgstr "Nieuwe afspraak…"
 
 #: calendar/qml/Main.qml:301
 #, kde-format
@@ -1725,17 +1727,17 @@ msgstr "Vorige maand"
 msgid "Next Month"
 msgstr "Volgende maand"
 
-#: calendar/qml/MainViews/SchedulePage.qml:359
+#: calendar/qml/MainViews/SchedulePage.qml:366
 #, kde-format
 msgid "No events"
 msgstr "Geen afspraken"
 
-#: calendar/qml/MainViews/SchedulePage.qml:361
+#: calendar/qml/MainViews/SchedulePage.qml:368
 #, kde-format
 msgid "Nothing on the books today. Tap to add something."
 msgstr "Vandaag niets in de boeken. Tik om iets toe te voegen."
 
-#: calendar/qml/MainViews/SchedulePage.qml:362
+#: calendar/qml/MainViews/SchedulePage.qml:369
 #, kde-format
 msgid "Nothing on the books today. Click to add something."
 msgstr "Vandaag niets in de boeken. Klik om iets toe te voegen."
@@ -1829,7 +1831,7 @@ msgstr "Vakantiedagen"
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Display Events"
-msgstr "Gebeurtenissen tonen"
+msgstr "Afspraken tonen"
 
 #: calendar/qml/Menus/CalendarItemMenu.qml:62
 #, kde-format
@@ -2147,12 +2149,12 @@ msgstr "Vakantieregio's"
 #: calendar/qml/Settings/ViewSettingsPage.qml:119
 #, kde-format
 msgid "Event Details"
-msgstr "Details van gebeurtenis"
+msgstr "Details van afspraak"
 
 #: calendar/qml/Settings/ViewSettingsPage.qml:128
 #, kde-format
 msgid "Open event details in"
-msgstr "Details van gebeurtenis openen in"
+msgstr "Details van afspraak openen in"
 
 #: calendar/qml/Settings/ViewSettingsPage.qml:131
 #, kde-format
@@ -2167,7 +2169,7 @@ msgstr "Zijpaneel"
 #: calendar/qml/Settings/ViewSettingsPage.qml:145
 #, kde-format
 msgid "Past event transparency"
-msgstr "Transparantie van voorbije gebeurtenis"
+msgstr "Transparantie van voorbije afspraak"
 
 #: calendar/qml/Settings/ViewSettingsPage.qml:172
 #, kde-format
@@ -2384,7 +2386,7 @@ msgstr "%1 na het begin van de afspraak"
 #: calendar/utils.cpp:55
 #, kde-format
 msgid "On event start"
-msgstr "Bij start van gebeurtenis"
+msgstr "Bij start van de afspraak"
 
 #: components/abstractmerkuroapplication.cpp:31
 #, kde-format
@@ -2700,37 +2702,43 @@ msgctxt "@action:inmenu"
 msgid "Export selected contacts…"
 msgstr "Geselecteerde contactpersonen exporteren…"
 
-#: contacts/contacteditorbackend.cpp:128
+#: contacts/contacteditorbackend.cpp:129
 #, kde-format
 msgid "The contact could not be found."
 msgstr "De contactpersoon is niet gevonden."
 
-#: contacts/contacteditorbackend.cpp:166
+#: contacts/contacteditorbackend.cpp:170
 #, kde-format
 msgid "The contact address book could not be found."
 msgstr "Het adresboek met contactpersonen is niet gevonden."
 
-#: contacts/contacteditorbackend.cpp:195
+#: contacts/contacteditorbackend.cpp:187
+#, fuzzy, kde-format
+#| msgid "The contact could not be found."
+msgid "The contact could not be loaded."
+msgstr "De contactpersoon is niet gevonden."
+
+#: contacts/contacteditorbackend.cpp:210
 #, kde-format
 msgid "The contact is not loaded yet."
 msgstr "De contactpersoon is nog niet geladen."
 
-#: contacts/contacteditorbackend.cpp:201
+#: contacts/contacteditorbackend.cpp:216
 #, kde-format
 msgid "The contact is read-only."
 msgstr "De contactpersoon is alleen-lezen."
 
-#: contacts/contacteditorbackend.cpp:201
+#: contacts/contacteditorbackend.cpp:216
 #, kde-format
 msgid "The contact is no longer available."
 msgstr "De contactpersoon is niet langer beschikbaar."
 
-#: contacts/contacteditorbackend.cpp:207
+#: contacts/contacteditorbackend.cpp:222
 #, kde-format
 msgid "The selected address book cannot store contacts."
 msgstr "Het geselecteerd adresboek kan geen contactpersonen opslaan."
 
-#: contacts/contacteditorbackend.cpp:238
+#: contacts/contacteditorbackend.cpp:253
 #, kde-format
 msgid "No address book selected."
 msgstr "Geen adresboek geselecteerd."
@@ -4603,7 +4611,7 @@ msgstr "Taak aanmaken…"
 #, kde-format
 msgctxt "@action"
 msgid "Create Event…"
-msgstr "Gebeurtenis aanmaken…"
+msgstr "Afspraak aanmaken…"
 
 #: mail/qml/desktopactions/OpenMbox.qml:19
 #, kde-format

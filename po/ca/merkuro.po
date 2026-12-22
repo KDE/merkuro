@@ -9,8 +9,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: merkuro\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-21 01:03+0000\n"
-"PO-Revision-Date: 2026-12-16 12:52+0100\n"
+"POT-Creation-Date: 2026-12-22 01:03+0000\n"
+"PO-Revision-Date: 2026-12-21 10:00+0100\n"
 "Last-Translator: Josep M. Ferrer <txemaq@gmail.com>\n"
 "Language-Team: Catalan <kde-i18n-ca@kde.org>\n"
 "Language: ca\n"
@@ -289,7 +289,7 @@ msgid "An error occurred: %1"
 msgstr "S'ha produït un error: %1"
 
 #: calendar/incidencewrapper.cpp:207
-#: calendar/models/incidenceoccurrencemodel.cpp:367
+#: calendar/models/incidenceoccurrencemodel.cpp:392
 #: calendar/models/todosortfilterproxymodel.cpp:138
 #, kde-format
 msgid "Task"
@@ -748,7 +748,7 @@ msgstr "Redueix el calaix principal"
 
 #: calendar/qml/Controls/TitleDateButton.qml:31
 #: calendar/qml/Controls/TitleDateButton.qml:36
-#: calendar/qml/MainViews/SchedulePage.qml:264
+#: calendar/qml/MainViews/SchedulePage.qml:271
 #, kde-format
 msgctxt "%1 is month name, %2 is year"
 msgid "<b>%1</b> %2"
@@ -911,6 +911,8 @@ msgstr ""
 msgid ""
 "This event is in several calendars. Only the copy in %1 will be deleted."
 msgstr ""
+"Aquest esdeveniment es troba en diversos calendaris. Només se suprimirà la "
+"còpia a %1."
 
 #: calendar/qml/Dialogs/DeleteIncidenceDialog.qml:81
 #, kde-format
@@ -1732,17 +1734,17 @@ msgstr "Mes anterior"
 msgid "Next Month"
 msgstr "Mes següent"
 
-#: calendar/qml/MainViews/SchedulePage.qml:359
+#: calendar/qml/MainViews/SchedulePage.qml:366
 #, kde-format
 msgid "No events"
 msgstr "Cap esdeveniment"
 
-#: calendar/qml/MainViews/SchedulePage.qml:361
+#: calendar/qml/MainViews/SchedulePage.qml:368
 #, kde-format
 msgid "Nothing on the books today. Tap to add something."
 msgstr "Res d'avui als llibres. Toqueu per a afegir alguna cosa."
 
-#: calendar/qml/MainViews/SchedulePage.qml:362
+#: calendar/qml/MainViews/SchedulePage.qml:369
 #, kde-format
 msgid "Nothing on the books today. Click to add something."
 msgstr "Res sobre els llibres d'avui. Feu clic per a afegir alguna cosa."
@@ -2709,37 +2711,43 @@ msgctxt "@action:inmenu"
 msgid "Export selected contacts…"
 msgstr "Exporta els contactes seleccionats…"
 
-#: contacts/contacteditorbackend.cpp:128
+#: contacts/contacteditorbackend.cpp:129
 #, kde-format
 msgid "The contact could not be found."
 msgstr "No s'ha pogut trobar el contacte."
 
-#: contacts/contacteditorbackend.cpp:166
+#: contacts/contacteditorbackend.cpp:170
 #, kde-format
 msgid "The contact address book could not be found."
 msgstr "No s'ha pogut trobar la llibreta d'adreces de contactes."
 
-#: contacts/contacteditorbackend.cpp:195
+#: contacts/contacteditorbackend.cpp:187
+#, fuzzy, kde-format
+#| msgid "The contact could not be found."
+msgid "The contact could not be loaded."
+msgstr "No s'ha pogut trobar el contacte."
+
+#: contacts/contacteditorbackend.cpp:210
 #, kde-format
 msgid "The contact is not loaded yet."
 msgstr "El contacte encara no s'ha carregat."
 
-#: contacts/contacteditorbackend.cpp:201
+#: contacts/contacteditorbackend.cpp:216
 #, kde-format
 msgid "The contact is read-only."
 msgstr "El contacte només és de lectura."
 
-#: contacts/contacteditorbackend.cpp:201
+#: contacts/contacteditorbackend.cpp:216
 #, kde-format
 msgid "The contact is no longer available."
 msgstr "El contacte ja no està disponible."
 
-#: contacts/contacteditorbackend.cpp:207
+#: contacts/contacteditorbackend.cpp:222
 #, kde-format
 msgid "The selected address book cannot store contacts."
 msgstr "La llibreta d'adreces seleccionada no pot emmagatzemar contactes."
 
-#: contacts/contacteditorbackend.cpp:238
+#: contacts/contacteditorbackend.cpp:253
 #, kde-format
 msgid "No address book selected."
 msgstr "No hi ha cap llibreta d'adreces seleccionada."

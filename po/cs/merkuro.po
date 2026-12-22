@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kalendar\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-21 01:03+0000\n"
-"PO-Revision-Date: 2026-12-18 00:16+0100\n"
+"POT-Creation-Date: 2026-12-22 01:03+0000\n"
+"PO-Revision-Date: 2026-12-21 12:52+0100\n"
 "Last-Translator: Libor Filípek <libor.filipek@gmail.com>\n"
 "Language-Team: Czech <kde-i18n-doc@kde.org>\n"
 "Language: cs\n"
@@ -284,7 +284,7 @@ msgid "An error occurred: %1"
 msgstr "Vyskytla se chyba: %1"
 
 #: calendar/incidencewrapper.cpp:207
-#: calendar/models/incidenceoccurrencemodel.cpp:367
+#: calendar/models/incidenceoccurrencemodel.cpp:392
 #: calendar/models/todosortfilterproxymodel.cpp:138
 #, kde-format
 msgid "Task"
@@ -746,7 +746,7 @@ msgstr "Sbalit hlavní šuplík"
 
 #: calendar/qml/Controls/TitleDateButton.qml:31
 #: calendar/qml/Controls/TitleDateButton.qml:36
-#: calendar/qml/MainViews/SchedulePage.qml:264
+#: calendar/qml/MainViews/SchedulePage.qml:271
 #, kde-format
 msgctxt "%1 is month name, %2 is year"
 msgid "<b>%1</b> %2"
@@ -909,6 +909,8 @@ msgstr ""
 msgid ""
 "This event is in several calendars. Only the copy in %1 will be deleted."
 msgstr ""
+"Tato událost je zapsána v několika kalendářích. Bude smazána pouze kopie v "
+"%1."
 
 #: calendar/qml/Dialogs/DeleteIncidenceDialog.qml:81
 #, kde-format
@@ -1734,17 +1736,17 @@ msgstr "Předchozí měsíc"
 msgid "Next Month"
 msgstr "Příští měsíc"
 
-#: calendar/qml/MainViews/SchedulePage.qml:359
+#: calendar/qml/MainViews/SchedulePage.qml:366
 #, kde-format
 msgid "No events"
 msgstr "Žádné události"
 
-#: calendar/qml/MainViews/SchedulePage.qml:361
+#: calendar/qml/MainViews/SchedulePage.qml:368
 #, kde-format
 msgid "Nothing on the books today. Tap to add something."
 msgstr "Dnes není nic v plánu. Klepněte a přidejte něco."
 
-#: calendar/qml/MainViews/SchedulePage.qml:362
+#: calendar/qml/MainViews/SchedulePage.qml:369
 #, kde-format
 msgid "Nothing on the books today. Click to add something."
 msgstr "Dnes není nic v plánu. Klikněte a přidejte něco."
@@ -2721,37 +2723,43 @@ msgctxt "@action:inmenu"
 msgid "Export selected contacts…"
 msgstr "Exportovat vybrané kontakty…"
 
-#: contacts/contacteditorbackend.cpp:128
+#: contacts/contacteditorbackend.cpp:129
 #, kde-format
 msgid "The contact could not be found."
 msgstr "Kontakt se nepodařilo najít."
 
-#: contacts/contacteditorbackend.cpp:166
+#: contacts/contacteditorbackend.cpp:170
 #, kde-format
 msgid "The contact address book could not be found."
 msgstr "Adresář kontaktů nebyl nalezen."
 
-#: contacts/contacteditorbackend.cpp:195
+#: contacts/contacteditorbackend.cpp:187
+#, fuzzy, kde-format
+#| msgid "The contact could not be found."
+msgid "The contact could not be loaded."
+msgstr "Kontakt se nepodařilo najít."
+
+#: contacts/contacteditorbackend.cpp:210
 #, kde-format
 msgid "The contact is not loaded yet."
 msgstr "Kontakt ještě nebyl načten."
 
-#: contacts/contacteditorbackend.cpp:201
+#: contacts/contacteditorbackend.cpp:216
 #, kde-format
 msgid "The contact is read-only."
 msgstr "Kontakt je pouze pro čtení."
 
-#: contacts/contacteditorbackend.cpp:201
+#: contacts/contacteditorbackend.cpp:216
 #, kde-format
 msgid "The contact is no longer available."
 msgstr "Tento kontakt již není dostupný."
 
-#: contacts/contacteditorbackend.cpp:207
+#: contacts/contacteditorbackend.cpp:222
 #, kde-format
 msgid "The selected address book cannot store contacts."
 msgstr "Vybraná kniha adres neumožňuje ukládání kontaktů."
 
-#: contacts/contacteditorbackend.cpp:238
+#: contacts/contacteditorbackend.cpp:253
 #, kde-format
 msgid "No address book selected."
 msgstr "Nebyla vybrána žádná kniha adres."

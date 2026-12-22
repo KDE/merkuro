@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-21 01:03+0000\n"
-"PO-Revision-Date: 2026-12-16 12:28+0200\n"
+"POT-Creation-Date: 2026-12-22 01:03+0000\n"
+"PO-Revision-Date: 2026-12-21 19:05+0200\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
@@ -287,7 +287,7 @@ msgid "An error occurred: %1"
 msgstr "Сталася помилка: %1"
 
 #: calendar/incidencewrapper.cpp:207
-#: calendar/models/incidenceoccurrencemodel.cpp:367
+#: calendar/models/incidenceoccurrencemodel.cpp:392
 #: calendar/models/todosortfilterproxymodel.cpp:138
 #, kde-format
 msgid "Task"
@@ -751,7 +751,7 @@ msgstr "Згорнути бічну панель"
 
 #: calendar/qml/Controls/TitleDateButton.qml:31
 #: calendar/qml/Controls/TitleDateButton.qml:36
-#: calendar/qml/MainViews/SchedulePage.qml:264
+#: calendar/qml/MainViews/SchedulePage.qml:271
 #, kde-format
 msgctxt "%1 is month name, %2 is year"
 msgid "<b>%1</b> %2"
@@ -914,6 +914,8 @@ msgstr ""
 msgid ""
 "This event is in several calendars. Only the copy in %1 will be deleted."
 msgstr ""
+"Цю подію записано до декількох календарів. Буде вилучено лише копію її "
+"запису у %1."
 
 #: calendar/qml/Dialogs/DeleteIncidenceDialog.qml:81
 #, kde-format
@@ -1746,17 +1748,17 @@ msgstr "Попередній місяць"
 msgid "Next Month"
 msgstr "Наступний місяць"
 
-#: calendar/qml/MainViews/SchedulePage.qml:359
+#: calendar/qml/MainViews/SchedulePage.qml:366
 #, kde-format
 msgid "No events"
 msgstr "Немає подій"
 
-#: calendar/qml/MainViews/SchedulePage.qml:361
+#: calendar/qml/MainViews/SchedulePage.qml:368
 #, kde-format
 msgid "Nothing on the books today. Tap to add something."
 msgstr "На сьогодні у планах нічого немає. Натисніть, щоб додати щось."
 
-#: calendar/qml/MainViews/SchedulePage.qml:362
+#: calendar/qml/MainViews/SchedulePage.qml:369
 #, kde-format
 msgid "Nothing on the books today. Click to add something."
 msgstr "На сьогодні у планах нічого немає. Клацніть, щоб додати щось."
@@ -2741,37 +2743,43 @@ msgctxt "@action:inmenu"
 msgid "Export selected contacts…"
 msgstr "Експортувати позначені контакти…"
 
-#: contacts/contacteditorbackend.cpp:128
+#: contacts/contacteditorbackend.cpp:129
 #, kde-format
 msgid "The contact could not be found."
 msgstr "Не вдалося знайти запис контакту."
 
-#: contacts/contacteditorbackend.cpp:166
+#: contacts/contacteditorbackend.cpp:170
 #, kde-format
 msgid "The contact address book could not be found."
 msgstr "Не вдалося знайти адресну книгу контактів."
 
-#: contacts/contacteditorbackend.cpp:195
+#: contacts/contacteditorbackend.cpp:187
+#, fuzzy, kde-format
+#| msgid "The contact could not be found."
+msgid "The contact could not be loaded."
+msgstr "Не вдалося знайти запис контакту."
+
+#: contacts/contacteditorbackend.cpp:210
 #, kde-format
 msgid "The contact is not loaded yet."
 msgstr "Запис контакту ще не завантажено."
 
-#: contacts/contacteditorbackend.cpp:201
+#: contacts/contacteditorbackend.cpp:216
 #, kde-format
 msgid "The contact is read-only."
 msgstr "Запис контакту призначено лише для читання."
 
-#: contacts/contacteditorbackend.cpp:201
+#: contacts/contacteditorbackend.cpp:216
 #, kde-format
 msgid "The contact is no longer available."
 msgstr "Доступ до запису контакту втрачено."
 
-#: contacts/contacteditorbackend.cpp:207
+#: contacts/contacteditorbackend.cpp:222
 #, kde-format
 msgid "The selected address book cannot store contacts."
 msgstr "У вибраній адресній книзі не можна зберігати записи контактів."
 
-#: contacts/contacteditorbackend.cpp:238
+#: contacts/contacteditorbackend.cpp:253
 #, kde-format
 msgid "No address book selected."
 msgstr "Немає вибраної адресної книги."
