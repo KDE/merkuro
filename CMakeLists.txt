@@ -27,6 +27,7 @@ set(AKONADICONTACT_LIB_VERSION "6.9.40")
 set(KMBOX_LIB_VERSION "6.9.40")
 set(LIBKDEPIM_LIB_VERSION "6.9.40")
 set(PIMCOMMON_LIB_VERSION "6.9.40")
+set(LIBKSIEVE_LIB_VERSION "6.9.42")
 set(KPIM_LIBKLEO_VERSION "6.9.40")
 
 
@@ -93,6 +94,7 @@ find_package(KF6 ${KF_MIN_VERSION} REQUIRED COMPONENTS
     ItemModels
     Kirigami
     KIO
+    SyntaxHighlighting
     QQC2DesktopStyle
     WindowSystem
     XmlGui
@@ -103,6 +105,7 @@ if (NOT WIN32 AND NOT APPLE)
     find_package(KF6 ${KF_MIN_VERSION} REQUIRED COMPONENTS Purpose)
 endif()
 find_package(KF6KirigamiAddons 1.4.0 REQUIRED)
+find_package(Qt6Keychain CONFIG REQUIRED)
 set_package_properties(KF6QQC2DesktopStyle PROPERTIES
     TYPE RUNTIME
 )
@@ -132,6 +135,8 @@ find_package(KPim6IdentityManagementQuick ${IDENTITYMANAGEMENT_LIB_VERSION} REQU
 find_package(KPim6MailTransport ${MAILTRANSPORT_LIB_VERSION} REQUIRED)
 find_package(KPim6MimeTreeParserCore ${MIMETREEPARSER_LIB_VERSION} REQUIRED)
 find_package(KPim6Mbox ${KMBOX_LIB_VERSION} REQUIRED)
+find_package(KPim6KManageSieve ${LIBKSIEVE_LIB_VERSION} CONFIG REQUIRED)
+find_package(KPim6KSieve ${LIBKSIEVE_LIB_VERSION} CONFIG REQUIRED)
 find_package(KF6Mime ${KF_MIN_VERSION} CONFIG REQUIRED)
 find_package(KPim6Libkdepim ${LIBKDEPIM_LIB_VERSION} CONFIG REQUIRED)
 find_package(KPim6PimCommonAkonadi ${PIMCOMMON_LIB_VERSION} CONFIG REQUIRED)

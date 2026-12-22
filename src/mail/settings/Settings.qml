@@ -6,8 +6,11 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import org.kde.kirigamiaddons.settings as KirigamiSettings
 import org.kde.ki18n
+import org.kde.merkuro.mail.sieve as Sieve
 
 KirigamiSettings.ConfigurationView {
+    id: root
+
     objectName: "settingsPage"
     modules: [
         KirigamiSettings.ConfigurationModule {
@@ -19,6 +22,14 @@ KirigamiSettings.ConfigurationView {
             }
         },
         KirigamiSettings.ConfigurationModule {
+            moduleId: "sieve"
+            text: KI18n.i18nc("@title", "Server Filters")
+            icon.name: "view-filter"
+            page: function(): Component {
+                return root.sievePage;
+            }
+        },
+        KirigamiSettings.ConfigurationModule {
             moduleId: "messageViewer"
             text: KI18n.i18nc("@title", "Message Viewer")
             icon.name: "mail-read"
@@ -27,4 +38,8 @@ KirigamiSettings.ConfigurationView {
             }
         }
     ]
+
+    readonly property Component sievePage: Component {
+        Sieve.SieveSettingsPage {}
+    }
 }

@@ -20,9 +20,12 @@ qt_add_qml_module(mail_settings
         org.kde.kirigamiaddons.settings
         org.kde.mailtransport
         org.kde.merkuro.mail
+        org.kde.merkuro.mail.sieve
     QML_FILES
         AccountSettingsPage.qml
         MessageViewerSettingsPage.qml
         Settings.qml
         TransportConfigurationForm.qml
 )
+
+target_link_libraries(mail_settings PRIVATE mail_sieveplugin)

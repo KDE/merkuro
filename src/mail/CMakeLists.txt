@@ -1,6 +1,7 @@
 # SPDX-FileCopyrightText: 2022 Carl Schwan <carl@carlschwan.eu>
 # SPDX-License-Identifier: BSD-2-Clause
 
+add_subdirectory(sieve)
 add_subdirectory(settings)
 
 set(merkuro_mail_SRCS
