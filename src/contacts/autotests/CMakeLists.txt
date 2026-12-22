@@ -49,6 +49,12 @@ ecm_add_test(contactgroupmodeltest.cpp
     NAME_PREFIX "merkuro-contact-"
 )
 
+ecm_add_test(contactmetadatatest.cpp
+    TEST_NAME contactmetadatatest
+    LINK_LIBRARIES merkuro_contact Qt::Test
+    NAME_PREFIX "merkuro-contact-"
+)
+
 if(UNIX)
     add_akonadi_isolated_test(SOURCE addressee_wrapper_test.cpp
         LINK_LIBRARIES merkuro_contact Qt::Test

@@ -15,12 +15,8 @@ ContactMetaData::~ContactMetaData() = default;
 
 void ContactMetaData::load(const Akonadi::Item &contact)
 {
-    if (!contact.hasAttribute("contactmetadata")) {
-        return;
-    }
     const auto attribute = contact.attribute<ContactMetaDataAttribute>();
-    const QVariantMap metaData = attribute->metaData();
-    loadMetaData(metaData);
+    loadMetaData(attribute ? attribute->metaData() : QVariantMap());
 }
 
 void ContactMetaData::store(Akonadi::Item &contact)
@@ -44,7 +40,7 @@ QVariantMap ContactMetaData::storeMetaData() const
         metaData.insert(u"DisplayNameMode"_s, QVariant(m_displayNameMode));
     }
 
-    if (m_customFieldDescriptions.isEmpty()) {
+    if (!m_customFieldDescriptions.isEmpty()) {
         metaData.insert(u"CustomFieldDescriptions"_s, m_customFieldDescriptions);
     }
     return metaData;
