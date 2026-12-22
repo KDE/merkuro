@@ -32,13 +32,13 @@ FormCard.FormCard {
 
             required property int index
             required property int typeValue
-            required property int type
             required property var model
 
             Layout.fillWidth: true
 
             contentItem: RowLayout {
                 QQC2.ComboBox {
+                    objectName: "phoneTypeCombo" + phoneDelegate.index
                     model: ListModel {id: phoneTypeModel; dynamicRoles: true }
                     Component.onCompleted: {
                         [
@@ -63,10 +63,11 @@ FormCard.FormCard {
                     }
                     textRole: "text"
                     valueRole: "value"
-                    onCurrentValueChanged: phoneDelegate.type = currentValue
+                    onActivated: index => phoneDelegate.model.typeValue = valueAt(index)
                 }
                 QQC2.TextField {
                     id: phoneField
+                    objectName: "phoneField" + phoneDelegate.index
                     text: phoneDelegate.model.display
                     inputMethodHints: Qt.ImhDialableCharactersOnly
                     Layout.fillWidth: true

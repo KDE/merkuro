@@ -54,18 +54,25 @@ QVariant PhoneModel::data(const QModelIndex &idx, int role) const
 
 bool PhoneModel::setData(const QModelIndex &index, const QVariant &value, int role)
 {
-    auto phoneNumber = m_phoneNumbers[index.row()];
+    if (!checkIndex(index, CheckIndexOption::IndexIsValid)) {
+        return false;
+    }
+
+    auto &phoneNumber = m_phoneNumbers[index.row()];
     switch (role) {
     case Qt::DisplayRole:
     case PhoneNumberRole:
         phoneNumber.setNumber(value.toString());
         Q_EMIT changed(m_phoneNumbers);
         return true;
-    case TypeRole:
-    case TypeValueRole:
-        phoneNumber.setType((KContacts::PhoneNumber::Type)value.toInt());
+    case TypeValueRole: {
+        // The type list has no entry for Pref
+        auto type = KContacts::PhoneNumber::Type::fromInt(value.toInt());
+        type.setFlag(KContacts::PhoneNumber::Pref, phoneNumber.isPreferred());
+        phoneNumber.setType(type);
         Q_EMIT changed(m_phoneNumbers);
         return true;
+    }
     }
     return false;
 }
