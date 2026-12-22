@@ -71,6 +71,11 @@ Akonadi::Item ContactManager::getItem(qint64 itemId)
     return item;
 }
 
+bool ContactManager::canChangeItem(qint64 itemId) const
+{
+    return m_repository->canChangeItem(Akonadi::Item(itemId));
+}
+
 KJob *ContactManager::deleteItem(const Akonadi::Item &item)
 {
     return new Akonadi::ItemDeleteJob(item);

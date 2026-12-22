@@ -19,6 +19,7 @@ class BirthdayCalendar;
 namespace Akonadi
 {
 class ChangeRecorder;
+class Item;
 class ContactsTreeModel;
 class ETMViewStateSaver;
 class EntityMimeTypeFilterModel;
@@ -37,6 +38,8 @@ public:
     QAbstractItemModel *contactCollections() const;
     ContactListProxyModel *filteredContacts() const;
     qint64 selectedCollectionId() const;
+    /// False if the address book of @p item does not allow changing it. True for an item the model does not hold.
+    bool canChangeItem(const Akonadi::Item &item) const;
     bool showBirthdays() const;
     void setShowBirthdays(bool enabled);
     QColor collectionColor(qint64 collectionId) const;

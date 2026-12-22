@@ -196,6 +196,15 @@ private Q_SLOTS:
         repository.reset();
     }
 
+    void repositoryKnowsReadOnlyAddressBooks()
+    {
+        ContactRepository repository;
+        QTRY_VERIFY_WITH_TIMEOUT(!repository.canChangeItem(m_readOnlyContactItem), 5000);
+        QTRY_VERIFY_WITH_TIMEOUT(!repository.canChangeItem(m_readOnlyContactGroupItem), 5000);
+        QVERIFY(repository.canChangeItem(m_contactItem));
+        QVERIFY(repository.canChangeItem(Akonadi::Item(999997)));
+    }
+
     void selectingAddressBookShowsOnlyItsContacts()
     {
         auto *collections = m_repository->contactCollections();

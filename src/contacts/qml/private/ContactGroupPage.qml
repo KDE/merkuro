@@ -37,6 +37,7 @@ Kirigami.ScrollablePage {
     actions: Kirigami.Action {
         icon.name: "document-edit"
         text: KI18n.i18nc("@action:button", "Edit")
+        enabled: ContactManager.canChangeItem(page.itemId)
         onTriggered: page.openEditor()
     }
 

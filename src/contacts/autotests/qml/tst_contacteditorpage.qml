@@ -4,6 +4,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import QtQuick.Controls as QQC2
 import QtTest
 
 import org.kde.merkuro.contact
@@ -213,6 +214,18 @@ TestCase {
         submitAction.trigger()
 
         compare(page.contactEditor.contact.emailModel.rowCount(), 1)
+    }
+
+    function test_readOnlyContactCannotBeSaved(): void {
+        tryVerify(() => contactTestItemProvider.id(contactTestItemProvider.readOnlyItem) >= 0, 5000)
+        const page = createTemporaryObject(pageComponent, testCase, {mode: ContactEditor.EditMode})
+        page.item = contactTestItemProvider.readOnlyItem
+        tryCompare(page.contactEditor.contact, "formattedName", "Grace Hopper")
+        tryCompare(page.contactEditor, "isReadOnly", true)
+
+        verify(!findChild(page, "submitAction").enabled)
+        verify(!findChild(page, "saveButton").enabled)
+        verify(findChild(page, "buttonBox").standardButton(QQC2.DialogButtonBox.Cancel).enabled)
     }
 
     function test_itemChangedExternallyOpensDialog(): void {

@@ -50,6 +50,7 @@ FormCard.FormCardPage {
         Kirigami.Action {
             icon.name: "document-edit"
             text: KI18n.i18nc("@action:inmenu", "Edit")
+            enabled: ContactManager.canChangeItem(page.itemId)
             onTriggered: page.openEditor()
         },
         Kirigami.Action {
