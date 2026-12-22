@@ -85,6 +85,24 @@ TestCase {
         compare(addButton.enabled, true)
     }
 
+    function test_phoneEditsAreStored(): void {
+        const page = createTemporaryObject(pageComponent, testCase)
+        const contact = page.contactEditor.contact
+        contact.phoneModel.addPhoneNumber("+49 123 456", PhoneModel.Cell)
+        const phoneField = findChild(page, "phoneField0")
+        const typeCombo = findChild(page, "phoneTypeCombo0")
+        verify(phoneField)
+        verify(typeCombo)
+        compare(typeCombo.currentValue, PhoneModel.Cell)
+
+        phoneField.text = "+49 654 321"
+        typeCombo.activated(typeCombo.indexOfValue(PhoneModel.Work))
+
+        compare(contact.phoneNumbers.length, 1)
+        compare(contact.phoneNumbers[0].number, "+49 654 321")
+        compare(contact.phoneNumbers[0].type, PhoneModel.Work)
+    }
+
     function test_instantMessengerFieldAcceptsInput(): void {
         const page = createTemporaryObject(pageComponent, testCase)
         const usernameField = findChild(page, "newUsernameField")

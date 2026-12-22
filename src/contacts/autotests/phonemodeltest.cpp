@@ -5,6 +5,7 @@
 #include <KContacts/PhoneNumber>
 #include <KLocalizedString>
 #include <QObject>
+#include <QSignalSpy>
 #include <QTest>
 using namespace Qt::Literals::StringLiterals;
 class PhoneModelTest : public QObject
@@ -62,6 +63,29 @@ private Q_SLOTS:
         phoneNumber1 = phoneModel.data(zeroIndex, role).toString();
 
         QCOMPARE(phoneNumber1, u"+44 203 514 2299"_s);
+    }
+
+    void testEditing()
+    {
+        KContacts::Addressee addressee;
+        addressee.setPhoneNumbers({KContacts::PhoneNumber(u"+49 721 605605-0"_s, KContacts::PhoneNumber::Home | KContacts::PhoneNumber::Pref)});
+        PhoneModel phoneModel;
+        phoneModel.loadContact(addressee);
+        QSignalSpy changed(&phoneModel, &PhoneModel::changed);
+
+        const auto index = phoneModel.index(0, 0);
+        QVERIFY(phoneModel.setData(index, u"+44 203 514 2299"_s, PhoneModel::PhoneNumberRole));
+        QVERIFY(phoneModel.setData(index, PhoneModel::Work, PhoneModel::TypeValueRole));
+        QVERIFY(!phoneModel.setData(phoneModel.index(1, 0), u"+1"_s, PhoneModel::PhoneNumberRole));
+        QCOMPARE(changed.count(), 2);
+
+        phoneModel.storeContact(addressee);
+        const auto stored = addressee.phoneNumbers();
+        QCOMPARE(stored.count(), 1);
+        QCOMPARE(stored.at(0).number(), u"+44 203 514 2299"_s);
+        // The type list has no entry for Pref, so an edit keeps it
+        QCOMPARE(stored.at(0).type(), KContacts::PhoneNumber::Work | KContacts::PhoneNumber::Pref);
+        QCOMPARE(changed.last().first().value<KContacts::PhoneNumber::List>(), stored);
     }
 };
 
