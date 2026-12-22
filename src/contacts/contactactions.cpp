@@ -171,9 +171,7 @@ void ContactActions::setActionState()
         return;
     }
 
-    if (m_selectionModel->selectedIndexes().size() > 1) {
-        m_contactEditAction->setEnabled(false);
-    }
+    m_contactEditAction->setEnabled(m_selectionModel->selectedIndexes().size() <= 1);
 }
 
 void ContactActions::moveTo(const Akonadi::Item::List &items, const Akonadi::Collection &destination)
