@@ -98,8 +98,13 @@ void AddresseeWrapper::setAddresseeItem(const Akonadi::Item &addresseeItem)
         auto job = new Akonadi::ItemFetchJob(addresseeItem);
         job->fetchScope().fetchFullPayload();
         connect(job, &Akonadi::ItemFetchJob::result, this, [this](KJob *job) {
-            auto fetchJob = qobject_cast<Akonadi::ItemFetchJob *>(job);
-            auto item = fetchJob->items().at(0);
+            const auto fetchJob = qobject_cast<Akonadi::ItemFetchJob *>(job);
+            if (job->error() || fetchJob->items().isEmpty()) {
+                qCWarning(MERKURO_CONTACT_LOG) << "Could not fetch the contact:" << job->errorString();
+                return;
+            }
+
+            const auto item = fetchJob->items().constFirst();
             if (item.hasPayload<KContacts::Addressee>()) {
                 setAddressee(item.payload<KContacts::Addressee>());
                 Q_EMIT addresseeItemChanged();

@@ -16,6 +16,7 @@
 #include <KJob>
 #include <QAbstractItemModel>
 #include <QItemSelectionModel>
+#include <QRegularExpression>
 #include <QSignalSpy>
 #include <QTest>
 #include <akonadi/qtest_akonadi.h>
@@ -277,6 +278,20 @@ private Q_SLOTS:
         QCOMPARE(savingChanged.count(), 2);
         QVERIFY(!editor.saving());
         QVERIFY(errors.isEmpty());
+    }
+
+    void wrapperSurvivesMissingItem()
+    {
+        AddresseeWrapper wrapper;
+        QSignalSpy itemChanged(&wrapper, &AddresseeWrapper::addresseeItemChanged);
+        QTest::ignoreMessage(QtWarningMsg, QRegularExpression(u"Could not fetch the contact"_s));
+        wrapper.setAddresseeItem(Akonadi::Item(999997));
+
+        // Jobs of a session run in order, so the wrapper's fetch is done when this one is
+        auto job = new Akonadi::ItemFetchJob(Akonadi::Item(999997), this);
+        QSignalSpy result(job, &KJob::result);
+        QVERIFY(result.wait(5000));
+        QVERIFY(itemChanged.isEmpty());
     }
 
     void editorsReportFetchErrors()
