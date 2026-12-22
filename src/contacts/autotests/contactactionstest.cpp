@@ -4,6 +4,9 @@
 #include "../contactactions.h"
 #include "../contactapplication.h"
 
+#include <Akonadi/Collection>
+#include <Akonadi/EntityTreeModel>
+
 #include <QAction>
 #include <QItemSelectionModel>
 #include <QStandardItemModel>
@@ -39,6 +42,32 @@ private Q_SLOTS:
 
         selectionModel.select(model.index(2, 0), QItemSelectionModel::ClearAndSelect);
         QVERIFY(editAction->isEnabled());
+    }
+
+    void editIsDisabledInReadOnlyAddressBook()
+    {
+        ContactApplication application;
+        ContactActions actions;
+        actions.setContactApplication(&application);
+        QStandardItemModel model(2, 1);
+        Akonadi::Collection addressBook(1);
+        addressBook.setRights(Akonadi::Collection::CanChangeItem);
+        model.setData(model.index(0, 0), QVariant::fromValue(addressBook), Akonadi::EntityTreeModel::ParentCollectionRole);
+        addressBook.setRights(Akonadi::Collection::ReadOnly);
+        model.setData(model.index(1, 0), QVariant::fromValue(addressBook), Akonadi::EntityTreeModel::ParentCollectionRole);
+        QItemSelectionModel selectionModel(&model);
+        actions.setSelectionModel(&selectionModel);
+        const auto editAction = application.action(u"contact_edit"_s);
+        QVERIFY(editAction);
+
+        selectionModel.setCurrentIndex(model.index(1, 0), QItemSelectionModel::Current);
+        QVERIFY(!editAction->isEnabled());
+
+        selectionModel.select(model.index(0, 0), QItemSelectionModel::ClearAndSelect);
+        QVERIFY(editAction->isEnabled());
+
+        selectionModel.select(model.index(1, 0), QItemSelectionModel::ClearAndSelect);
+        QVERIFY(!editAction->isEnabled());
     }
 };
 

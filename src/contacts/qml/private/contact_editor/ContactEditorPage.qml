@@ -46,7 +46,7 @@ FormCard.FormCardPage {
     data: QQC2.Action {
         id: submitAction
         objectName: "submitAction"
-        enabled: contactEditor.contact.formattedName.length > 0
+        enabled: contactEditor.contact.formattedName.length > 0 && !contactEditor.isReadOnly
         shortcut: "Return"
         onTriggered: {
             if (phoneEditorId.phoneText.length > 0) {
@@ -68,7 +68,7 @@ FormCard.FormCardPage {
         return KI18n.i18n("Edit Contact");
     }
 
-    enabled: !contactEditor.isReadOnly && !contactEditor.saving
+    enabled: !contactEditor.saving
 
     //property FileDialog fileDialog: FileDialog {
     //    id: fileDialog
@@ -203,14 +203,16 @@ FormCard.FormCardPage {
         }
 
         QQC2.DialogButtonBox {
+            objectName: "buttonBox"
             Layout.fillWidth: true
 
             standardButtons: QQC2.DialogButtonBox.Cancel
 
             QQC2.Button {
+                objectName: "saveButton"
                 icon.name: root.mode === ContactEditor.EditMode ? "document-save" : "list-add"
                 text: root.mode === ContactEditor.EditMode ? KI18n.i18n("Save") : KI18n.i18n("Add")
-                enabled: contactEditor.contact.formattedName.length > 0 && !contactEditor.saving
+                enabled: submitAction.enabled && !contactEditor.saving
                 QQC2.DialogButtonBox.buttonRole: QQC2.DialogButtonBox.AcceptRole
             }
 

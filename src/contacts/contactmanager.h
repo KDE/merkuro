@@ -44,6 +44,7 @@ public:
     void setShowBirthdays(bool enabled);
 
     Q_INVOKABLE Akonadi::Item getItem(qint64 itemId);
+    Q_INVOKABLE bool canChangeItem(qint64 itemId) const;
     Q_INVOKABLE qint64 selectedCollectionId() const;
     Q_INVOKABLE void setContactFilter(const QString &filter);
 

@@ -15,6 +15,8 @@
 #include <Akonadi/ETMViewStateSaver>
 #include <Akonadi/EntityDisplayAttribute>
 #include <Akonadi/EntityMimeTypeFilterModel>
+#include <Akonadi/EntityTreeModel>
+#include <Akonadi/Item>
 #include <Akonadi/ItemFetchScope>
 #include <Akonadi/SelectionProxyModel>
 #include <Akonadi/Session>
@@ -231,6 +233,16 @@ void ContactRepository::setShowBirthdays(bool enabled)
         m_filteredContacts->setBirthdays(m_birthdayCalendar->birthdays());
     }
     m_filteredContacts->setBirthdaysOnly(enabled);
+}
+
+bool ContactRepository::canChangeItem(const Akonadi::Item &item) const
+{
+    const auto indexes = Akonadi::EntityTreeModel::modelIndexesForItem(m_contactModel, item);
+    if (indexes.isEmpty()) {
+        return true;
+    }
+    const auto addressBook = indexes.constFirst().data(Akonadi::EntityTreeModel::ParentCollectionRole).value<Akonadi::Collection>();
+    return addressBook.rights().testFlag(Akonadi::Collection::CanChangeItem);
 }
 
 qint64 ContactRepository::selectedCollectionId() const

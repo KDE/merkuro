@@ -171,7 +171,11 @@ void ContactActions::setActionState()
         return;
     }
 
-    m_contactEditAction->setEnabled(m_selectionModel->selectedIndexes().size() <= 1);
+    const auto indexes = m_selectionModel->selectedIndexes();
+    const auto index = indexes.isEmpty() ? m_selectionModel->currentIndex() : indexes.constFirst();
+    const auto addressBook = index.data(Akonadi::EntityTreeModel::ParentCollectionRole).value<Akonadi::Collection>();
+    const bool readOnly = addressBook.isValid() && !addressBook.rights().testFlag(Akonadi::Collection::CanChangeItem);
+    m_contactEditAction->setEnabled(indexes.size() <= 1 && !readOnly);
 }
 
 void ContactActions::moveTo(const Akonadi::Item::List &items, const Akonadi::Collection &destination)

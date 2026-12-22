@@ -21,11 +21,44 @@ class ContactTestItemProvider : public QObject
 {
     Q_OBJECT
     Q_PROPERTY(Akonadi::Item item READ item NOTIFY itemChanged)
+    Q_PROPERTY(Akonadi::Item readOnlyItem READ readOnlyItem NOTIFY readOnlyItemChanged)
 
 public:
     Akonadi::Item item() const
     {
         return m_item;
+    }
+
+    Akonadi::Item readOnlyItem() const
+    {
+        return m_readOnlyItem;
+    }
+
+    // Looks up the contact of the read-only address book in the test data
+    void fetchReadOnlyContact()
+    {
+        auto job = new Akonadi::CollectionFetchJob(Akonadi::Collection::root(), Akonadi::CollectionFetchJob::Recursive);
+        connect(job, &KJob::result, this, [this, job] {
+            for (const auto &collection : job->collections()) {
+                if (collection.name() != QStringLiteral("Read-only Contacts")) {
+                    continue;
+                }
+
+                auto itemJob = new Akonadi::ItemFetchJob(collection);
+                connect(itemJob, &KJob::result, this, [this, itemJob] {
+                    for (const auto &item : itemJob->items()) {
+                        if (item.mimeType() == KContacts::Addressee::mimeType()) {
+                            m_readOnlyItem = item;
+                            Q_EMIT readOnlyItemChanged();
+                            return;
+                        }
+                    }
+                    QTimer::singleShot(100, this, &ContactTestItemProvider::fetchReadOnlyContact);
+                });
+                return;
+            }
+            QTimer::singleShot(100, this, &ContactTestItemProvider::fetchReadOnlyContact);
+        });
     }
 
     Q_INVOKABLE void createContact()
@@ -95,6 +128,11 @@ public:
         });
     }
 
+    Q_INVOKABLE qint64 id(const Akonadi::Item &item) const
+    {
+        return item.id();
+    }
+
     Q_INVOKABLE int revision(const Akonadi::Item &item) const
     {
         return item.revision();
@@ -111,12 +149,14 @@ public:
 
 Q_SIGNALS:
     void itemChanged();
+    void readOnlyItemChanged();
     void errorOccurred(const QString &message);
     void itemModifiedExternally(int revision);
     void itemExistenceChecked(bool exists);
 
 private:
     Akonadi::Item m_item;
+    Akonadi::Item m_readOnlyItem;
 };
 
 class QmlTestSetup : public QObject
@@ -131,6 +171,7 @@ public Q_SLOTS:
         KLocalization::setupLocalizedContext(engine);
         engine->rootContext()->setContextProperty(QStringLiteral("contactTestItemProvider"), &m_itemProvider);
         m_itemProvider.createContact();
+        m_itemProvider.fetchReadOnlyContact();
     }
 };
 
