@@ -5,7 +5,6 @@ import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls as QQC2
 import org.kde.kirigami as Kirigami
-import Qt5Compat.GraphicalEffects
 
 import org.kde.merkuro.calendar as Calendar
 import org.kde.merkuro.components as MerkuroComponents
@@ -201,15 +200,6 @@ Column {
         width: viewColumn.width
         height: viewColumn.gridLineWidth
         z: -1
-
-        RectangularGlow {
-            anchors.fill: parent
-            z: -1
-            glowRadius: 5
-            spread: 0.3
-            color: Qt.rgba(0.0, 0.0, 0.0, 0.15)
-            visible: !allDayViewLoader.active
-        }
     }
 
     Item {
