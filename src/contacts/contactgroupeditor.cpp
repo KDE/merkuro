@@ -112,15 +112,13 @@ void ContactGroupEditorPrivate::parentCollectionFetchDone(KJob *job)
 
     const Akonadi::Collection parentCollection = fetchJob->collections().at(0);
     if (parentCollection.isValid()) {
-        mReadOnly = !(parentCollection.rights() & Collection::CanChangeItem);
+        mParent->setReadOnly(!(parentCollection.rights() & Collection::CanChangeItem));
     }
     mCollection = parentCollection;
     Q_EMIT mParent->collectionChanged();
 
     const auto group = mItem.payload<KContacts::ContactGroup>();
     loadContactGroup(group);
-
-    mParent->setReadOnly(mReadOnly);
 }
 
 void ContactGroupEditorPrivate::storeDone(KJob *job)

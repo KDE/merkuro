@@ -26,4 +26,25 @@ END:VCARD
   <collection rid="other-contacts" name="Other Contacts" content="inode/directory,text/directory">
     <attribute type="AccessRights">wcW</attribute>
   </collection>
+  <collection rid="read-only-contacts" name="Read-only Contacts" content="inode/directory,text/directory">
+    <!-- Link only: its items cannot be changed -->
+    <attribute type="AccessRights">l</attribute>
+    <item rid="grace" mimetype="text/directory">
+      <payload>
+BEGIN:VCARD
+VERSION:3.0
+UID:grace-hopper
+FN:Grace Hopper
+N:Hopper;Grace;;;
+END:VCARD
+      </payload>
+    </item>
+    <item rid="colleagues" mimetype="application/x-vnd.kde.contactgroup">
+      <payload><![CDATA[
+        <contactGroup uid="colleagues" name="Colleagues">
+          <contactData name="Ada Lovelace" email="ada@example.org"/>
+        </contactGroup>
+      ]]></payload>
+    </item>
+  </collection>
 </knut>
