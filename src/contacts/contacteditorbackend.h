@@ -80,7 +80,7 @@ class MERKURO_CONTACT_EXPORT ContactEditorBackend : public QObject
     Q_PROPERTY(AddresseeWrapper *contact READ contact NOTIFY contactChanged NOTIFY modeChanged)
     Q_PROPERTY(Akonadi::Item item READ item WRITE setItem NOTIFY itemChanged)
     Q_PROPERTY(qint64 collectionId READ collectionId WRITE setCollectionId NOTIFY collectionChanged)
-    Q_PROPERTY(bool isReadOnly READ isReadOnly NOTIFY addresseeChanged NOTIFY modeChanged)
+    Q_PROPERTY(bool isReadOnly READ isReadOnly NOTIFY isReadOnlyChanged)
     Q_PROPERTY(bool saving READ saving NOTIFY savingChanged)
 
 public:

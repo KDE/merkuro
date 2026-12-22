@@ -42,32 +42,25 @@ private Q_SLOTS:
         QVERIFY(collectionResult.wait(5000));
         QVERIFY2(!collectionJob->error(), qPrintable(collectionJob->errorString()));
 
+        Akonadi::Collection readOnlyContactCollection;
         for (const auto &collection : collectionJob->collections()) {
             if (collection.name() == u"Contacts") {
                 m_contactCollection = collection;
             } else if (collection.name() == u"Other Contacts") {
                 m_otherContactCollection = collection;
+            } else if (collection.name() == u"Read-only Contacts") {
+                readOnlyContactCollection = collection;
             }
         }
         QVERIFY(m_contactCollection.isValid());
         QVERIFY(m_otherContactCollection.isValid());
+        QVERIFY(readOnlyContactCollection.isValid());
 
-        auto itemJob = new Akonadi::ItemFetchJob(m_contactCollection, this);
-        itemJob->fetchScope().fetchFullPayload();
-        QSignalSpy itemResult(itemJob, &KJob::result);
-        QVERIFY(itemResult.wait(3000));
-        QVERIFY2(!itemJob->error(), qPrintable(itemJob->errorString()));
-        QVERIFY(!itemJob->items().isEmpty());
-
-        for (const auto &item : itemJob->items()) {
-            if (item.mimeType() == KContacts::Addressee::mimeType()) {
-                m_contactItem = item;
-            } else if (item.mimeType() == KContacts::ContactGroup::mimeType()) {
-                m_contactGroupItem = item;
-            }
+        fetchContactAndGroup(m_contactCollection, m_contactItem, m_contactGroupItem);
+        if (QTest::currentTestFailed()) {
+            return;
         }
-        QVERIFY(m_contactItem.isValid());
-        QVERIFY(m_contactGroupItem.isValid());
+        fetchContactAndGroup(readOnlyContactCollection, m_readOnlyContactItem, m_readOnlyContactGroupItem);
     }
 
     void editorLoadsAndStoresContact()
@@ -311,6 +304,25 @@ private Q_SLOTS:
         QCOMPARE(groupErrors.count(), 1);
     }
 
+    void editorsNotifyWhenAddressBookIsReadOnly()
+    {
+        ContactEditorBackend contactEditor;
+        contactEditor.setMode(ContactEditorBackend::EditMode);
+        // The signal a QML binding on isReadOnly listens to
+        const auto isReadOnly = contactEditor.metaObject()->property(contactEditor.metaObject()->indexOfProperty("isReadOnly"));
+        QSignalSpy contactReadOnlyChanged(&contactEditor, isReadOnly.notifySignal());
+        contactEditor.setItem(m_readOnlyContactItem);
+        QVERIFY(contactReadOnlyChanged.wait(5000));
+        QVERIFY(contactEditor.isReadOnly());
+
+        ContactGroupEditor groupEditor;
+        groupEditor.setMode(ContactGroupEditor::EditMode);
+        QSignalSpy groupReadOnlyChanged(&groupEditor, &ContactGroupEditor::isReadOnlyChanged);
+        groupEditor.loadContactGroup(m_readOnlyContactGroupItem);
+        QVERIFY(groupReadOnlyChanged.wait(5000));
+        QVERIFY(groupEditor.isReadOnly());
+    }
+
     void groupEditorRejectsMissingAddressBook()
     {
         ContactGroupEditor editor;
@@ -323,11 +335,32 @@ private Q_SLOTS:
     }
 
 private:
+    void fetchContactAndGroup(const Akonadi::Collection &collection, Akonadi::Item &contact, Akonadi::Item &group)
+    {
+        auto itemJob = new Akonadi::ItemFetchJob(collection, this);
+        itemJob->fetchScope().fetchFullPayload();
+        QSignalSpy itemResult(itemJob, &KJob::result);
+        QVERIFY(itemResult.wait(5000));
+        QVERIFY2(!itemJob->error(), qPrintable(itemJob->errorString()));
+
+        for (const auto &item : itemJob->items()) {
+            if (item.mimeType() == KContacts::Addressee::mimeType()) {
+                contact = item;
+            } else if (item.mimeType() == KContacts::ContactGroup::mimeType()) {
+                group = item;
+            }
+        }
+        QVERIFY(contact.isValid());
+        QVERIFY(group.isValid());
+    }
+
     std::unique_ptr<ContactRepository> m_repository;
     Akonadi::Collection m_contactCollection;
     Akonadi::Collection m_otherContactCollection;
     Akonadi::Item m_contactItem;
     Akonadi::Item m_contactGroupItem;
+    Akonadi::Item m_readOnlyContactItem;
+    Akonadi::Item m_readOnlyContactGroupItem;
 };
 
 QTEST_MAIN(EditorAndRepositoryTest)
