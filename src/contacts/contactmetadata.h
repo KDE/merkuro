@@ -3,6 +3,8 @@
 
 #pragma once
 
+#include "merkuro_contact_export.h"
+
 #include <QList>
 #include <QVariant>
 
@@ -14,7 +16,7 @@ class Item;
 /**
  * @short A helper class for storing contact specific settings.
  */
-class ContactMetaData
+class MERKURO_CONTACT_EXPORT ContactMetaData
 {
 public:
     /**
