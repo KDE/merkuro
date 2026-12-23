@@ -68,6 +68,8 @@ TestCase {
     }
 
     function init() {
+        // An error of an earlier test must not fail this one too
+        saveErrorSpy.clear()
         editor.contact.formattedName = ""
         while (editor.contact.emailModel.rowCount() > 0) {
             editor.contact.emailModel.deleteEmail(0)
