@@ -15,15 +15,19 @@ ContactMetaData::~ContactMetaData() = default;
 
 void ContactMetaData::load(const Akonadi::Item &contact)
 {
-    const auto attribute = contact.attribute<ContactMetaDataAttribute>();
-    loadMetaData(attribute ? attribute->metaData() : QVariantMap());
+    ContactMetaDataAttribute metadataAttribute;
+    // Akonadi Contacts can provide its own implementation of this attribute.
+    if (const auto *attribute = contact.attribute(metadataAttribute.type())) {
+        metadataAttribute.deserialize(attribute->serialized());
+    }
+    loadMetaData(metadataAttribute.metaData());
 }
 
 void ContactMetaData::store(Akonadi::Item &contact)
 {
-    auto attribute = contact.attribute<ContactMetaDataAttribute>(Item::AddIfMissing);
-
+    auto attribute = new ContactMetaDataAttribute;
     attribute->setMetaData(storeMetaData());
+    contact.addAttribute(attribute);
 }
 
 void ContactMetaData::loadMetaData(const QVariantMap &metaData)
