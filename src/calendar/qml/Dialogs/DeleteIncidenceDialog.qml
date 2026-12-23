@@ -34,7 +34,8 @@ Components.MessageDialog {
 
     Controls.Action {
         id: deleteAction
-        enabled: incidenceWrapper !== undefined
+        // A closed dialog must not react to Return
+        enabled: deletePage.opened && incidenceWrapper !== undefined
         shortcut: "Return"
         onTriggered: {
             incidenceWrapper.recurrenceData.type > 0 ?

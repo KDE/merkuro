@@ -641,6 +641,8 @@ BaseApplication {
             close();
             destroy()
         }
+        // Escape and a click outside close the dialog without one of the signals above
+        onClosed: destroy()
     }
 
     property alias recurringIncidenceChangePageComponent: recurringIncidenceChangePageComponent
