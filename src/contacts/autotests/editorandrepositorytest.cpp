@@ -163,7 +163,7 @@ private Q_SLOTS:
         // A group has no contact in it, so the editor still holds the previous one
         editor.setItem(m_contactGroupItem);
         QTRY_COMPARE_WITH_TIMEOUT(errors.count(), 1, 3000);
-        QCOMPARE(errors.first().first().toString(), u"The contact could not be loaded."_s);
+        QCOMPARE(errors.first().first().toString(), u"The contact is not loaded yet."_s);
 
         editor.saveContactInAddressBook();
         QCOMPARE(errors.count(), 2);
