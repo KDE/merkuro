@@ -82,7 +82,7 @@ Components.ConvergentContextMenu {
         text: i18nc("@action:inmenu", "Delete Calendar")
         enabled: root.collectionDetails["canDelete"]
         onTriggered: () => {
-            const dialogComponent = Qt.createComponent("qrc:/DeleteCalendarDialog.qml");
+            const dialogComponent = Qt.createComponent("org.kde.merkuro.calendar", "DeleteCalendarDialog");
             if (dialogComponent.status !== Component.Ready) {
                 console.error("Error:", dialogComponent.errorString());
                 return;
@@ -93,6 +93,7 @@ Components.ConvergentContextMenu {
                 collectionDetails: root.collectionDetails
             });
 
+            dialog.closed.connect(() => dialog.destroy());
             dialog.open();
         }
     }
