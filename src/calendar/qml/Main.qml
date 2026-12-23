@@ -19,7 +19,7 @@ BaseApplication {
 
     merkuroApplication: CalendarApplication
 
-    property var openOccurrence: ({})
+    property var openOccurrence: null
 
     readonly property var monthViewAction: CalendarApplication.action("open_month_view")
     readonly property var weekViewAction: CalendarApplication.action("open_week_view")
@@ -603,7 +603,7 @@ BaseApplication {
         }
 
         onAddException: (exceptionDate, incidenceWrapper) => {
-            if (root.openOccurrence && root.openOccurrence.incidenceData.startTime.sameDay(exceptionDate)) {
+            if (root.openOccurrence && root.openOccurrence.startTime.sameDay(exceptionDate)) {
                 closeOpenIncidenceIfSame()
             }
 
