@@ -78,7 +78,8 @@ public:
     void clear();
 
 private:
-    QHash<MD5Hash, MessageItem *> mMessagesById;
+    // A folder can hold several copies of a message
+    QMultiHash<MD5Hash, MessageItem *> mMessagesById;
     QMultiHash<MD5Hash, MessageItem *> mMessagesByInReplyToId;
     // Sorted by date
     QHash<MD5Hash, QList<MessageItem *>> mMessagesByReferencesId;

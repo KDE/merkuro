@@ -69,12 +69,15 @@ void ParentFinder::addMessage(MessageItem *mi)
 {
     addToSortedCache(mMessagesByReferencesId, mi->referencesIdMD5(), mi);
     addToSortedCache(mMessagesBySubject, mi->strippedSubjectMD5(), mi);
-    mMessagesById.insert(mi->messageIdMD5(), mi);
+    // Never looked up, and all the messages without Message-Id would share this key
+    if (!mi->messageIdMD5().isEmpty()) {
+        mMessagesById.insert(mi->messageIdMD5(), mi);
+    }
 }
 
 void ParentFinder::removeMessage(MessageItem *mi)
 {
-    mMessagesById.remove(mi->messageIdMD5());
+    mMessagesById.remove(mi->messageIdMD5(), mi);
     removeFromSortedCache(mMessagesByReferencesId, mi->referencesIdMD5(), mi);
     removeFromSortedCache(mMessagesBySubject, mi->strippedSubjectMD5(), mi);
 

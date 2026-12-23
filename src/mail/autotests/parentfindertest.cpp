@@ -206,6 +206,33 @@ private Q_SLOTS:
         QCOMPARE(finder.findParent(reply.get()), nullptr);
         QCOMPARE(finder.guessParent(reply.get()), nullptr);
     }
+
+    void keepsTheOtherCopyOfARemovedMessage()
+    {
+        ParentFinder finder;
+        const auto copy = createItem({"message", 10 * day});
+        const auto otherCopy = createItem({"message", 10 * day});
+        const auto thirdCopy = createItem({"message", 10 * day});
+        for (const auto &item : {copy.get(), otherCopy.get(), thirdCopy.get()}) {
+            finder.addMessage(item);
+        }
+
+        finder.removeMessage(thirdCopy.get());
+        const auto found = finder.messageWithId(md5("message"));
+        QVERIFY(found == copy.get() || found == otherCopy.get());
+        finder.removeMessage(copy.get());
+        QCOMPARE(finder.messageWithId(md5("message")), otherCopy.get());
+        finder.removeMessage(otherCopy.get());
+        QCOMPARE(finder.messageWithId(md5("message")), nullptr);
+    }
+
+    void doesNotIndexMessagesWithoutMessageId()
+    {
+        ParentFinder finder;
+        MessageItem message;
+        finder.addMessage(&message);
+        QCOMPARE(finder.messageWithId(MD5Hash()), nullptr);
+    }
 };
 
 QTEST_GUILESS_MAIN(ParentFinderTest)
