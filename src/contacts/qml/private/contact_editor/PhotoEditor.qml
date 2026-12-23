@@ -6,8 +6,8 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Controls as QQC2
 import QtQuick.Layouts
+import QtQuick.Effects
 import Qt.labs.platform
-import Qt5Compat.GraphicalEffects
 
 import org.kde.kirigami as Kirigami
 import org.kde.merkuro.contact
@@ -60,8 +60,11 @@ ColumnLayout {
 
                 layer {
                     enabled: GraphicsInfo.api !== GraphicsInfo.Software
-                    effect: OpacityMask {
+                    effect: MultiEffect {
+                        maskEnabled: true
                         maskSource: mask
+                        maskSpreadAtMin: 1.0
+                        maskThresholdMin: 0.5
                     }
                 }
 
@@ -79,6 +82,7 @@ ColumnLayout {
                 anchors.fill: parent
                 visible: false
                 radius: height
+                layer.enabled: true
             }
         }
 
