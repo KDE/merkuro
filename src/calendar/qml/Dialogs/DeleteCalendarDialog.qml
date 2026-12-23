@@ -27,9 +27,10 @@ Components.MessageDialog {
 
     QQC2.Action {
         id: deleteAction
-        enabled: collectionId !== undefined
+        // A closed dialog must not react to Return
+        enabled: root.opened
         shortcut: "Return"
-        onTriggered: root.accepted();
+        onTriggered: root.accept();
     }
 
     ColumnLayout {
