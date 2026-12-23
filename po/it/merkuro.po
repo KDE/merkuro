@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kalendar\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-22 01:03+0000\n"
-"PO-Revision-Date: 2026-12-09 07:12+0100\n"
+"POT-Creation-Date: 2026-12-23 01:10+0000\n"
+"PO-Revision-Date: 2026-12-22 14:16+0100\n"
 "Last-Translator: Vincenzo Reale <smart2128vr@gmail.com>\n"
 "Language-Team: Italian <kde-i18n-it@kde.org>\n"
 "Language: it\n"
@@ -15,7 +15,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Lokalize 26.08.3\n"
+"X-Generator: Lokalize 26.12.0\n"
 
 #: calendar/calendarapplication.cpp:25 calendar/calendarapplication.cpp:29
 #: calendar/qml/MainViews/TodoView.qml:66
@@ -909,6 +909,8 @@ msgstr ""
 msgid ""
 "This event is in several calendars. Only the copy in %1 will be deleted."
 msgstr ""
+"Questo evento è presente in diversi calendari. Sarà eliminata solo la copia "
+"in %1."
 
 #: calendar/qml/Dialogs/DeleteIncidenceDialog.qml:81
 #, kde-format
@@ -933,19 +935,15 @@ msgstr "Elimina tutte"
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:108
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:696
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:785
-#, fuzzy, kde-format
-#| msgctxt "@title"
-#| msgid "Timezone"
+#, kde-format
 msgid "Timezone"
 msgstr "Fuso orario"
 
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:108
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:785
-#, fuzzy, kde-format
-#| msgctxt "@title"
-#| msgid "Timezone"
+#, kde-format
 msgid "End timezone"
-msgstr "Fuso orario"
+msgstr "Fuso orario finale"
 
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:148
 #, kde-format
@@ -1008,14 +1006,14 @@ msgid "End date cannot be before start date."
 msgstr "La data di fine non può precedere la data di inizio."
 
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:238
-#: contacts/qml/private/contact_editor/ContactEditorPage.qml:212
+#: contacts/qml/private/contact_editor/ContactEditorPage.qml:214
 #: contacts/qml/private/contact_editor/ContactGroupEditorPage.qml:188
 #, kde-format
 msgid "Save"
 msgstr "Salva"
 
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:238
-#: contacts/qml/private/contact_editor/ContactEditorPage.qml:212
+#: contacts/qml/private/contact_editor/ContactEditorPage.qml:214
 #: contacts/qml/private/contact_editor/ContactGroupEditorPage.qml:188
 #, kde-format
 msgid "Add"
@@ -1162,7 +1160,7 @@ msgstr "Fine"
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:767
 #, kde-format
 msgid "Different end timezone"
-msgstr ""
+msgstr "Fuso orario finale diverso"
 
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:794
 #, kde-format
@@ -1205,7 +1203,7 @@ msgstr "Non ci sono partecipanti"
 
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:909
 #: contacts/qml/private/contact_editor/ContactGroupEditorPage.qml:92
-#: contacts/qml/private/ContactPage.qml:191
+#: contacts/qml/private/ContactPage.qml:192
 #, kde-format
 msgid "Name:"
 msgstr "Nome:"
@@ -1334,10 +1332,9 @@ msgid "All Occurrences"
 msgstr "Tutte le occorrenze"
 
 #: calendar/qml/Dialogs/TimeZonePickerDialog.qml:18
-#, fuzzy, kde-format
-#| msgid "No transport found"
+#, kde-format
 msgid "No timezones found"
-msgstr "Nessun trasporto trovato"
+msgstr "Nessun fuso orario trovato"
 
 #: calendar/qml/Drawers/IncidenceInfoDrawer.qml:70
 #, kde-format
@@ -2611,7 +2608,7 @@ msgid "Image request has been cancelled"
 msgstr "La richiesta dell'immagine è stata annullata"
 
 #: contacts/autotests/emailmodeltest.cpp:36 contacts/emailmodel.cpp:56
-#: contacts/qml/private/ContactPage.qml:301
+#: contacts/qml/private/ContactPage.qml:302
 #, kde-format
 msgid "Home:"
 msgstr "Casa:"
@@ -2724,10 +2721,9 @@ msgid "The contact address book could not be found."
 msgstr "Impossibile trovare la rubrica dei contatti."
 
 #: contacts/contacteditorbackend.cpp:187
-#, fuzzy, kde-format
-#| msgid "The contact could not be found."
+#, kde-format
 msgid "The contact could not be loaded."
-msgstr "Il contatto non è stato trovato."
+msgstr "Impossibile caricare il contatto."
 
 #: contacts/contacteditorbackend.cpp:210
 #, kde-format
@@ -2764,17 +2760,17 @@ msgstr "Il gruppo di contatti non è stato trovato."
 msgid "The contact group address book could not be found."
 msgstr "Impossibile trovare la rubrica del gruppo di contatti."
 
-#: contacts/contactgroupeditor.cpp:225
+#: contacts/contactgroupeditor.cpp:223
 #, kde-format
 msgid "The contact group is no longer available."
 msgstr "Il gruppo di contatti non è più disponibile."
 
-#: contacts/contactgroupeditor.cpp:230
+#: contacts/contactgroupeditor.cpp:228
 #, kde-format
 msgid "The contact group is read-only."
 msgstr "Il gruppo di contatti è in sola lettura."
 
-#: contacts/contactgroupeditor.cpp:251
+#: contacts/contactgroupeditor.cpp:249
 #, kde-format
 msgid "No address book selected"
 msgstr "Nessuna rubrica selezionata"
@@ -2857,7 +2853,7 @@ msgctxt "@title:section"
 msgid "Today"
 msgstr "Oggi"
 
-#: contacts/contactmanager.cpp:85
+#: contacts/contactmanager.cpp:90
 #, kde-format
 msgid "The selected address book cannot store this contact."
 msgstr "La rubrica selezionata non può memorizzare questo contatto."
@@ -2887,7 +2883,7 @@ msgstr "Completato"
 msgid "Select Email Address"
 msgstr "Seleziona indirizzo di posta"
 
-#: contacts/qml/ContactListItem.qml:45 contacts/qml/private/ContactPage.qml:111
+#: contacts/qml/ContactListItem.qml:45 contacts/qml/private/ContactPage.qml:112
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "No name"
@@ -2997,7 +2993,7 @@ msgstr "Importa contatti in:"
 msgid "Export contacts"
 msgstr "Esporta i contatti"
 
-#: contacts/qml/ContactView.qml:187 contacts/qml/private/ContactPage.qml:95
+#: contacts/qml/ContactView.qml:187 contacts/qml/private/ContactPage.qml:96
 #, kde-format
 msgid "vCard files (*.vcf)"
 msgstr "File vCard (*.vcf)"
@@ -3446,7 +3442,7 @@ msgid "Personal Information"
 msgstr "Informazioni personali"
 
 #: contacts/qml/private/contact_editor/ContactEditorPage.qml:120
-#: contacts/qml/private/ContactPage.qml:357
+#: contacts/qml/private/ContactPage.qml:358
 #, kde-format
 msgid "Business Information"
 msgstr "Informazioni lavorative"
@@ -3473,7 +3469,7 @@ msgid "Instant Messenger"
 msgstr "Messaggistica istantanea"
 
 #: contacts/qml/private/contact_editor/ContactEditorPage.qml:166
-#: contacts/qml/private/ContactPage.qml:447
+#: contacts/qml/private/ContactPage.qml:448
 #, kde-format
 msgctxt "@title:group"
 msgid "Notes"
@@ -3491,30 +3487,30 @@ msgctxt "@info:placeholder"
 msgid "Add a note"
 msgstr "Aggiungi una nota"
 
-#: contacts/qml/private/contact_editor/ContactEditorPage.qml:231
+#: contacts/qml/private/contact_editor/ContactEditorPage.qml:233
 #: contacts/qml/private/contact_editor/ContactGroupEditorPage.qml:206
 #, kde-format
 msgid "Warning"
 msgstr "Avviso"
 
-#: contacts/qml/private/contact_editor/ContactEditorPage.qml:241
+#: contacts/qml/private/contact_editor/ContactEditorPage.qml:243
 #, kde-format
 msgid "This contact was changed elsewhere during editing."
 msgstr "Questo contatto è stato modificato altrove durante la modifica."
 
-#: contacts/qml/private/contact_editor/ContactEditorPage.qml:246
+#: contacts/qml/private/contact_editor/ContactEditorPage.qml:248
 #: contacts/qml/private/contact_editor/ContactGroupEditorPage.qml:221
 #, kde-format
 msgid "Which changes should be kept?"
 msgstr "Quali modifiche devono essere mantenute?"
 
-#: contacts/qml/private/contact_editor/ContactEditorPage.qml:259
+#: contacts/qml/private/contact_editor/ContactEditorPage.qml:261
 #: contacts/qml/private/contact_editor/ContactGroupEditorPage.qml:234
 #, kde-format
 msgid "Current changes"
 msgstr "Modifiche attuali"
 
-#: contacts/qml/private/contact_editor/ContactEditorPage.qml:264
+#: contacts/qml/private/contact_editor/ContactEditorPage.qml:266
 #: contacts/qml/private/contact_editor/ContactGroupEditorPage.qml:239
 #, kde-format
 msgid "External changes"
@@ -3561,7 +3557,7 @@ msgstr ""
 #: contacts/qml/private/contact_editor/EmailEditorCard.qml:41
 #: contacts/qml/private/contact_editor/EmailEditorCard.qml:83
 #: contacts/qml/private/contact_editor/PhoneEditorCard.qml:45
-#: contacts/qml/private/contact_editor/PhoneEditorCard.qml:93
+#: contacts/qml/private/contact_editor/PhoneEditorCard.qml:94
 #, kde-format
 msgid "Home"
 msgstr "Casa"
@@ -3569,7 +3565,7 @@ msgstr "Casa"
 #: contacts/qml/private/contact_editor/EmailEditorCard.qml:42
 #: contacts/qml/private/contact_editor/EmailEditorCard.qml:84
 #: contacts/qml/private/contact_editor/PhoneEditorCard.qml:46
-#: contacts/qml/private/contact_editor/PhoneEditorCard.qml:94
+#: contacts/qml/private/contact_editor/PhoneEditorCard.qml:95
 #, kde-format
 msgid "Work"
 msgstr "Lavoro"
@@ -3628,67 +3624,67 @@ msgid "Birthday"
 msgstr "Data di nascita"
 
 #: contacts/qml/private/contact_editor/PhoneEditorCard.qml:47
-#: contacts/qml/private/contact_editor/PhoneEditorCard.qml:95
+#: contacts/qml/private/contact_editor/PhoneEditorCard.qml:96
 #, kde-format
 msgid "Messaging"
 msgstr "Messaggistica"
 
 #: contacts/qml/private/contact_editor/PhoneEditorCard.qml:48
-#: contacts/qml/private/contact_editor/PhoneEditorCard.qml:96
+#: contacts/qml/private/contact_editor/PhoneEditorCard.qml:97
 #, kde-format
 msgid "Voice"
 msgstr "Voce"
 
 #: contacts/qml/private/contact_editor/PhoneEditorCard.qml:49
-#: contacts/qml/private/contact_editor/PhoneEditorCard.qml:97
+#: contacts/qml/private/contact_editor/PhoneEditorCard.qml:98
 #, kde-format
 msgid "Fax"
 msgstr "Fax"
 
 #: contacts/qml/private/contact_editor/PhoneEditorCard.qml:50
-#: contacts/qml/private/contact_editor/PhoneEditorCard.qml:98
+#: contacts/qml/private/contact_editor/PhoneEditorCard.qml:99
 #, kde-format
 msgid "Cell"
 msgstr "Cellulare"
 
 #: contacts/qml/private/contact_editor/PhoneEditorCard.qml:51
-#: contacts/qml/private/contact_editor/PhoneEditorCard.qml:99
+#: contacts/qml/private/contact_editor/PhoneEditorCard.qml:100
 #, kde-format
 msgid "Video"
 msgstr "Video"
 
 #: contacts/qml/private/contact_editor/PhoneEditorCard.qml:52
-#: contacts/qml/private/contact_editor/PhoneEditorCard.qml:100
+#: contacts/qml/private/contact_editor/PhoneEditorCard.qml:101
 #, kde-format
 msgid "Mailbox"
 msgstr "Casella"
 
 #: contacts/qml/private/contact_editor/PhoneEditorCard.qml:53
-#: contacts/qml/private/contact_editor/PhoneEditorCard.qml:101
+#: contacts/qml/private/contact_editor/PhoneEditorCard.qml:102
 #, kde-format
 msgid "Modem"
 msgstr "Modem"
 
 #: contacts/qml/private/contact_editor/PhoneEditorCard.qml:54
-#: contacts/qml/private/contact_editor/PhoneEditorCard.qml:102
+#: contacts/qml/private/contact_editor/PhoneEditorCard.qml:103
 #, kde-format
 msgid "Car"
 msgstr "Automobile"
 
 #: contacts/qml/private/contact_editor/PhoneEditorCard.qml:55
-#: contacts/qml/private/contact_editor/PhoneEditorCard.qml:103
+#: contacts/qml/private/contact_editor/PhoneEditorCard.qml:104
 #, kde-format
 msgid "ISDN"
 msgstr "ISDN"
 
 #: contacts/qml/private/contact_editor/PhoneEditorCard.qml:56
-#: contacts/qml/private/contact_editor/PhoneEditorCard.qml:104
+#: contacts/qml/private/contact_editor/PhoneEditorCard.qml:105
 #, kde-format
 msgid "PCS"
 msgstr "PCS"
 
 #: contacts/qml/private/contact_editor/PhoneEditorCard.qml:57
-#: contacts/qml/private/contact_editor/PhoneEditorCard.qml:105
+#: contacts/qml/private/contact_editor/PhoneEditorCard.qml:106
 #, kde-format
 msgid "Pager"
 msgstr "Cercapersone"
@@ -3698,7 +3694,7 @@ msgstr "Cercapersone"
 msgid "Undefined"
 msgstr "Non definito"
 
-#: contacts/qml/private/contact_editor/PhoneEditorCard.qml:118
+#: contacts/qml/private/contact_editor/PhoneEditorCard.qml:119
 #, kde-format
 msgid "+33 7 55 23 68 67"
 msgstr "+33 7 55 23 68 67"
@@ -3748,7 +3744,7 @@ msgid "Edit"
 msgstr "Modifica"
 
 #: contacts/qml/private/ContactPage.qml:35
-#: contacts/qml/private/ContactPage.qml:230
+#: contacts/qml/private/ContactPage.qml:231
 #, kde-format
 msgctxt "Day month format"
 msgid "dd.MM."
@@ -3760,214 +3756,214 @@ msgctxt "@action:inmenu"
 msgid "Edit"
 msgstr "Modifica"
 
-#: contacts/qml/private/ContactPage.qml:60
+#: contacts/qml/private/ContactPage.qml:61
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Export Contact…"
 msgstr "Esporta contatto…"
 
-#: contacts/qml/private/ContactPage.qml:70
+#: contacts/qml/private/ContactPage.qml:71
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Cancel"
 msgstr "Annulla"
 
-#: contacts/qml/private/ContactPage.qml:83
+#: contacts/qml/private/ContactPage.qml:84
 #, kde-format
 msgid "Contact exported successfully."
 msgstr "Contatto esportato correttamente."
 
-#: contacts/qml/private/ContactPage.qml:85
+#: contacts/qml/private/ContactPage.qml:86
 #, kde-format
 msgid "Could not export contact: %1"
 msgstr "Impossibile esportare il contatto: %1"
 
-#: contacts/qml/private/ContactPage.qml:92
+#: contacts/qml/private/ContactPage.qml:93
 #, kde-format
 msgid "Export contact"
 msgstr "Esporta il contatto"
 
-#: contacts/qml/private/ContactPage.qml:112
+#: contacts/qml/private/ContactPage.qml:113
 #, kde-format
 msgctxt "@info:label Contact birthday"
 msgid "Birthday: %1"
 msgstr "Data di nascita: %1"
 
-#: contacts/qml/private/ContactPage.qml:115
+#: contacts/qml/private/ContactPage.qml:116
 #, kde-format
 msgid "Call"
 msgstr "Chiama"
 
-#: contacts/qml/private/ContactPage.qml:126
+#: contacts/qml/private/ContactPage.qml:127
 #, kde-format
 msgid "Select number to call"
 msgstr "Seleziona il numero da chiamare"
 
-#: contacts/qml/private/ContactPage.qml:134
+#: contacts/qml/private/ContactPage.qml:135
 #, kde-format
 msgid "Send SMS"
 msgstr "Invia SMS"
 
-#: contacts/qml/private/ContactPage.qml:145
+#: contacts/qml/private/ContactPage.qml:146
 #, kde-format
 msgid "Select number to send message to"
 msgstr "Seleziona il numero a cui inviare il messaggio"
 
-#: contacts/qml/private/ContactPage.qml:153
+#: contacts/qml/private/ContactPage.qml:154
 #, kde-format
 msgid "Send email"
 msgstr "Invia messaggio di posta"
 
-#: contacts/qml/private/ContactPage.qml:159
+#: contacts/qml/private/ContactPage.qml:160
 #, kde-format
 msgid "Show QR Code"
 msgstr "Mostra il codice QR"
 
-#: contacts/qml/private/ContactPage.qml:175
+#: contacts/qml/private/ContactPage.qml:176
 #, kde-format
 msgid "Contact information"
 msgstr "Informazioni di contatto"
 
-#: contacts/qml/private/ContactPage.qml:198
+#: contacts/qml/private/ContactPage.qml:199
 #, kde-format
 msgid "Nickname:"
 msgstr "Soprannome:"
 
-#: contacts/qml/private/ContactPage.qml:204
+#: contacts/qml/private/ContactPage.qml:205
 #, kde-format
 msgid "Blog Feed:"
 msgstr "Fonte del blog:"
 
-#: contacts/qml/private/ContactPage.qml:211
+#: contacts/qml/private/ContactPage.qml:212
 #, kde-format
 msgid "Personal information"
 msgstr "Informazioni personali"
 
-#: contacts/qml/private/ContactPage.qml:234
+#: contacts/qml/private/ContactPage.qml:235
 #, kde-format
 msgid "Anniversary:"
 msgstr "Anniversario:"
 
-#: contacts/qml/private/ContactPage.qml:241
+#: contacts/qml/private/ContactPage.qml:242
 #, kde-format
 msgid "Partner's name:"
 msgstr "Nome del compagno/a:"
 
-#: contacts/qml/private/ContactPage.qml:246
+#: contacts/qml/private/ContactPage.qml:247
 #, kde-format
 msgid "Phone Number"
 msgid_plural "Phone Numbers"
 msgstr[0] "Numero di telefono"
 msgstr[1] "Numeri di telefono"
 
-#: contacts/qml/private/ContactPage.qml:270
+#: contacts/qml/private/ContactPage.qml:271
 #, kde-format
 msgctxt "Label for a phone number type"
 msgid "%1:"
 msgstr "%1:"
 
-#: contacts/qml/private/ContactPage.qml:274
+#: contacts/qml/private/ContactPage.qml:275
 #, kde-format
 msgid "Phone number copied to clipboard"
 msgstr "Numero di telefono copiato negli appunti"
 
-#: contacts/qml/private/ContactPage.qml:281
+#: contacts/qml/private/ContactPage.qml:282
 #, kde-format
 msgid "Address"
 msgid_plural "Addresses"
 msgstr[0] "Indirizzo"
 msgstr[1] "Indirizzi"
 
-#: contacts/qml/private/ContactPage.qml:301
+#: contacts/qml/private/ContactPage.qml:302
 #, kde-format
 msgctxt "%1 is the type of the address, e.g. home, work, ..."
 msgid "%1:"
 msgstr "%1:"
 
-#: contacts/qml/private/ContactPage.qml:309
+#: contacts/qml/private/ContactPage.qml:310
 #, kde-format
 msgctxt "@action:button Accessible name for opening a contact address in a map"
 msgid "Show %1 on a map"
 msgstr "Mostra %1 su una mappa"
 
-#: contacts/qml/private/ContactPage.qml:310
+#: contacts/qml/private/ContactPage.qml:311
 #, kde-format
 msgctxt ""
 "@action:button Accessible name for opening contact coordinates in a map"
 msgid "Show location on a map"
 msgstr "Mostra la posizione su una mappa"
 
-#: contacts/qml/private/ContactPage.qml:317
+#: contacts/qml/private/ContactPage.qml:318
 #, kde-format
 msgid "Instant Messaging"
 msgstr "Messaggistica istantanea"
 
-#: contacts/qml/private/ContactPage.qml:339
+#: contacts/qml/private/ContactPage.qml:340
 #, kde-format
 msgctxt "Label for a messaging protocol"
 msgid "%1:"
 msgstr "%1:"
 
-#: contacts/qml/private/ContactPage.qml:350
+#: contacts/qml/private/ContactPage.qml:351
 #, kde-format
 msgid "Instant Messaging ID copied to clipboard"
 msgstr "ID di messaggistica istantanea copiato negli appunti"
 
-#: contacts/qml/private/ContactPage.qml:376
+#: contacts/qml/private/ContactPage.qml:377
 #, kde-format
 msgid "Organization:"
 msgstr "Organizzazione:"
 
-#: contacts/qml/private/ContactPage.qml:383
+#: contacts/qml/private/ContactPage.qml:384
 #, kde-format
 msgid "Profession:"
 msgstr "Professione:"
 
-#: contacts/qml/private/ContactPage.qml:390
+#: contacts/qml/private/ContactPage.qml:391
 #, kde-format
 msgid "Title:"
 msgstr "Titolo:"
 
-#: contacts/qml/private/ContactPage.qml:397
+#: contacts/qml/private/ContactPage.qml:398
 #, kde-format
 msgid "Department:"
 msgstr "Reparto:"
 
-#: contacts/qml/private/ContactPage.qml:404
+#: contacts/qml/private/ContactPage.qml:405
 #, kde-format
 msgid "Office:"
 msgstr "Ufficio:"
 
-#: contacts/qml/private/ContactPage.qml:411
+#: contacts/qml/private/ContactPage.qml:412
 #, kde-format
 msgid "Manager's name:"
 msgstr "Nome del dirigente:"
 
-#: contacts/qml/private/ContactPage.qml:418
+#: contacts/qml/private/ContactPage.qml:419
 #, kde-format
 msgid "Assistant's name:"
 msgstr "Nome dell'assistente:"
 
-#: contacts/qml/private/ContactPage.qml:424
+#: contacts/qml/private/ContactPage.qml:425
 #, kde-format
 msgid "Email Address"
 msgid_plural "Email Addresses"
 msgstr[0] "Indirizzo di posta elettronica"
 msgstr[1] "Indirizzi di posta elettronica"
 
-#: contacts/qml/private/ContactPage.qml:470
+#: contacts/qml/private/ContactPage.qml:471
 #, kde-format
 msgctxt "@title:group"
 msgid "Recent emails"
 msgstr "Messaggi di posta elettronica recenti"
 
-#: contacts/qml/private/ContactPage.qml:496
+#: contacts/qml/private/ContactPage.qml:497
 #, kde-format
 msgctxt "@title:group"
 msgid "Recent events"
 msgstr "Eventi recenti"
 
-#: contacts/qml/private/ContactPage.qml:515
+#: contacts/qml/private/ContactPage.qml:516
 #, kde-format
 msgctxt "@title:group"
 msgid "Cryptographic Certificates"
@@ -4251,11 +4247,10 @@ msgstr ""
 "risposta: %1"
 
 #: mail/mailactions.cpp:399
-#, fuzzy, kde-format
-#| msgid "Could not share contact: %1"
+#, kde-format
 msgctxt "@info"
 msgid "Could not open the calendar editor: %1"
-msgstr "Impossibile condividere il contatto: %1"
+msgstr "Impossibile aprire l'editor del calendario: %1"
 
 #: mail/mailapplication.cpp:26
 #, kde-format
@@ -4382,41 +4377,35 @@ msgid "Preparing message…"
 msgstr "Preparazione del messaggio…"
 
 #: mail/mailclient.cpp:258 mail/mailclient.cpp:262
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid "Could not read the vCard file."
+#, kde-format
 msgid "Could not load the draft."
-msgstr "Impossibile leggere il file vCard."
+msgstr "Impossibile caricare la bozza."
 
 #: mail/mailclient.cpp:266
 #, kde-format
 msgid "This encrypted draft cannot be edited."
-msgstr ""
+msgstr "Questa bozza cifrata non può essere modificata."
 
 #: mail/mailclient.cpp:325
-#, fuzzy, kde-format
-#| msgctxt "@title:group"
-#| msgid "Attachments"
+#, kde-format
 msgctxt "@item:inlistbox"
 msgid "Attachment"
-msgstr "Allegati"
+msgstr "Allegato"
 
 #: mail/mailclient.cpp:379
-#, fuzzy, kde-format
-#| msgid "No key available."
+#, kde-format
 msgid "No Drafts folder is available."
-msgstr "Nessuna chiave disponibile."
+msgstr "Non è disponibile alcuna cartella Bozze."
 
 #: mail/mailclient.cpp:390 mail/mailclient.cpp:409
-#, fuzzy, kde-format
-#| msgid "Could not share contact: %1"
+#, kde-format
 msgid "Could not save the draft: %1"
-msgstr "Impossibile condividere il contatto: %1"
+msgstr "Impossibile salvare la bozza: %1"
 
 #: mail/mailclient.cpp:419
 #, kde-format
 msgid "Saving draft…"
-msgstr ""
+msgstr "Salvataggio bozza"
 
 #: mail/mailclient.cpp:493
 #, kde-format
@@ -4424,12 +4413,11 @@ msgid "Error queuing message in outbox: %1"
 msgstr "Errore durante l'accodamento dei messaggi in uscita: %1"
 
 #: mail/mailclient.cpp:505
-#, fuzzy, kde-format
-#| msgid "The calendar was updated, but the response could not be queued: %1"
+#, kde-format
 msgid "The message was queued, but the original draft could not be removed: %1"
 msgstr ""
-"Il calendario è stato aggiornato, ma non è stato possibile accodare la "
-"risposta: %1"
+"Il messaggio è stato accodato, ma non è stato possibile rimuovere la bozza "
+"originale: %1"
 
 #: mail/mailkernel.cpp:104
 #, kde-format
@@ -4613,26 +4601,22 @@ msgid "Folder Name…"
 msgstr "Nome della cartella…"
 
 #: mail/qml/ConversationViewer.qml:53
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Keep Editing"
+#, kde-format
 msgctxt "@action"
 msgid "Continue Editing"
 msgstr "Continua a modificare"
 
 #: mail/qml/ConversationViewer.qml:82
-#, fuzzy, kde-format
-#| msgid "Create a New Tag…"
+#, kde-format
 msgctxt "@action"
 msgid "Create To-do…"
-msgstr "Crea una nuova etichetta…"
+msgstr "Crea cosa da fare…"
 
 #: mail/qml/ConversationViewer.qml:90
-#, fuzzy, kde-format
-#| msgid "New Event…"
+#, kde-format
 msgctxt "@action"
 msgid "Create Event…"
-msgstr "Nuovo evento…"
+msgstr "Crea evento…"
 
 #: mail/qml/desktopactions/OpenMbox.qml:19
 #, kde-format
@@ -4709,11 +4693,10 @@ msgid "Select a mailbox from the sidebar."
 msgstr "Seleziona una casella di posta dalla barra laterale."
 
 #: mail/qml/FolderView.qml:318 mail/settings/AccountSettingsPage.qml:29
-#, fuzzy, kde-format
-#| msgid "Add New mail account…"
+#, kde-format
 msgctxt "@action:button"
 msgid "Set Up Email Account…"
-msgstr "Aggiungi nuova account di posta…"
+msgstr "Configura account di posta…"
 
 #: mail/qml/FolderView.qml:327
 #, kde-format
@@ -4726,11 +4709,10 @@ msgid "Mailboxes"
 msgstr "Caselle di posta"
 
 #: mail/qml/MailComposer.qml:26
-#, fuzzy, kde-format
-#| msgid "Edit Contact"
+#, kde-format
 msgctxt "@title:window"
 msgid "Edit Draft"
-msgstr "Modifica contatto"
+msgstr "Modifica bozza"
 
 #: mail/qml/MailComposer.qml:27
 #, kde-format
@@ -4742,13 +4724,13 @@ msgstr "Nuovo messaggio"
 #, kde-format
 msgctxt "@info"
 msgid "Draft saved to %1"
-msgstr ""
+msgstr "Bozza salvata in %1"
 
 #: mail/qml/MailComposer.qml:170
 #, kde-format
 msgctxt "@info"
 msgid "Draft saved"
-msgstr ""
+msgstr "Bozza salvata"
 
 #: mail/qml/MailComposer.qml:199
 #, kde-format
@@ -4838,25 +4820,26 @@ msgstr "Invia più tardi"
 #, kde-format
 msgctxt "@title:dialog"
 msgid "Save Draft?"
-msgstr ""
+msgstr "Vuoi salvare la bozza?"
 
 #: mail/qml/MailComposer.qml:434
 #, kde-format
 msgctxt "@info"
 msgid "Save this message to Drafts without encryption before closing?"
 msgstr ""
+"Vuoi salvare questo messaggio nelle bozze senza cifratura prima di chiudere?"
 
 #: mail/qml/MailComposer.qml:435
 #, kde-format
 msgctxt "@info"
 msgid "Save this message to Drafts before closing?"
-msgstr ""
+msgstr "Vuoi salvare questo messaggio nelle bozze prima di chiudere?"
 
 #: mail/qml/MailComposer.qml:439
 #, kde-format
 msgctxt "@action:button"
 msgid "Save Draft"
-msgstr ""
+msgstr "Salva bozza"
 
 #: mail/qml/MailComposer.qml:440 mail/qml/MailComposer.qml:479
 #, kde-format

@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kalendar\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-22 01:03+0000\n"
-"PO-Revision-Date: 2026-12-21 11:06+0100\n"
+"POT-Creation-Date: 2026-12-23 01:10+0000\n"
+"PO-Revision-Date: 2026-12-22 13:58+0100\n"
 "Last-Translator: Matjaž Jeran <matjaz.jeran@amis.net>\n"
 "Language-Team: Slovenian <lugos-slo@lugos.si>\n"
 "Language: sl\n"
@@ -1004,14 +1004,14 @@ msgid "End date cannot be before start date."
 msgstr "Končni datum ne more biti pred začetnim."
 
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:238
-#: contacts/qml/private/contact_editor/ContactEditorPage.qml:212
+#: contacts/qml/private/contact_editor/ContactEditorPage.qml:214
 #: contacts/qml/private/contact_editor/ContactGroupEditorPage.qml:188
 #, kde-format
 msgid "Save"
 msgstr "Shrani"
 
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:238
-#: contacts/qml/private/contact_editor/ContactEditorPage.qml:212
+#: contacts/qml/private/contact_editor/ContactEditorPage.qml:214
 #: contacts/qml/private/contact_editor/ContactGroupEditorPage.qml:188
 #, kde-format
 msgid "Add"
@@ -1201,7 +1201,7 @@ msgstr "Ni udeležencev"
 
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:909
 #: contacts/qml/private/contact_editor/ContactGroupEditorPage.qml:92
-#: contacts/qml/private/ContactPage.qml:191
+#: contacts/qml/private/ContactPage.qml:192
 #, kde-format
 msgid "Name:"
 msgstr "Ime:"
@@ -2635,7 +2635,7 @@ msgid "Image request has been cancelled"
 msgstr "Zahtevek za sliko je bil preklican"
 
 #: contacts/autotests/emailmodeltest.cpp:36 contacts/emailmodel.cpp:56
-#: contacts/qml/private/ContactPage.qml:301
+#: contacts/qml/private/ContactPage.qml:302
 #, kde-format
 msgid "Home:"
 msgstr "Domov:"
@@ -2748,10 +2748,9 @@ msgid "The contact address book could not be found."
 msgstr "Imenika stikov ni bilo mogoče najti."
 
 #: contacts/contacteditorbackend.cpp:187
-#, fuzzy, kde-format
-#| msgid "The contact could not be found."
+#, kde-format
 msgid "The contact could not be loaded."
-msgstr "Stika ni bilo mogoče najti."
+msgstr "Stika ni bilo mogoče naložiti."
 
 #: contacts/contacteditorbackend.cpp:210
 #, kde-format
@@ -2788,17 +2787,17 @@ msgstr "Kontaktne skupine ni bilo mogoče najti."
 msgid "The contact group address book could not be found."
 msgstr "Adresarja skupine stikov ni bilo mogoče najti."
 
-#: contacts/contactgroupeditor.cpp:225
+#: contacts/contactgroupeditor.cpp:223
 #, kde-format
 msgid "The contact group is no longer available."
 msgstr "Kontaktna skupina ni več na voljo."
 
-#: contacts/contactgroupeditor.cpp:230
+#: contacts/contactgroupeditor.cpp:228
 #, kde-format
 msgid "The contact group is read-only."
 msgstr "Skupina stikov je samo za branje."
 
-#: contacts/contactgroupeditor.cpp:251
+#: contacts/contactgroupeditor.cpp:249
 #, kde-format
 msgid "No address book selected"
 msgstr "Ni izbranega adresarja"
@@ -2881,7 +2880,7 @@ msgctxt "@title:section"
 msgid "Today"
 msgstr "Danes"
 
-#: contacts/contactmanager.cpp:85
+#: contacts/contactmanager.cpp:90
 #, kde-format
 msgid "The selected address book cannot store this contact."
 msgstr "Izbrani adresar ne more shraniti tega stika."
@@ -2911,7 +2910,7 @@ msgstr "Narejeno"
 msgid "Select Email Address"
 msgstr "Izberite naslov e-pošte"
 
-#: contacts/qml/ContactListItem.qml:45 contacts/qml/private/ContactPage.qml:111
+#: contacts/qml/ContactListItem.qml:45 contacts/qml/private/ContactPage.qml:112
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "No name"
@@ -3029,7 +3028,7 @@ msgstr "Uvozi stike v:"
 msgid "Export contacts"
 msgstr "Izvozi stike"
 
-#: contacts/qml/ContactView.qml:187 contacts/qml/private/ContactPage.qml:95
+#: contacts/qml/ContactView.qml:187 contacts/qml/private/ContactPage.qml:96
 #, kde-format
 msgid "vCard files (*.vcf)"
 msgstr "Datoteke vCard (*.vcf)"
@@ -3478,7 +3477,7 @@ msgid "Personal Information"
 msgstr "Informacije o osebi"
 
 #: contacts/qml/private/contact_editor/ContactEditorPage.qml:120
-#: contacts/qml/private/ContactPage.qml:357
+#: contacts/qml/private/ContactPage.qml:358
 #, kde-format
 msgid "Business Information"
 msgstr "Poslovne informacije"
@@ -3505,7 +3504,7 @@ msgid "Instant Messenger"
 msgstr "Neposredno sporočanje"
 
 #: contacts/qml/private/contact_editor/ContactEditorPage.qml:166
-#: contacts/qml/private/ContactPage.qml:447
+#: contacts/qml/private/ContactPage.qml:448
 #, kde-format
 msgctxt "@title:group"
 msgid "Notes"
@@ -3523,30 +3522,30 @@ msgctxt "@info:placeholder"
 msgid "Add a note"
 msgstr "Dodaj zabeležko"
 
-#: contacts/qml/private/contact_editor/ContactEditorPage.qml:231
+#: contacts/qml/private/contact_editor/ContactEditorPage.qml:233
 #: contacts/qml/private/contact_editor/ContactGroupEditorPage.qml:206
 #, kde-format
 msgid "Warning"
 msgstr "Opozorilo"
 
-#: contacts/qml/private/contact_editor/ContactEditorPage.qml:241
+#: contacts/qml/private/contact_editor/ContactEditorPage.qml:243
 #, kde-format
 msgid "This contact was changed elsewhere during editing."
 msgstr "Ta stik je bil med urejanjem spremenjen drugje."
 
-#: contacts/qml/private/contact_editor/ContactEditorPage.qml:246
+#: contacts/qml/private/contact_editor/ContactEditorPage.qml:248
 #: contacts/qml/private/contact_editor/ContactGroupEditorPage.qml:221
 #, kde-format
 msgid "Which changes should be kept?"
 msgstr "Katere spremembe je treba ohraniti?"
 
-#: contacts/qml/private/contact_editor/ContactEditorPage.qml:259
+#: contacts/qml/private/contact_editor/ContactEditorPage.qml:261
 #: contacts/qml/private/contact_editor/ContactGroupEditorPage.qml:234
 #, kde-format
 msgid "Current changes"
 msgstr "Trenutne spremembe"
 
-#: contacts/qml/private/contact_editor/ContactEditorPage.qml:264
+#: contacts/qml/private/contact_editor/ContactEditorPage.qml:266
 #: contacts/qml/private/contact_editor/ContactGroupEditorPage.qml:239
 #, kde-format
 msgid "External changes"
@@ -3590,7 +3589,7 @@ msgstr "Ta skupina stikov je bila med urejanjem spremenjena drugje."
 #: contacts/qml/private/contact_editor/EmailEditorCard.qml:41
 #: contacts/qml/private/contact_editor/EmailEditorCard.qml:83
 #: contacts/qml/private/contact_editor/PhoneEditorCard.qml:45
-#: contacts/qml/private/contact_editor/PhoneEditorCard.qml:93
+#: contacts/qml/private/contact_editor/PhoneEditorCard.qml:94
 #, kde-format
 msgid "Home"
 msgstr "Domov"
@@ -3598,7 +3597,7 @@ msgstr "Domov"
 #: contacts/qml/private/contact_editor/EmailEditorCard.qml:42
 #: contacts/qml/private/contact_editor/EmailEditorCard.qml:84
 #: contacts/qml/private/contact_editor/PhoneEditorCard.qml:46
-#: contacts/qml/private/contact_editor/PhoneEditorCard.qml:94
+#: contacts/qml/private/contact_editor/PhoneEditorCard.qml:95
 #, kde-format
 msgid "Work"
 msgstr "Delo"
@@ -3657,67 +3656,67 @@ msgid "Birthday"
 msgstr "Rojstni dan"
 
 #: contacts/qml/private/contact_editor/PhoneEditorCard.qml:47
-#: contacts/qml/private/contact_editor/PhoneEditorCard.qml:95
+#: contacts/qml/private/contact_editor/PhoneEditorCard.qml:96
 #, kde-format
 msgid "Messaging"
 msgstr "Sporočila"
 
 #: contacts/qml/private/contact_editor/PhoneEditorCard.qml:48
-#: contacts/qml/private/contact_editor/PhoneEditorCard.qml:96
+#: contacts/qml/private/contact_editor/PhoneEditorCard.qml:97
 #, kde-format
 msgid "Voice"
 msgstr "Zvok"
 
 #: contacts/qml/private/contact_editor/PhoneEditorCard.qml:49
-#: contacts/qml/private/contact_editor/PhoneEditorCard.qml:97
+#: contacts/qml/private/contact_editor/PhoneEditorCard.qml:98
 #, kde-format
 msgid "Fax"
 msgstr "Faks"
 
 #: contacts/qml/private/contact_editor/PhoneEditorCard.qml:50
-#: contacts/qml/private/contact_editor/PhoneEditorCard.qml:98
+#: contacts/qml/private/contact_editor/PhoneEditorCard.qml:99
 #, kde-format
 msgid "Cell"
 msgstr "Mobilni"
 
 #: contacts/qml/private/contact_editor/PhoneEditorCard.qml:51
-#: contacts/qml/private/contact_editor/PhoneEditorCard.qml:99
+#: contacts/qml/private/contact_editor/PhoneEditorCard.qml:100
 #, kde-format
 msgid "Video"
 msgstr "Video"
 
 #: contacts/qml/private/contact_editor/PhoneEditorCard.qml:52
-#: contacts/qml/private/contact_editor/PhoneEditorCard.qml:100
+#: contacts/qml/private/contact_editor/PhoneEditorCard.qml:101
 #, kde-format
 msgid "Mailbox"
 msgstr "Poštni nabiralnik"
 
 #: contacts/qml/private/contact_editor/PhoneEditorCard.qml:53
-#: contacts/qml/private/contact_editor/PhoneEditorCard.qml:101
+#: contacts/qml/private/contact_editor/PhoneEditorCard.qml:102
 #, kde-format
 msgid "Modem"
 msgstr "Modem"
 
 #: contacts/qml/private/contact_editor/PhoneEditorCard.qml:54
-#: contacts/qml/private/contact_editor/PhoneEditorCard.qml:102
+#: contacts/qml/private/contact_editor/PhoneEditorCard.qml:103
 #, kde-format
 msgid "Car"
 msgstr "Vozilo"
 
 #: contacts/qml/private/contact_editor/PhoneEditorCard.qml:55
-#: contacts/qml/private/contact_editor/PhoneEditorCard.qml:103
+#: contacts/qml/private/contact_editor/PhoneEditorCard.qml:104
 #, kde-format
 msgid "ISDN"
 msgstr "ISDN"
 
 #: contacts/qml/private/contact_editor/PhoneEditorCard.qml:56
-#: contacts/qml/private/contact_editor/PhoneEditorCard.qml:104
+#: contacts/qml/private/contact_editor/PhoneEditorCard.qml:105
 #, kde-format
 msgid "PCS"
 msgstr "PCS"
 
 #: contacts/qml/private/contact_editor/PhoneEditorCard.qml:57
-#: contacts/qml/private/contact_editor/PhoneEditorCard.qml:105
+#: contacts/qml/private/contact_editor/PhoneEditorCard.qml:106
 #, kde-format
 msgid "Pager"
 msgstr "Pager"
@@ -3727,7 +3726,7 @@ msgstr "Pager"
 msgid "Undefined"
 msgstr "Nedoločeno"
 
-#: contacts/qml/private/contact_editor/PhoneEditorCard.qml:118
+#: contacts/qml/private/contact_editor/PhoneEditorCard.qml:119
 #, kde-format
 msgid "+33 7 55 23 68 67"
 msgstr "+33 7 55 23 68 67"
@@ -3777,7 +3776,7 @@ msgid "Edit"
 msgstr "Uredi"
 
 #: contacts/qml/private/ContactPage.qml:35
-#: contacts/qml/private/ContactPage.qml:230
+#: contacts/qml/private/ContactPage.qml:231
 #, kde-format
 msgctxt "Day month format"
 msgid "dd.MM."
@@ -3789,100 +3788,100 @@ msgctxt "@action:inmenu"
 msgid "Edit"
 msgstr "Uredi"
 
-#: contacts/qml/private/ContactPage.qml:60
+#: contacts/qml/private/ContactPage.qml:61
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Export Contact…"
 msgstr "Izvozi stik…"
 
-#: contacts/qml/private/ContactPage.qml:70
+#: contacts/qml/private/ContactPage.qml:71
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Cancel"
 msgstr "Prekliči"
 
-#: contacts/qml/private/ContactPage.qml:83
+#: contacts/qml/private/ContactPage.qml:84
 #, kde-format
 msgid "Contact exported successfully."
 msgstr "Stik uspešno izvožen."
 
-#: contacts/qml/private/ContactPage.qml:85
+#: contacts/qml/private/ContactPage.qml:86
 #, kde-format
 msgid "Could not export contact: %1"
 msgstr "Ni bilo mogoče izvoziti stika: %1"
 
-#: contacts/qml/private/ContactPage.qml:92
+#: contacts/qml/private/ContactPage.qml:93
 #, kde-format
 msgid "Export contact"
 msgstr "Izvozi stik"
 
-#: contacts/qml/private/ContactPage.qml:112
+#: contacts/qml/private/ContactPage.qml:113
 #, kde-format
 msgctxt "@info:label Contact birthday"
 msgid "Birthday: %1"
 msgstr "Rojstni dan: %1"
 
-#: contacts/qml/private/ContactPage.qml:115
+#: contacts/qml/private/ContactPage.qml:116
 #, kde-format
 msgid "Call"
 msgstr "Klic"
 
-#: contacts/qml/private/ContactPage.qml:126
+#: contacts/qml/private/ContactPage.qml:127
 #, kde-format
 msgid "Select number to call"
 msgstr "Izberite klicno številko"
 
-#: contacts/qml/private/ContactPage.qml:134
+#: contacts/qml/private/ContactPage.qml:135
 #, kde-format
 msgid "Send SMS"
 msgstr "Pošlji SMS"
 
-#: contacts/qml/private/ContactPage.qml:145
+#: contacts/qml/private/ContactPage.qml:146
 #, kde-format
 msgid "Select number to send message to"
 msgstr "Izberi številko kamor pošiljaš sporočilo"
 
-#: contacts/qml/private/ContactPage.qml:153
+#: contacts/qml/private/ContactPage.qml:154
 #, kde-format
 msgid "Send email"
 msgstr "Pošlji elektronsko pošto"
 
-#: contacts/qml/private/ContactPage.qml:159
+#: contacts/qml/private/ContactPage.qml:160
 #, kde-format
 msgid "Show QR Code"
 msgstr "Prikaži QR kodo"
 
-#: contacts/qml/private/ContactPage.qml:175
+#: contacts/qml/private/ContactPage.qml:176
 #, kde-format
 msgid "Contact information"
 msgstr "Informacija o stiku"
 
-#: contacts/qml/private/ContactPage.qml:198
+#: contacts/qml/private/ContactPage.qml:199
 #, kde-format
 msgid "Nickname:"
 msgstr "Vzdevek:"
 
-#: contacts/qml/private/ContactPage.qml:204
+#: contacts/qml/private/ContactPage.qml:205
 #, kde-format
 msgid "Blog Feed:"
 msgstr "Vir bloga:"
 
-#: contacts/qml/private/ContactPage.qml:211
+#: contacts/qml/private/ContactPage.qml:212
 #, kde-format
 msgid "Personal information"
 msgstr "Informacije o osebi"
 
-#: contacts/qml/private/ContactPage.qml:234
+#: contacts/qml/private/ContactPage.qml:235
 #, kde-format
 msgid "Anniversary:"
 msgstr "Obletnica:"
 
-#: contacts/qml/private/ContactPage.qml:241
+#: contacts/qml/private/ContactPage.qml:242
 #, kde-format
 msgid "Partner's name:"
 msgstr "Ime partnerja/ke:"
 
-#: contacts/qml/private/ContactPage.qml:246
+#: contacts/qml/private/ContactPage.qml:247
 #, kde-format
 msgid "Phone Number"
 msgid_plural "Phone Numbers"
@@ -3891,18 +3890,18 @@ msgstr[1] "Številki telefona"
 msgstr[2] "Številke telefona"
 msgstr[3] "Številke telefona"
 
-#: contacts/qml/private/ContactPage.qml:270
+#: contacts/qml/private/ContactPage.qml:271
 #, kde-format
 msgctxt "Label for a phone number type"
 msgid "%1:"
 msgstr "%1:"
 
-#: contacts/qml/private/ContactPage.qml:274
+#: contacts/qml/private/ContactPage.qml:275
 #, kde-format
 msgid "Phone number copied to clipboard"
 msgstr "Telefonska številka prekopirana na odložišče"
 
-#: contacts/qml/private/ContactPage.qml:281
+#: contacts/qml/private/ContactPage.qml:282
 #, kde-format
 msgid "Address"
 msgid_plural "Addresses"
@@ -3911,77 +3910,77 @@ msgstr[1] "Naslova"
 msgstr[2] "Naslovi"
 msgstr[3] "Naslovov"
 
-#: contacts/qml/private/ContactPage.qml:301
+#: contacts/qml/private/ContactPage.qml:302
 #, kde-format
 msgctxt "%1 is the type of the address, e.g. home, work, ..."
 msgid "%1:"
 msgstr "%1:"
 
-#: contacts/qml/private/ContactPage.qml:309
+#: contacts/qml/private/ContactPage.qml:310
 #, kde-format
 msgctxt "@action:button Accessible name for opening a contact address in a map"
 msgid "Show %1 on a map"
 msgstr "Prikaži %1 na zemljevidu"
 
-#: contacts/qml/private/ContactPage.qml:310
+#: contacts/qml/private/ContactPage.qml:311
 #, kde-format
 msgctxt ""
 "@action:button Accessible name for opening contact coordinates in a map"
 msgid "Show location on a map"
 msgstr "Prikaži lokacijo na zemljevidu"
 
-#: contacts/qml/private/ContactPage.qml:317
+#: contacts/qml/private/ContactPage.qml:318
 #, kde-format
 msgid "Instant Messaging"
 msgstr "Neposredno sporočanje"
 
-#: contacts/qml/private/ContactPage.qml:339
+#: contacts/qml/private/ContactPage.qml:340
 #, kde-format
 msgctxt "Label for a messaging protocol"
 msgid "%1:"
 msgstr "%1:"
 
-#: contacts/qml/private/ContactPage.qml:350
+#: contacts/qml/private/ContactPage.qml:351
 #, kde-format
 msgid "Instant Messaging ID copied to clipboard"
 msgstr "ID neposrednega sporočanja prekopirano na odložišče"
 
-#: contacts/qml/private/ContactPage.qml:376
+#: contacts/qml/private/ContactPage.qml:377
 #, kde-format
 msgid "Organization:"
 msgstr "Organizacija:"
 
-#: contacts/qml/private/ContactPage.qml:383
+#: contacts/qml/private/ContactPage.qml:384
 #, kde-format
 msgid "Profession:"
 msgstr "Poklic:"
 
-#: contacts/qml/private/ContactPage.qml:390
+#: contacts/qml/private/ContactPage.qml:391
 #, kde-format
 msgid "Title:"
 msgstr "Naslov:"
 
-#: contacts/qml/private/ContactPage.qml:397
+#: contacts/qml/private/ContactPage.qml:398
 #, kde-format
 msgid "Department:"
 msgstr "Oddelek:"
 
-#: contacts/qml/private/ContactPage.qml:404
+#: contacts/qml/private/ContactPage.qml:405
 #, kde-format
 msgid "Office:"
 msgstr "Pisarna:"
 
-#: contacts/qml/private/ContactPage.qml:411
+#: contacts/qml/private/ContactPage.qml:412
 #, kde-format
 msgid "Manager's name:"
 msgstr "Ime nadrejene(ga):"
 
-#: contacts/qml/private/ContactPage.qml:418
+#: contacts/qml/private/ContactPage.qml:419
 #, kde-format
 msgid "Assistant's name:"
 msgstr "Ime pomočnika(ce):"
 
-#: contacts/qml/private/ContactPage.qml:424
+#: contacts/qml/private/ContactPage.qml:425
 #, kde-format
 msgid "Email Address"
 msgid_plural "Email Addresses"
@@ -3990,19 +3989,19 @@ msgstr[1] "Naslova e-pošte"
 msgstr[2] "Naslovi e-pošte"
 msgstr[3] "Naslovi e-pošte"
 
-#: contacts/qml/private/ContactPage.qml:470
+#: contacts/qml/private/ContactPage.qml:471
 #, kde-format
 msgctxt "@title:group"
 msgid "Recent emails"
 msgstr "Nedavna poštna sporočila"
 
-#: contacts/qml/private/ContactPage.qml:496
+#: contacts/qml/private/ContactPage.qml:497
 #, kde-format
 msgctxt "@title:group"
 msgid "Recent events"
 msgstr "Nedavni dogodki"
 
-#: contacts/qml/private/ContactPage.qml:515
+#: contacts/qml/private/ContactPage.qml:516
 #, kde-format
 msgctxt "@title:group"
 msgid "Cryptographic Certificates"
