@@ -83,7 +83,7 @@ void ParentFinder::removeMessage(MessageItem *mi)
     case MessageItem::ImperfectParentFound:
     case MessageItem::ParentMissing:
         if (!mi->inReplyToIdMD5().isEmpty()) {
-            mMessagesByInReplyToId.remove(mi->inReplyToIdMD5());
+            mMessagesByInReplyToId.remove(mi->inReplyToIdMD5(), mi);
         }
         break;
     default:

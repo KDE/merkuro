@@ -191,11 +191,16 @@ private Q_SLOTS:
         const auto waiting = createItem({"waiting", 11 * day, "missing"});
         finder.addMessage(waiting.get());
         finder.addWaitingForParent(waiting.get());
+        const auto alsoWaiting = createItem({"also-waiting", 12 * day, "missing"});
+        finder.addMessage(alsoWaiting.get());
+        finder.addWaitingForParent(alsoWaiting.get());
 
         finder.removeMessage(parent.get());
         finder.removeMessage(waiting.get());
         QCOMPARE(finder.messageWithId(md5("parent")), nullptr);
         QVERIFY(!finder.isWaitingForParent(waiting.get()));
+        // The other reply to the same missing message still waits for it.
+        QVERIFY(finder.isWaitingForParent(alsoWaiting.get()));
 
         const auto reply = createItem({"reply", 12 * day, {}, "root", "Topic", true});
         QCOMPARE(finder.findParent(reply.get()), nullptr);
