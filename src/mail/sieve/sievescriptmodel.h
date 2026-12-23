@@ -54,6 +54,12 @@ public:
     void setActiveScript(const QString &name);
 
     /*!
+     * Returns the Sieve extensions supported by the server, empty if unknown.
+     */
+    [[nodiscard]] QStringList extensions() const;
+    void setExtensions(const QStringList &extensions);
+
+    /*!
      * Sets the content of the script \a name, as stored on the server.
      */
     void setScript(const QString &name, const QString &content);
@@ -99,4 +105,5 @@ private:
 
     std::vector<std::unique_ptr<Script>> m_scripts;
     QString m_activeScript;
+    QStringList m_extensions;
 };

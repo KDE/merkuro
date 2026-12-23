@@ -22,12 +22,13 @@ public:
     QByteArray active;
     QByteArray rejected;
     QByteArray unreadable;
+    QByteArray extensions;
 
     FakeServer()
     {
         connect(this, &QTcpServer::newConnection, this, [this] {
             auto socket = nextPendingConnection();
-            socket->write("\"SASL\" \"PLAIN\"\r\n\"SIEVE\" \"\"\r\nOK\r\n");
+            socket->write("\"SASL\" \"PLAIN\"\r\n\"SIEVE\" \"" + extensions + "\"\r\nOK\r\n");
             connect(socket, &QTcpSocket::readyRead, this, [this, socket] {
                 m_buffer += socket->readAll();
                 while (handleCommand(socket)) { }
@@ -97,6 +98,7 @@ private Q_SLOTS:
     void failedLoad();
     void loadDraft();
     void draftValidity();
+    void supportedOptions();
 
 private:
     void connectManager();
@@ -427,6 +429,39 @@ void SieveManagerTest::draftValidity()
     draft.setDiscard(false);
     draft.setContinueProcessing(true);
     QVERIFY(!draft.valid());
+}
+
+void SieveManagerTest::supportedOptions()
+{
+    m_server->extensions = "fileinto";
+    m_server->scripts = {{"main", "if header :contains \"subject\" \"b\" { vacation \"Away\"; }\r\n"}};
+    connectManager();
+    QCOMPARE(m_manager->scriptModel()->extensions(), QStringList{u"fileinto"_s});
+
+    SieveRuleDraft draft;
+    QVERIFY(draft.canReply());
+    draft.load(m_manager->scriptModel(), u"main"_s, -1);
+    QVERIFY(draft.canMove());
+    QVERIFY(!draft.canSearchBody());
+    QVERIFY(!draft.canSetFlags());
+    QVERIFY(!draft.canCreateFolder());
+    QVERIFY(!draft.canKeepCopy());
+    QVERIFY(!draft.canReply());
+
+    // The default values must not need an extension either.
+    draft.addCondition();
+    for (int row = 0; row < draft.rowCount(); ++row) {
+        draft.setData(draft.index(row), u"a"_s, SieveRuleDraft::ValueRole);
+    }
+    draft.setCopy(true);
+    draft.setCopyTo(u"a@example.com"_s);
+    QVERIFY(draft.valid());
+    QCOMPARE(draft.rule().requiredExtensions(), QStringList());
+
+    // Already used by the rule.
+    draft.load(m_manager->scriptModel(), u"main"_s, 0);
+    QVERIFY(draft.canReply());
+    QVERIFY(!draft.canSetFlags());
 }
 
 QTEST_MAIN(SieveManagerTest)

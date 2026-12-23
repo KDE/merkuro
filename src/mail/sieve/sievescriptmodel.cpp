@@ -284,6 +284,16 @@ void SieveScriptModel::setActiveScript(const QString &name)
     }
 }
 
+QStringList SieveScriptModel::extensions() const
+{
+    return m_extensions;
+}
+
+void SieveScriptModel::setExtensions(const QStringList &extensions)
+{
+    m_extensions = extensions;
+}
+
 void SieveScriptModel::setScript(const QString &name, const QString &content)
 {
     const auto script = find(name);

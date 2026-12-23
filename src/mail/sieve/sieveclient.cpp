@@ -59,9 +59,17 @@ void SieveClient::close()
     }
 }
 
+QStringList SieveClient::extensions() const
+{
+    return m_extensions;
+}
+
 void SieveClient::finish(bool success, const QStringList &scripts, const QString &activeScript, const QString &script)
 {
     const auto job = std::exchange(m_job, nullptr);
+    if (success) {
+        m_extensions = job->sieveCapabilities();
+    }
     if (!success) {
         const auto message = job->errorString();
         Q_EMIT failed(message.isEmpty() ? i18n("The ManageSieve server rejected the command.") : message);

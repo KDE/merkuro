@@ -88,7 +88,13 @@ void SieveRuleDraft::load(SieveScriptModel *model, const QString &script, int ro
     beginResetModel();
     m_script = script;
     m_row = row;
-    m_rule = row == -1 ? Rule{.conditions = {Condition{}}} : model->rule(script, row);
+    m_extensions = model->extensions();
+    m_rule = row == -1 ? Rule{.conditions = {newCondition()}} : model->rule(script, row);
+    if (!m_extensions.isEmpty()) {
+        auto rule = m_rule;
+        rule.source.clear();
+        m_extensions.append(rule.requiredExtensions());
+    }
     m_move = !m_rule.folder.isEmpty();
     m_copy = !m_rule.copyTo.isEmpty();
     m_reply = !m_rule.replyMessage.isEmpty();
@@ -106,7 +112,7 @@ bool SieveRuleDraft::hasDomain(int field)
 void SieveRuleDraft::addCondition()
 {
     beginInsertRows({}, rowCount(), rowCount());
-    m_rule.conditions.append(Condition{});
+    m_rule.conditions.append(newCondition());
     endInsertRows();
     m_modified = true;
     Q_EMIT changed();
@@ -129,6 +135,7 @@ Rule SieveRuleDraft::rule() const
     auto rule = m_rule;
     rule.name = rule.name.trimmed();
     rule.copyTo = m_copy ? rule.copyTo.trimmed() : QString();
+    rule.keepCopy = keepCopy();
     if (!m_move) {
         rule.folder.clear();
     }
@@ -159,6 +166,50 @@ QString SieveRuleDraft::script() const
 int SieveRuleDraft::row() const
 {
     return m_row;
+}
+
+bool SieveRuleDraft::supports(const QString &extension) const
+{
+    return m_extensions.isEmpty() || m_extensions.contains(extension);
+}
+
+Condition SieveRuleDraft::newCondition() const
+{
+    Condition condition;
+    if (!canSearchBody()) {
+        condition.field = Condition::Subject;
+    }
+    return condition;
+}
+
+bool SieveRuleDraft::canSearchBody() const
+{
+    return supports(u"body"_s);
+}
+
+bool SieveRuleDraft::canSetFlags() const
+{
+    return supports(u"imap4flags"_s);
+}
+
+bool SieveRuleDraft::canMove() const
+{
+    return supports(u"fileinto"_s);
+}
+
+bool SieveRuleDraft::canCreateFolder() const
+{
+    return supports(u"mailbox"_s);
+}
+
+bool SieveRuleDraft::canKeepCopy() const
+{
+    return supports(u"copy"_s);
+}
+
+bool SieveRuleDraft::canReply() const
+{
+    return supports(u"vacation"_s);
 }
 
 bool SieveRuleDraft::valid() const
@@ -308,7 +359,7 @@ void SieveRuleDraft::setCopyTo(const QString &copyTo)
 
 bool SieveRuleDraft::keepCopy() const
 {
-    return m_rule.keepCopy;
+    return m_rule.keepCopy && canKeepCopy();
 }
 
 void SieveRuleDraft::setKeepCopy(bool keepCopy)

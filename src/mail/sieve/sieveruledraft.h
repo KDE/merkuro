@@ -35,6 +35,12 @@ class SieveRuleDraft : public QAbstractListModel
     Q_PROPERTY(QString replyAddresses READ replyAddresses WRITE setReplyAddresses NOTIFY changed)
     Q_PROPERTY(int replyDays READ replyDays WRITE setReplyDays NOTIFY changed)
     Q_PROPERTY(int count READ rowCount NOTIFY changed)
+    Q_PROPERTY(bool canSearchBody READ canSearchBody NOTIFY changed)
+    Q_PROPERTY(bool canSetFlags READ canSetFlags NOTIFY changed)
+    Q_PROPERTY(bool canMove READ canMove NOTIFY changed)
+    Q_PROPERTY(bool canCreateFolder READ canCreateFolder NOTIFY changed)
+    Q_PROPERTY(bool canKeepCopy READ canKeepCopy NOTIFY changed)
+    Q_PROPERTY(bool canReply READ canReply NOTIFY changed)
     Q_PROPERTY(bool valid READ valid NOTIFY changed)
     Q_PROPERTY(bool modified READ modified NOTIFY changed)
 
@@ -91,6 +97,15 @@ public:
     [[nodiscard]] KSieve::Rule rule() const;
     [[nodiscard]] QString script() const;
     [[nodiscard]] int row() const;
+    /*!
+     * Options are available when the server supports them or when the loaded rule already uses them.
+     */
+    [[nodiscard]] bool canSearchBody() const;
+    [[nodiscard]] bool canSetFlags() const;
+    [[nodiscard]] bool canMove() const;
+    [[nodiscard]] bool canCreateFolder() const;
+    [[nodiscard]] bool canKeepCopy() const;
+    [[nodiscard]] bool canReply() const;
     [[nodiscard]] bool valid() const;
     [[nodiscard]] bool modified() const;
 
@@ -145,7 +160,11 @@ private:
         }
     }
 
+    [[nodiscard]] bool supports(const QString &extension) const;
+    [[nodiscard]] KSieve::Condition newCondition() const;
+
     KSieve::Rule m_rule;
+    QStringList m_extensions;
     QString m_script;
     int m_row = -1;
     bool m_move = false;

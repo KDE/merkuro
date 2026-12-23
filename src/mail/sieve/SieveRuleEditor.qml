@@ -18,6 +18,7 @@ FormCard.FormCardPage {
     property string script
     property int row: -1
     readonly property SieveRuleDraft draft: SieveRuleDraft {}
+    readonly property bool canSearchBody: root.draft.canSearchBody
     readonly property bool canSave: root.draft.valid && (root.draft.modified || root.row === -1) && root.manager.connectedToServer && !root.manager.busy
 
     title: root.row === -1 ? KI18n.i18nc("@title", "New Rule") : KI18n.i18nc("@title", "Edit Rule")
@@ -111,15 +112,17 @@ FormCard.FormCardPage {
                         textRole: "text"
                         valueRole: "value"
                         model: [
-                            { text: KI18n.i18nc("@item:inlistbox Part of an email", "Anywhere"), value: SieveRuleDraft.Anywhere },
+                            ...(root.canSearchBody ? [{ text: KI18n.i18nc("@item:inlistbox Part of an email", "Anywhere"), value: SieveRuleDraft.Anywhere }] : []),
                             { text: KI18n.i18nc("@item:inlistbox Part of an email", "From"), value: SieveRuleDraft.From },
                             { text: KI18n.i18nc("@item:inlistbox Part of an email", "To or CC"), value: SieveRuleDraft.Recipient },
                             { text: KI18n.i18nc("@item:inlistbox Part of an email", "Subject"), value: SieveRuleDraft.Subject },
                             { text: KI18n.i18nc("@item:inlistbox Part of an email", "Mailing list"), value: SieveRuleDraft.MailingList },
-                            { text: KI18n.i18nc("@item:inlistbox Part of an email", "Body"), value: SieveRuleDraft.Body },
+                            ...(root.canSearchBody ? [{ text: KI18n.i18nc("@item:inlistbox Part of an email", "Body"), value: SieveRuleDraft.Body }] : []),
                             { text: KI18n.i18nc("@item:inlistbox Part of an email", "Other header"), value: SieveRuleDraft.Header }
                         ]
-                        currentIndex: condition.model.field
+                        // The model depends on the server, which resets the index.
+                        onModelChanged: currentIndex = Qt.binding(() => model.findIndex(field => field.value === condition.model.field))
+                        currentIndex: model.findIndex(field => field.value === condition.model.field)
                         Accessible.name: KI18n.i18nc("@label:listbox", "Part of the message")
                         onActivated: condition.model.field = currentValue
                     }
@@ -201,18 +204,21 @@ FormCard.FormCardPage {
         autoSeparators: true
 
         FormCard.FormCheckDelegate {
+            visible: root.draft.canSetFlags
             text: KI18n.i18nc("@option:check", "Mark as read")
             checked: root.draft.markRead
             onToggled: root.draft.markRead = checked
         }
 
         FormCard.FormCheckDelegate {
+            visible: root.draft.canSetFlags
             text: KI18n.i18nc("@option:check", "Mark as important")
             checked: root.draft.flag
             onToggled: root.draft.flag = checked
         }
 
         FormCard.FormCheckDelegate {
+            visible: root.draft.canMove
             text: KI18n.i18nc("@option:check", "Move to a folder")
             checked: root.draft.move
             enabled: !root.draft.discard
@@ -234,7 +240,7 @@ FormCard.FormCardPage {
         }
 
         FormCard.FormCheckDelegate {
-            visible: root.draft.move
+            visible: root.draft.move && root.draft.canCreateFolder
             text: KI18n.i18nc("@option:check", "Create the folder if it doesn't exist")
             checked: root.draft.createFolder
             onToggled: root.draft.createFolder = checked
@@ -258,11 +264,14 @@ FormCard.FormCardPage {
         FormCard.FormCheckDelegate {
             visible: root.draft.copy && !root.draft.move && !root.draft.discard
             text: KI18n.i18nc("@option:check", "Keep a copy in the mailbox")
+            description: root.draft.canKeepCopy ? "" : KI18n.i18nc("@info", "Not supported by the server. The message will only be forwarded.")
+            enabled: root.draft.canKeepCopy
             checked: root.draft.keepCopy
             onToggled: root.draft.keepCopy = checked
         }
 
         FormCard.FormCheckDelegate {
+            visible: root.draft.canReply
             text: KI18n.i18nc("@option:check", "Reply automatically")
             checked: root.draft.reply
             onToggled: root.draft.reply = checked

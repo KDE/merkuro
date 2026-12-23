@@ -552,6 +552,7 @@ void SieveManager::commandCompleted(SieveClient::Command command,
         m_scripts = scripts;
         m_activeScript = activeScript;
         m_connected = true;
+        m_scriptModel->setExtensions(m_client.extensions());
         m_scriptModel->setScripts(scripts);
         m_scriptModel->setActiveScript(activeScript);
         m_scriptsToLoad = scripts;
