@@ -42,6 +42,12 @@ ecm_add_test(mailclienttest.cpp
     NAME_PREFIX "merkuro-mail-"
 )
 
+ecm_add_test(messagefiltertest.cpp
+    TEST_NAME messagefiltertest
+    LINK_LIBRARIES merkuro_mail_static Qt::Test
+    NAME_PREFIX "merkuro-mail-"
+)
+
 ecm_add_test(messagethreadingtest.cpp
     TEST_NAME messagethreadingtest
     LINK_LIBRARIES merkuro_mail_static Qt::Test

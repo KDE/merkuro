@@ -88,6 +88,10 @@ public:
      */
     Q_INVOKABLE void load(SieveScriptModel *model, const QString &script, int row);
     /*!
+     * Loads a new rule for \a script, which moves the emails with \a value in \a field.
+     */
+    Q_INVOKABLE void loadCondition(SieveScriptModel *model, const QString &script, int field, const QString &value);
+    /*!
      * Returns whether \a field contains email addresses, whose domain can be matched.
      */
     Q_INVOKABLE static bool hasDomain(int field);

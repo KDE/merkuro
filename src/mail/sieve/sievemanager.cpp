@@ -308,6 +308,17 @@ bool SieveManager::canEditRules(const QString &script) const
     return m_connected && !m_busy && !dirty() && (m_scripts.isEmpty() || m_scriptModel->canEdit(script));
 }
 
+QString SieveManager::scriptForNewRule() const
+{
+    if (m_scriptModel->canEdit(m_activeScript)) {
+        return m_activeScript;
+    }
+    const auto script = std::ranges::find_if(m_scripts, [this](const QString &name) {
+        return m_scriptModel->canEdit(name);
+    });
+    return script == m_scripts.cend() ? QString() : *script;
+}
+
 void SieveManager::saveRule(SieveRuleDraft *draft)
 {
     if (!draft || !draft->valid() || !canEditRules(draft->script())) {

@@ -99,6 +99,7 @@ private Q_SLOTS:
     void loadDraft();
     void draftValidity();
     void supportedOptions();
+    void ruleFromMessage();
 
 private:
     void connectManager();
@@ -462,6 +463,42 @@ void SieveManagerTest::supportedOptions()
     draft.load(m_manager->scriptModel(), u"main"_s, 0);
     QVERIFY(draft.canReply());
     QVERIFY(!draft.canSetFlags());
+}
+
+void SieveManagerTest::ruleFromMessage()
+{
+    QCOMPARE(m_manager->scriptForNewRule(), QString());
+    QVERIFY(!m_manager->canEditRules({}));
+    connectManager();
+    QCOMPARE(m_manager->scriptForNewRule(), QString());
+    QVERIFY(m_manager->canEditRules({}));
+
+    m_server->scripts = {{"broken", "if {\r\n"}, {"main", "keep;\r\n"}, {"other", "keep;\r\n"}};
+    m_server->active = "other";
+    connectManager();
+    QCOMPARE(m_manager->scriptForNewRule(), u"other"_s);
+    m_server->active = "broken";
+    connectManager();
+    QCOMPARE(m_manager->scriptForNewRule(), u"main"_s);
+
+    SieveRuleDraft draft;
+    draft.loadCondition(m_manager->scriptModel(), u"main"_s, SieveRuleDraft::From, u"alice@example.com"_s);
+    QVERIFY(draft.move());
+    QVERIFY(!draft.modified());
+    // The folder is missing.
+    QVERIFY(!draft.valid());
+    draft.setFolder(u"Alice"_s);
+    QVERIFY(draft.valid());
+    m_manager->saveRule(&draft);
+    QTRY_VERIFY(!m_manager->busy());
+    const auto script = m_server->scripts.value("main");
+    QVERIFY(script.contains("address :is \"from\" \"alice@example.com\""));
+    QVERIFY(script.contains("fileinto \"Alice\";"));
+    QCOMPARE(m_server->active, "broken");
+
+    m_server->scripts = {{"broken", "if {\r\n"}};
+    connectManager();
+    QVERIFY(!m_manager->canEditRules(m_manager->scriptForNewRule()));
 }
 
 QTEST_MAIN(SieveManagerTest)

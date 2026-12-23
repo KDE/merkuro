@@ -9,6 +9,7 @@ import QtQuick.Layouts
 import QtQuick.Controls as QQC2
 
 import org.kde.merkuro.mail
+import org.kde.merkuro.mail.sieve as Sieve
 import org.kde.kirigami as Kirigami
 import org.kde.pim.mimetreeparser as MimeTreeParser
 import org.kde.ki18n
@@ -46,6 +47,23 @@ MimeTreeParser.MailViewer {
         if (composer) {
             composer.draftChanged.connect(() => messageLoader.reload());
         }
+    }
+
+    function createFilter(field: int, value: string): void {
+        const window = root.QQC2.ApplicationWindow.window as Kirigami.ApplicationWindow;
+        window.pageStack.pushDialogLayer(Qt.createComponent("org.kde.merkuro.mail.sieve", "SieveMessageRulePage"), {
+            accountId: messageFilter.account,
+            field: field,
+            value: value,
+        }, {
+            width: Kirigami.Units.gridUnit * 35,
+            height: Kirigami.Units.gridUnit * 40,
+        });
+    }
+
+    readonly property MessageFilter messageFilter: MessageFilter {
+        id: messageFilter
+        item: messageLoader.item
     }
 
     actions: [
@@ -93,6 +111,29 @@ MimeTreeParser.MailViewer {
             visible: !messageLoader.draft
             enabled: Boolean(root.message)
             onTriggered: root.mailActions.createCalendarEntry(messageLoader.item, false, root.QQC2.ApplicationWindow.window)
+        },
+        Kirigami.Action {
+            text: KI18n.i18nc("@action", "Create Filter")
+            icon.name: "view-filter-symbolic"
+            displayHint: Kirigami.DisplayHint.AlwaysHide
+            visible: !messageLoader.draft && messageFilter.account.length > 0
+            enabled: Boolean(root.message)
+
+            Kirigami.Action {
+                text: KI18n.i18nc("@action:inmenu Create a filter", "For This Sender…")
+                visible: messageFilter.sender.length > 0
+                onTriggered: root.createFilter(Sieve.SieveRuleDraft.From, messageFilter.sender)
+            }
+            Kirigami.Action {
+                text: KI18n.i18nc("@action:inmenu Create a filter", "For This Mailing List…")
+                visible: messageFilter.mailingList.length > 0
+                onTriggered: root.createFilter(Sieve.SieveRuleDraft.MailingList, messageFilter.mailingList)
+            }
+            Kirigami.Action {
+                text: KI18n.i18nc("@action:inmenu Create a filter", "For This Subject…")
+                visible: messageFilter.subject.length > 0
+                onTriggered: root.createFilter(Sieve.SieveRuleDraft.Subject, messageFilter.subject)
+            }
         },
         Kirigami.Action {
             fromQAction: MailApplication.action('mail_trash')

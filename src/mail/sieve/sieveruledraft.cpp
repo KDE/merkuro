@@ -104,6 +104,18 @@ void SieveRuleDraft::load(SieveScriptModel *model, const QString &script, int ro
     Q_EMIT changed();
 }
 
+void SieveRuleDraft::loadCondition(SieveScriptModel *model, const QString &script, int field, const QString &value)
+{
+    load(model, script, -1);
+    auto &condition = m_rule.conditions.first();
+    condition.field = static_cast<Condition::Field>(field);
+    condition.match = condition.field == Condition::From ? Condition::Is : Condition::Contains;
+    condition.value = value;
+    m_move = canMove();
+    Q_EMIT dataChanged(index(0), index(0));
+    Q_EMIT changed();
+}
+
 bool SieveRuleDraft::hasDomain(int field)
 {
     return field == Condition::From || field == Condition::Recipient || field == Condition::Header;

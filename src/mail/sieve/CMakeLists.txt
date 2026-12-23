@@ -23,6 +23,7 @@ qt_add_qml_module(mail_sieve
         sievescriptmodel.h
     QML_FILES
         SieveEditor.qml
+        SieveMessageRulePage.qml
         SieveMessages.qml
         SieveRuleDelegate.qml
         SieveRuleEditor.qml

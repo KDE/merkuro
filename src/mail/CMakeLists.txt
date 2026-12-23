@@ -30,6 +30,8 @@ set(merkuro_mail_SRCS
     progressmodel.cpp
     progressmodel.h
 
+    messagefilter.h
+    messagefilter.cpp
     messageloader.h
     messageloader.cpp
 

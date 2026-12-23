@@ -78,6 +78,11 @@ public:
      */
     Q_INVOKABLE void setScriptActive(const QString &name, bool active);
     Q_INVOKABLE void deleteScript();
+    Q_INVOKABLE bool canEditRules(const QString &script) const;
+    /*!
+     * Returns the script new rules should be added to: preferably the active one, empty if there is none.
+     */
+    Q_INVOKABLE QString scriptForNewRule() const;
     /*!
      * Saves \a draft to the server, rulesSaved() is emitted on success.
      */
@@ -97,7 +102,6 @@ Q_SIGNALS:
 private:
     friend class SieveManagerTest;
 
-    bool canEditRules(const QString &script) const;
     void loadNextScript();
     void loadAccounts();
     void setAccounts(const QVariantList &accounts);
