@@ -504,17 +504,6 @@ Column {
         onDragPositionChanged: (changeX, changeY) => allDayHeader.actualHeight = Math.min(allDayHeader.maxHeight, Math.max(allDayHeader.minHeight, Calendar.Config.weekViewAllDayHeaderHeight + changeY))
     }
 
-    RectangularGlow {
-        id: headerBottomShadow
-        anchors.top: headerBottomSeparator.bottom
-        anchors.left: parent.left
-        anchors.right: parent.right
-        z: -1
-        glowRadius: 5
-        spread: 0.3
-        color: Qt.rgba(0.0, 0.0, 0.0, 0.15)
-    }
-
     QQC2.ScrollView {
         id: hourlyView
         width: viewColumn.width
