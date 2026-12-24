@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kalendar\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-23 01:10+0000\n"
+"POT-Creation-Date: 2026-12-24 01:00+0000\n"
 "PO-Revision-Date: 2026-12-15 19:35+0900\n"
 "Last-Translator: Kisaragi Hiu <mail@kisaragi-hiu.com>\n"
 "Language-Team: Traditional Chinese <zh-l10n@lists.slat.org>\n"
@@ -625,7 +625,7 @@ msgstr "編輯"
 
 #: calendar/qml/Controls/IncidenceMouseArea.qml:83
 #: calendar/qml/Dialogs/DeleteIncidenceDialog.qml:35
-#: calendar/qml/Dialogs/DeleteIncidenceDialog.qml:121
+#: calendar/qml/Dialogs/DeleteIncidenceDialog.qml:122
 #: calendar/qml/Drawers/IncidenceInfoDrawer.qml:85
 #, kde-format
 msgid "Delete"
@@ -825,18 +825,18 @@ msgctxt "@title:window"
 msgid "Delete"
 msgstr "刪除"
 
-#: calendar/qml/Dialogs/DeleteCalendarDialog.qml:43
+#: calendar/qml/Dialogs/DeleteCalendarDialog.qml:44
 #, kde-format
 msgid "Do you want to delete the calendar: \"%1\"?"
 msgstr "您確定要刪除行事曆：\"%1\" 嗎？"
 
-#: calendar/qml/Dialogs/DeleteCalendarDialog.qml:49
+#: calendar/qml/Dialogs/DeleteCalendarDialog.qml:50
 #, kde-format
 msgid "You won't be able to revert this action"
 msgstr "您將無法復原這個動作"
 
-#: calendar/qml/Dialogs/DeleteCalendarDialog.qml:62
-#: calendar/qml/Dialogs/DeleteIncidenceDialog.qml:131
+#: calendar/qml/Dialogs/DeleteCalendarDialog.qml:63
+#: calendar/qml/Dialogs/DeleteIncidenceDialog.qml:132
 #: calendar/qml/Dialogs/RecurringIncidenceChangePage.qml:86
 #: mail/qml/actions/DeleteFolderAction.qml:36
 #: mail/qml/actions/NewFolderAction.qml:35 mail/qml/ProgressStatusBar.qml:118
@@ -844,7 +844,7 @@ msgstr "您將無法復原這個動作"
 msgid "Cancel"
 msgstr "取消"
 
-#: calendar/qml/Dialogs/DeleteCalendarDialog.qml:66
+#: calendar/qml/Dialogs/DeleteCalendarDialog.qml:67
 #, kde-format
 msgid "Delete calendar"
 msgstr "刪除行事曆"
@@ -855,19 +855,19 @@ msgctxt "%1 is the type of the incidence (e.g event, todo, journal entry)"
 msgid "Delete %1"
 msgstr "刪除 %1"
 
-#: calendar/qml/Dialogs/DeleteIncidenceDialog.qml:52
+#: calendar/qml/Dialogs/DeleteIncidenceDialog.qml:53
 #, kde-format
 msgid "Do you want to delete item: \"%1\"?"
 msgstr "您確定要刪除項目：\"%1\" 嗎？"
 
-#: calendar/qml/Dialogs/DeleteIncidenceDialog.qml:54
+#: calendar/qml/Dialogs/DeleteIncidenceDialog.qml:55
 #, kde-format
 msgid ""
 "Item \"%1\" has sub-items. Do you want to delete all related items, or just "
 "the currently selected item?"
 msgstr "項目 \"%1\" 有子項目。您要刪除所有相關項目，還是只刪除目前選取的項目？"
 
-#: calendar/qml/Dialogs/DeleteIncidenceDialog.qml:56
+#: calendar/qml/Dialogs/DeleteIncidenceDialog.qml:57
 #, kde-format
 msgid ""
 "The calendar item \"%1\" recurs over multiple dates. This item also has sub-"
@@ -884,7 +884,7 @@ msgstr ""
 "\n"
 "刪除全部也會刪除掉子項目！"
 
-#: calendar/qml/Dialogs/DeleteIncidenceDialog.qml:58
+#: calendar/qml/Dialogs/DeleteIncidenceDialog.qml:59
 #, kde-format
 msgid ""
 "The calendar item \"%1\" recurs over multiple dates. Do you want to delete "
@@ -894,28 +894,28 @@ msgstr ""
 "行事曆項目 \"%1\" 在多個日期重複發生。您要刪除 %2 上選取的事件，刪除它和未來"
 "的重複事件，還是刪除它的所有事件？"
 
-#: calendar/qml/Dialogs/DeleteIncidenceDialog.qml:67
+#: calendar/qml/Dialogs/DeleteIncidenceDialog.qml:68
 #, kde-format
 msgid ""
 "This event is in several calendars. Only the copy in %1 will be deleted."
 msgstr ""
 
-#: calendar/qml/Dialogs/DeleteIncidenceDialog.qml:81
+#: calendar/qml/Dialogs/DeleteIncidenceDialog.qml:82
 #, kde-format
 msgid "Only Delete Current"
 msgstr "僅刪除目前的"
 
-#: calendar/qml/Dialogs/DeleteIncidenceDialog.qml:91
+#: calendar/qml/Dialogs/DeleteIncidenceDialog.qml:92
 #, kde-format
 msgid "Also Delete Future"
 msgstr "也刪除未來的"
 
-#: calendar/qml/Dialogs/DeleteIncidenceDialog.qml:106
+#: calendar/qml/Dialogs/DeleteIncidenceDialog.qml:107
 #, kde-format
 msgid "Delete Only This"
 msgstr "只刪除此項目"
 
-#: calendar/qml/Dialogs/DeleteIncidenceDialog.qml:121
+#: calendar/qml/Dialogs/DeleteIncidenceDialog.qml:122
 #, kde-format
 msgid "Delete All"
 msgstr "全部刪除"
@@ -1615,13 +1615,13 @@ msgctxt "@title"
 msgid "Tasks"
 msgstr "工作"
 
-#: calendar/qml/MainViews/BasicInternalHourlyView.qml:286
+#: calendar/qml/MainViews/BasicInternalHourlyView.qml:276
 #, kde-format
 msgctxt "@action:button"
 msgid "Reset"
 msgstr "重設"
 
-#: calendar/qml/MainViews/BasicInternalHourlyView.qml:299
+#: calendar/qml/MainViews/BasicInternalHourlyView.qml:289
 #, kde-format
 msgid "All day or Multi day"
 msgstr "整天或多日"
@@ -1842,43 +1842,43 @@ msgctxt "@action:inmenu"
 msgid "Delete Calendar"
 msgstr "刪除行事曆"
 
-#: calendar/qml/Menus/CalendarItemMenu.qml:107
+#: calendar/qml/Menus/CalendarItemMenu.qml:108
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Calendar source settings…"
 msgstr "行事曆來源設定…"
 
-#: calendar/qml/Menus/CalendarItemMenu.qml:114
+#: calendar/qml/Menus/CalendarItemMenu.qml:115
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Update calendar source"
 msgstr "更新行事曆來源"
 
-#: calendar/qml/Menus/CalendarItemMenu.qml:121
+#: calendar/qml/Menus/CalendarItemMenu.qml:122
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Delete calendar source"
 msgstr "刪除行事曆來源"
 
-#: calendar/qml/Menus/CalendarItemMenu.qml:133
+#: calendar/qml/Menus/CalendarItemMenu.qml:134
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Show all"
 msgstr "顯示全部"
 
-#: calendar/qml/Menus/CalendarItemMenu.qml:140
+#: calendar/qml/Menus/CalendarItemMenu.qml:141
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Hide all"
 msgstr "隱藏全部"
 
-#: calendar/qml/Menus/CalendarItemMenu.qml:146
+#: calendar/qml/Menus/CalendarItemMenu.qml:147
 #, kde-format
 msgctxt "@action:button"
 msgid "Set calendar color…"
 msgstr "設定行事曆顏色…"
 
-#: calendar/qml/Menus/CalendarItemMenu.qml:150
+#: calendar/qml/Menus/CalendarItemMenu.qml:151
 #, kde-format
 msgctxt "@title:window"
 msgid "Choose Calendar Color"
@@ -2377,7 +2377,7 @@ msgctxt "@title"
 msgid "General"
 msgstr "一般"
 
-#: components/qml/EditCollectionPage.qml:41
+#: components/qml/EditCollectionPage.qml:41 mail/sieve/SieveRuleEditor.qml:369
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Name"
@@ -3671,12 +3671,12 @@ msgstr "影像檔 (*.png *.jpeg *.jpg)"
 msgid "Photo"
 msgstr "相片"
 
-#: contacts/qml/private/contact_editor/PhotoEditor.qml:89
+#: contacts/qml/private/contact_editor/PhotoEditor.qml:93
 #, kde-format
 msgid "Add Profile Picture"
 msgstr "新增頭貼"
 
-#: contacts/qml/private/contact_editor/PhotoEditor.qml:89
+#: contacts/qml/private/contact_editor/PhotoEditor.qml:93
 #, kde-format
 msgid "Update Profile Picture"
 msgstr "更新頭貼"
@@ -4244,19 +4244,19 @@ msgctxt "@action"
 msgid "Save as…"
 msgstr "另存為…"
 
-#: mail/mailapplication.cpp:70 mail/qml/ConversationViewer.qml:61
+#: mail/mailapplication.cpp:70 mail/qml/ConversationViewer.qml:79
 #, kde-format
 msgctxt "@action"
 msgid "Reply"
 msgstr "回覆"
 
-#: mail/mailapplication.cpp:74 mail/qml/ConversationViewer.qml:68
+#: mail/mailapplication.cpp:74 mail/qml/ConversationViewer.qml:86
 #, kde-format
 msgctxt "@action"
 msgid "Reply to All"
 msgstr "回覆給全部"
 
-#: mail/mailapplication.cpp:78 mail/qml/ConversationViewer.qml:75
+#: mail/mailapplication.cpp:78 mail/qml/ConversationViewer.qml:93
 #, kde-format
 msgctxt "@action"
 msgid "Forward"
@@ -4536,25 +4536,52 @@ msgstr "建立資料夾"
 msgid "Folder Name…"
 msgstr "資料夾名稱…"
 
-#: mail/qml/ConversationViewer.qml:53
+#: mail/qml/ConversationViewer.qml:71
 #, kde-format
 msgctxt "@action"
 msgid "Continue Editing"
 msgstr "繼續編輯"
 
-#: mail/qml/ConversationViewer.qml:82
+#: mail/qml/ConversationViewer.qml:100
 #, fuzzy, kde-format
 #| msgid "Create a New Tag…"
 msgctxt "@action"
 msgid "Create To-do…"
 msgstr "建立新標籤…"
 
-#: mail/qml/ConversationViewer.qml:90
+#: mail/qml/ConversationViewer.qml:108
 #, fuzzy, kde-format
 #| msgid "New Event…"
 msgctxt "@action"
 msgid "Create Event…"
 msgstr "新活動…"
+
+#: mail/qml/ConversationViewer.qml:116
+#, fuzzy, kde-format
+#| msgid "Create Folder"
+msgctxt "@action"
+msgid "Create Filter"
+msgstr "建立資料夾"
+
+#: mail/qml/ConversationViewer.qml:123
+#, kde-format
+msgctxt "@action:inmenu Create a filter"
+msgid "For This Sender…"
+msgstr ""
+
+#: mail/qml/ConversationViewer.qml:128
+#, kde-format
+msgctxt "@action:inmenu Create a filter"
+msgid "For This Mailing List…"
+msgstr ""
+
+#: mail/qml/ConversationViewer.qml:133
+#, fuzzy, kde-format
+#| msgctxt "displayed as subject when the subject of a mail is empty"
+#| msgid "No Subject"
+msgctxt "@action:inmenu Create a filter"
+msgid "For This Subject…"
+msgstr "沒有主題"
 
 #: mail/qml/desktopactions/OpenMbox.qml:19
 #, kde-format
@@ -4958,7 +4985,7 @@ msgctxt ""
 msgid "Sending Accounts"
 msgstr "寄件帳號"
 
-#: mail/settings/MessageViewerSettingsPage.qml:11 mail/settings/Settings.qml:23
+#: mail/settings/MessageViewerSettingsPage.qml:11 mail/settings/Settings.qml:34
 #, kde-format
 msgctxt "@title"
 msgid "Message Viewer"
@@ -4976,11 +5003,17 @@ msgctxt "@option:check"
 msgid "Prefer HTML to plain text"
 msgstr "偏好使用 HTML 而非純文字"
 
-#: mail/settings/Settings.qml:15
+#: mail/settings/Settings.qml:18
 #, kde-format
 msgctxt "@title"
 msgid "Accounts"
 msgstr "帳號"
+
+#: mail/settings/Settings.qml:26 mail/sieve/SieveSettingsPage.qml:24
+#, kde-format
+msgctxt "@title"
+msgid "Server Filters"
+msgstr ""
 
 #: mail/settings/TransportConfigurationForm.qml:32
 #, kde-format
@@ -5027,14 +5060,807 @@ msgctxt ""
 msgid "Select the account type"
 msgstr "選取帳號類型"
 
+#: mail/sieve/sieveclient.cpp:75
+#, kde-format
+msgid "The ManageSieve server rejected the command."
+msgstr ""
+
+#: mail/sieve/sieveclient.cpp:77
+#, fuzzy, kde-format
+#| msgid "Contact does not exist any more"
+msgid "The script does not exist on the server anymore."
+msgstr "聯絡人已不再存在"
+
+#: mail/sieve/SieveEditor.qml:21
+#, fuzzy, kde-format
+#| msgid "Check Mail"
+msgctxt "@action"
+msgid "Check"
+msgstr "查看郵件"
+
+#: mail/sieve/SieveEditor.qml:27
+#, fuzzy, kde-format
+#| msgid "Save"
+msgctxt "@action"
+msgid "Save"
+msgstr "儲存"
+
+#: mail/sieve/SieveEditor.qml:33
+#, fuzzy, kde-format
+#| msgid "Actions"
+msgctxt "@action"
+msgid "Active"
+msgstr "動作"
+
+#: mail/sieve/SieveEditor.qml:43
+#, fuzzy, kde-format
+#| msgctxt "@action"
+#| msgid "Delete contact"
+msgctxt "@action"
+msgid "Delete Script…"
+msgstr "刪除聯絡人"
+
+#: mail/sieve/SieveEditor.qml:57 mail/sieve/SieveRuleEditor.qml:79
+#, kde-format
+msgctxt "@title:dialog"
+msgid "Discard Changes?"
+msgstr ""
+
+#: mail/sieve/SieveEditor.qml:72
+#, fuzzy, kde-format
+#| msgctxt "@action"
+#| msgid "Delete contact"
+msgctxt "@title:dialog"
+msgid "Delete Script?"
+msgstr "刪除聯絡人"
+
+#: mail/sieve/SieveEditor.qml:83
+#, kde-format
+msgctxt "@info"
+msgid "Delete “%1” from the server?"
+msgstr ""
+
+#: mail/sieve/SieveEditor.qml:101
+#, kde-format
+msgctxt "@label"
+msgid "Sieve script"
+msgstr ""
+
+#: mail/sieve/sievemanager.cpp:404
+#, fuzzy, kde-format
+#| msgid "Could not import contacts: %1"
+msgid "Could not read the IMAP account settings: %1"
+msgstr "無法匯入聯絡人：%1"
+
+#: mail/sieve/sievemanager.cpp:431
+#, kde-format
+msgid "Enter a valid ManageSieve server and port in the account settings."
+msgstr ""
+
+#: mail/sieve/sievemanager.cpp:451
+#, kde-format
+msgid "Enter a username in the account settings."
+msgstr ""
+
+#: mail/sieve/sievemanager.cpp:464
+#, kde-format
+msgid "No password is available for ManageSieve. Check the account settings."
+msgstr ""
+
+#: mail/sieve/sievemanager.cpp:492
+#, kde-format
+msgid "Enter a unique script name."
+msgstr ""
+
+#: mail/sieve/sievemanager.cpp:599
+#, fuzzy, kde-format
+#| msgctxt "@info"
+#| msgid "Draft saved"
+msgid "Script saved."
+msgstr "已儲存草稿"
+
+#: mail/sieve/sievemanager.cpp:616
+#, fuzzy, kde-format
+#| msgid "Send date is not valid."
+msgid "The script is valid."
+msgstr "傳送日期無效。"
+
+#: mail/sieve/SieveMessageRulePage.qml:48
+#, fuzzy, kde-format
+#| msgid "This encrypted draft cannot be edited."
+msgctxt "@info"
+msgid "The rules can't be edited"
+msgstr "無法編輯這個已加密的草稿。"
+
+#: mail/sieve/SieveMessageRulePage.qml:49
+#, kde-format
+msgctxt "@info"
+msgid "Server filters are turned off"
+msgstr ""
+
+#: mail/sieve/SieveMessageRulePage.qml:51
+#, kde-format
+msgctxt "@info"
+msgid "Fix the scripts of this account in the settings, under Server Filters."
+msgstr ""
+
+#: mail/sieve/SieveMessageRulePage.qml:52
+#, kde-format
+msgctxt "@info"
+msgid "Turn on Sieve filters in the settings of this IMAP account to use them."
+msgstr ""
+
+#: mail/sieve/SieveRuleDelegate.qml:90
+#, fuzzy, kde-format
+#| msgid "Enable"
+msgctxt "@option:check %1 is the name of a filter rule"
+msgid "Enable %1"
+msgstr "啟用"
+
+#: mail/sieve/SieveRuleEditor.qml:29
+#, fuzzy, kde-format
+#| msgid "New Folder"
+msgctxt "@title"
+msgid "New Rule"
+msgstr "新資料夾"
+
+#: mail/sieve/SieveRuleEditor.qml:29
+#, fuzzy, kde-format
+#| msgctxt "@title"
+#| msgid "Edit Folder"
+msgctxt "@title"
+msgid "Edit Rule"
+msgstr "編輯資料夾"
+
+#: mail/sieve/SieveRuleEditor.qml:56
+#, kde-format
+msgctxt "@info"
+msgid ""
+"The script “%1” is inactive. The rule won't be applied until you activate "
+"the script in the settings."
+msgstr ""
+
+#: mail/sieve/SieveRuleEditor.qml:93
+#, fuzzy, kde-format
+#| msgid "Delete All"
+msgctxt "@title:dialog"
+msgid "Delete Rule?"
+msgstr "全部刪除"
+
+#: mail/sieve/SieveRuleEditor.qml:98
+#, kde-format
+msgctxt "@info"
+msgid "This can't be undone."
+msgstr ""
+
+#: mail/sieve/SieveRuleEditor.qml:104
+#, fuzzy, kde-format
+#| msgid "Locations"
+msgctxt "@title:group"
+msgid "Conditions"
+msgstr "地點"
+
+#: mail/sieve/SieveRuleEditor.qml:112
+#, kde-format
+msgctxt "@label:listbox"
+msgid "Apply this rule if"
+msgstr ""
+
+#: mail/sieve/SieveRuleEditor.qml:114
+#, kde-format
+msgctxt "@item:inlistbox Apply this rule if"
+msgid "All conditions match"
+msgstr ""
+
+#: mail/sieve/SieveRuleEditor.qml:115
+#, kde-format
+msgctxt "@item:inlistbox Apply this rule if"
+msgid "Any condition matches"
+msgstr ""
+
+#: mail/sieve/SieveRuleEditor.qml:144
+#, kde-format
+msgctxt "@item:inlistbox Part of an email"
+msgid "Anywhere"
+msgstr ""
+
+#: mail/sieve/SieveRuleEditor.qml:145
+#, fuzzy, kde-format
+#| msgid "From:"
+msgctxt "@item:inlistbox Part of an email"
+msgid "From"
+msgstr "寄件者："
+
+#: mail/sieve/SieveRuleEditor.qml:146
+#, kde-format
+msgctxt "@item:inlistbox Part of an email"
+msgid "To or CC"
+msgstr ""
+
+#: mail/sieve/SieveRuleEditor.qml:147
+#, fuzzy, kde-format
+#| msgid "Subject:"
+msgctxt "@item:inlistbox Part of an email"
+msgid "Subject"
+msgstr "主旨："
+
+#: mail/sieve/SieveRuleEditor.qml:148
+#, kde-format
+msgctxt "@item:inlistbox Part of an email"
+msgid "Mailing list"
+msgstr ""
+
+#: mail/sieve/SieveRuleEditor.qml:149
+#, kde-format
+msgctxt "@item:inlistbox Part of an email"
+msgid "Body"
+msgstr ""
+
+#: mail/sieve/SieveRuleEditor.qml:150
+#, fuzzy, kde-format
+#| msgid "Show week headers"
+msgctxt "@item:inlistbox Part of an email"
+msgid "Other header"
+msgstr "顯示週標頭"
+
+#: mail/sieve/SieveRuleEditor.qml:155
+#, kde-format
+msgctxt "@label:listbox"
+msgid "Part of the message"
+msgstr ""
+
+#: mail/sieve/SieveRuleEditor.qml:164
+#, fuzzy, kde-format
+#| msgid "No contacts"
+msgctxt "@item:inlistbox Filter condition"
+msgid "contains"
+msgstr "沒有聯絡人"
+
+#: mail/sieve/SieveRuleEditor.qml:165
+#, kde-format
+msgctxt "@item:inlistbox Filter condition"
+msgid "does not contain"
+msgstr ""
+
+#: mail/sieve/SieveRuleEditor.qml:166
+#, fuzzy, kde-format
+#| msgid "Miss"
+msgctxt "@item:inlistbox Filter condition"
+msgid "is"
+msgstr "Miss"
+
+#: mail/sieve/SieveRuleEditor.qml:167
+#, kde-format
+msgctxt "@item:inlistbox Filter condition"
+msgid "is not"
+msgstr ""
+
+#: mail/sieve/SieveRuleEditor.qml:168
+#, kde-format
+msgctxt "@item:inlistbox Filter condition with * and ? as wildcards"
+msgid "matches"
+msgstr ""
+
+#: mail/sieve/SieveRuleEditor.qml:169
+#, kde-format
+msgctxt "@item:inlistbox Filter condition with * and ? as wildcards"
+msgid "does not match"
+msgstr ""
+
+#: mail/sieve/SieveRuleEditor.qml:171
+#, kde-format
+msgctxt "@item:inlistbox Filter condition"
+msgid "domain is"
+msgstr ""
+
+#: mail/sieve/SieveRuleEditor.qml:172
+#, fuzzy, kde-format
+#| msgctxt "@info"
+#| msgid "No domain signature"
+msgctxt "@item:inlistbox Filter condition"
+msgid "domain is not"
+msgstr "無網域簽章"
+
+#: mail/sieve/SieveRuleEditor.qml:178
+#, fuzzy, kde-format
+#| msgid "Completion"
+msgctxt "@label:listbox"
+msgid "Comparison"
+msgstr "完成度"
+
+#: mail/sieve/SieveRuleEditor.qml:187
+#, fuzzy, kde-format
+#| msgctxt "@label"
+#| msgid "Partner's name"
+msgctxt "@info:placeholder"
+msgid "Header name"
+msgstr "配偶姓名"
+
+#: mail/sieve/SieveRuleEditor.qml:200
+#, kde-format
+msgctxt "@info:placeholder"
+msgid "Text to search for"
+msgstr ""
+
+#: mail/sieve/SieveRuleEditor.qml:206
+#, fuzzy, kde-format
+#| msgid "Remove filtering tag"
+msgctxt "@action:button"
+msgid "Remove Condition"
+msgstr "移除過濾中標籤"
+
+#: mail/sieve/SieveRuleEditor.qml:222
+#, fuzzy, kde-format
+#| msgid "Add Contact"
+msgctxt "@action:button"
+msgid "Add Condition"
+msgstr "新增聯絡人"
+
+#: mail/sieve/SieveRuleEditor.qml:230
+#, kde-format
+msgctxt "@title:group Actions of a filter rule"
+msgid "Then"
+msgstr ""
+
+#: mail/sieve/SieveRuleEditor.qml:239
+#, fuzzy, kde-format
+#| msgctxt "@action"
+#| msgid "Mark as Unread"
+msgctxt "@option:check"
+msgid "Mark as read"
+msgstr "標記為未讀"
+
+#: mail/sieve/SieveRuleEditor.qml:246
+#, fuzzy, kde-format
+#| msgctxt "@action"
+#| msgid "Mark as Important"
+msgctxt "@option:check"
+msgid "Mark as important"
+msgstr "標記為重要"
+
+#: mail/sieve/SieveRuleEditor.qml:253
+#, fuzzy, kde-format
+#| msgctxt "@action"
+#| msgid "Move to Trash"
+msgctxt "@option:check"
+msgid "Move to a folder"
+msgstr "移到垃圾桶"
+
+#: mail/sieve/SieveRuleEditor.qml:267
+#, fuzzy, kde-format
+#| msgid "Add Folder"
+msgctxt "@label:listbox"
+msgid "Folder"
+msgstr "新增資料夾"
+
+#: mail/sieve/SieveRuleEditor.qml:275
+#, kde-format
+msgctxt "@option:check"
+msgid "Create the folder if it doesn't exist"
+msgstr ""
+
+#: mail/sieve/SieveRuleEditor.qml:281
+#, fuzzy, kde-format
+#| msgctxt "@action"
+#| msgid "Forward"
+msgctxt "@option:check"
+msgid "Forward"
+msgstr "轉寄"
+
+#: mail/sieve/SieveRuleEditor.qml:288
+#, fuzzy, kde-format
+#| msgctxt "@action"
+#| msgid "Forward"
+msgctxt "@label:textbox"
+msgid "Forward to"
+msgstr "轉寄"
+
+#: mail/sieve/SieveRuleEditor.qml:289
+#, fuzzy, kde-format
+#| msgid "@person:example.com"
+msgctxt "@info:placeholder"
+msgid "email@example.com"
+msgstr "@person:example.com"
+
+#: mail/sieve/SieveRuleEditor.qml:297
+#, kde-format
+msgctxt "@option:check"
+msgid "Keep a copy in the mailbox"
+msgstr ""
+
+#: mail/sieve/SieveRuleEditor.qml:298
+#, kde-format
+msgctxt "@info"
+msgid "Not supported by the server. The message will only be forwarded."
+msgstr ""
+
+#: mail/sieve/SieveRuleEditor.qml:306
+#, fuzzy, kde-format
+#| msgctxt "@action"
+#| msgid "Reply to All"
+msgctxt "@option:check"
+msgid "Reply automatically"
+msgstr "回覆給全部"
+
+#: mail/sieve/SieveRuleEditor.qml:313
+#, fuzzy, kde-format
+#| msgid "Subject:"
+msgctxt "@label:textbox"
+msgid "Subject"
+msgstr "主旨："
+
+#: mail/sieve/SieveRuleEditor.qml:314 mail/sieve/SieveRuleEditor.qml:370
+#, fuzzy, kde-format
+#| msgid "Optional"
+msgctxt "@info:placeholder"
+msgid "Optional"
+msgstr "可選"
+
+#: mail/sieve/SieveRuleEditor.qml:321
+#, fuzzy, kde-format
+#| msgctxt "@title:window"
+#| msgid "New Message"
+msgctxt "@label:textbox"
+msgid "Message"
+msgstr "新信件"
+
+#: mail/sieve/SieveRuleEditor.qml:328
+#, kde-format
+msgctxt "@label:spinbox"
+msgid "Days between replies to the same sender (0 for the server's default)"
+msgstr ""
+
+#: mail/sieve/SieveRuleEditor.qml:337
+#, fuzzy, kde-format
+#| msgctxt "@title:group"
+#| msgid "Addresses"
+msgctxt "@label:textbox"
+msgid "Your addresses"
+msgstr "地址"
+
+#: mail/sieve/SieveRuleEditor.qml:338
+#, kde-format
+msgctxt "@info:placeholder"
+msgid "Optional, separated by commas"
+msgstr ""
+
+#: mail/sieve/SieveRuleEditor.qml:345
+#, fuzzy, kde-format
+#| msgctxt "@action"
+#| msgid "Delete permanently"
+msgctxt "@option:check"
+msgid "Delete permanently"
+msgstr "永久刪除"
+
+#: mail/sieve/SieveRuleEditor.qml:346
+#, fuzzy, kde-format
+#| msgctxt "@info"
+#| msgid "This message has no body text."
+msgctxt "@info"
+msgid "The message won't be moved to the trash."
+msgstr "這個信件沒有本文。"
+
+#: mail/sieve/SieveRuleEditor.qml:353
+#, fuzzy, kde-format
+#| msgctxt "@action:button"
+#| msgid "Continue to Schedule"
+msgctxt "@option:check"
+msgid "Continue to apply other rules"
+msgstr "繼續排程"
+
+#: mail/sieve/SieveRuleEditor.qml:361
+#, kde-format
+msgctxt "@title:group"
+msgid "Rule"
+msgstr ""
+
+#: mail/sieve/SieveRuleEditor.qml:376
+#, fuzzy, kde-format
+#| msgid "Enable"
+msgctxt "@option:check"
+msgid "Enabled"
+msgstr "啟用"
+
+#: mail/sieve/SieveRuleEditor.qml:383
+#, fuzzy, kde-format
+#| msgid "Delete All"
+msgctxt "@action:button"
+msgid "Delete Rule…"
+msgstr "全部刪除"
+
+#: mail/sieve/SieveScriptDelegate.qml:46
+#, fuzzy, kde-format
+#| msgid "Actions"
+msgctxt "@info:status"
+msgid "Active"
+msgstr "動作"
+
+#: mail/sieve/SieveScriptDelegate.qml:46
+#, kde-format
+msgctxt "@info:status"
+msgid "Inactive"
+msgstr ""
+
+#: mail/sieve/SieveScriptDelegate.qml:55 mail/sieve/SieveSettingsPage.qml:279
+#, fuzzy, kde-format
+#| msgctxt "@action:button Create new calendar"
+#| msgid "Create New"
+msgctxt "@action:button"
+msgid "Create Rule"
+msgstr "建立新的"
+
+#: mail/sieve/SieveScriptDelegate.qml:67
+#, fuzzy, kde-format
+#| msgctxt "@title:window"
+#| msgid "Edit Draft"
+msgctxt "@action:button"
+msgid "Edit Script"
+msgstr "編輯草稿"
+
+#: mail/sieve/SieveScriptDelegate.qml:79
+#, kde-format
+msgctxt "@option:check %1 is the name of a script"
+msgid "Activate %1"
+msgstr ""
+
+#: mail/sieve/sievescriptmodel.cpp:19
+#, kde-format
+msgctxt "@info Part of an email"
+msgid "Anywhere"
+msgstr ""
+
+#: mail/sieve/sievescriptmodel.cpp:21
+#, fuzzy, kde-format
+#| msgid "From:"
+msgctxt "@info Part of an email"
+msgid "From"
+msgstr "寄件者："
+
+#: mail/sieve/sievescriptmodel.cpp:23
+#, kde-format
+msgctxt "@info Part of an email"
+msgid "To or CC"
+msgstr ""
+
+#: mail/sieve/sievescriptmodel.cpp:25
+#, fuzzy, kde-format
+#| msgid "Subject:"
+msgctxt "@info Part of an email"
+msgid "Subject"
+msgstr "主旨："
+
+#: mail/sieve/sievescriptmodel.cpp:27
+#, kde-format
+msgctxt "@info Part of an email"
+msgid "Mailing list"
+msgstr ""
+
+#: mail/sieve/sievescriptmodel.cpp:29
+#, kde-format
+msgctxt "@info Part of an email"
+msgid "Body"
+msgstr ""
+
+#: mail/sieve/sievescriptmodel.cpp:41
+#, kde-format
+msgctxt "@info %1 is a part of an email, e.g. Subject"
+msgid "%1 contains “%2”"
+msgstr ""
+
+#: mail/sieve/sievescriptmodel.cpp:43
+#, kde-format
+msgctxt "@info %1 is a part of an email, e.g. Subject"
+msgid "%1 does not contain “%2”"
+msgstr ""
+
+#: mail/sieve/sievescriptmodel.cpp:45
+#, kde-format
+msgctxt "@info %1 is a part of an email, e.g. Subject"
+msgid "%1 is “%2”"
+msgstr ""
+
+#: mail/sieve/sievescriptmodel.cpp:47
+#, kde-format
+msgctxt "@info %1 is a part of an email, e.g. Subject"
+msgid "%1 is not “%2”"
+msgstr ""
+
+#: mail/sieve/sievescriptmodel.cpp:49
+#, kde-format
+msgctxt "@info %1 is a part of an email, e.g. Subject"
+msgid "%1 matches “%2”"
+msgstr ""
+
+#: mail/sieve/sievescriptmodel.cpp:51
+#, kde-format
+msgctxt "@info %1 is a part of an email, e.g. Subject"
+msgid "%1 does not match “%2”"
+msgstr ""
+
+#: mail/sieve/sievescriptmodel.cpp:53
+#, kde-format
+msgctxt "@info %1 is a part of an email containing an address, e.g. From"
+msgid "%1 domain is “%2”"
+msgstr ""
+
+#: mail/sieve/sievescriptmodel.cpp:55
+#, kde-format
+msgctxt "@info %1 is a part of an email containing an address, e.g. From"
+msgid "%1 domain is not “%2”"
+msgstr ""
+
+#: mail/sieve/sievescriptmodel.cpp:69
+#, fuzzy, kde-format
+#| msgid "Custom"
+msgctxt "@info"
+msgid "Custom rule"
+msgstr "自訂"
+
+#: mail/sieve/sievescriptmodel.cpp:77
+#, kde-format
+msgctxt "@info Filter conditions that all need to match"
+msgid "%1 and %2"
+msgstr ""
+
+#: mail/sieve/sievescriptmodel.cpp:79
+#, kde-format
+msgctxt "@info Filter conditions of which one needs to match"
+msgid "%1 or %2"
+msgstr ""
+
+#: mail/sieve/sievescriptmodel.cpp:99
+#, fuzzy, kde-format
+#| msgctxt "@action"
+#| msgid "Move to…"
+msgctxt "@info Filter action"
+msgid "Move to %1"
+msgstr "移動到…"
+
+#: mail/sieve/sievescriptmodel.cpp:102
+#, fuzzy, kde-format
+#| msgctxt "@action"
+#| msgid "Delete permanently"
+msgctxt "@info Filter action"
+msgid "Delete permanently"
+msgstr "永久刪除"
+
+#: mail/sieve/sievescriptmodel.cpp:105
+#, fuzzy, kde-format
+#| msgctxt "@action"
+#| msgid "Mark as Unread"
+msgctxt "@info Filter action"
+msgid "Mark as read"
+msgstr "標記為未讀"
+
+#: mail/sieve/sievescriptmodel.cpp:108
+#, fuzzy, kde-format
+#| msgctxt "@action"
+#| msgid "Mark as Important"
+msgctxt "@info Filter action"
+msgid "Mark as important"
+msgstr "標記為重要"
+
+#: mail/sieve/sievescriptmodel.cpp:111
+#, kde-format
+msgctxt "@info Filter action"
+msgid "Send a copy to %1"
+msgstr ""
+
+#: mail/sieve/sievescriptmodel.cpp:112
+#, fuzzy, kde-format
+#| msgctxt "@action"
+#| msgid "Forward"
+msgctxt "@info Filter action"
+msgid "Forward to %1"
+msgstr "轉寄"
+
+#: mail/sieve/sievescriptmodel.cpp:115
+#, fuzzy, kde-format
+#| msgctxt "@action"
+#| msgid "Reply to All"
+msgctxt "@info Filter action"
+msgid "Reply automatically"
+msgstr "回覆給全部"
+
+#: mail/sieve/sievescriptmodel.cpp:117
+#, fuzzy, kde-format
+#| msgctxt "@action:button"
+#| msgid "Keep Editing"
+msgctxt "@info Filter action"
+msgid "Keep in inbox"
+msgstr "繼續編輯"
+
+#: mail/sieve/SieveSettingsPage.qml:60
+#, fuzzy, kde-format
+#| msgid "New Contact…"
+msgctxt "@action"
+msgid "New Script…"
+msgstr "新增聯絡人…"
+
+#: mail/sieve/SieveSettingsPage.qml:66
+#, fuzzy, kde-format
+#| msgctxt "@action:inmenu"
+#| msgid "Account Settings"
+msgctxt "@action"
+msgid "Account Settings…"
+msgstr "帳號設定"
+
+#: mail/sieve/SieveSettingsPage.qml:73
+#, fuzzy, kde-format
+#| msgid "Refresh All"
+msgctxt "@action"
+msgid "Refresh"
+msgstr "重新整理全部"
+
+#: mail/sieve/SieveSettingsPage.qml:93
+#, kde-format
+msgctxt "@title:dialog"
+msgid "New Script"
+msgstr ""
+
+#: mail/sieve/SieveSettingsPage.qml:108
+#, fuzzy, kde-format
+#| msgid "Contact name"
+msgctxt "@info:placeholder"
+msgid "Script name"
+msgstr "聯絡人名稱"
+
+#: mail/sieve/SieveSettingsPage.qml:163
+#, fuzzy, kde-format
+#| msgid "Accounts"
+msgctxt "@label:listbox"
+msgid "IMAP account"
+msgstr "帳號"
+
+#: mail/sieve/SieveSettingsPage.qml:251
+#, kde-format
+msgctxt "@info"
+msgid "No account with server filters"
+msgstr ""
+
+#: mail/sieve/SieveSettingsPage.qml:254
+#, kde-format
+msgctxt "@info"
+msgid "Not connected to the filter server"
+msgstr ""
+
+#: mail/sieve/SieveSettingsPage.qml:257
+#, kde-format
+msgctxt "@info"
+msgid "No matching rules"
+msgstr ""
+
+#: mail/sieve/SieveSettingsPage.qml:258
+#, kde-format
+msgctxt "@info"
+msgid "No rules yet"
+msgstr ""
+
+#: mail/sieve/SieveSettingsPage.qml:262
+#, kde-format
+msgctxt "@info"
+msgid "Turn on Sieve filters in the settings of an IMAP account to use them."
+msgstr ""
+
+#: mail/sieve/SieveSettingsPage.qml:269
+#, kde-format
+msgctxt "@info"
+msgid "Rules let you take actions automatically when a message arrives."
+msgstr ""
+
+#: mail/sieve/SieveSettingsPage.qml:288
+#, fuzzy, kde-format
+#| msgctxt "@action:inmenu"
+#| msgid "Account Settings"
+msgctxt "@action:button"
+msgid "Account Settings…"
+msgstr "帳號設定"
+
 #~ msgid "Timezone:"
 #~ msgstr "時區："
 
 #~ msgid "Error creating transport"
 #~ msgstr "建立傳輸時發生錯誤"
-
-#~ msgid "Send date is not valid."
-#~ msgstr "傳送日期無效。"
 
 #~ msgctxt "Separator between identity name and email address"
 #~ msgid " — "
@@ -5058,10 +5884,6 @@ msgstr "選取帳號類型"
 #~ msgctxt "@info"
 #~ msgid "Invalid domain signature"
 #~ msgstr "無效網域簽章"
-
-#~ msgctxt "@info"
-#~ msgid "No domain signature"
-#~ msgstr "無網域簽章"
 
 #~ msgctxt "@info"
 #~ msgid "Expected signature from domain %1"
@@ -5122,9 +5944,6 @@ msgstr "選取帳號類型"
 #~ msgid "Clear day."
 #~ msgstr "沒有事情的一天。"
 
-#~ msgid "Show week headers"
-#~ msgstr "顯示週標頭"
-
 #, fuzzy
 #~| msgid "Schedule View"
 #~ msgid "Schedule view"
@@ -5135,9 +5954,6 @@ msgstr "選取帳號類型"
 
 #~ msgid "Appearance"
 #~ msgstr "外觀"
-
-#~ msgid "Accounts"
-#~ msgstr "帳號"
 
 #~ msgid "Configure Availability"
 #~ msgstr "設定行程資訊"
@@ -5313,9 +6129,6 @@ msgstr "選取帳號類型"
 #~ msgctxt "@item this is the default calendar"
 #~ msgid "%1 (Default)"
 #~ msgstr "%1（預設）"
-
-#~ msgid "Remove filtering tag"
-#~ msgstr "移除過濾中標籤"
 
 #~ msgctxt "As in 'Never synchronize this calendar'"
 #~ msgid "Never"
