@@ -54,7 +54,15 @@ QList<QModelIndex> HourlyIncidenceModel::sortedIncidencesFromSourceModel(const Q
             continue;
         }
 
-        if (m_filters.testFlag(NoAllDay) && srcIdx.data(IncidenceOccurrenceModel::AllDay).toBool()) {
+        const auto allDay = srcIdx.data(IncidenceOccurrenceModel::AllDay).toBool();
+        const auto incidencePtr = srcIdx.data(IncidenceOccurrenceModel::IncidencePtr).value<KCalendarCore::Incidence::Ptr>();
+
+        // The end of a timed event is exclusive: one that ends at midnight does not touch the next day
+        if (incidencePtr->type() == Incidence::TypeEvent && !allDay && start < rowStart && end == rowStart) {
+            continue;
+        }
+
+        if (m_filters.testFlag(NoAllDay) && allDay) {
             continue;
         }
 
@@ -62,7 +70,6 @@ QList<QModelIndex> HourlyIncidenceModel::sortedIncidencesFromSourceModel(const Q
             continue;
         }
 
-        const auto incidencePtr = srcIdx.data(IncidenceOccurrenceModel::IncidencePtr).value<KCalendarCore::Incidence::Ptr>();
         const auto incidenceIsTodo = incidencePtr->type() == Incidence::TypeTodo;
         if (!m_showTodos && incidenceIsTodo) {
             continue;

@@ -29,7 +29,7 @@ public:
 class TestOccurrenceModel : public IncidenceOccurrenceModel
 {
 public:
-    QList<KCalendarCore::Event::Ptr> events;
+    QList<KCalendarCore::Incidence::Ptr> events;
 
     int rowCount(const QModelIndex &parent = {}) const override
     {
@@ -43,11 +43,15 @@ public:
         case StartTime:
             return QVariant::fromValue(Merkuro::KDateTime(event->dtStart()));
         case EndTime:
-            return QVariant::fromValue(Merkuro::KDateTime(event->dtEnd()));
+            return QVariant::fromValue(Merkuro::KDateTime(event->endDateForStart(event->dtStart())));
         case Summary:
             return event->summary();
         case AllDay:
             return event->allDay();
+        case IncidencePtr:
+            return QVariant::fromValue(event);
+        case IncidenceType:
+            return QVariant::fromValue(event->type());
         default:
             return {};
         }
@@ -224,6 +228,88 @@ private Q_SLOTS:
         const auto firstLine = lines.first().value<QList<IncidenceData>>();
         QCOMPARE(firstLine.size(), 1);
         QCOMPARE(firstLine.first().text, earlier->summary());
+    }
+
+    void dayBoundaries_data()
+    {
+        QTest::addColumn<KCalendarCore::Incidence::Ptr>("incidence");
+        QTest::addColumn<QStringList>("weeks"); // week: first day + number of days
+        QTest::addColumn<QList<int>>("days"); // columns of the hourly view
+
+        const auto at = [](int day, int hour) {
+            return QDateTime(QDate(2026, 10, 5).addDays(day), QTime(hour, 0)); // Day 0 is a Monday
+        };
+        const auto event = [](const QDateTime &start, const QDateTime &end, bool allDay = false) -> KCalendarCore::Incidence::Ptr {
+            auto event = KCalendarCore::Event::Ptr::create();
+            event->setDtStart(start);
+            event->setDtEnd(end);
+            event->setAllDay(allDay);
+            return event;
+        };
+        const auto todo = [](const QDateTime &start, const QDateTime &due) -> KCalendarCore::Incidence::Ptr {
+            auto todo = KCalendarCore::Todo::Ptr::create();
+            todo->setDtStart(start);
+            todo->setDtDue(due);
+            return todo;
+        };
+
+        QTest::newRow("ends at midnight") << event(at(0, 22), at(1, 0)) << QStringList{u"0: 0+1"_s} << QList<int>{0};
+        QTest::newRow("ends after midnight") << event(at(0, 22), at(1, 1)) << QStringList{u"0: 0+2"_s} << QList<int>{0, 1};
+        QTest::newRow("ends at midnight after the week") << event(at(6, 22), at(7, 0)) << QStringList{u"0: 6+1"_s} << QList<int>{6};
+        QTest::newRow("starts in the next week") << event(at(7, 10), at(7, 11)) << QStringList{u"1: 0+1"_s} << QList<int>{7};
+        QTest::newRow("no duration at midnight") << event(at(7, 0), at(7, 0)) << QStringList{u"1: 0+1"_s} << QList<int>{7};
+        QTest::newRow("all day") << event(at(6, 0), at(7, 0), true) << QStringList{u"0: 6+1"_s, u"1: 0+1"_s} << QList<int>{6, 7};
+        QTest::newRow("to-do due at midnight") << todo(at(0, 22), at(1, 0)) << QStringList{u"0: 0+2"_s} << QList<int>{0, 1};
+    }
+
+    void dayBoundaries()
+    {
+        QFETCH(KCalendarCore::Incidence::Ptr, incidence);
+        QFETCH(QStringList, weeks);
+        QFETCH(QList<int>, days);
+
+        incidence->setSummary(u"Tested"_s);
+        // The first incidence of a line is placed differently from those that fill it up
+        auto filled = KCalendarCore::Event::Ptr::create();
+        filled->setSummary(u"First of the line"_s);
+        filled->setAllDay(true);
+        filled->setDtStart(QDate(2026, 10, 7).startOfDay());
+        filled->setDtEnd(QDate(2026, 10, 7).startOfDay());
+
+        TestOccurrenceModel source;
+        source.setStart(Merkuro::KDateTime(QDate(2026, 10, 5).startOfDay()));
+        source.setLength(14);
+        source.events = {filled, incidence};
+
+        MultiDayIncidenceModel multiDay;
+        multiDay.componentComplete();
+        multiDay.setModel(&source);
+        QStringList actualWeeks;
+        for (int week = 0; week < multiDay.rowCount(); ++week) {
+            const auto lines = multiDay.index(week, 0).data(MultiDayIncidenceModel::IncidencesRole).toList();
+            for (const auto &line : lines) {
+                for (const auto &data : line.value<QList<IncidenceData>>()) {
+                    if (data.text == incidence->summary()) {
+                        actualWeeks << u"%1: %2+%3"_s.arg(week).arg(data.starts).arg(data.duration);
+                    }
+                }
+            }
+        }
+        QCOMPARE(actualWeeks, weeks);
+        QCOMPARE(multiDay.incidenceCount(), weeks.size() + 1);
+
+        HourlyIncidenceModel hourly;
+        hourly.setModel(&source);
+        QList<int> actualDays;
+        for (int day = 0; day < hourly.rowCount(); ++day) {
+            const auto incidences = hourly.index(day, 0).data(HourlyIncidenceModel::IncidencesRole).value<QList<IncidenceData>>();
+            for (const auto &data : incidences) {
+                if (data.text == incidence->summary()) {
+                    actualDays << day;
+                }
+            }
+        }
+        QCOMPARE(actualDays, days);
     }
 
     void readOnlyIncidence()
