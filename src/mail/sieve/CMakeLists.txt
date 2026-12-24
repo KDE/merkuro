@@ -25,8 +25,10 @@ qt_add_qml_module(mail_sieve
         SieveEditor.qml
         SieveMessageRulePage.qml
         SieveMessages.qml
+        SieveOutOfOfficePage.qml
         SieveRuleDelegate.qml
         SieveRuleEditor.qml
+        SieveRulePage.qml
         SieveScriptDelegate.qml
         SieveSettingsPage.qml
 )

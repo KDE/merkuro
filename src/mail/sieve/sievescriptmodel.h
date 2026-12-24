@@ -32,6 +32,7 @@ public:
         ErrorRole,
         RuleRowRole,
         RuleEnabledRole,
+        OutOfOfficeRole,
     };
     Q_ENUM(Roles)
 
@@ -79,6 +80,10 @@ public:
      */
     [[nodiscard]] bool canEdit(const QString &name) const;
     [[nodiscard]] KSieve::Rule rule(const QString &name, int row) const;
+    /*!
+     * Returns the row of the rule replying to all messages in the script \a name, or -1.
+     */
+    Q_INVOKABLE int outOfOfficeRow(const QString &name) const;
     /*!
      * Replaces the rule at \a row, or appends it when \a row is -1. The script is created if needed.
      */

@@ -104,7 +104,7 @@ find_package(KF6 ${KF_MIN_VERSION} REQUIRED COMPONENTS
 if (NOT WIN32 AND NOT APPLE)
     find_package(KF6 ${KF_MIN_VERSION} REQUIRED COMPONENTS Purpose)
 endif()
-find_package(KF6KirigamiAddons 1.4.0 REQUIRED)
+find_package(KF6KirigamiAddons 1.15.0 REQUIRED)
 find_package(Qt6Keychain CONFIG REQUIRED)
 set_package_properties(KF6QQC2DesktopStyle PROPERTIES
     TYPE RUNTIME

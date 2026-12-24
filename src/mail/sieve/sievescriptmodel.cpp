@@ -4,6 +4,7 @@
 #include "sievescriptmodel.h"
 
 #include <KLocalizedString>
+#include <QLocale>
 
 #include <algorithm>
 
@@ -57,10 +58,38 @@ QString conditionText(const Condition &condition)
     Q_UNREACHABLE_RETURN({});
 }
 
+bool isOutOfOffice(const Rule &rule)
+{
+    return rule.editable && rule.conditions.isEmpty() && !rule.replyMessage.isEmpty();
+}
+
+QString replyText(const Rule &rule)
+{
+    const QLocale locale;
+    const auto start = locale.toString(rule.startDate, QLocale::ShortFormat);
+    const auto end = locale.toString(rule.endDate, QLocale::ShortFormat);
+    if (rule.startDate.isValid() && rule.endDate.isValid()) {
+        return i18nc("@info Filter action, %1 and %2 are dates", "Reply automatically from %1 to %2", start, end);
+    }
+    if (rule.startDate.isValid()) {
+        return i18nc("@info Filter action, %1 is a date", "Reply automatically from %1", start);
+    }
+    if (rule.endDate.isValid()) {
+        return i18nc("@info Filter action, %1 is a date", "Reply automatically until %1", end);
+    }
+    return i18nc("@info Filter action", "Reply automatically");
+}
+
 QString title(const Rule &rule)
 {
     if (!rule.name.isEmpty()) {
         return rule.name;
+    }
+    if (isOutOfOffice(rule)) {
+        return i18nc("@info", "Out of office");
+    }
+    if (rule.editable && rule.conditions.isEmpty()) {
+        return i18nc("@info", "All messages");
     }
     if (!rule.editable) {
         // Use the comment describing the rule.
@@ -112,7 +141,7 @@ QString summary(const Rule &rule)
                                    : i18nc("@info Filter action", "Forward to %1", rule.copyTo));
     }
     if (!rule.replyMessage.isEmpty()) {
-        parts.append(i18nc("@info Filter action", "Reply automatically"));
+        parts.append(replyText(rule));
     }
     return parts.isEmpty() ? i18nc("@info Filter action", "Keep in inbox") : parts.join(u" · "_s);
 }
@@ -199,6 +228,8 @@ QVariant SieveScriptModel::data(const QModelIndex &index, int role) const
         return index.row();
     case RuleEnabledRole:
         return rule.enabled;
+    case OutOfOfficeRole:
+        return isOutOfOffice(rule);
     default:
         return {};
     }
@@ -217,6 +248,7 @@ QHash<int, QByteArray> SieveScriptModel::roleNames() const
         {ErrorRole, "error"},
         {RuleRowRole, "ruleRow"},
         {RuleEnabledRole, "ruleEnabled"},
+        {OutOfOfficeRole, "outOfOffice"},
     };
 }
 
@@ -383,6 +415,17 @@ Rule SieveScriptModel::rule(const QString &name, int row) const
 {
     const auto script = find(name);
     return script ? script->content.rules.value(row) : Rule{};
+}
+
+int SieveScriptModel::outOfOfficeRow(const QString &name) const
+{
+    const auto script = find(name);
+    if (!script) {
+        return -1;
+    }
+    const auto &rules = script->content.rules;
+    const auto it = std::ranges::find_if(rules, isOutOfOffice);
+    return it == rules.cend() ? -1 : int(std::distance(rules.cbegin(), it));
 }
 
 void SieveScriptModel::setRule(const QString &name, int row, Rule rule)

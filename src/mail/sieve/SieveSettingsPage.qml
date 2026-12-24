@@ -33,6 +33,10 @@ Kirigami.ScrollablePage {
         root.Kirigami.PageStack.push(ruleEditor, { script: script, row: row });
     }
 
+    function editOutOfOffice(script: string, row: int): void {
+        root.Kirigami.PageStack.push(outOfOfficePage, { script: script, row: row });
+    }
+
     function editScript(name: string): void {
         root.manager.openScript(name);
         root.Kirigami.PageStack.push(scriptEditor);
@@ -56,6 +60,16 @@ Kirigami.ScrollablePage {
     }
 
     actions: [
+        Kirigami.Action {
+            text: KI18n.i18nc("@action", "Out of Office…")
+            icon.name: "appointment-new"
+            displayHint: Kirigami.DisplayHint.KeepVisible
+            enabled: root.editable && root.manager.canEditRules(root.manager.scriptForNewRule())
+            onTriggered: {
+                const script = root.manager.scriptForNewRule();
+                root.editOutOfOffice(script, root.manager.scriptModel.outOfOfficeRow(script));
+            }
+        },
         Kirigami.Action {
             text: KI18n.i18nc("@action", "New Script…")
             icon.name: "document-new"
@@ -82,6 +96,15 @@ Kirigami.ScrollablePage {
         id: ruleEditor
 
         SieveRuleEditor {
+            manager: root.manager
+            Component.onCompleted: root.childPage = this
+        }
+    }
+
+    Component {
+        id: outOfOfficePage
+
+        SieveOutOfOfficePage {
             manager: root.manager
             Component.onCompleted: root.childPage = this
         }
@@ -231,7 +254,9 @@ Kirigami.ScrollablePage {
                     // The delegate might not survive the move.
                     onMoveRequested: offset => Qt.callLater(root.manager.moveRule, ruleDelegate.scriptName, ruleDelegate.ruleRow, ruleDelegate.ruleRow + offset)
                     onClicked: {
-                        if (ruleDelegate.editable) {
+                        if (ruleDelegate.outOfOffice) {
+                            root.editOutOfOffice(ruleDelegate.scriptName, ruleDelegate.ruleRow);
+                        } else if (ruleDelegate.editable) {
                             root.editRule(ruleDelegate.scriptName, ruleDelegate.ruleRow);
                         } else {
                             root.editScript(ruleDelegate.scriptName);

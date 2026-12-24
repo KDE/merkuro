@@ -5,7 +5,9 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Controls as QQC2
+import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
+import org.kde.kirigamiaddons.components as Components
 import org.kde.ki18n
 import org.kde.merkuro.mail.sieve
 
@@ -48,13 +50,13 @@ Kirigami.Page {
         }
     ]
 
-    QQC2.Dialog {
+    Components.MessageDialog {
         id: discardDialog
 
         parent: root.QQC2.Overlay.overlay
-        anchors.centerIn: parent
-        modal: true
+        dialogType: Components.MessageDialog.Warning
         title: KI18n.i18nc("@title:dialog", "Discard Changes?")
+        subtitle: KI18n.i18nc("@info", "Your changes to this script haven't been saved.")
         standardButtons: QQC2.Dialog.Discard | QQC2.Dialog.Cancel
         onDiscarded: {
             close();
@@ -63,12 +65,11 @@ Kirigami.Page {
         }
     }
 
-    QQC2.Dialog {
+    Components.MessageDialog {
         id: deleteDialog
 
         parent: root.QQC2.Overlay.overlay
-        anchors.centerIn: parent
-        modal: true
+        dialogType: Components.MessageDialog.Warning
         title: KI18n.i18nc("@title:dialog", "Delete Script?")
         standardButtons: QQC2.Dialog.Yes | QQC2.Dialog.Cancel
         onAccepted: {
@@ -77,7 +78,7 @@ Kirigami.Page {
         }
 
         QQC2.Label {
-            width: Math.min(implicitWidth, Kirigami.Units.gridUnit * 20)
+            Layout.fillWidth: true
             wrapMode: Text.WordWrap
             textFormat: Text.PlainText
             text: KI18n.i18nc("@info", "Delete “%1” from the server?", root.manager.selectedScript)

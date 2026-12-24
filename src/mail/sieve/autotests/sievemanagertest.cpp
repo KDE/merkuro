@@ -100,6 +100,7 @@ private Q_SLOTS:
     void draftValidity();
     void supportedOptions();
     void ruleFromMessage();
+    void outOfOffice();
 
 private:
     void connectManager();
@@ -156,6 +157,7 @@ void SieveManagerTest::createFirstRule()
     QTRY_VERIFY(!m_manager->busy());
     QCOMPARE(saved.size(), 1);
     QCOMPARE(m_manager->errorMessage(), QString());
+    QCOMPARE(m_manager->statusMessage(), QString());
     QCOMPARE(m_server->active, "Merkuro");
     QCOMPARE(m_manager->activeScript(), u"Merkuro"_s);
     QCOMPARE(m_manager->scripts(), QStringList{u"Merkuro"_s});
@@ -499,6 +501,55 @@ void SieveManagerTest::ruleFromMessage()
     m_server->scripts = {{"broken", "if {\r\n"}};
     connectManager();
     QVERIFY(!m_manager->canEditRules(m_manager->scriptForNewRule()));
+}
+
+void SieveManagerTest::outOfOffice()
+{
+    const QByteArray rule = "if header :contains \"subject\" \"b\" { stop; }";
+    m_server->scripts = {{"main", rule + "\r\n"}};
+    m_server->active = "main";
+    connectManager();
+    const auto model = m_manager->scriptModel();
+    QCOMPARE(model->outOfOfficeRow(u"main"_s), -1);
+
+    SieveRuleDraft draft;
+    draft.loadOutOfOffice(model, u"main"_s, -1);
+    QCOMPARE(draft.rowCount(), 0);
+    QVERIFY(!draft.ruleEnabled());
+    QVERIFY(!draft.valid());
+    QVERIFY(!draft.startDate().isValid());
+    draft.setRuleEnabled(true);
+    draft.setReplyMessage(u"Away"_s);
+    QVERIFY(draft.valid());
+    draft.setStartDate(QDate(2020, 1, 3).startOfDay());
+    draft.setEndDate(QDate(2020, 1, 2).startOfDay());
+    QVERIFY(!draft.validDates());
+    QVERIFY(!draft.valid());
+    draft.setEndDate(QDate(2020, 1, 4).startOfDay());
+    QVERIFY(draft.valid());
+    QVERIFY(draft.ended());
+    m_manager->saveRule(&draft);
+    QTRY_VERIFY(!m_manager->busy());
+
+    // Must be before the rules stopping the script.
+    QCOMPARE(model->outOfOfficeRow(u"main"_s), 0);
+    const auto index = model->index(0, 0, model->scriptIndex(u"main"_s));
+    QVERIFY(index.data(SieveScriptModel::OutOfOfficeRole).toBool());
+    QVERIFY(index.data(SieveScriptModel::RuleEnabledRole).toBool());
+    const auto script = m_server->scripts.value("main");
+    QVERIFY(script.contains("\"2020-01-03\""));
+    QVERIFY(script.contains("\"2020-01-04\""));
+    QVERIFY(script.indexOf("vacation \"Away\"") < script.indexOf(rule));
+
+    draft.loadOutOfOffice(model, u"main"_s, 0);
+    QCOMPARE(draft.startDate().date(), QDate(2020, 1, 3));
+    QVERIFY(!draft.modified());
+    draft.setStartDate({});
+    draft.setRuleEnabled(false);
+    m_manager->saveRule(&draft);
+    QTRY_VERIFY(!m_manager->busy());
+    QCOMPARE(model->rowCount(model->scriptIndex(u"main"_s)), 2);
+    QVERIFY(m_server->scripts.value("main").contains("if false # allof (currentdate :value \"le\""));
 }
 
 QTEST_MAIN(SieveManagerTest)

@@ -116,6 +116,19 @@ void SieveRuleDraft::loadCondition(SieveScriptModel *model, const QString &scrip
     Q_EMIT changed();
 }
 
+void SieveRuleDraft::loadOutOfOffice(SieveScriptModel *model, const QString &script, int row)
+{
+    load(model, script, row);
+    if (row != -1) {
+        return;
+    }
+    beginResetModel();
+    m_rule = Rule{.enabled = false, .continueProcessing = true};
+    m_reply = true;
+    endResetModel();
+    Q_EMIT changed();
+}
+
 bool SieveRuleDraft::hasDomain(int field)
 {
     return field == Condition::From || field == Condition::Recipient || field == Condition::Header;
@@ -224,6 +237,11 @@ bool SieveRuleDraft::canReply() const
     return supports(u"vacation"_s);
 }
 
+bool SieveRuleDraft::canLimitDates() const
+{
+    return supports(u"date"_s) && supports(u"relational"_s);
+}
+
 bool SieveRuleDraft::valid() const
 {
     const auto result = rule();
@@ -234,7 +252,7 @@ bool SieveRuleDraft::valid() const
         return !condition.value.isEmpty() && (condition.field != Condition::Header || validHeader);
     });
     const bool hasAction = result.markRead || result.flag || result.discard || m_move || m_copy || m_reply || !result.continueProcessing;
-    return validConditions && hasAction && !(m_move && result.folder.isEmpty()) && !(m_copy && !result.copyTo.contains(u'@'))
+    return validConditions && validDates() && hasAction && !(m_move && result.folder.isEmpty()) && !(m_copy && !result.copyTo.contains(u'@'))
         && !(m_reply && result.replyMessage.trimmed().isEmpty());
 }
 
@@ -427,6 +445,36 @@ int SieveRuleDraft::replyDays() const
 void SieveRuleDraft::setReplyDays(int replyDays)
 {
     update(m_rule.replyDays, replyDays);
+}
+
+QDateTime SieveRuleDraft::startDate() const
+{
+    return m_rule.startDate.startOfDay();
+}
+
+void SieveRuleDraft::setStartDate(const QDateTime &startDate)
+{
+    update(m_rule.startDate, startDate.toLocalTime().date());
+}
+
+QDateTime SieveRuleDraft::endDate() const
+{
+    return m_rule.endDate.startOfDay();
+}
+
+void SieveRuleDraft::setEndDate(const QDateTime &endDate)
+{
+    update(m_rule.endDate, endDate.toLocalTime().date());
+}
+
+bool SieveRuleDraft::validDates() const
+{
+    return m_rule.startDate.isNull() || m_rule.endDate.isNull() || m_rule.startDate <= m_rule.endDate;
+}
+
+bool SieveRuleDraft::ended() const
+{
+    return m_rule.endDate.isValid() && m_rule.endDate < QDate::currentDate();
 }
 
 #include "moc_sieveruledraft.cpp"

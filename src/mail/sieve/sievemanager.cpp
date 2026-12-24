@@ -326,6 +326,10 @@ void SieveManager::saveRule(SieveRuleDraft *draft)
     }
     const auto script = m_scripts.isEmpty() ? QString(defaultScript) : draft->script();
     m_scriptModel->setRule(script, draft->row(), draft->rule());
+    if (const int row = m_scriptModel->outOfOfficeRow(script); draft->row() == -1 && draft->rule().conditions.isEmpty() && row != -1) {
+        // The other rules might stop the script.
+        m_scriptModel->moveRule(script, row, 0);
+    }
     saveRules(script);
 }
 
@@ -583,7 +587,7 @@ void SieveManager::commandCompleted(SieveClient::Command command,
         if (!m_savingScript.isEmpty()) {
             const auto saved = std::exchange(m_savingScript, {});
             m_scriptModel->commit(saved);
-            m_statusMessage = Qt::convertFromPlainText(warning, Qt::WhiteSpaceNormal);
+            m_statusMessage = warning.isEmpty() ? QString() : Qt::convertFromPlainText(warning, Qt::WhiteSpaceNormal);
             const bool created = !m_scripts.contains(saved);
             Q_EMIT rulesSaved();
             if (created) {

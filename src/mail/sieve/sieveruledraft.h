@@ -5,6 +5,8 @@
 
 #include "sievescriptmodel.h"
 
+#include <QDateTime>
+
 /*!
  * \brief An editable copy of a rule.
  *
@@ -34,6 +36,11 @@ class SieveRuleDraft : public QAbstractListModel
     Q_PROPERTY(QString replySubject READ replySubject WRITE setReplySubject NOTIFY changed)
     Q_PROPERTY(QString replyAddresses READ replyAddresses WRITE setReplyAddresses NOTIFY changed)
     Q_PROPERTY(int replyDays READ replyDays WRITE setReplyDays NOTIFY changed)
+    Q_PROPERTY(QDateTime startDate READ startDate WRITE setStartDate NOTIFY changed)
+    Q_PROPERTY(QDateTime endDate READ endDate WRITE setEndDate NOTIFY changed)
+    Q_PROPERTY(bool validDates READ validDates NOTIFY changed)
+    Q_PROPERTY(bool ended READ ended NOTIFY changed)
+    Q_PROPERTY(bool canLimitDates READ canLimitDates NOTIFY changed)
     Q_PROPERTY(int count READ rowCount NOTIFY changed)
     Q_PROPERTY(bool canSearchBody READ canSearchBody NOTIFY changed)
     Q_PROPERTY(bool canSetFlags READ canSetFlags NOTIFY changed)
@@ -92,6 +99,10 @@ public:
      */
     Q_INVOKABLE void loadCondition(SieveScriptModel *model, const QString &script, int field, const QString &value);
     /*!
+     * Loads the automatic reply at \a row of \a script, or a new one when \a row is -1.
+     */
+    Q_INVOKABLE void loadOutOfOffice(SieveScriptModel *model, const QString &script, int row);
+    /*!
      * Returns whether \a field contains email addresses, whose domain can be matched.
      */
     Q_INVOKABLE static bool hasDomain(int field);
@@ -110,6 +121,7 @@ public:
     [[nodiscard]] bool canCreateFolder() const;
     [[nodiscard]] bool canKeepCopy() const;
     [[nodiscard]] bool canReply() const;
+    [[nodiscard]] bool canLimitDates() const;
     [[nodiscard]] bool valid() const;
     [[nodiscard]] bool modified() const;
 
@@ -149,6 +161,15 @@ public:
     void setReplyAddresses(const QString &replyAddresses);
     [[nodiscard]] int replyDays() const;
     void setReplyDays(int replyDays);
+    [[nodiscard]] QDateTime startDate() const;
+    void setStartDate(const QDateTime &startDate);
+    [[nodiscard]] QDateTime endDate() const;
+    void setEndDate(const QDateTime &endDate);
+    [[nodiscard]] bool validDates() const;
+    /*!
+     * Returns whether the last day of the automatic reply is in the past.
+     */
+    [[nodiscard]] bool ended() const;
 
 Q_SIGNALS:
     void changed();

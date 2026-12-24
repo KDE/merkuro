@@ -21,6 +21,7 @@ Delegates.RoundedTreeDelegate {
     required property string summary
     required property bool ruleEnabled
     required property bool editable
+    required property bool outOfOffice
     property bool reorderable: true
 
     /*!
