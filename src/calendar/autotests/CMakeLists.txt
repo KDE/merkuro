@@ -46,6 +46,12 @@ ecm_add_test(agendamodeltest.cpp
     NAME_PREFIX "merkuro-calendar-"
 )
 
+ecm_add_test(calendarapplicationtest.cpp
+    TEST_NAME calendarapplicationtest
+    LINK_LIBRARIES merkuro_calendar_static Qt::Test
+    NAME_PREFIX "merkuro-calendar-"
+)
+
 # the tests need the ical resource, which we might not have at this point (e.g. on the CI)
 find_program(AKONADI_ICAL_RESOURCE NAMES akonadi_ical_resource)
 if(UNIX)
