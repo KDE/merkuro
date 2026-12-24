@@ -3,6 +3,9 @@ From: "mark.yang" <mark.yang@lge.com>
 Date: Wed, 9 Apr 2025 11:46:36 +0900
 Subject: [PATCH 1/3] configure prototypes
 
+SPDX-FileCopyrightText: Mark yang
+SPDX-License-Identifier: BSD-3-Clause
+
   * Set to use function prototypes for ANSI_C
   If PROTOTYPES is set in md5global.h, it uses PROTO_LIST(list) list instead of PROTO_LIST(list) ()
   to provide parameterized prototyping.
