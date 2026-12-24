@@ -54,22 +54,37 @@ static long long getDuration(const QDate &start, const QDate &end)
     return qMax(start.daysTo(end) + 1, 1ll);
 }
 
+// The end of a timed event is exclusive: one that ends at midnight does not touch the next day.
+// All-day ends are inclusive, and a to-do is still due on the day of its due time.
+static QDate lastDate(const QModelIndex &idx)
+{
+    const auto start = idx.data(IncidenceOccurrenceModel::StartTime).value<Merkuro::KDateTime>().dateTime();
+    const auto end = idx.data(IncidenceOccurrenceModel::EndTime).value<Merkuro::KDateTime>().dateTime();
+    const auto isEvent = idx.data(IncidenceOccurrenceModel::IncidenceType).value<KCalendarCore::IncidenceBase::IncidenceType>() == Incidence::TypeEvent;
+    if (isEvent && end > start && !idx.data(IncidenceOccurrenceModel::AllDay).toBool()) {
+        return end.addMSecs(-1).date();
+    }
+    return end.date();
+}
+
+static bool isInPeriod(const QModelIndex &idx, const QDate &periodStart, int periodLength)
+{
+    const auto start = idx.data(IncidenceOccurrenceModel::StartTime).value<Merkuro::KDateTime>().date();
+    return lastDate(idx) >= periodStart && start < periodStart.addDays(periodLength);
+}
+
 // We first sort all occurrences so we get all-day first (sorted by duration),
 // and then the rest sorted by start-date.
 QList<QModelIndex> MultiDayIncidenceModel::sortedIncidencesFromSourceModel(const QDate &rowStart) const
 {
-    // Don't add days if we are going for a daily period
-    const auto rowEnd = rowStart.addDays(mPeriodLength > 1 ? mPeriodLength : 0);
     QList<QModelIndex> sorted;
     sorted.reserve(mSourceModel->rowCount());
     // Get incidences from source model
     for (int row = 0; row < mSourceModel->rowCount(); row++) {
         const auto srcIdx = mSourceModel->index(row, 0, {});
-        const auto start = srcIdx.data(IncidenceOccurrenceModel::StartTime).value<Merkuro::KDateTime>().date();
-        const auto end = srcIdx.data(IncidenceOccurrenceModel::EndTime).value<Merkuro::KDateTime>().date();
 
         // Skip incidences not part of the week
-        if (end < rowStart || start > rowEnd) {
+        if (!isInPeriod(srcIdx, rowStart, mPeriodLength)) {
             // qCWarning(MERKURO_CALENDAR_LOG) << "Skipping because not part of this week";
             continue;
         }
@@ -89,10 +104,8 @@ QList<QModelIndex> MultiDayIncidenceModel::sortedIncidencesFromSourceModel(const
         const auto leftAllDay = left.data(IncidenceOccurrenceModel::AllDay).toBool();
         const auto rightAllDay = right.data(IncidenceOccurrenceModel::AllDay).toBool();
 
-        const auto leftDuration = getDuration(left.data(IncidenceOccurrenceModel::StartTime).value<Merkuro::KDateTime>().date(),
-                                              left.data(IncidenceOccurrenceModel::EndTime).value<Merkuro::KDateTime>().date());
-        const auto rightDuration = getDuration(right.data(IncidenceOccurrenceModel::StartTime).value<Merkuro::KDateTime>().date(),
-                                               right.data(IncidenceOccurrenceModel::EndTime).value<Merkuro::KDateTime>().date());
+        const auto leftDuration = getDuration(left.data(IncidenceOccurrenceModel::StartTime).value<Merkuro::KDateTime>().date(), lastDate(left));
+        const auto rightDuration = getDuration(right.data(IncidenceOccurrenceModel::StartTime).value<Merkuro::KDateTime>().date(), lastDate(right));
 
         const auto leftDt = left.data(IncidenceOccurrenceModel::StartTime).value<Merkuro::KDateTime>().dateTime();
         const auto rightDt = right.data(IncidenceOccurrenceModel::StartTime).value<Merkuro::KDateTime>().dateTime();
@@ -147,8 +160,7 @@ QVariantList MultiDayIncidenceModel::layoutLines(const QDate &rowStart) const
             ? rowStart
             : srcIdx.data(IncidenceOccurrenceModel::StartTime).value<Merkuro::KDateTime>().date();
         const auto start = getStart(srcIdx.data(IncidenceOccurrenceModel::StartTime).value<Merkuro::KDateTime>().date());
-        const auto duration =
-            qMin(getDuration(startDate, srcIdx.data(IncidenceOccurrenceModel::EndTime).value<Merkuro::KDateTime>().date()), mPeriodLength - start);
+        const auto duration = qMin(getDuration(startDate, lastDate(srcIdx)), mPeriodLength - start);
 
         // qCWarning(MERKURO_CALENDAR_LOG) << "First of line " << srcIdx.data(IncidenceOccurrenceModel::StartTime).toDateTime() << duration <<
         // srcIdx.data(IncidenceOccurrenceModel::Summary).toString();
@@ -184,11 +196,6 @@ QVariantList MultiDayIncidenceModel::layoutLines(const QDate &rowStart) const
             currentLine.append(incidenceData);
         };
 
-        if (start >= mPeriodLength) {
-            // qCWarning(MERKURO_CALENDAR_LOG) << "Skipping " << srcIdx.data(IncidenceOccurrenceModel::Summary);
-            continue;
-        }
-
         // Add first incidence of line
         addToLine(srcIdx, start, duration);
         // const bool allDayLine = srcIdx.data(IncidenceOccurrenceModel::AllDay).toBool();
@@ -221,8 +228,7 @@ QVariantList MultiDayIncidenceModel::layoutLines(const QDate &rowStart) const
                 ? rowStart
                 : idx.data(IncidenceOccurrenceModel::StartTime).value<Merkuro::KDateTime>().date();
             const auto start = getStart(idx.data(IncidenceOccurrenceModel::StartTime).value<Merkuro::KDateTime>().date());
-            const auto duration =
-                qMin(getDuration(startDate, idx.data(IncidenceOccurrenceModel::EndTime).value<Merkuro::KDateTime>().date()), mPeriodLength - start);
+            const auto duration = qMin(getDuration(startDate, lastDate(idx)), mPeriodLength - start);
             const auto end = start + duration;
 
             // This leaves a space in rows with all day events, making this y area of the row exclusively for all day events
@@ -437,15 +443,12 @@ int MultiDayIncidenceModel::incidenceCount() const
 
     for (int i = 0; i < rowCount(); i++) {
         const auto rowStart = mSourceModel->start().date().addDays(i * mPeriodLength);
-        const auto rowEnd = rowStart.addDays(mPeriodLength > 1 ? mPeriodLength : 0);
 
         for (int row = 0; row < mSourceModel->rowCount(); row++) {
             const auto srcIdx = mSourceModel->index(row, 0, {});
-            const auto start = srcIdx.data(IncidenceOccurrenceModel::StartTime).value<Merkuro::KDateTime>().date();
-            const auto end = srcIdx.data(IncidenceOccurrenceModel::EndTime).value<Merkuro::KDateTime>().date();
 
             // Skip incidences not part of the week
-            if (end < rowStart || start > rowEnd) {
+            if (!isInPeriod(srcIdx, rowStart, mPeriodLength)) {
                 // qCWarning(MERKURO_CALENDAR_LOG) << "Skipping because not part of this week";
                 continue;
             }
