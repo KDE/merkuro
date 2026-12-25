@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kalendar\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-24 01:00+0000\n"
-"PO-Revision-Date: 2026-12-22 13:39+0100\n"
+"POT-Creation-Date: 2026-12-25 01:04+0000\n"
+"PO-Revision-Date: 2026-12-24 12:11+0100\n"
 "Last-Translator: Libor Filípek <libor.filipek@gmail.com>\n"
 "Language-Team: Czech <kde-i18n-doc@kde.org>\n"
 "Language: cs\n"
@@ -19,152 +19,158 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
 "X-Generator: Lokalize 26.12.0\n"
 
-#: calendar/calendarapplication.cpp:25 calendar/calendarapplication.cpp:29
+#: calendar/calendarapplication.cpp:25 calendar/calendarapplication.cpp:31
 #: calendar/qml/MainViews/TodoView.qml:66
 #, kde-format
 msgid "Sort"
 msgstr "Seřadit"
 
-#: calendar/calendarapplication.cpp:50
+#: calendar/calendarapplication.cpp:52
 #, kde-format
 msgid "Tasks View"
 msgstr "Pohled na úkoly"
 
-#: calendar/calendarapplication.cpp:60
+#: calendar/calendarapplication.cpp:62
 #, kde-format
 msgid "Ctrl+6"
 msgstr "Ctrl+6"
 
-#: calendar/calendarapplication.cpp:66
+#: calendar/calendarapplication.cpp:68
 #, kde-format
 msgid "Week View"
 msgstr "Týdenní pohled"
 
-#: calendar/calendarapplication.cpp:76 calendar/calendarapplication.cpp:92
+#: calendar/calendarapplication.cpp:78
 #, kde-format
 msgid "Ctrl+2"
 msgstr "Ctrl+2"
 
-#: calendar/calendarapplication.cpp:82
+#: calendar/calendarapplication.cpp:84
 #, kde-format
 msgid "Work Week View"
 msgstr "Pohled pracovního týdne"
 
-#: calendar/calendarapplication.cpp:98
+#: calendar/calendarapplication.cpp:94
+#, fuzzy, kde-format
+#| msgid "Ctrl+6"
+msgid "Ctrl+7"
+msgstr "Ctrl+6"
+
+#: calendar/calendarapplication.cpp:100
 #, kde-format
 msgid "3 Day View"
 msgstr "Třídenní pohled"
 
-#: calendar/calendarapplication.cpp:108
+#: calendar/calendarapplication.cpp:110
 #, kde-format
 msgid "Ctrl+3"
 msgstr "Ctrl+3"
 
-#: calendar/calendarapplication.cpp:114
+#: calendar/calendarapplication.cpp:116
 #, kde-format
 msgid "Day View"
 msgstr "Denní pohled"
 
-#: calendar/calendarapplication.cpp:124
+#: calendar/calendarapplication.cpp:126
 #, kde-format
 msgid "Ctrl+4"
 msgstr "Ctrl+4"
 
-#: calendar/calendarapplication.cpp:130
+#: calendar/calendarapplication.cpp:132
 #: calendar/qml/Settings/ViewSettingsPage.qml:221
 #, kde-format
 msgid "Schedule View"
 msgstr "Pohled na plánování"
 
-#: calendar/calendarapplication.cpp:140
+#: calendar/calendarapplication.cpp:142
 #, kde-format
 msgid "Ctrl+5"
 msgstr "Ctrl+5"
 
-#: calendar/calendarapplication.cpp:146
+#: calendar/calendarapplication.cpp:148
 #: calendar/qml/Settings/ViewSettingsPage.qml:164
 #, kde-format
 msgid "Month View"
 msgstr "Pohled na měsíc"
 
-#: calendar/calendarapplication.cpp:156
+#: calendar/calendarapplication.cpp:158
 #, kde-format
 msgid "Ctrl+1"
 msgstr "Ctrl+1"
 
-#: calendar/calendarapplication.cpp:162
+#: calendar/calendarapplication.cpp:164
 #, kde-format
 msgid "Backwards"
 msgstr "Zpětně"
 
-#: calendar/calendarapplication.cpp:175
+#: calendar/calendarapplication.cpp:177
 #, kde-format
 msgid "Forwards"
 msgstr "Dopředu"
 
-#: calendar/calendarapplication.cpp:188
+#: calendar/calendarapplication.cpp:190
 #, kde-format
 msgid "To Today"
 msgstr "Na dnešek"
 
-#: calendar/calendarapplication.cpp:201
+#: calendar/calendarapplication.cpp:203
 #, kde-format
 msgid "To Date…"
 msgstr "K datu…"
 
-#: calendar/calendarapplication.cpp:214
+#: calendar/calendarapplication.cpp:216
 #: calendar/qml/Controls/DayTapHandler.qml:29
 #, kde-format
 msgid "New Event…"
 msgstr "Nová událost…"
 
-#: calendar/calendarapplication.cpp:221
+#: calendar/calendarapplication.cpp:223
 #: calendar/qml/Controls/DayTapHandler.qml:36
 #, kde-format
 msgid "New Task…"
 msgstr "Nový úkol…"
 
-#: calendar/calendarapplication.cpp:234
+#: calendar/calendarapplication.cpp:236
 #, kde-format
 msgid "Import Calendar…"
 msgstr "Importovat kalendář…"
 
-#: calendar/calendarapplication.cpp:254
+#: calendar/calendarapplication.cpp:256
 #, kde-format
 msgid "Alphabetically"
 msgstr "Podle abecedy"
 
-#: calendar/calendarapplication.cpp:270
+#: calendar/calendarapplication.cpp:273
 #, kde-format
 msgid "By Due Date"
 msgstr "Podle data dokončení"
 
-#: calendar/calendarapplication.cpp:286
+#: calendar/calendarapplication.cpp:290
 #, kde-format
 msgid "By Priority Level"
 msgstr "Podle úrovně priority"
 
-#: calendar/calendarapplication.cpp:302
+#: calendar/calendarapplication.cpp:307
 #, kde-format
 msgid "Ascending order"
 msgstr "Vzestupně"
 
-#: calendar/calendarapplication.cpp:318
+#: calendar/calendarapplication.cpp:324
 #, kde-format
 msgid "Descending Order"
 msgstr "Sestupně"
 
-#: calendar/calendarapplication.cpp:334
+#: calendar/calendarapplication.cpp:341
 #, kde-format
 msgid "Show Completed Tasks"
 msgstr "Zobrazit dokončené úkoly"
 
-#: calendar/calendarapplication.cpp:348
+#: calendar/calendarapplication.cpp:355
 #, kde-format
 msgid "Show Today Only"
 msgstr "Zobrazit pouze dnešní"
 
-#: calendar/calendarapplication.cpp:363
+#: calendar/calendarapplication.cpp:370
 #, kde-format
 msgid "Refresh All"
 msgstr "Obnovit vše"
@@ -2423,7 +2429,7 @@ msgctxt "@title"
 msgid "General"
 msgstr "Obecné"
 
-#: components/qml/EditCollectionPage.qml:41 mail/sieve/SieveRuleEditor.qml:369
+#: components/qml/EditCollectionPage.qml:41 mail/sieve/SieveRuleEditor.qml:302
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Name"
@@ -4632,31 +4638,28 @@ msgid "Create Event…"
 msgstr "Vytvořit událost…"
 
 #: mail/qml/ConversationViewer.qml:116
-#, fuzzy, kde-format
-#| msgid "Create Folder"
+#, kde-format
 msgctxt "@action"
 msgid "Create Filter"
-msgstr "Vytvořit složku"
+msgstr "Vytvořit filtr"
 
 #: mail/qml/ConversationViewer.qml:123
 #, kde-format
 msgctxt "@action:inmenu Create a filter"
 msgid "For This Sender…"
-msgstr ""
+msgstr "Pro tohoto odesílatele…"
 
 #: mail/qml/ConversationViewer.qml:128
 #, kde-format
 msgctxt "@action:inmenu Create a filter"
 msgid "For This Mailing List…"
-msgstr ""
+msgstr "Pro tuto e-mailovou konferenci…"
 
 #: mail/qml/ConversationViewer.qml:133
-#, fuzzy, kde-format
-#| msgctxt "displayed as subject when the subject of a mail is empty"
-#| msgid "No Subject"
+#, kde-format
 msgctxt "@action:inmenu Create a filter"
 msgid "For This Subject…"
-msgstr "Žádný předmět"
+msgstr "Pro tento předmět…"
 
 #: mail/qml/desktopactions/OpenMbox.qml:19
 #, kde-format
@@ -5093,7 +5096,7 @@ msgstr "Účty"
 #, kde-format
 msgctxt "@title"
 msgid "Server Filters"
-msgstr ""
+msgstr "Filtry serveru"
 
 #: mail/settings/TransportConfigurationForm.qml:32
 #, kde-format
@@ -5143,797 +5146,833 @@ msgstr "Vyberte typ účtu"
 #: mail/sieve/sieveclient.cpp:75
 #, kde-format
 msgid "The ManageSieve server rejected the command."
-msgstr ""
+msgstr "Server ManageSieve příkaz odmítl."
 
 #: mail/sieve/sieveclient.cpp:77
-#, fuzzy, kde-format
-#| msgid "Contact does not exist any more"
+#, kde-format
 msgid "The script does not exist on the server anymore."
-msgstr "Kontakt již neexistuje"
+msgstr "Skript se na serveru již nenachází."
 
-#: mail/sieve/SieveEditor.qml:21
-#, fuzzy, kde-format
-#| msgid "Check Mail"
+#: mail/sieve/SieveEditor.qml:23
+#, kde-format
 msgctxt "@action"
 msgid "Check"
-msgstr "Zkontrolovat poštu"
+msgstr "Ověřit"
 
-#: mail/sieve/SieveEditor.qml:27
-#, fuzzy, kde-format
-#| msgid "Save"
+#: mail/sieve/SieveEditor.qml:29
+#, kde-format
 msgctxt "@action"
 msgid "Save"
 msgstr "Uložit"
 
-#: mail/sieve/SieveEditor.qml:33
-#, fuzzy, kde-format
-#| msgid "Actions"
+#: mail/sieve/SieveEditor.qml:35
+#, kde-format
 msgctxt "@action"
 msgid "Active"
-msgstr "Činnosti"
+msgstr "Aktivní"
 
-#: mail/sieve/SieveEditor.qml:43
-#, fuzzy, kde-format
-#| msgctxt "@action"
-#| msgid "Delete contact"
+#: mail/sieve/SieveEditor.qml:45
+#, kde-format
 msgctxt "@action"
 msgid "Delete Script…"
-msgstr "Smazat kontakt"
+msgstr "Smazat skript…"
 
-#: mail/sieve/SieveEditor.qml:57 mail/sieve/SieveRuleEditor.qml:79
+#: mail/sieve/SieveEditor.qml:58 mail/sieve/SieveRulePage.qml:76
 #, kde-format
 msgctxt "@title:dialog"
 msgid "Discard Changes?"
+msgstr "Zahodit změny?"
+
+#: mail/sieve/SieveEditor.qml:59
+#, kde-format
+msgctxt "@info"
+msgid "Your changes to this script haven't been saved."
 msgstr ""
 
-#: mail/sieve/SieveEditor.qml:72
-#, fuzzy, kde-format
-#| msgctxt "@action"
-#| msgid "Delete contact"
+#: mail/sieve/SieveEditor.qml:73
+#, kde-format
 msgctxt "@title:dialog"
 msgid "Delete Script?"
-msgstr "Smazat kontakt"
+msgstr "Smazat skript?"
 
-#: mail/sieve/SieveEditor.qml:83
+#: mail/sieve/SieveEditor.qml:84
 #, kde-format
 msgctxt "@info"
 msgid "Delete “%1” from the server?"
-msgstr ""
+msgstr "Smazat \"%1\" ze serveru?"
 
-#: mail/sieve/SieveEditor.qml:101
+#: mail/sieve/SieveEditor.qml:102
 #, kde-format
 msgctxt "@label"
 msgid "Sieve script"
-msgstr ""
+msgstr "Skript Sieve"
 
-#: mail/sieve/sievemanager.cpp:404
-#, fuzzy, kde-format
-#| msgid "Could not import contacts: %1"
+#: mail/sieve/sievemanager.cpp:408
+#, kde-format
 msgid "Could not read the IMAP account settings: %1"
-msgstr "Nepodařilo se importovat kontakty: %1"
+msgstr "Nepodařilo se načíst nastavení účtu IMAP: %1"
 
-#: mail/sieve/sievemanager.cpp:431
+#: mail/sieve/sievemanager.cpp:435
 #, kde-format
 msgid "Enter a valid ManageSieve server and port in the account settings."
-msgstr ""
+msgstr "V nastavení účtu zadejte platný server ManageSieve a port."
 
-#: mail/sieve/sievemanager.cpp:451
+#: mail/sieve/sievemanager.cpp:455
 #, kde-format
 msgid "Enter a username in the account settings."
-msgstr ""
+msgstr "V nastavení účtu zadejte uživatelské jméno."
 
-#: mail/sieve/sievemanager.cpp:464
+#: mail/sieve/sievemanager.cpp:468
 #, kde-format
 msgid "No password is available for ManageSieve. Check the account settings."
 msgstr ""
+"Pro ManageSieve není k dispozici žádné heslo. Zkontrolujte nastavení účtu."
 
-#: mail/sieve/sievemanager.cpp:492
+#: mail/sieve/sievemanager.cpp:496
 #, kde-format
 msgid "Enter a unique script name."
-msgstr ""
+msgstr "Zadejte jedinečný název skriptu."
 
-#: mail/sieve/sievemanager.cpp:599
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid "Draft saved"
+#: mail/sieve/sievemanager.cpp:603
+#, kde-format
 msgid "Script saved."
-msgstr "Koncept uložen"
+msgstr "Skript byl uložen."
 
-#: mail/sieve/sievemanager.cpp:616
-#, fuzzy, kde-format
-#| msgid "Send date is not valid."
+#: mail/sieve/sievemanager.cpp:620
+#, kde-format
 msgid "The script is valid."
-msgstr "Datum odeslání je neplatné."
+msgstr "Skript je platný."
 
 #: mail/sieve/SieveMessageRulePage.qml:48
-#, fuzzy, kde-format
-#| msgid "This encrypted draft cannot be edited."
+#, kde-format
 msgctxt "@info"
 msgid "The rules can't be edited"
-msgstr "Tento zašifrovaný koncept nelze upravovat."
+msgstr "Pravidla nelze upravovat"
 
 #: mail/sieve/SieveMessageRulePage.qml:49
 #, kde-format
 msgctxt "@info"
 msgid "Server filters are turned off"
-msgstr ""
+msgstr "Filtry serveru jsou vypnuté"
 
 #: mail/sieve/SieveMessageRulePage.qml:51
 #, kde-format
 msgctxt "@info"
 msgid "Fix the scripts of this account in the settings, under Server Filters."
-msgstr ""
+msgstr "Nastavte skripty tohoto účtu v nastavení v části \"Filtry serveru\"."
 
 #: mail/sieve/SieveMessageRulePage.qml:52
 #, kde-format
 msgctxt "@info"
 msgid "Turn on Sieve filters in the settings of this IMAP account to use them."
 msgstr ""
+"Chcete-li filtry Sieve používat, zapněte je v nastavení tohoto účtu IMAP."
 
-#: mail/sieve/SieveRuleDelegate.qml:90
+#: mail/sieve/SieveOutOfOfficePage.qml:14
 #, fuzzy, kde-format
-#| msgid "Enable"
+#| msgid "Office"
+msgctxt "@title"
+msgid "Out of Office"
+msgstr "Kancelář"
+
+#: mail/sieve/SieveOutOfOfficePage.qml:25
+#, kde-format
+msgctxt "@info"
+msgid "The server doesn't support automatic replies"
+msgstr ""
+
+#: mail/sieve/SieveOutOfOfficePage.qml:34
+#, kde-format
+msgctxt "@option:check"
+msgid "Send automatic replies"
+msgstr ""
+
+#: mail/sieve/SieveOutOfOfficePage.qml:35
+#, kde-format
+msgctxt "@info"
+msgid "The last day is in the past, no replies are sent anymore."
+msgstr ""
+
+#: mail/sieve/SieveOutOfOfficePage.qml:43
+#, kde-format
+msgctxt "@label:chooser"
+msgid "First day"
+msgstr ""
+
+#: mail/sieve/SieveOutOfOfficePage.qml:53
+#, fuzzy, kde-format
+#| msgid "1 day"
+msgctxt "@label:chooser"
+msgid "Last day"
+msgstr "1 den"
+
+#: mail/sieve/SieveOutOfOfficePage.qml:59
+#, kde-format
+msgctxt "@info"
+msgid "The last day is before the first day."
+msgstr ""
+
+#: mail/sieve/SieveOutOfOfficePage.qml:65
+#, fuzzy, kde-format
+#| msgctxt "@action"
+#| msgid "Reply"
+msgctxt "@title:group"
+msgid "Reply"
+msgstr "Odpovědět"
+
+#: mail/sieve/SieveOutOfOfficePage.qml:74 mail/sieve/SieveRuleEditor.qml:246
+#, kde-format
+msgctxt "@label:textbox"
+msgid "Subject"
+msgstr "Předmět"
+
+#: mail/sieve/SieveOutOfOfficePage.qml:75 mail/sieve/SieveRuleEditor.qml:247
+#: mail/sieve/SieveRuleEditor.qml:303
+#, kde-format
+msgctxt "@info:placeholder"
+msgid "Optional"
+msgstr "Volitelné"
+
+#: mail/sieve/SieveOutOfOfficePage.qml:81 mail/sieve/SieveRuleEditor.qml:254
+#, kde-format
+msgctxt "@label:textbox"
+msgid "Message"
+msgstr "Zpráva"
+
+#: mail/sieve/SieveOutOfOfficePage.qml:87 mail/sieve/SieveRuleEditor.qml:261
+#, kde-format
+msgctxt "@label:spinbox"
+msgid "Days between replies to the same sender (0 for the server's default)"
+msgstr ""
+"Počet dní mezi odpověďmi stejnému odesílateli (výchozí hodnota serveru je 0)"
+
+#: mail/sieve/SieveOutOfOfficePage.qml:95
+#, fuzzy, kde-format
+#| msgctxt "@label:textbox"
+#| msgid "Your addresses"
+msgctxt "@label:textbox"
+msgid "Your other addresses"
+msgstr "Vaše adresy"
+
+#: mail/sieve/SieveOutOfOfficePage.qml:96 mail/sieve/SieveRuleEditor.qml:271
+#, kde-format
+msgctxt "@info:placeholder"
+msgid "Optional, separated by commas"
+msgstr "Volitelné, oddělené čárkami"
+
+#: mail/sieve/SieveRuleDelegate.qml:91
+#, kde-format
 msgctxt "@option:check %1 is the name of a filter rule"
 msgid "Enable %1"
-msgstr "Povolit"
+msgstr "Povolit %1"
 
-#: mail/sieve/SieveRuleEditor.qml:29
-#, fuzzy, kde-format
-#| msgid "New Folder"
+#: mail/sieve/SieveRuleEditor.qml:20
+#, kde-format
 msgctxt "@title"
 msgid "New Rule"
-msgstr "Nová složka"
+msgstr "Nové pravidlo"
 
-#: mail/sieve/SieveRuleEditor.qml:29
-#, fuzzy, kde-format
-#| msgctxt "@title"
-#| msgid "Edit Folder"
+#: mail/sieve/SieveRuleEditor.qml:20
+#, kde-format
 msgctxt "@title"
 msgid "Edit Rule"
-msgstr "Upravit složku"
+msgstr "Upravit pravidlo"
 
-#: mail/sieve/SieveRuleEditor.qml:56
+#: mail/sieve/SieveRuleEditor.qml:29
+#, kde-format
+msgctxt "@title:dialog"
+msgid "Delete Rule?"
+msgstr "Smazat pravidlo?"
+
+#: mail/sieve/SieveRuleEditor.qml:30
+#, kde-format
+msgctxt "@info"
+msgid "This can't be undone."
+msgstr "Toto už nelze vzít zpět."
+
+#: mail/sieve/SieveRuleEditor.qml:37
+#, kde-format
+msgctxt "@title:group"
+msgid "Conditions"
+msgstr "Podmínky"
+
+#: mail/sieve/SieveRuleEditor.qml:45
+#, kde-format
+msgctxt "@label:listbox"
+msgid "Apply this rule if"
+msgstr "Použít toto pravidlo, když"
+
+#: mail/sieve/SieveRuleEditor.qml:47
+#, kde-format
+msgctxt "@item:inlistbox Apply this rule if"
+msgid "All conditions match"
+msgstr "Všechny podmínky odpovídají"
+
+#: mail/sieve/SieveRuleEditor.qml:48
+#, kde-format
+msgctxt "@item:inlistbox Apply this rule if"
+msgid "Any condition matches"
+msgstr "Jakákoli podmínka odpovídá"
+
+#: mail/sieve/SieveRuleEditor.qml:77
+#, kde-format
+msgctxt "@item:inlistbox Part of an email"
+msgid "Anywhere"
+msgstr "Kdekoliv"
+
+#: mail/sieve/SieveRuleEditor.qml:78
+#, kde-format
+msgctxt "@item:inlistbox Part of an email"
+msgid "From"
+msgstr "Od"
+
+#: mail/sieve/SieveRuleEditor.qml:79
+#, kde-format
+msgctxt "@item:inlistbox Part of an email"
+msgid "To or CC"
+msgstr "Pro nebo CC"
+
+#: mail/sieve/SieveRuleEditor.qml:80
+#, kde-format
+msgctxt "@item:inlistbox Part of an email"
+msgid "Subject"
+msgstr "Předmět"
+
+#: mail/sieve/SieveRuleEditor.qml:81
+#, kde-format
+msgctxt "@item:inlistbox Part of an email"
+msgid "Mailing list"
+msgstr "E-mailová konference"
+
+#: mail/sieve/SieveRuleEditor.qml:82
+#, kde-format
+msgctxt "@item:inlistbox Part of an email"
+msgid "Body"
+msgstr "Tělo"
+
+#: mail/sieve/SieveRuleEditor.qml:83
+#, kde-format
+msgctxt "@item:inlistbox Part of an email"
+msgid "Other header"
+msgstr "Další hlavička"
+
+#: mail/sieve/SieveRuleEditor.qml:88
+#, kde-format
+msgctxt "@label:listbox"
+msgid "Part of the message"
+msgstr "Část zprávy"
+
+#: mail/sieve/SieveRuleEditor.qml:97
+#, kde-format
+msgctxt "@item:inlistbox Filter condition"
+msgid "contains"
+msgstr "obsahuje"
+
+#: mail/sieve/SieveRuleEditor.qml:98
+#, kde-format
+msgctxt "@item:inlistbox Filter condition"
+msgid "does not contain"
+msgstr "neobsahuje"
+
+#: mail/sieve/SieveRuleEditor.qml:99
+#, kde-format
+msgctxt "@item:inlistbox Filter condition"
+msgid "is"
+msgstr "je"
+
+#: mail/sieve/SieveRuleEditor.qml:100
+#, kde-format
+msgctxt "@item:inlistbox Filter condition"
+msgid "is not"
+msgstr "není"
+
+#: mail/sieve/SieveRuleEditor.qml:101
+#, kde-format
+msgctxt "@item:inlistbox Filter condition with * and ? as wildcards"
+msgid "matches"
+msgstr "shoduje se"
+
+#: mail/sieve/SieveRuleEditor.qml:102
+#, kde-format
+msgctxt "@item:inlistbox Filter condition with * and ? as wildcards"
+msgid "does not match"
+msgstr "neshoduje se"
+
+#: mail/sieve/SieveRuleEditor.qml:104
+#, kde-format
+msgctxt "@item:inlistbox Filter condition"
+msgid "domain is"
+msgstr "doména je"
+
+#: mail/sieve/SieveRuleEditor.qml:105
+#, kde-format
+msgctxt "@item:inlistbox Filter condition"
+msgid "domain is not"
+msgstr "doména není"
+
+#: mail/sieve/SieveRuleEditor.qml:111
+#, kde-format
+msgctxt "@label:listbox"
+msgid "Comparison"
+msgstr "Srovnání"
+
+#: mail/sieve/SieveRuleEditor.qml:120
+#, kde-format
+msgctxt "@info:placeholder"
+msgid "Header name"
+msgstr "Název hlavičky"
+
+#: mail/sieve/SieveRuleEditor.qml:133
+#, kde-format
+msgctxt "@info:placeholder"
+msgid "Text to search for"
+msgstr "Text k vyhledání"
+
+#: mail/sieve/SieveRuleEditor.qml:139
+#, kde-format
+msgctxt "@action:button"
+msgid "Remove Condition"
+msgstr "Odstranit podmínku"
+
+#: mail/sieve/SieveRuleEditor.qml:155
+#, kde-format
+msgctxt "@action:button"
+msgid "Add Condition"
+msgstr "Přidat podmínku"
+
+#: mail/sieve/SieveRuleEditor.qml:163
+#, kde-format
+msgctxt "@title:group Actions of a filter rule"
+msgid "Then"
+msgstr "Potom"
+
+#: mail/sieve/SieveRuleEditor.qml:172
+#, kde-format
+msgctxt "@option:check"
+msgid "Mark as read"
+msgstr "Označit jako přečtené"
+
+#: mail/sieve/SieveRuleEditor.qml:179
+#, kde-format
+msgctxt "@option:check"
+msgid "Mark as important"
+msgstr "Označit jako důležité"
+
+#: mail/sieve/SieveRuleEditor.qml:186
+#, kde-format
+msgctxt "@option:check"
+msgid "Move to a folder"
+msgstr "Přesunout do složky"
+
+#: mail/sieve/SieveRuleEditor.qml:200
+#, kde-format
+msgctxt "@label:listbox"
+msgid "Folder"
+msgstr "Složka"
+
+#: mail/sieve/SieveRuleEditor.qml:208
+#, kde-format
+msgctxt "@option:check"
+msgid "Create the folder if it doesn't exist"
+msgstr "Vytvořit složku, pokud ještě neexistuje"
+
+#: mail/sieve/SieveRuleEditor.qml:214
+#, kde-format
+msgctxt "@option:check"
+msgid "Forward"
+msgstr "Přeposlat"
+
+#: mail/sieve/SieveRuleEditor.qml:221
+#, kde-format
+msgctxt "@label:textbox"
+msgid "Forward to"
+msgstr "Přeposlat na"
+
+#: mail/sieve/SieveRuleEditor.qml:222
+#, kde-format
+msgctxt "@info:placeholder"
+msgid "email@example.com"
+msgstr "email@example.com"
+
+#: mail/sieve/SieveRuleEditor.qml:230
+#, kde-format
+msgctxt "@option:check"
+msgid "Keep a copy in the mailbox"
+msgstr "Ponechat kopii v poštovní schránce"
+
+#: mail/sieve/SieveRuleEditor.qml:231
+#, kde-format
+msgctxt "@info"
+msgid "Not supported by the server. The message will only be forwarded."
+msgstr "Server tuto funkci nepodporuje. Zpráva bude pouze přeposlána."
+
+#: mail/sieve/SieveRuleEditor.qml:239
+#, kde-format
+msgctxt "@option:check"
+msgid "Reply automatically"
+msgstr "Automatická odpověď"
+
+#: mail/sieve/SieveRuleEditor.qml:270
+#, kde-format
+msgctxt "@label:textbox"
+msgid "Your addresses"
+msgstr "Vaše adresy"
+
+#: mail/sieve/SieveRuleEditor.qml:278
+#, kde-format
+msgctxt "@option:check"
+msgid "Delete permanently"
+msgstr "Navždy smazat"
+
+#: mail/sieve/SieveRuleEditor.qml:279
+#, kde-format
+msgctxt "@info"
+msgid "The message won't be moved to the trash."
+msgstr "Zpráva nebude přesunuta do koše."
+
+#: mail/sieve/SieveRuleEditor.qml:286
+#, kde-format
+msgctxt "@option:check"
+msgid "Continue to apply other rules"
+msgstr "Pokračovat v uplatňování dalších pravidel"
+
+#: mail/sieve/SieveRuleEditor.qml:294
+#, kde-format
+msgctxt "@title:group"
+msgid "Rule"
+msgstr "Pravidlo"
+
+#: mail/sieve/SieveRuleEditor.qml:309
+#, kde-format
+msgctxt "@option:check"
+msgid "Enabled"
+msgstr "Povoleno"
+
+#: mail/sieve/SieveRuleEditor.qml:316
+#, kde-format
+msgctxt "@action:button"
+msgid "Delete Rule…"
+msgstr "Smazat pravidlo…"
+
+#: mail/sieve/SieveRulePage.qml:54
 #, kde-format
 msgctxt "@info"
 msgid ""
 "The script “%1” is inactive. The rule won't be applied until you activate "
 "the script in the settings."
 msgstr ""
+"Skript \"%1\" je neaktivní. Pravidlo se nebude uplatňovat, dokud skript v "
+"nastavení neaktivujete."
 
-#: mail/sieve/SieveRuleEditor.qml:93
-#, fuzzy, kde-format
-#| msgid "Delete All"
-msgctxt "@title:dialog"
-msgid "Delete Rule?"
-msgstr "Smazat vše"
-
-#: mail/sieve/SieveRuleEditor.qml:98
+#: mail/sieve/SieveRulePage.qml:77
 #, kde-format
 msgctxt "@info"
-msgid "This can't be undone."
+msgid "Your changes to this rule haven't been saved."
 msgstr ""
-
-#: mail/sieve/SieveRuleEditor.qml:104
-#, fuzzy, kde-format
-#| msgid "Locations"
-msgctxt "@title:group"
-msgid "Conditions"
-msgstr "Umístění"
-
-#: mail/sieve/SieveRuleEditor.qml:112
-#, kde-format
-msgctxt "@label:listbox"
-msgid "Apply this rule if"
-msgstr ""
-
-#: mail/sieve/SieveRuleEditor.qml:114
-#, kde-format
-msgctxt "@item:inlistbox Apply this rule if"
-msgid "All conditions match"
-msgstr ""
-
-#: mail/sieve/SieveRuleEditor.qml:115
-#, kde-format
-msgctxt "@item:inlistbox Apply this rule if"
-msgid "Any condition matches"
-msgstr ""
-
-#: mail/sieve/SieveRuleEditor.qml:144
-#, kde-format
-msgctxt "@item:inlistbox Part of an email"
-msgid "Anywhere"
-msgstr ""
-
-#: mail/sieve/SieveRuleEditor.qml:145
-#, fuzzy, kde-format
-#| msgid "From:"
-msgctxt "@item:inlistbox Part of an email"
-msgid "From"
-msgstr "Od:"
-
-#: mail/sieve/SieveRuleEditor.qml:146
-#, kde-format
-msgctxt "@item:inlistbox Part of an email"
-msgid "To or CC"
-msgstr ""
-
-#: mail/sieve/SieveRuleEditor.qml:147
-#, fuzzy, kde-format
-#| msgid "Subject:"
-msgctxt "@item:inlistbox Part of an email"
-msgid "Subject"
-msgstr "Předmět:"
-
-#: mail/sieve/SieveRuleEditor.qml:148
-#, kde-format
-msgctxt "@item:inlistbox Part of an email"
-msgid "Mailing list"
-msgstr ""
-
-#: mail/sieve/SieveRuleEditor.qml:149
-#, kde-format
-msgctxt "@item:inlistbox Part of an email"
-msgid "Body"
-msgstr ""
-
-#: mail/sieve/SieveRuleEditor.qml:150
-#, fuzzy, kde-format
-#| msgid "Show week headers"
-msgctxt "@item:inlistbox Part of an email"
-msgid "Other header"
-msgstr "Ukázat záhlaví týdne"
-
-#: mail/sieve/SieveRuleEditor.qml:155
-#, kde-format
-msgctxt "@label:listbox"
-msgid "Part of the message"
-msgstr ""
-
-#: mail/sieve/SieveRuleEditor.qml:164
-#, fuzzy, kde-format
-#| msgid "No contacts"
-msgctxt "@item:inlistbox Filter condition"
-msgid "contains"
-msgstr "Žádné kontakty"
-
-#: mail/sieve/SieveRuleEditor.qml:165
-#, kde-format
-msgctxt "@item:inlistbox Filter condition"
-msgid "does not contain"
-msgstr ""
-
-#: mail/sieve/SieveRuleEditor.qml:166
-#, fuzzy, kde-format
-#| msgid "Miss"
-msgctxt "@item:inlistbox Filter condition"
-msgid "is"
-msgstr "Slečna"
-
-#: mail/sieve/SieveRuleEditor.qml:167
-#, kde-format
-msgctxt "@item:inlistbox Filter condition"
-msgid "is not"
-msgstr ""
-
-#: mail/sieve/SieveRuleEditor.qml:168
-#, kde-format
-msgctxt "@item:inlistbox Filter condition with * and ? as wildcards"
-msgid "matches"
-msgstr ""
-
-#: mail/sieve/SieveRuleEditor.qml:169
-#, kde-format
-msgctxt "@item:inlistbox Filter condition with * and ? as wildcards"
-msgid "does not match"
-msgstr ""
-
-#: mail/sieve/SieveRuleEditor.qml:171
-#, kde-format
-msgctxt "@item:inlistbox Filter condition"
-msgid "domain is"
-msgstr ""
-
-#: mail/sieve/SieveRuleEditor.qml:172
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid "No domain signature"
-msgctxt "@item:inlistbox Filter condition"
-msgid "domain is not"
-msgstr "Žádný podpis domény"
-
-#: mail/sieve/SieveRuleEditor.qml:178
-#, fuzzy, kde-format
-#| msgid "Completion"
-msgctxt "@label:listbox"
-msgid "Comparison"
-msgstr "Doplňování"
-
-#: mail/sieve/SieveRuleEditor.qml:187
-#, fuzzy, kde-format
-#| msgctxt "@label"
-#| msgid "Partner's name"
-msgctxt "@info:placeholder"
-msgid "Header name"
-msgstr "Jméno partnera"
-
-#: mail/sieve/SieveRuleEditor.qml:200
-#, kde-format
-msgctxt "@info:placeholder"
-msgid "Text to search for"
-msgstr ""
-
-#: mail/sieve/SieveRuleEditor.qml:206
-#, kde-format
-msgctxt "@action:button"
-msgid "Remove Condition"
-msgstr ""
-
-#: mail/sieve/SieveRuleEditor.qml:222
-#, fuzzy, kde-format
-#| msgid "Add Contact"
-msgctxt "@action:button"
-msgid "Add Condition"
-msgstr "Přidat kontakt"
-
-#: mail/sieve/SieveRuleEditor.qml:230
-#, kde-format
-msgctxt "@title:group Actions of a filter rule"
-msgid "Then"
-msgstr ""
-
-#: mail/sieve/SieveRuleEditor.qml:239
-#, fuzzy, kde-format
-#| msgctxt "@action"
-#| msgid "Mark as Unread"
-msgctxt "@option:check"
-msgid "Mark as read"
-msgstr "Označit jako nepřečtený"
-
-#: mail/sieve/SieveRuleEditor.qml:246
-#, fuzzy, kde-format
-#| msgctxt "@action"
-#| msgid "Mark as Important"
-msgctxt "@option:check"
-msgid "Mark as important"
-msgstr "Označit jako důležitý"
-
-#: mail/sieve/SieveRuleEditor.qml:253
-#, fuzzy, kde-format
-#| msgctxt "@action"
-#| msgid "Move to Trash"
-msgctxt "@option:check"
-msgid "Move to a folder"
-msgstr "Přesunout do koše"
-
-#: mail/sieve/SieveRuleEditor.qml:267
-#, fuzzy, kde-format
-#| msgid "Add Folder"
-msgctxt "@label:listbox"
-msgid "Folder"
-msgstr "Přidat složku"
-
-#: mail/sieve/SieveRuleEditor.qml:275
-#, kde-format
-msgctxt "@option:check"
-msgid "Create the folder if it doesn't exist"
-msgstr ""
-
-#: mail/sieve/SieveRuleEditor.qml:281
-#, fuzzy, kde-format
-#| msgctxt "@action"
-#| msgid "Forward"
-msgctxt "@option:check"
-msgid "Forward"
-msgstr "Přeposlat"
-
-#: mail/sieve/SieveRuleEditor.qml:288
-#, fuzzy, kde-format
-#| msgctxt "@action"
-#| msgid "Forward"
-msgctxt "@label:textbox"
-msgid "Forward to"
-msgstr "Přeposlat"
-
-#: mail/sieve/SieveRuleEditor.qml:289
-#, fuzzy, kde-format
-#| msgid "@person:example.com"
-msgctxt "@info:placeholder"
-msgid "email@example.com"
-msgstr "@person:example.com"
-
-#: mail/sieve/SieveRuleEditor.qml:297
-#, kde-format
-msgctxt "@option:check"
-msgid "Keep a copy in the mailbox"
-msgstr ""
-
-#: mail/sieve/SieveRuleEditor.qml:298
-#, kde-format
-msgctxt "@info"
-msgid "Not supported by the server. The message will only be forwarded."
-msgstr ""
-
-#: mail/sieve/SieveRuleEditor.qml:306
-#, fuzzy, kde-format
-#| msgctxt "@action"
-#| msgid "Reply to All"
-msgctxt "@option:check"
-msgid "Reply automatically"
-msgstr "Odpověď všem"
-
-#: mail/sieve/SieveRuleEditor.qml:313
-#, fuzzy, kde-format
-#| msgid "Subject:"
-msgctxt "@label:textbox"
-msgid "Subject"
-msgstr "Předmět:"
-
-#: mail/sieve/SieveRuleEditor.qml:314 mail/sieve/SieveRuleEditor.qml:370
-#, fuzzy, kde-format
-#| msgid "Optional"
-msgctxt "@info:placeholder"
-msgid "Optional"
-msgstr "Volitelné"
-
-#: mail/sieve/SieveRuleEditor.qml:321
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "New Message"
-msgctxt "@label:textbox"
-msgid "Message"
-msgstr "Nová zpráva"
-
-#: mail/sieve/SieveRuleEditor.qml:328
-#, kde-format
-msgctxt "@label:spinbox"
-msgid "Days between replies to the same sender (0 for the server's default)"
-msgstr ""
-
-#: mail/sieve/SieveRuleEditor.qml:337
-#, fuzzy, kde-format
-#| msgctxt "@title:group"
-#| msgid "Addresses"
-msgctxt "@label:textbox"
-msgid "Your addresses"
-msgstr "Adresy"
-
-#: mail/sieve/SieveRuleEditor.qml:338
-#, kde-format
-msgctxt "@info:placeholder"
-msgid "Optional, separated by commas"
-msgstr ""
-
-#: mail/sieve/SieveRuleEditor.qml:345
-#, fuzzy, kde-format
-#| msgctxt "@action"
-#| msgid "Delete permanently"
-msgctxt "@option:check"
-msgid "Delete permanently"
-msgstr "Navždy smazat"
-
-#: mail/sieve/SieveRuleEditor.qml:346
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid "This message has no body text."
-msgctxt "@info"
-msgid "The message won't be moved to the trash."
-msgstr "Tato zpráva neobsahuje žádný text."
-
-#: mail/sieve/SieveRuleEditor.qml:353
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Continue to Schedule"
-msgctxt "@option:check"
-msgid "Continue to apply other rules"
-msgstr "Pokračovat k plánování"
-
-#: mail/sieve/SieveRuleEditor.qml:361
-#, kde-format
-msgctxt "@title:group"
-msgid "Rule"
-msgstr ""
-
-#: mail/sieve/SieveRuleEditor.qml:376
-#, fuzzy, kde-format
-#| msgid "Enable"
-msgctxt "@option:check"
-msgid "Enabled"
-msgstr "Povolit"
-
-#: mail/sieve/SieveRuleEditor.qml:383
-#, fuzzy, kde-format
-#| msgid "Delete All"
-msgctxt "@action:button"
-msgid "Delete Rule…"
-msgstr "Smazat vše"
 
 #: mail/sieve/SieveScriptDelegate.qml:46
-#, fuzzy, kde-format
-#| msgid "Actions"
+#, kde-format
 msgctxt "@info:status"
 msgid "Active"
-msgstr "Činnosti"
+msgstr "Aktivní"
 
 #: mail/sieve/SieveScriptDelegate.qml:46
 #, kde-format
 msgctxt "@info:status"
 msgid "Inactive"
-msgstr ""
+msgstr "Neaktivní"
 
-#: mail/sieve/SieveScriptDelegate.qml:55 mail/sieve/SieveSettingsPage.qml:279
-#, fuzzy, kde-format
-#| msgctxt "@action:button Create new calendar"
-#| msgid "Create New"
+#: mail/sieve/SieveScriptDelegate.qml:55 mail/sieve/SieveSettingsPage.qml:304
+#, kde-format
 msgctxt "@action:button"
 msgid "Create Rule"
-msgstr "Vytvořit nový"
+msgstr "Vytvořit pravidlo"
 
 #: mail/sieve/SieveScriptDelegate.qml:67
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Edit Draft"
+#, kde-format
 msgctxt "@action:button"
 msgid "Edit Script"
-msgstr "Upravit koncept"
+msgstr "Upravit skript"
 
 #: mail/sieve/SieveScriptDelegate.qml:79
 #, kde-format
 msgctxt "@option:check %1 is the name of a script"
 msgid "Activate %1"
-msgstr ""
+msgstr "Aktivovat %1"
 
-#: mail/sieve/sievescriptmodel.cpp:19
+#: mail/sieve/sievescriptmodel.cpp:20
 #, kde-format
 msgctxt "@info Part of an email"
 msgid "Anywhere"
-msgstr ""
+msgstr "Kdekoliv"
 
-#: mail/sieve/sievescriptmodel.cpp:21
-#, fuzzy, kde-format
-#| msgid "From:"
+#: mail/sieve/sievescriptmodel.cpp:22
+#, kde-format
 msgctxt "@info Part of an email"
 msgid "From"
-msgstr "Od:"
+msgstr "Od"
 
-#: mail/sieve/sievescriptmodel.cpp:23
+#: mail/sieve/sievescriptmodel.cpp:24
 #, kde-format
 msgctxt "@info Part of an email"
 msgid "To or CC"
-msgstr ""
+msgstr "Pro nebo CC"
 
-#: mail/sieve/sievescriptmodel.cpp:25
-#, fuzzy, kde-format
-#| msgid "Subject:"
+#: mail/sieve/sievescriptmodel.cpp:26
+#, kde-format
 msgctxt "@info Part of an email"
 msgid "Subject"
-msgstr "Předmět:"
+msgstr "Předmět"
 
-#: mail/sieve/sievescriptmodel.cpp:27
+#: mail/sieve/sievescriptmodel.cpp:28
 #, kde-format
 msgctxt "@info Part of an email"
 msgid "Mailing list"
-msgstr ""
+msgstr "E-mailová konference"
 
-#: mail/sieve/sievescriptmodel.cpp:29
+#: mail/sieve/sievescriptmodel.cpp:30
 #, kde-format
 msgctxt "@info Part of an email"
 msgid "Body"
-msgstr ""
+msgstr "Tělo"
 
-#: mail/sieve/sievescriptmodel.cpp:41
+#: mail/sieve/sievescriptmodel.cpp:42
 #, kde-format
 msgctxt "@info %1 is a part of an email, e.g. Subject"
 msgid "%1 contains “%2”"
-msgstr ""
+msgstr "%1 obsahuje \"%2\""
 
-#: mail/sieve/sievescriptmodel.cpp:43
+#: mail/sieve/sievescriptmodel.cpp:44
 #, kde-format
 msgctxt "@info %1 is a part of an email, e.g. Subject"
 msgid "%1 does not contain “%2”"
-msgstr ""
+msgstr "%1 neobsahuje \"%2\""
 
-#: mail/sieve/sievescriptmodel.cpp:45
+#: mail/sieve/sievescriptmodel.cpp:46
 #, kde-format
 msgctxt "@info %1 is a part of an email, e.g. Subject"
 msgid "%1 is “%2”"
-msgstr ""
+msgstr "%1 je \"%2\""
 
-#: mail/sieve/sievescriptmodel.cpp:47
+#: mail/sieve/sievescriptmodel.cpp:48
 #, kde-format
 msgctxt "@info %1 is a part of an email, e.g. Subject"
 msgid "%1 is not “%2”"
-msgstr ""
+msgstr "%1 není \"%2\""
 
-#: mail/sieve/sievescriptmodel.cpp:49
+#: mail/sieve/sievescriptmodel.cpp:50
 #, kde-format
 msgctxt "@info %1 is a part of an email, e.g. Subject"
 msgid "%1 matches “%2”"
-msgstr ""
+msgstr "%1 se shoduje s \"%2\""
 
-#: mail/sieve/sievescriptmodel.cpp:51
+#: mail/sieve/sievescriptmodel.cpp:52
 #, kde-format
 msgctxt "@info %1 is a part of an email, e.g. Subject"
 msgid "%1 does not match “%2”"
-msgstr ""
+msgstr "%1 se neshoduje s \"%2\""
 
-#: mail/sieve/sievescriptmodel.cpp:53
+#: mail/sieve/sievescriptmodel.cpp:54
 #, kde-format
 msgctxt "@info %1 is a part of an email containing an address, e.g. From"
 msgid "%1 domain is “%2”"
-msgstr ""
+msgstr "Doména %1 je \"%2\""
 
-#: mail/sieve/sievescriptmodel.cpp:55
+#: mail/sieve/sievescriptmodel.cpp:56
 #, kde-format
 msgctxt "@info %1 is a part of an email containing an address, e.g. From"
 msgid "%1 domain is not “%2”"
-msgstr ""
+msgstr "Doména %1 není \"%2\""
 
-#: mail/sieve/sievescriptmodel.cpp:69
+#: mail/sieve/sievescriptmodel.cpp:72
 #, fuzzy, kde-format
-#| msgid "Custom"
+#| msgctxt "@option:check"
+#| msgid "Reply automatically"
+msgctxt "@info Filter action, %1 and %2 are dates"
+msgid "Reply automatically from %1 to %2"
+msgstr "Automatická odpověď"
+
+#: mail/sieve/sievescriptmodel.cpp:75
+#, fuzzy, kde-format
+#| msgctxt "@option:check"
+#| msgid "Reply automatically"
+msgctxt "@info Filter action, %1 is a date"
+msgid "Reply automatically from %1"
+msgstr "Automatická odpověď"
+
+#: mail/sieve/sievescriptmodel.cpp:78
+#, fuzzy, kde-format
+#| msgctxt "@option:check"
+#| msgid "Reply automatically"
+msgctxt "@info Filter action, %1 is a date"
+msgid "Reply automatically until %1"
+msgstr "Automatická odpověď"
+
+#: mail/sieve/sievescriptmodel.cpp:80
+#, kde-format
+msgctxt "@info Filter action"
+msgid "Reply automatically"
+msgstr "Automatická odpověď"
+
+#: mail/sieve/sievescriptmodel.cpp:89
+#, fuzzy, kde-format
+#| msgid "Office"
+msgctxt "@info"
+msgid "Out of office"
+msgstr "Kancelář"
+
+#: mail/sieve/sievescriptmodel.cpp:92
+#, fuzzy, kde-format
+#| msgctxt "@option:check"
+#| msgid "Sign message"
+msgctxt "@info"
+msgid "All messages"
+msgstr "Podepsat zprávu"
+
+#: mail/sieve/sievescriptmodel.cpp:98
+#, kde-format
 msgctxt "@info"
 msgid "Custom rule"
-msgstr "Vlastní"
+msgstr "Vlastní pravidlo"
 
-#: mail/sieve/sievescriptmodel.cpp:77
+#: mail/sieve/sievescriptmodel.cpp:106
 #, kde-format
 msgctxt "@info Filter conditions that all need to match"
 msgid "%1 and %2"
-msgstr ""
+msgstr "%1 a %2"
 
-#: mail/sieve/sievescriptmodel.cpp:79
+#: mail/sieve/sievescriptmodel.cpp:108
 #, kde-format
 msgctxt "@info Filter conditions of which one needs to match"
 msgid "%1 or %2"
-msgstr ""
+msgstr "%1 nebo %2"
 
-#: mail/sieve/sievescriptmodel.cpp:99
-#, fuzzy, kde-format
-#| msgctxt "@action"
-#| msgid "Move to…"
+#: mail/sieve/sievescriptmodel.cpp:128
+#, kde-format
 msgctxt "@info Filter action"
 msgid "Move to %1"
-msgstr "Přesunout do…"
+msgstr "Přesunout na '%1'"
 
-#: mail/sieve/sievescriptmodel.cpp:102
-#, fuzzy, kde-format
-#| msgctxt "@action"
-#| msgid "Delete permanently"
+#: mail/sieve/sievescriptmodel.cpp:131
+#, kde-format
 msgctxt "@info Filter action"
 msgid "Delete permanently"
 msgstr "Navždy smazat"
 
-#: mail/sieve/sievescriptmodel.cpp:105
-#, fuzzy, kde-format
-#| msgctxt "@action"
-#| msgid "Mark as Unread"
+#: mail/sieve/sievescriptmodel.cpp:134
+#, kde-format
 msgctxt "@info Filter action"
 msgid "Mark as read"
-msgstr "Označit jako nepřečtený"
+msgstr "Označit jako přečtené"
 
-#: mail/sieve/sievescriptmodel.cpp:108
-#, fuzzy, kde-format
-#| msgctxt "@action"
-#| msgid "Mark as Important"
+#: mail/sieve/sievescriptmodel.cpp:137
+#, kde-format
 msgctxt "@info Filter action"
 msgid "Mark as important"
-msgstr "Označit jako důležitý"
+msgstr "Označit jako důležité"
 
-#: mail/sieve/sievescriptmodel.cpp:111
+#: mail/sieve/sievescriptmodel.cpp:140
 #, kde-format
 msgctxt "@info Filter action"
 msgid "Send a copy to %1"
-msgstr ""
+msgstr "Odeslat kopii na %1"
 
-#: mail/sieve/sievescriptmodel.cpp:112
-#, fuzzy, kde-format
-#| msgctxt "@action"
-#| msgid "Forward"
+#: mail/sieve/sievescriptmodel.cpp:141
+#, kde-format
 msgctxt "@info Filter action"
 msgid "Forward to %1"
-msgstr "Přeposlat"
+msgstr "Přeposlat na %1"
 
-#: mail/sieve/sievescriptmodel.cpp:115
-#, fuzzy, kde-format
-#| msgctxt "@action"
-#| msgid "Reply to All"
-msgctxt "@info Filter action"
-msgid "Reply automatically"
-msgstr "Odpověď všem"
-
-#: mail/sieve/sievescriptmodel.cpp:117
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Keep Editing"
+#: mail/sieve/sievescriptmodel.cpp:146
+#, kde-format
 msgctxt "@info Filter action"
 msgid "Keep in inbox"
-msgstr "Pokračovat v úpravách"
+msgstr "Ponechat v poštovní schránce"
 
-#: mail/sieve/SieveSettingsPage.qml:60
-#, fuzzy, kde-format
-#| msgid "New Contact…"
+#: mail/sieve/SieveSettingsPage.qml:64
+#, kde-format
+msgctxt "@action"
+msgid "Out of Office…"
+msgstr ""
+
+#: mail/sieve/SieveSettingsPage.qml:74
+#, kde-format
 msgctxt "@action"
 msgid "New Script…"
-msgstr "Nový kontakt…"
+msgstr "Nový skript…"
 
-#: mail/sieve/SieveSettingsPage.qml:66
-#, fuzzy, kde-format
-#| msgctxt "@action:inmenu"
-#| msgid "Account Settings"
+#: mail/sieve/SieveSettingsPage.qml:80
+#, kde-format
 msgctxt "@action"
 msgid "Account Settings…"
-msgstr "Nastavení účtu"
+msgstr "Nastavení účtu…"
 
-#: mail/sieve/SieveSettingsPage.qml:73
-#, fuzzy, kde-format
-#| msgid "Refresh All"
+#: mail/sieve/SieveSettingsPage.qml:87
+#, kde-format
 msgctxt "@action"
 msgid "Refresh"
-msgstr "Obnovit vše"
+msgstr "Obnovit"
 
-#: mail/sieve/SieveSettingsPage.qml:93
+#: mail/sieve/SieveSettingsPage.qml:116
 #, kde-format
 msgctxt "@title:dialog"
 msgid "New Script"
-msgstr ""
+msgstr "Nový skript"
 
-#: mail/sieve/SieveSettingsPage.qml:108
-#, fuzzy, kde-format
-#| msgid "Contact name"
+#: mail/sieve/SieveSettingsPage.qml:131
+#, kde-format
 msgctxt "@info:placeholder"
 msgid "Script name"
-msgstr "Jméno kontaktu"
+msgstr "Název skriptu"
 
-#: mail/sieve/SieveSettingsPage.qml:163
-#, fuzzy, kde-format
-#| msgid "Accounts"
+#: mail/sieve/SieveSettingsPage.qml:186
+#, kde-format
 msgctxt "@label:listbox"
 msgid "IMAP account"
-msgstr "Účty"
+msgstr "IMAP účet"
 
-#: mail/sieve/SieveSettingsPage.qml:251
+#: mail/sieve/SieveSettingsPage.qml:276
 #, kde-format
 msgctxt "@info"
 msgid "No account with server filters"
-msgstr ""
+msgstr "Žádný účet s filtry serveru"
 
-#: mail/sieve/SieveSettingsPage.qml:254
+#: mail/sieve/SieveSettingsPage.qml:279
 #, kde-format
 msgctxt "@info"
 msgid "Not connected to the filter server"
-msgstr ""
+msgstr "Není navázáno připojení k filtračnímu serveru"
 
-#: mail/sieve/SieveSettingsPage.qml:257
+#: mail/sieve/SieveSettingsPage.qml:282
 #, kde-format
 msgctxt "@info"
 msgid "No matching rules"
-msgstr ""
+msgstr "Žádná odpovídající pravidla"
 
-#: mail/sieve/SieveSettingsPage.qml:258
+#: mail/sieve/SieveSettingsPage.qml:283
 #, kde-format
 msgctxt "@info"
 msgid "No rules yet"
-msgstr ""
+msgstr "Zatím žádná pravidla"
 
-#: mail/sieve/SieveSettingsPage.qml:262
+#: mail/sieve/SieveSettingsPage.qml:287
 #, kde-format
 msgctxt "@info"
 msgid "Turn on Sieve filters in the settings of an IMAP account to use them."
-msgstr ""
+msgstr "Chcete-li filtry Sieve používat, zapněte je v nastavení účtu IMAP."
 
-#: mail/sieve/SieveSettingsPage.qml:269
+#: mail/sieve/SieveSettingsPage.qml:294
 #, kde-format
 msgctxt "@info"
 msgid "Rules let you take actions automatically when a message arrives."
 msgstr ""
+"Pravidla vám umožňují provádět akce automaticky, jakmile dorazí zpráva."
 
-#: mail/sieve/SieveSettingsPage.qml:288
-#, fuzzy, kde-format
-#| msgctxt "@action:inmenu"
-#| msgid "Account Settings"
+#: mail/sieve/SieveSettingsPage.qml:313
+#, kde-format
 msgctxt "@action:button"
 msgid "Account Settings…"
-msgstr "Nastavení účtu"
+msgstr "Nastavení účtu…"
 
 #~ msgid "Timezone:"
 #~ msgstr "Časové pásmo:"
