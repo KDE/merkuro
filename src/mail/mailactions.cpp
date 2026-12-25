@@ -137,7 +137,7 @@ void MailActions::setMailApplication(MailApplication *mailApplication)
     });
 
     m_markImportantAction = mailApplication->action("mark_important"_L1);
-    connect(m_markImportantAction, &QAction::toggled, this, &MailActions::setImportantState);
+    connect(m_markImportantAction, &QAction::triggered, this, &MailActions::setImportantState);
 
     m_mailTrashAction = mailApplication->action("mail_trash"_L1);
     connect(m_mailTrashAction, &QAction::triggered, this, &MailActions::slotTrash);
