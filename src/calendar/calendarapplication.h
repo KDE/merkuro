@@ -6,7 +6,7 @@
 #pragma once
 
 #include "calendarconfig.h"
-#include "hourlyincidencemodel.h"
+#include "models/hourlyincidencemodel.h"
 
 #include <Akonadi/ETMCalendar>
 #include <QActionGroup>
@@ -92,8 +92,8 @@ private:
     KirigamiActionCollection *mSortCollection = nullptr;
     QWindow *m_window = nullptr;
     QActionGroup *const m_viewGroup;
-    QActionGroup *m_todoViewOrderGroup = nullptr;
-    QActionGroup *m_todoViewSortGroup = nullptr;
+    QActionGroup *const m_todoViewOrderGroup;
+    QActionGroup *const m_todoViewSortGroup;
     CalendarConfig *m_config = nullptr;
     Akonadi::ETMCalendar::Ptr m_calendar;
 };

@@ -24,6 +24,8 @@ CalendarApplication::CalendarApplication(QObject *parent)
     : AbstractMerkuroApplication(parent)
     , mSortCollection(new KirigamiActionCollection(this, i18n("Sort")))
     , m_viewGroup(new QActionGroup(this))
+    , m_todoViewOrderGroup(new QActionGroup(this))
+    , m_todoViewSortGroup(new QActionGroup(this))
     , m_config(new CalendarConfig(this))
 {
     mSortCollection->setComponentDisplayName(i18n("Sort"));
@@ -89,7 +91,7 @@ void CalendarApplication::setupActions()
                 m_config->save();
             }
         });
-        mainCollection()->setDefaultShortcut(openWorkWeekAction, QKeySequence(i18n("Ctrl+2")));
+        mainCollection()->setDefaultShortcut(openWorkWeekAction, QKeySequence(i18n("Ctrl+7")));
     }
 
     actionName = QLatin1StringView("open_threeday_view");
@@ -255,6 +257,7 @@ void CalendarApplication::setupActions()
         sortTodoViewAlphabeticallyAction->setIcon(QIcon::fromTheme(u"font"_s));
         sortTodoViewAlphabeticallyAction->setCheckable(true);
         sortTodoViewAlphabeticallyAction->setActionGroup(m_todoViewSortGroup);
+        sortTodoViewAlphabeticallyAction->setChecked(m_config->sort() == CalendarConfig::Alphabetically);
         mSortCollection->addAction(sortTodoViewAlphabeticallyAction->objectName(), sortTodoViewAlphabeticallyAction);
         if (openTodoAction) {
             connect(openTodoAction, &QAction::changed, this, [sortTodoViewAlphabeticallyAction, openTodoAction]() {
@@ -271,6 +274,7 @@ void CalendarApplication::setupActions()
         sortTodoViewByDueDateAction->setIcon(QIcon::fromTheme(u"change-date-symbolic"_s));
         sortTodoViewByDueDateAction->setCheckable(true);
         sortTodoViewByDueDateAction->setActionGroup(m_todoViewSortGroup);
+        sortTodoViewByDueDateAction->setChecked(m_config->sort() == CalendarConfig::DueTime);
         mSortCollection->addAction(sortTodoViewByDueDateAction->objectName(), sortTodoViewByDueDateAction);
         if (openTodoAction) {
             connect(openTodoAction, &QAction::changed, this, [sortTodoViewByDueDateAction, openTodoAction]() {
@@ -287,6 +291,7 @@ void CalendarApplication::setupActions()
         sortTodoViewByPriorityAction->setIcon(QIcon::fromTheme(u"emblem-important-symbolic"_s));
         sortTodoViewByPriorityAction->setCheckable(true);
         sortTodoViewByPriorityAction->setActionGroup(m_todoViewSortGroup);
+        sortTodoViewByPriorityAction->setChecked(m_config->sort() == CalendarConfig::Priority);
         mSortCollection->addAction(sortTodoViewByPriorityAction->objectName(), sortTodoViewByPriorityAction);
         if (openTodoAction) {
             connect(openTodoAction, &QAction::changed, this, [sortTodoViewByPriorityAction, openTodoAction]() {
@@ -303,6 +308,7 @@ void CalendarApplication::setupActions()
         orderTodoViewAscendingAction->setIcon(QIcon::fromTheme(u"view-sort-ascending"_s));
         orderTodoViewAscendingAction->setCheckable(true);
         orderTodoViewAscendingAction->setActionGroup(m_todoViewOrderGroup);
+        orderTodoViewAscendingAction->setChecked(m_config->ascendingOrder());
         mSortCollection->addAction(orderTodoViewAscendingAction->objectName(), orderTodoViewAscendingAction);
         if (openTodoAction) {
             connect(openTodoAction, &QAction::changed, this, [orderTodoViewAscendingAction, openTodoAction]() {
@@ -319,6 +325,7 @@ void CalendarApplication::setupActions()
         orderTodoViewDescendingAction->setIcon(QIcon::fromTheme(u"view-sort-descending"_s));
         orderTodoViewDescendingAction->setCheckable(true);
         orderTodoViewDescendingAction->setActionGroup(m_todoViewOrderGroup);
+        orderTodoViewDescendingAction->setChecked(!m_config->ascendingOrder());
         mSortCollection->addAction(orderTodoViewDescendingAction->objectName(), orderTodoViewDescendingAction);
         if (openTodoAction) {
             connect(openTodoAction, &QAction::changed, this, [orderTodoViewDescendingAction, openTodoAction]() {
