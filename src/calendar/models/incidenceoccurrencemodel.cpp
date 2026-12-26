@@ -380,6 +380,8 @@ void IncidenceOccurrenceModel::setCalendar(Akonadi::ETMCalendar::Ptr calendar)
     connect(m_coreCalendar->model(), &QAbstractItemModel::modelReset, this, &IncidenceOccurrenceModel::scheduleReset);
     connect(m_coreCalendar->model(), &QAbstractItemModel::rowsMoved, this, &IncidenceOccurrenceModel::scheduleReset);
     connect(m_coreCalendar.get(), &Akonadi::ETMCalendar::collectionsRemoved, this, &IncidenceOccurrenceModel::scheduleReset);
+    // The calendar model only has items, so color and rights changes are not in its dataChanged
+    connect(m_coreCalendar.get(), &Akonadi::ETMCalendar::collectionChanged, this, &IncidenceOccurrenceModel::scheduleReset);
 
     Q_EMIT calendarChanged();
 
