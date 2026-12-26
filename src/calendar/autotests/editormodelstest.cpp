@@ -17,6 +17,8 @@
 #include <QStandardItemModel>
 #include <QTest>
 
+#include <algorithm>
+
 using namespace Qt::Literals::StringLiterals;
 
 class TestTodoProxy : public TodoSortFilterProxyModel
@@ -310,6 +312,35 @@ private Q_SLOTS:
             }
         }
         QCOMPARE(actualDays, days);
+    }
+
+    void changedOccurrenceRefreshesItsWeeks()
+    {
+        const QDate monday(2026, 10, 5);
+        auto event = KCalendarCore::Event::Ptr::create();
+        event->setAllDay(true);
+        event->setDtStart(monday.addDays(8).startOfDay());
+        event->setDtEnd(monday.addDays(22).startOfDay());
+
+        TestOccurrenceModel source;
+        source.setStart(Merkuro::KDateTime(monday.startOfDay()));
+        source.setLength(35);
+        source.events = {event};
+        MultiDayIncidenceModel model;
+        model.componentComplete();
+        model.setModel(&source);
+        QSignalSpy dataChanged(&model, &QAbstractItemModel::dataChanged);
+
+        Q_EMIT source.dataChanged(source.index(0, 0), source.index(0, 0));
+
+        QList<int> weeks;
+        for (const auto &arguments : std::as_const(dataChanged)) {
+            for (int row = arguments.at(0).toModelIndex().row(); row <= arguments.at(1).toModelIndex().row(); ++row) {
+                weeks.append(row);
+            }
+        }
+        std::sort(weeks.begin(), weeks.end());
+        QCOMPARE(weeks, (QList<int>{1, 2, 3}));
     }
 
     void readOnlyIncidence()

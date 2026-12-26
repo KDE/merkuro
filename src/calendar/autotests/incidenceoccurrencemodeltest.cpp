@@ -6,8 +6,10 @@
 
 #include "filter.h"
 #include "utils.h"
+#include <Akonadi/CollectionColorAttribute>
 #include <Akonadi/CollectionCreateJob>
 #include <Akonadi/CollectionFetchJob>
+#include <Akonadi/CollectionModifyJob>
 #include <Akonadi/IncidenceChanger>
 #include <Akonadi/ItemCreateJob>
 #include <KCalendarCore/Event>
@@ -538,6 +540,45 @@ private Q_SLOTS:
         QCOMPARE(daysChanged.first().at(0).toModelIndex().row(), 1);
         QCOMPARE(daysChanged.first().at(1).toModelIndex().row(), 1);
         QCOMPARE(model.rowCount(), m_expectedIncidenceCount + 1);
+    }
+
+    void testCollectionChanged()
+    {
+        resetCalendar();
+
+        IncidenceOccurrenceModel model;
+        QAbstractItemModelTester modelTester(&model);
+        QVERIFY(standardSetupModel(model));
+        const QPersistentModelIndex first(model.index(0, 0));
+        QVERIFY(!first.data(IncidenceOccurrenceModel::IsReadOnly).toBool());
+
+        const auto original = m_calendar->collection(first.data(IncidenceOccurrenceModel::CollectionId).toLongLong());
+        QVERIFY(original.isValid());
+        const auto originalColor = first.data(IncidenceOccurrenceModel::Color).value<QColor>();
+        const QColor newColor(0x12, 0x34, 0x56);
+        QVERIFY(originalColor != newColor);
+
+        QSignalSpy modelReset(&model, &QAbstractItemModel::modelReset);
+        QSignalSpy dataChanged(&model, &QAbstractItemModel::dataChanged);
+
+        auto changed = original;
+        changed.setRights(Akonadi::Collection::ReadOnly);
+        changed.attribute<Akonadi::CollectionColorAttribute>(Akonadi::Collection::AddIfMissing)->setColor(newColor);
+        auto modifyJob = new Akonadi::CollectionModifyJob(changed, this);
+        AKVERIFYEXEC(modifyJob);
+        QTRY_COMPARE(first.data(IncidenceOccurrenceModel::Color).value<QColor>(), newColor);
+        QTRY_VERIFY(first.data(IncidenceOccurrenceModel::IsReadOnly).toBool());
+        QVERIFY(dataChanged.count() > 0);
+        QCOMPARE(modelReset.count(), 0);
+
+        // The other tests share this collection
+        auto restored = changed;
+        restored.setRights(original.rights());
+        restored.attribute<Akonadi::CollectionColorAttribute>()->setColor(originalColor);
+        auto restoreJob = new Akonadi::CollectionModifyJob(restored, this);
+        AKVERIFYEXEC(restoreJob);
+        QTRY_VERIFY(!first.data(IncidenceOccurrenceModel::IsReadOnly).toBool());
+        QTRY_COMPARE(first.data(IncidenceOccurrenceModel::Color).value<QColor>(), originalColor);
     }
 
     void testTodoData()

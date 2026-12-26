@@ -49,6 +49,18 @@ public:
         beginResetModel();
         endResetModel();
     }
+
+    void append(const Occurrence &occurrence)
+    {
+        beginInsertRows({}, occurrences.size(), occurrences.size());
+        occurrences.append(occurrence);
+        endInsertRows();
+    }
+
+    void setLoading(bool loading)
+    {
+        QVERIFY(QMetaObject::invokeMethod(this, "setLoading", loading));
+    }
 };
 
 class AgendaModelTest : public QObject
@@ -274,6 +286,29 @@ private Q_SLOTS:
         model.loadAround(target);
         QCOMPARE(model.rowCount(), 1);
         QCOMPARE(model.dateAt(model.indexForDate(target)).date(), target.date());
+    }
+
+    void rebuildsOncePerRefresh()
+    {
+        OccurrenceSource source;
+        AgendaModel model;
+        model.setSourceModel(&source);
+        model.loadAround(date(1));
+        QSignalSpy rebuilt(&model, &AgendaModel::rebuilt);
+
+        source.setLoading(true);
+        source.append(event(u"first"_s, 1, 8, 1, 9));
+        source.append(event(u"second"_s, 2, 8, 2, 9));
+        Q_EMIT source.dataChanged(source.index(0, 0), source.index(1, 0));
+        QCOMPARE(rebuilt.count(), 0);
+        source.setLoading(false);
+        QCOMPARE(rebuilt.count(), 1);
+        QCOMPARE(model.rowCount(), 2);
+
+        // Nothing changed, nothing to rebuild
+        source.setLoading(true);
+        source.setLoading(false);
+        QCOMPARE(rebuilt.count(), 1);
     }
 
     void boundedRangeAndReordering()
