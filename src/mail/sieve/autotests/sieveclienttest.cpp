@@ -56,7 +56,7 @@ void SieveClientTest::scriptLifecycle()
     bool saving = false;
     connect(&server, &QTcpServer::newConnection, this, [&] {
         socket = server.nextPendingConnection();
-        socket->write("\"IMPLEMENTATION\" \"Test\"\r\n\"SASL\" \"PLAIN\"\r\n\"SIEVE\" \"\"\r\nOK\r\n");
+        socket->write("\"IMPLEMENTATION\" \"Test\"\r\n\"VERSION\" \"1.0\"\r\n\"SASL\" \"PLAIN\"\r\n\"SIEVE\" \"\"\r\nOK\r\n");
         connect(socket, &QTcpSocket::readyRead, this, [&] {
             while (true) {
                 if (literalLength > 0) {
