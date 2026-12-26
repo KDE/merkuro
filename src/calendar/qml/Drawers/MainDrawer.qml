@@ -117,7 +117,7 @@ Kirigami.OverlayDrawer {
                     visible: !searchField.visible
                     opacity: mainDrawer.collapsed ? 0 : 1
                     Behavior on opacity {
-                        OpacityAnimator {
+                        NumberAnimation {
                             duration: Kirigami.Units.longDuration
                             easing.type: Easing.InOutQuad
                         }
@@ -132,7 +132,7 @@ Kirigami.OverlayDrawer {
                     visible: mainDrawer.mode & CalendarApplication.Todo
                     opacity: mainDrawer.collapsed ? 0 : 1
                     Behavior on opacity {
-                        OpacityAnimator {
+                        NumberAnimation {
                             duration: Kirigami.Units.longDuration
                             easing.type: Easing.InOutQuad
                         }
@@ -354,7 +354,7 @@ Kirigami.OverlayDrawer {
             opacity: mainDrawer.collapsed ? 0 : 1
 
             Behavior on opacity {
-                OpacityAnimator {
+                NumberAnimation {
                     duration: Kirigami.Units.longDuration
                     easing.type: Easing.InOutQuad
                 }
