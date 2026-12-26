@@ -118,7 +118,6 @@ target_link_libraries(merkuro_mail_static
         QGpgmeQt6
         KF6::CalendarCore
         KPim6::Libkdepim
-        KPim6::PimCommonAkonadi
         KPim6::MimeTreeParserCore
         KF6::XmlGui
         KF6::Codecs
