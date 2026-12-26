@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: kalendar\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-25 01:04+0000\n"
-"PO-Revision-Date: 2026-12-24 17:17+0100\n"
+"PO-Revision-Date: 2026-12-25 23:24+0100\n"
 "Last-Translator: Freek de Kruijf <freekdekruijf@kde.nl>\n"
 "Language-Team: \n"
 "Language: nl\n"
@@ -4627,13 +4627,13 @@ msgstr "Filter aanmaken"
 #, kde-format
 msgctxt "@action:inmenu Create a filter"
 msgid "For This Sender…"
-msgstr ""
+msgstr "Voor deze verzender…"
 
 #: mail/qml/ConversationViewer.qml:128
 #, kde-format
 msgctxt "@action:inmenu Create a filter"
 msgid "For This Mailing List…"
-msgstr ""
+msgstr "Voor deze e-maillijst…"
 
 #: mail/qml/ConversationViewer.qml:133
 #, kde-format
@@ -5076,7 +5076,7 @@ msgstr "Accounts"
 #, kde-format
 msgctxt "@title"
 msgid "Server Filters"
-msgstr ""
+msgstr "Serverfilters"
 
 #: mail/settings/TransportConfigurationForm.qml:32
 #, kde-format
@@ -5140,26 +5140,22 @@ msgid "Check"
 msgstr "Controleren"
 
 #: mail/sieve/SieveEditor.qml:29
-#, fuzzy, kde-format
-#| msgid "Save"
+#, kde-format
 msgctxt "@action"
 msgid "Save"
 msgstr "Opslaan"
 
 #: mail/sieve/SieveEditor.qml:35
-#, fuzzy, kde-format
-#| msgid "Actions"
+#, kde-format
 msgctxt "@action"
 msgid "Active"
-msgstr "Acties"
+msgstr "Actief"
 
 #: mail/sieve/SieveEditor.qml:45
-#, fuzzy, kde-format
-#| msgctxt "@action"
-#| msgid "Delete contact"
+#, kde-format
 msgctxt "@action"
 msgid "Delete Script…"
-msgstr "Contactpersoon verwijderen"
+msgstr "Script verwijderen…"
 
 #: mail/sieve/SieveEditor.qml:58 mail/sieve/SieveRulePage.qml:76
 #, kde-format
@@ -5174,12 +5170,10 @@ msgid "Your changes to this script haven't been saved."
 msgstr ""
 
 #: mail/sieve/SieveEditor.qml:73
-#, fuzzy, kde-format
-#| msgctxt "@action"
-#| msgid "Delete contact"
+#, kde-format
 msgctxt "@title:dialog"
 msgid "Delete Script?"
-msgstr "Contactpersoon verwijderen"
+msgstr "Script verwijderen?"
 
 #: mail/sieve/SieveEditor.qml:84
 #, kde-format
@@ -5188,17 +5182,15 @@ msgid "Delete “%1” from the server?"
 msgstr ""
 
 #: mail/sieve/SieveEditor.qml:102
-#, fuzzy, kde-format
-#| msgid "Description"
+#, kde-format
 msgctxt "@label"
 msgid "Sieve script"
-msgstr "Beschrijving"
+msgstr "Sieve-script"
 
 #: mail/sieve/sievemanager.cpp:408
-#, fuzzy, kde-format
-#| msgid "Could not import contacts: %1"
+#, kde-format
 msgid "Could not read the IMAP account settings: %1"
-msgstr "Kon contactpersonen niet importeren: %1"
+msgstr "Kon de IMAP-accountinstellingen niet lezen: %1"
 
 #: mail/sieve/sievemanager.cpp:435
 #, kde-format
@@ -5221,24 +5213,20 @@ msgid "Enter a unique script name."
 msgstr ""
 
 #: mail/sieve/sievemanager.cpp:603
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid "Draft saved"
+#, kde-format
 msgid "Script saved."
-msgstr "Concept opgeslagen"
+msgstr "Script opgeslagen."
 
 #: mail/sieve/sievemanager.cpp:620
-#, fuzzy, kde-format
-#| msgid "Send date is not valid."
+#, kde-format
 msgid "The script is valid."
-msgstr "Verzonden gegevens zijn ongeldig."
+msgstr "Het script is geldig."
 
 #: mail/sieve/SieveMessageRulePage.qml:48
-#, fuzzy, kde-format
-#| msgid "This encrypted draft cannot be edited."
+#, kde-format
 msgctxt "@info"
 msgid "The rules can't be edited"
-msgstr "Dit versleutelde concept kan niet worden bewerkt."
+msgstr "De regels kunnen niet worden bewerkt"
 
 #: mail/sieve/SieveMessageRulePage.qml:49
 #, kde-format

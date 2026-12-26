@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: kalendar\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-25 01:04+0000\n"
-"PO-Revision-Date: 2026-12-24 07:59+0100\n"
+"PO-Revision-Date: 2026-12-25 09:04+0100\n"
 "Last-Translator: Temuri Doghonadze <temuri.doghonadze@gmail.com>\n"
 "Language-Team: Georgian <kde-i18n-doc@kde.org>\n"
 "Language: ka\n"
@@ -50,10 +50,9 @@ msgid "Work Week View"
 msgstr "სამუშაო კვირის ხედი"
 
 #: calendar/calendarapplication.cpp:94
-#, fuzzy, kde-format
-#| msgid "Ctrl+6"
+#, kde-format
 msgid "Ctrl+7"
-msgstr "Ctrl+6"
+msgstr "Ctrl+7"
 
 #: calendar/calendarapplication.cpp:100
 #, kde-format
@@ -5154,7 +5153,7 @@ msgstr "გავაუქმო ცვლილებები?"
 #, kde-format
 msgctxt "@info"
 msgid "Your changes to this script haven't been saved."
-msgstr ""
+msgstr "ცვლილებები, რომელიც ამ სკრიპტში შეიტანეთ, არ შენახულა."
 
 #: mail/sieve/SieveEditor.qml:73
 #, kde-format
@@ -5238,53 +5237,49 @@ msgstr ""
 "მათ გამოსაყენებლად ჩართეთ Sieve-ის ფილტრები ამ IMAP ანგარიშის პარამეტრებში."
 
 #: mail/sieve/SieveOutOfOfficePage.qml:14
-#, fuzzy, kde-format
-#| msgid "Office"
+#, kde-format
 msgctxt "@title"
 msgid "Out of Office"
-msgstr "ოფისი"
+msgstr "ოფისიდან-გასულია"
 
 #: mail/sieve/SieveOutOfOfficePage.qml:25
 #, kde-format
 msgctxt "@info"
 msgid "The server doesn't support automatic replies"
-msgstr ""
+msgstr "სერვერს ავტომატურად პასუხის მხარდაჭერა არ აქვს"
 
 #: mail/sieve/SieveOutOfOfficePage.qml:34
 #, kde-format
 msgctxt "@option:check"
 msgid "Send automatic replies"
-msgstr ""
+msgstr "ავტომატური პასუხების გაგზავნა"
 
 #: mail/sieve/SieveOutOfOfficePage.qml:35
 #, kde-format
 msgctxt "@info"
 msgid "The last day is in the past, no replies are sent anymore."
-msgstr ""
+msgstr "ბოლო დღე წარსულშია. პასუხები აღარ გაიგზავნება."
 
 #: mail/sieve/SieveOutOfOfficePage.qml:43
 #, kde-format
 msgctxt "@label:chooser"
 msgid "First day"
-msgstr ""
+msgstr "პირველი დღე"
 
 #: mail/sieve/SieveOutOfOfficePage.qml:53
-#, fuzzy, kde-format
-#| msgid "1 day"
+#, kde-format
 msgctxt "@label:chooser"
 msgid "Last day"
-msgstr "1 დღე"
+msgstr "ბოლო დღე"
 
 #: mail/sieve/SieveOutOfOfficePage.qml:59
 #, kde-format
 msgctxt "@info"
 msgid "The last day is before the first day."
-msgstr ""
+msgstr "ბოლო დღე პირველ დღემდეა"
 
 #: mail/sieve/SieveOutOfOfficePage.qml:65
-#, fuzzy, kde-format
-#| msgctxt "@action"
-#| msgid "Reply"
+#, kde-format
 msgctxt "@title:group"
 msgid "Reply"
 msgstr "პასუხი"
@@ -5316,12 +5311,10 @@ msgstr ""
 "დღეები იგივე გამომგზავნისთვის პასუხებს შორის (0 სერვერის ნაგულისხმევისთვის)"
 
 #: mail/sieve/SieveOutOfOfficePage.qml:95
-#, fuzzy, kde-format
-#| msgctxt "@label:textbox"
-#| msgid "Your addresses"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "Your other addresses"
-msgstr "თქვენი მისამართები"
+msgstr "თქვენი სხვა მისამართები"
 
 #: mail/sieve/SieveOutOfOfficePage.qml:96 mail/sieve/SieveRuleEditor.qml:271
 #, kde-format
@@ -5638,7 +5631,7 @@ msgstr ""
 #, kde-format
 msgctxt "@info"
 msgid "Your changes to this rule haven't been saved."
-msgstr ""
+msgstr "ცვლილებები, რომელიც ამ წესში შეიტანეთ, არ შენახულა."
 
 #: mail/sieve/SieveScriptDelegate.qml:46
 #, kde-format
@@ -5755,28 +5748,22 @@ msgid "%1 domain is not “%2”"
 msgstr "%1-ის დომენი არაა “%2”"
 
 #: mail/sieve/sievescriptmodel.cpp:72
-#, fuzzy, kde-format
-#| msgctxt "@option:check"
-#| msgid "Reply automatically"
+#, kde-format
 msgctxt "@info Filter action, %1 and %2 are dates"
 msgid "Reply automatically from %1 to %2"
-msgstr "ავტომატური პასუხი"
+msgstr "ავტომატური პასუხი %1-დან %2-მდე"
 
 #: mail/sieve/sievescriptmodel.cpp:75
-#, fuzzy, kde-format
-#| msgctxt "@option:check"
-#| msgid "Reply automatically"
+#, kde-format
 msgctxt "@info Filter action, %1 is a date"
 msgid "Reply automatically from %1"
-msgstr "ავტომატური პასუხი"
+msgstr "ავტომატური პასუხი %1-დან"
 
 #: mail/sieve/sievescriptmodel.cpp:78
-#, fuzzy, kde-format
-#| msgctxt "@option:check"
-#| msgid "Reply automatically"
+#, kde-format
 msgctxt "@info Filter action, %1 is a date"
 msgid "Reply automatically until %1"
-msgstr "ავტომატური პასუხი"
+msgstr "ავტომატური პასუხი %1-მდე"
 
 #: mail/sieve/sievescriptmodel.cpp:80
 #, kde-format
@@ -5785,19 +5772,16 @@ msgid "Reply automatically"
 msgstr "ავტომატური პასუხი"
 
 #: mail/sieve/sievescriptmodel.cpp:89
-#, fuzzy, kde-format
-#| msgid "Office"
+#, kde-format
 msgctxt "@info"
 msgid "Out of office"
-msgstr "ოფისი"
+msgstr "არ იმყოფება ოფისში"
 
 #: mail/sieve/sievescriptmodel.cpp:92
-#, fuzzy, kde-format
-#| msgctxt "@option:check"
-#| msgid "Sign message"
+#, kde-format
 msgctxt "@info"
 msgid "All messages"
-msgstr "შეტყობინების ხელმოწერა"
+msgstr "ყველა შეტყობინება"
 
 #: mail/sieve/sievescriptmodel.cpp:98
 #, kde-format
@@ -5863,7 +5847,7 @@ msgstr "შემომავლებში დატოვება"
 #, kde-format
 msgctxt "@action"
 msgid "Out of Office…"
-msgstr ""
+msgstr "ოფისიდან-გასულია…"
 
 #: mail/sieve/SieveSettingsPage.qml:74
 #, kde-format

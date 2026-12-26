@@ -10,7 +10,7 @@ msgstr ""
 "Project-Id-Version: merkuro\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-25 01:04+0000\n"
-"PO-Revision-Date: 2026-12-24 17:19+0100\n"
+"PO-Revision-Date: 2026-12-25 21:48+0100\n"
 "Last-Translator: Josep M. Ferrer <txemaq@gmail.com>\n"
 "Language-Team: Catalan <kde-i18n-ca@kde.org>\n"
 "Language: ca\n"
@@ -52,10 +52,9 @@ msgid "Work Week View"
 msgstr "Vista de setmana laboral"
 
 #: calendar/calendarapplication.cpp:94
-#, fuzzy, kde-format
-#| msgid "Ctrl+6"
+#, kde-format
 msgid "Ctrl+7"
-msgstr "Ctrl+6"
+msgstr "Ctrl+7"
 
 #: calendar/calendarapplication.cpp:100
 #, kde-format
@@ -5175,7 +5174,7 @@ msgstr "Descarto els canvis?"
 #, kde-format
 msgctxt "@info"
 msgid "Your changes to this script haven't been saved."
-msgstr ""
+msgstr "No s'han desat els canvis a aquest script."
 
 #: mail/sieve/SieveEditor.qml:73
 #, kde-format
@@ -5263,56 +5262,52 @@ msgstr ""
 "utilitzar-los."
 
 #: mail/sieve/SieveOutOfOfficePage.qml:14
-#, fuzzy, kde-format
-#| msgid "Office"
+#, kde-format
 msgctxt "@title"
 msgid "Out of Office"
-msgstr "Oficina"
+msgstr "Fora de l'oficina"
 
 #: mail/sieve/SieveOutOfOfficePage.qml:25
 #, kde-format
 msgctxt "@info"
 msgid "The server doesn't support automatic replies"
-msgstr ""
+msgstr "El servidor no permet respostes automàtiques"
 
 #: mail/sieve/SieveOutOfOfficePage.qml:34
 #, kde-format
 msgctxt "@option:check"
 msgid "Send automatic replies"
-msgstr ""
+msgstr "Envia respostes automàtiques"
 
 #: mail/sieve/SieveOutOfOfficePage.qml:35
 #, kde-format
 msgctxt "@info"
 msgid "The last day is in the past, no replies are sent anymore."
-msgstr ""
+msgstr "L'últim dia és en el passat, ja no s'enviarà cap resposta."
 
 #: mail/sieve/SieveOutOfOfficePage.qml:43
 #, kde-format
 msgctxt "@label:chooser"
 msgid "First day"
-msgstr ""
+msgstr "Primer dia"
 
 #: mail/sieve/SieveOutOfOfficePage.qml:53
-#, fuzzy, kde-format
-#| msgid "1 day"
+#, kde-format
 msgctxt "@label:chooser"
 msgid "Last day"
-msgstr "1 dia"
+msgstr "Darrer dia"
 
 #: mail/sieve/SieveOutOfOfficePage.qml:59
 #, kde-format
 msgctxt "@info"
 msgid "The last day is before the first day."
-msgstr ""
+msgstr "El darrer dia és abans del primer dia."
 
 #: mail/sieve/SieveOutOfOfficePage.qml:65
-#, fuzzy, kde-format
-#| msgctxt "@action"
-#| msgid "Reply"
+#, kde-format
 msgctxt "@title:group"
 msgid "Reply"
-msgstr "Respon"
+msgstr "Resposta"
 
 #: mail/sieve/SieveOutOfOfficePage.qml:74 mail/sieve/SieveRuleEditor.qml:246
 #, kde-format
@@ -5341,12 +5336,10 @@ msgstr ""
 "Dies entre les respostes al mateix remitent (0 predeterminat del servidor)"
 
 #: mail/sieve/SieveOutOfOfficePage.qml:95
-#, fuzzy, kde-format
-#| msgctxt "@label:textbox"
-#| msgid "Your addresses"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "Your other addresses"
-msgstr "Les vostres adreces"
+msgstr "Les altres adreces vostres"
 
 #: mail/sieve/SieveOutOfOfficePage.qml:96 mail/sieve/SieveRuleEditor.qml:271
 #, kde-format
@@ -5663,7 +5656,7 @@ msgstr ""
 #, kde-format
 msgctxt "@info"
 msgid "Your changes to this rule haven't been saved."
-msgstr ""
+msgstr "No s'han desat els canvis a aquesta regla."
 
 #: mail/sieve/SieveScriptDelegate.qml:46
 #, kde-format
@@ -5780,28 +5773,22 @@ msgid "%1 domain is not “%2”"
 msgstr "El domini %1 no és «%2»"
 
 #: mail/sieve/sievescriptmodel.cpp:72
-#, fuzzy, kde-format
-#| msgctxt "@option:check"
-#| msgid "Reply automatically"
+#, kde-format
 msgctxt "@info Filter action, %1 and %2 are dates"
 msgid "Reply automatically from %1 to %2"
-msgstr "Respon automàticament"
+msgstr "Respon automàticament des de %1 a %2"
 
 #: mail/sieve/sievescriptmodel.cpp:75
-#, fuzzy, kde-format
-#| msgctxt "@option:check"
-#| msgid "Reply automatically"
+#, kde-format
 msgctxt "@info Filter action, %1 is a date"
 msgid "Reply automatically from %1"
-msgstr "Respon automàticament"
+msgstr "Respon automàticament des de %1"
 
 #: mail/sieve/sievescriptmodel.cpp:78
-#, fuzzy, kde-format
-#| msgctxt "@option:check"
-#| msgid "Reply automatically"
+#, kde-format
 msgctxt "@info Filter action, %1 is a date"
 msgid "Reply automatically until %1"
-msgstr "Respon automàticament"
+msgstr "Respon automàticament fins a %1"
 
 #: mail/sieve/sievescriptmodel.cpp:80
 #, kde-format
@@ -5810,19 +5797,16 @@ msgid "Reply automatically"
 msgstr "Respon automàticament"
 
 #: mail/sieve/sievescriptmodel.cpp:89
-#, fuzzy, kde-format
-#| msgid "Office"
+#, kde-format
 msgctxt "@info"
 msgid "Out of office"
-msgstr "Oficina"
+msgstr "Fora de l'oficina"
 
 #: mail/sieve/sievescriptmodel.cpp:92
-#, fuzzy, kde-format
-#| msgctxt "@option:check"
-#| msgid "Sign message"
+#, kde-format
 msgctxt "@info"
 msgid "All messages"
-msgstr "Signa el missatge"
+msgstr "Tots els missatges"
 
 #: mail/sieve/sievescriptmodel.cpp:98
 #, kde-format
@@ -5888,7 +5872,7 @@ msgstr "Mantén a la bústia d'entrada"
 #, kde-format
 msgctxt "@action"
 msgid "Out of Office…"
-msgstr ""
+msgstr "Fora de l'oficina…"
 
 #: mail/sieve/SieveSettingsPage.qml:74
 #, kde-format

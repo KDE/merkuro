@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-25 01:04+0000\n"
-"PO-Revision-Date: 2026-12-22 08:51+0200\n"
+"PO-Revision-Date: 2026-12-25 18:53+0200\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
@@ -4678,31 +4678,28 @@ msgid "Create Event…"
 msgstr "Створити запис події…"
 
 #: mail/qml/ConversationViewer.qml:116
-#, fuzzy, kde-format
-#| msgid "Create Folder"
+#, kde-format
 msgctxt "@action"
 msgid "Create Filter"
-msgstr "Створити теку"
+msgstr "Створити фільтр"
 
 #: mail/qml/ConversationViewer.qml:123
 #, kde-format
 msgctxt "@action:inmenu Create a filter"
 msgid "For This Sender…"
-msgstr ""
+msgstr "Для цього відправника…"
 
 #: mail/qml/ConversationViewer.qml:128
 #, kde-format
 msgctxt "@action:inmenu Create a filter"
 msgid "For This Mailing List…"
-msgstr ""
+msgstr "Для цього списку листування…"
 
 #: mail/qml/ConversationViewer.qml:133
-#, fuzzy, kde-format
-#| msgctxt "displayed as subject when the subject of a mail is empty"
-#| msgid "No Subject"
+#, kde-format
 msgctxt "@action:inmenu Create a filter"
 msgid "For This Subject…"
-msgstr "Без теми"
+msgstr "Для цієї теми…"
 
 #: mail/qml/desktopactions/OpenMbox.qml:19
 #, kde-format
@@ -5142,7 +5139,7 @@ msgstr "Облікові записи"
 #, kde-format
 msgctxt "@title"
 msgid "Server Filters"
-msgstr ""
+msgstr "Фільтри сервера"
 
 #: mail/settings/TransportConfigurationForm.qml:32
 #, kde-format
@@ -5192,570 +5189,512 @@ msgstr "Вибір типу облікового запису"
 #: mail/sieve/sieveclient.cpp:75
 #, kde-format
 msgid "The ManageSieve server rejected the command."
-msgstr ""
+msgstr "Сервер ManageSieve відмовив у виконанні команди."
 
 #: mail/sieve/sieveclient.cpp:77
-#, fuzzy, kde-format
-#| msgid "Contact does not exist any more"
+#, kde-format
 msgid "The script does not exist on the server anymore."
-msgstr "Запису контакту вже не існує"
+msgstr "Цього скрипту на сервері вже немає."
 
 #: mail/sieve/SieveEditor.qml:23
-#, fuzzy, kde-format
-#| msgid "Check Mail"
+#, kde-format
 msgctxt "@action"
 msgid "Check"
-msgstr "Перевірити пошту"
+msgstr "Перевірити"
 
 #: mail/sieve/SieveEditor.qml:29
-#, fuzzy, kde-format
-#| msgid "Save"
+#, kde-format
 msgctxt "@action"
 msgid "Save"
 msgstr "Зберегти"
 
 #: mail/sieve/SieveEditor.qml:35
-#, fuzzy, kde-format
-#| msgid "Actions"
+#, kde-format
 msgctxt "@action"
 msgid "Active"
-msgstr "Дії"
+msgstr "Активувати"
 
 #: mail/sieve/SieveEditor.qml:45
-#, fuzzy, kde-format
-#| msgctxt "@action"
-#| msgid "Delete contact"
+#, kde-format
 msgctxt "@action"
 msgid "Delete Script…"
-msgstr "Вилучити контакт"
+msgstr "Вилучити скрипт…"
 
 #: mail/sieve/SieveEditor.qml:58 mail/sieve/SieveRulePage.qml:76
 #, kde-format
 msgctxt "@title:dialog"
 msgid "Discard Changes?"
-msgstr ""
+msgstr "Відкинути зміни?"
 
 #: mail/sieve/SieveEditor.qml:59
 #, kde-format
 msgctxt "@info"
 msgid "Your changes to this script haven't been saved."
-msgstr ""
+msgstr "Ваші зміни до цього скрипту не було збережено."
 
 #: mail/sieve/SieveEditor.qml:73
-#, fuzzy, kde-format
-#| msgctxt "@action"
-#| msgid "Delete contact"
+#, kde-format
 msgctxt "@title:dialog"
 msgid "Delete Script?"
-msgstr "Вилучити контакт"
+msgstr "Вилучити скрипт?"
 
 #: mail/sieve/SieveEditor.qml:84
 #, kde-format
 msgctxt "@info"
 msgid "Delete “%1” from the server?"
-msgstr ""
+msgstr "Вилучити «%1» з сервера?"
 
 #: mail/sieve/SieveEditor.qml:102
-#, fuzzy, kde-format
-#| msgid "Description"
+#, kde-format
 msgctxt "@label"
 msgid "Sieve script"
-msgstr "Опис"
+msgstr "Скрипт фільтрування"
 
 #: mail/sieve/sievemanager.cpp:408
-#, fuzzy, kde-format
-#| msgid "Could not import contacts: %1"
+#, kde-format
 msgid "Could not read the IMAP account settings: %1"
-msgstr "Не вдалося імпортувати контакти: %1"
+msgstr "Не вдалося прочитати параметри облікового запису IMAP: %1"
 
 #: mail/sieve/sievemanager.cpp:435
 #, kde-format
 msgid "Enter a valid ManageSieve server and port in the account settings."
 msgstr ""
+"Введіть коректні дані сервера ManageSieve і порт у параметрах облікового "
+"запису."
 
 #: mail/sieve/sievemanager.cpp:455
 #, kde-format
 msgid "Enter a username in the account settings."
-msgstr ""
+msgstr "Введіть ім'я користувача у параметрах облікового запису."
 
 #: mail/sieve/sievemanager.cpp:468
 #, kde-format
 msgid "No password is available for ManageSieve. Check the account settings."
 msgstr ""
+"Для ManageSieve немає доступного пароля. Перевірте параметри облікового "
+"запису."
 
 #: mail/sieve/sievemanager.cpp:496
 #, kde-format
 msgid "Enter a unique script name."
-msgstr ""
+msgstr "Введіть неповторювану назву скрипту."
 
 #: mail/sieve/sievemanager.cpp:603
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid "Draft saved"
+#, kde-format
 msgid "Script saved."
-msgstr "Чернетку збережено"
+msgstr "Скрипт збережено."
 
 #: mail/sieve/sievemanager.cpp:620
-#, fuzzy, kde-format
-#| msgid "Send date is not valid."
+#, kde-format
 msgid "The script is valid."
-msgstr "Дата надсилання є некоректною."
+msgstr "Скрипт є коректним."
 
 #: mail/sieve/SieveMessageRulePage.qml:48
-#, fuzzy, kde-format
-#| msgid "This encrypted draft cannot be edited."
+#, kde-format
 msgctxt "@info"
 msgid "The rules can't be edited"
-msgstr "Цю зашифровану чернетку не можна редагувати."
+msgstr "Правила не можна редагувати"
 
 #: mail/sieve/SieveMessageRulePage.qml:49
 #, kde-format
 msgctxt "@info"
 msgid "Server filters are turned off"
-msgstr ""
+msgstr "Фільтри сервера вимкнено"
 
 #: mail/sieve/SieveMessageRulePage.qml:51
 #, kde-format
 msgctxt "@info"
 msgid "Fix the scripts of this account in the settings, under Server Filters."
 msgstr ""
+"Виправте скрипти для цього облікового запису у розділі «Фільтри сервера»."
 
 #: mail/sieve/SieveMessageRulePage.qml:52
 #, kde-format
 msgctxt "@info"
 msgid "Turn on Sieve filters in the settings of this IMAP account to use them."
 msgstr ""
+"Увімкніть фільтри Sieve у параметрах цього облікового запису IMAP, щоб "
+"скористатися ними."
 
 #: mail/sieve/SieveOutOfOfficePage.qml:14
-#, fuzzy, kde-format
-#| msgid "Office"
+#, kde-format
 msgctxt "@title"
 msgid "Out of Office"
-msgstr "Кімната"
+msgstr "За межами офісу"
 
 #: mail/sieve/SieveOutOfOfficePage.qml:25
 #, kde-format
 msgctxt "@info"
 msgid "The server doesn't support automatic replies"
-msgstr ""
+msgstr "На сервері не передбачено підтримки автоматичних відповідей"
 
 #: mail/sieve/SieveOutOfOfficePage.qml:34
 #, kde-format
 msgctxt "@option:check"
 msgid "Send automatic replies"
-msgstr ""
+msgstr "Надсилати автоматичні відповіді"
 
 #: mail/sieve/SieveOutOfOfficePage.qml:35
 #, kde-format
 msgctxt "@info"
 msgid "The last day is in the past, no replies are sent anymore."
-msgstr ""
+msgstr "Останній день у минулому, відповідей більше не буде надіслано."
 
 #: mail/sieve/SieveOutOfOfficePage.qml:43
 #, kde-format
 msgctxt "@label:chooser"
 msgid "First day"
-msgstr ""
+msgstr "Перший день"
 
 #: mail/sieve/SieveOutOfOfficePage.qml:53
-#, fuzzy, kde-format
-#| msgid "1 day"
+#, kde-format
 msgctxt "@label:chooser"
 msgid "Last day"
-msgstr "1 день"
+msgstr "Останній день"
 
 #: mail/sieve/SieveOutOfOfficePage.qml:59
 #, kde-format
 msgctxt "@info"
 msgid "The last day is before the first day."
-msgstr ""
+msgstr "Останній день передує першому дню."
 
 #: mail/sieve/SieveOutOfOfficePage.qml:65
-#, fuzzy, kde-format
-#| msgctxt "@action"
-#| msgid "Reply"
+#, kde-format
 msgctxt "@title:group"
 msgid "Reply"
-msgstr "Відповісти"
+msgstr "Відповідь"
 
 #: mail/sieve/SieveOutOfOfficePage.qml:74 mail/sieve/SieveRuleEditor.qml:246
-#, fuzzy, kde-format
-#| msgid "Subject:"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "Subject"
-msgstr "Тема:"
+msgstr "Тема"
 
 #: mail/sieve/SieveOutOfOfficePage.qml:75 mail/sieve/SieveRuleEditor.qml:247
 #: mail/sieve/SieveRuleEditor.qml:303
-#, fuzzy, kde-format
-#| msgid "Optional"
+#, kde-format
 msgctxt "@info:placeholder"
 msgid "Optional"
 msgstr "Необов'язкове"
 
 #: mail/sieve/SieveOutOfOfficePage.qml:81 mail/sieve/SieveRuleEditor.qml:254
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "New Message"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "Message"
-msgstr "Нове повідомлення"
+msgstr "Повідомлення"
 
 #: mail/sieve/SieveOutOfOfficePage.qml:87 mail/sieve/SieveRuleEditor.qml:261
 #, kde-format
 msgctxt "@label:spinbox"
 msgid "Days between replies to the same sender (0 for the server's default)"
-msgstr ""
+msgstr "Дні між відповідями тому самому відправнику (0 — типове для сервера)"
 
 #: mail/sieve/SieveOutOfOfficePage.qml:95
-#, fuzzy, kde-format
-#| msgctxt "@title:group"
-#| msgid "Addresses"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "Your other addresses"
-msgstr "Адреси"
+msgstr "Ваші інші адреси"
 
 #: mail/sieve/SieveOutOfOfficePage.qml:96 mail/sieve/SieveRuleEditor.qml:271
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "Optional, separated by commas"
-msgstr ""
+msgstr "Не обов'язкове, з відокремленням комами"
 
 #: mail/sieve/SieveRuleDelegate.qml:91
-#, fuzzy, kde-format
-#| msgid "Enable"
+#, kde-format
 msgctxt "@option:check %1 is the name of a filter rule"
 msgid "Enable %1"
-msgstr "Увімкнути"
+msgstr "Увімкнути %1"
 
 #: mail/sieve/SieveRuleEditor.qml:20
-#, fuzzy, kde-format
-#| msgid "New Folder"
+#, kde-format
 msgctxt "@title"
 msgid "New Rule"
-msgstr "Нова тека"
+msgstr "Нове правило"
 
 #: mail/sieve/SieveRuleEditor.qml:20
-#, fuzzy, kde-format
-#| msgctxt "@title"
-#| msgid "Edit Folder"
+#, kde-format
 msgctxt "@title"
 msgid "Edit Rule"
-msgstr "Редагування теки"
+msgstr "Змінити правило"
 
 #: mail/sieve/SieveRuleEditor.qml:29
-#, fuzzy, kde-format
-#| msgid "Delete All"
+#, kde-format
 msgctxt "@title:dialog"
 msgid "Delete Rule?"
-msgstr "Вилучити все"
+msgstr "Вилучити правило?"
 
 #: mail/sieve/SieveRuleEditor.qml:30
 #, kde-format
 msgctxt "@info"
 msgid "This can't be undone."
-msgstr ""
+msgstr "Наслідки не може бути скасовано."
 
 #: mail/sieve/SieveRuleEditor.qml:37
-#, fuzzy, kde-format
-#| msgid "Locations"
+#, kde-format
 msgctxt "@title:group"
 msgid "Conditions"
-msgstr "Місця"
+msgstr "Умови"
 
 #: mail/sieve/SieveRuleEditor.qml:45
 #, kde-format
 msgctxt "@label:listbox"
 msgid "Apply this rule if"
-msgstr ""
+msgstr "Застосувати це правило, якщо встановлено"
 
 #: mail/sieve/SieveRuleEditor.qml:47
 #, kde-format
 msgctxt "@item:inlistbox Apply this rule if"
 msgid "All conditions match"
-msgstr ""
+msgstr "Відповідність усім умовам"
 
 #: mail/sieve/SieveRuleEditor.qml:48
 #, kde-format
 msgctxt "@item:inlistbox Apply this rule if"
 msgid "Any condition matches"
-msgstr ""
+msgstr "Відповідність будь-якій умові"
 
 #: mail/sieve/SieveRuleEditor.qml:77
 #, kde-format
 msgctxt "@item:inlistbox Part of an email"
 msgid "Anywhere"
-msgstr ""
+msgstr "Будь-де"
 
 #: mail/sieve/SieveRuleEditor.qml:78
-#, fuzzy, kde-format
-#| msgid "From:"
+#, kde-format
 msgctxt "@item:inlistbox Part of an email"
 msgid "From"
-msgstr "Від:"
+msgstr "Від"
 
 #: mail/sieve/SieveRuleEditor.qml:79
 #, kde-format
 msgctxt "@item:inlistbox Part of an email"
 msgid "To or CC"
-msgstr ""
+msgstr "До або Копія"
 
 #: mail/sieve/SieveRuleEditor.qml:80
-#, fuzzy, kde-format
-#| msgid "Subject:"
+#, kde-format
 msgctxt "@item:inlistbox Part of an email"
 msgid "Subject"
-msgstr "Тема:"
+msgstr "Тема"
 
 #: mail/sieve/SieveRuleEditor.qml:81
 #, kde-format
 msgctxt "@item:inlistbox Part of an email"
 msgid "Mailing list"
-msgstr ""
+msgstr "Список листування"
 
 #: mail/sieve/SieveRuleEditor.qml:82
 #, kde-format
 msgctxt "@item:inlistbox Part of an email"
 msgid "Body"
-msgstr ""
+msgstr "Вміст"
 
 #: mail/sieve/SieveRuleEditor.qml:83
-#, fuzzy, kde-format
-#| msgid "Show week headers"
+#, kde-format
 msgctxt "@item:inlistbox Part of an email"
 msgid "Other header"
-msgstr "Показувати заголовки тижнів"
+msgstr "Інший заголовок"
 
 #: mail/sieve/SieveRuleEditor.qml:88
 #, kde-format
 msgctxt "@label:listbox"
 msgid "Part of the message"
-msgstr ""
+msgstr "Частина повідомлення"
 
 #: mail/sieve/SieveRuleEditor.qml:97
-#, fuzzy, kde-format
-#| msgid "No contacts"
+#, kde-format
 msgctxt "@item:inlistbox Filter condition"
 msgid "contains"
-msgstr "Немає контактів"
+msgstr "містить"
 
 #: mail/sieve/SieveRuleEditor.qml:98
 #, kde-format
 msgctxt "@item:inlistbox Filter condition"
 msgid "does not contain"
-msgstr ""
+msgstr "не містить"
 
 #: mail/sieve/SieveRuleEditor.qml:99
-#, fuzzy, kde-format
-#| msgid "Miss"
+#, kde-format
 msgctxt "@item:inlistbox Filter condition"
 msgid "is"
-msgstr "Панна"
+msgstr "дорівнює"
 
 #: mail/sieve/SieveRuleEditor.qml:100
 #, kde-format
 msgctxt "@item:inlistbox Filter condition"
 msgid "is not"
-msgstr ""
+msgstr "не дорівнює"
 
 #: mail/sieve/SieveRuleEditor.qml:101
 #, kde-format
 msgctxt "@item:inlistbox Filter condition with * and ? as wildcards"
 msgid "matches"
-msgstr ""
+msgstr "відповідає"
 
 #: mail/sieve/SieveRuleEditor.qml:102
 #, kde-format
 msgctxt "@item:inlistbox Filter condition with * and ? as wildcards"
 msgid "does not match"
-msgstr ""
+msgstr "не співпадає з"
 
 #: mail/sieve/SieveRuleEditor.qml:104
 #, kde-format
 msgctxt "@item:inlistbox Filter condition"
 msgid "domain is"
-msgstr ""
+msgstr "доменом є"
 
 #: mail/sieve/SieveRuleEditor.qml:105
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid "No domain signature"
+#, kde-format
 msgctxt "@item:inlistbox Filter condition"
 msgid "domain is not"
-msgstr "Немає підпису домену"
+msgstr "доменом не є"
 
 #: mail/sieve/SieveRuleEditor.qml:111
-#, fuzzy, kde-format
-#| msgid "Completion"
+#, kde-format
 msgctxt "@label:listbox"
 msgid "Comparison"
-msgstr "Доповнення"
+msgstr "Порівняння"
 
 #: mail/sieve/SieveRuleEditor.qml:120
-#, fuzzy, kde-format
-#| msgctxt "@label"
-#| msgid "Partner's name"
+#, kde-format
 msgctxt "@info:placeholder"
 msgid "Header name"
-msgstr "Ім'я чоловіка/дружини"
+msgstr "Назва заголовку"
 
 #: mail/sieve/SieveRuleEditor.qml:133
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "Text to search for"
-msgstr ""
+msgstr "Текст, який слід шукати"
 
 #: mail/sieve/SieveRuleEditor.qml:139
-#, fuzzy, kde-format
-#| msgid "Remove filtering tag"
+#, kde-format
 msgctxt "@action:button"
 msgid "Remove Condition"
-msgstr "Вилучити мітку фільтрування"
+msgstr "Вилучити умову"
 
 #: mail/sieve/SieveRuleEditor.qml:155
-#, fuzzy, kde-format
-#| msgid "Add Contact"
+#, kde-format
 msgctxt "@action:button"
 msgid "Add Condition"
-msgstr "Додати контакт"
+msgstr "Додати критерій"
 
 #: mail/sieve/SieveRuleEditor.qml:163
 #, kde-format
 msgctxt "@title:group Actions of a filter rule"
 msgid "Then"
-msgstr ""
+msgstr "Потім"
 
 #: mail/sieve/SieveRuleEditor.qml:172
-#, fuzzy, kde-format
-#| msgctxt "@action"
-#| msgid "Mark as Unread"
+#, kde-format
 msgctxt "@option:check"
 msgid "Mark as read"
-msgstr "Позначити як непрочитане"
+msgstr "Позначити як прочитане"
 
 #: mail/sieve/SieveRuleEditor.qml:179
-#, fuzzy, kde-format
-#| msgctxt "@action"
-#| msgid "Mark as Important"
+#, kde-format
 msgctxt "@option:check"
 msgid "Mark as important"
 msgstr "Позначити як важливе"
 
 #: mail/sieve/SieveRuleEditor.qml:186
-#, fuzzy, kde-format
-#| msgctxt "@action"
-#| msgid "Move to Trash"
+#, kde-format
 msgctxt "@option:check"
 msgid "Move to a folder"
-msgstr "Пересунути до смітника"
+msgstr "Пересунути до теки"
 
 #: mail/sieve/SieveRuleEditor.qml:200
-#, fuzzy, kde-format
-#| msgid "Add Folder"
+#, kde-format
 msgctxt "@label:listbox"
 msgid "Folder"
-msgstr "Додати теку"
+msgstr "Тека"
 
 #: mail/sieve/SieveRuleEditor.qml:208
 #, kde-format
 msgctxt "@option:check"
 msgid "Create the folder if it doesn't exist"
-msgstr ""
+msgstr "Створити теку, якщо її ще не існує"
 
 #: mail/sieve/SieveRuleEditor.qml:214
-#, fuzzy, kde-format
-#| msgctxt "@action"
-#| msgid "Forward"
+#, kde-format
 msgctxt "@option:check"
 msgid "Forward"
 msgstr "Переспрямувати"
 
 #: mail/sieve/SieveRuleEditor.qml:221
-#, fuzzy, kde-format
-#| msgctxt "@action"
-#| msgid "Forward"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "Forward to"
-msgstr "Переспрямувати"
+msgstr "Переспрямувати до"
 
 #: mail/sieve/SieveRuleEditor.qml:222
-#, fuzzy, kde-format
-#| msgid "@person:example.com"
+#, kde-format
 msgctxt "@info:placeholder"
 msgid "email@example.com"
-msgstr "@ivan:ukrmail.org"
+msgstr "адреса@приклад.com"
 
 #: mail/sieve/SieveRuleEditor.qml:230
 #, kde-format
 msgctxt "@option:check"
 msgid "Keep a copy in the mailbox"
-msgstr ""
+msgstr "Зберегти копію у поштовій скриньці"
 
 #: mail/sieve/SieveRuleEditor.qml:231
 #, kde-format
 msgctxt "@info"
 msgid "Not supported by the server. The message will only be forwarded."
 msgstr ""
+"Не передбачено підтримки на сервері. Повідомлення буде лише переспрямовано."
 
 #: mail/sieve/SieveRuleEditor.qml:239
-#, fuzzy, kde-format
-#| msgctxt "@action"
-#| msgid "Reply to All"
+#, kde-format
 msgctxt "@option:check"
 msgid "Reply automatically"
-msgstr "Відповісти всім"
+msgstr "Відповісти автоматично"
 
 #: mail/sieve/SieveRuleEditor.qml:270
-#, fuzzy, kde-format
-#| msgctxt "@title:group"
-#| msgid "Addresses"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "Your addresses"
-msgstr "Адреси"
+msgstr "Ваші адреси"
 
 #: mail/sieve/SieveRuleEditor.qml:278
-#, fuzzy, kde-format
-#| msgctxt "@action"
-#| msgid "Delete permanently"
+#, kde-format
 msgctxt "@option:check"
 msgid "Delete permanently"
 msgstr "Вилучити остаточно"
 
 #: mail/sieve/SieveRuleEditor.qml:279
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid "This message has no body text."
+#, kde-format
 msgctxt "@info"
 msgid "The message won't be moved to the trash."
-msgstr "У цього повідомлення немає текстового вмісту."
+msgstr "Повідомлення не буде пересунуто до смітника."
 
 #: mail/sieve/SieveRuleEditor.qml:286
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Continue to Schedule"
+#, kde-format
 msgctxt "@option:check"
 msgid "Continue to apply other rules"
-msgstr "Продовжити змінювати розклад"
+msgstr "Продовжити застосування інших правил"
 
 #: mail/sieve/SieveRuleEditor.qml:294
 #, kde-format
 msgctxt "@title:group"
 msgid "Rule"
-msgstr ""
+msgstr "Правило"
 
 #: mail/sieve/SieveRuleEditor.qml:309
-#, fuzzy, kde-format
-#| msgid "Enable"
+#, kde-format
 msgctxt "@option:check"
 msgid "Enabled"
-msgstr "Увімкнути"
+msgstr "Увімкнено"
 
 #: mail/sieve/SieveRuleEditor.qml:316
-#, fuzzy, kde-format
-#| msgid "Delete All"
+#, kde-format
 msgctxt "@action:button"
 msgid "Delete Rule…"
-msgstr "Вилучити все"
+msgstr "Вилучити правило…"
 
 #: mail/sieve/SieveRulePage.qml:54
 #, kde-format
@@ -5764,228 +5703,203 @@ msgid ""
 "The script “%1” is inactive. The rule won't be applied until you activate "
 "the script in the settings."
 msgstr ""
+"Скрипт «%1» неактивним. Правило не буде застосовано, Доки ви не активуєте "
+"скрипт у параметрах."
 
 #: mail/sieve/SieveRulePage.qml:77
 #, kde-format
 msgctxt "@info"
 msgid "Your changes to this rule haven't been saved."
-msgstr ""
+msgstr "Ваші зміни до цього правила не було збережено."
 
 #: mail/sieve/SieveScriptDelegate.qml:46
-#, fuzzy, kde-format
-#| msgid "Actions"
+#, kde-format
 msgctxt "@info:status"
 msgid "Active"
-msgstr "Дії"
+msgstr "Активне"
 
 #: mail/sieve/SieveScriptDelegate.qml:46
 #, kde-format
 msgctxt "@info:status"
 msgid "Inactive"
-msgstr ""
+msgstr "Неактивне"
 
 #: mail/sieve/SieveScriptDelegate.qml:55 mail/sieve/SieveSettingsPage.qml:304
-#, fuzzy, kde-format
-#| msgctxt "@action:button Create new calendar"
-#| msgid "Create New"
+#, kde-format
 msgctxt "@action:button"
 msgid "Create Rule"
-msgstr "Створити"
+msgstr "Створити правило"
 
 #: mail/sieve/SieveScriptDelegate.qml:67
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Edit Draft"
+#, kde-format
 msgctxt "@action:button"
 msgid "Edit Script"
-msgstr "Редагувати чернетку"
+msgstr "Змінити скрипт"
 
 #: mail/sieve/SieveScriptDelegate.qml:79
 #, kde-format
 msgctxt "@option:check %1 is the name of a script"
 msgid "Activate %1"
-msgstr ""
+msgstr "Активувати %1"
 
 #: mail/sieve/sievescriptmodel.cpp:20
 #, kde-format
 msgctxt "@info Part of an email"
 msgid "Anywhere"
-msgstr ""
+msgstr "Звідки завгодно"
 
 #: mail/sieve/sievescriptmodel.cpp:22
-#, fuzzy, kde-format
-#| msgid "From:"
+#, kde-format
 msgctxt "@info Part of an email"
 msgid "From"
-msgstr "Від:"
+msgstr "Від"
 
 #: mail/sieve/sievescriptmodel.cpp:24
 #, kde-format
 msgctxt "@info Part of an email"
 msgid "To or CC"
-msgstr ""
+msgstr "До або Копія"
 
 #: mail/sieve/sievescriptmodel.cpp:26
-#, fuzzy, kde-format
-#| msgid "Subject:"
+#, kde-format
 msgctxt "@info Part of an email"
 msgid "Subject"
-msgstr "Тема:"
+msgstr "Тема"
 
 #: mail/sieve/sievescriptmodel.cpp:28
 #, kde-format
 msgctxt "@info Part of an email"
 msgid "Mailing list"
-msgstr ""
+msgstr "Список листування"
 
 #: mail/sieve/sievescriptmodel.cpp:30
 #, kde-format
 msgctxt "@info Part of an email"
 msgid "Body"
-msgstr ""
+msgstr "Вміст"
 
 #: mail/sieve/sievescriptmodel.cpp:42
 #, kde-format
 msgctxt "@info %1 is a part of an email, e.g. Subject"
 msgid "%1 contains “%2”"
-msgstr ""
+msgstr "%1 містить «%2»"
 
 #: mail/sieve/sievescriptmodel.cpp:44
 #, kde-format
 msgctxt "@info %1 is a part of an email, e.g. Subject"
 msgid "%1 does not contain “%2”"
-msgstr ""
+msgstr "%1 не містить «%2»"
 
 #: mail/sieve/sievescriptmodel.cpp:46
 #, kde-format
 msgctxt "@info %1 is a part of an email, e.g. Subject"
 msgid "%1 is “%2”"
-msgstr ""
+msgstr "%1 дорівнює «%2»"
 
 #: mail/sieve/sievescriptmodel.cpp:48
 #, kde-format
 msgctxt "@info %1 is a part of an email, e.g. Subject"
 msgid "%1 is not “%2”"
-msgstr ""
+msgstr "%1 не дорівнює «%2»"
 
 #: mail/sieve/sievescriptmodel.cpp:50
 #, kde-format
 msgctxt "@info %1 is a part of an email, e.g. Subject"
 msgid "%1 matches “%2”"
-msgstr ""
+msgstr "%1 відповідає «%2»"
 
 #: mail/sieve/sievescriptmodel.cpp:52
 #, kde-format
 msgctxt "@info %1 is a part of an email, e.g. Subject"
 msgid "%1 does not match “%2”"
-msgstr ""
+msgstr "%1 не відповідає «%2»"
 
 #: mail/sieve/sievescriptmodel.cpp:54
 #, kde-format
 msgctxt "@info %1 is a part of an email containing an address, e.g. From"
 msgid "%1 domain is “%2”"
-msgstr ""
+msgstr "Доменом %1 є «%2»"
 
 #: mail/sieve/sievescriptmodel.cpp:56
 #, kde-format
 msgctxt "@info %1 is a part of an email containing an address, e.g. From"
 msgid "%1 domain is not “%2”"
-msgstr ""
+msgstr "Доменом %1 не є «%2»"
 
 #: mail/sieve/sievescriptmodel.cpp:72
-#, fuzzy, kde-format
-#| msgctxt "@action"
-#| msgid "Reply to All"
+#, kde-format
 msgctxt "@info Filter action, %1 and %2 are dates"
 msgid "Reply automatically from %1 to %2"
-msgstr "Відповісти всім"
+msgstr "Відповісти автоматично від %1 до %2"
 
 #: mail/sieve/sievescriptmodel.cpp:75
-#, fuzzy, kde-format
-#| msgctxt "@action"
-#| msgid "Reply to All"
+#, kde-format
 msgctxt "@info Filter action, %1 is a date"
 msgid "Reply automatically from %1"
-msgstr "Відповісти всім"
+msgstr "Відповісти автоматично від %1"
 
 #: mail/sieve/sievescriptmodel.cpp:78
-#, fuzzy, kde-format
-#| msgctxt "@action"
-#| msgid "Reply to All"
+#, kde-format
 msgctxt "@info Filter action, %1 is a date"
 msgid "Reply automatically until %1"
-msgstr "Відповісти всім"
+msgstr "Відповісти автоматично до %1"
 
 #: mail/sieve/sievescriptmodel.cpp:80
-#, fuzzy, kde-format
-#| msgctxt "@action"
-#| msgid "Reply to All"
+#, kde-format
 msgctxt "@info Filter action"
 msgid "Reply automatically"
-msgstr "Відповісти всім"
+msgstr "Відповісти автоматично"
 
 #: mail/sieve/sievescriptmodel.cpp:89
-#, fuzzy, kde-format
-#| msgid "Office"
+#, kde-format
 msgctxt "@info"
 msgid "Out of office"
-msgstr "Кімната"
+msgstr "За межами офісу"
 
 #: mail/sieve/sievescriptmodel.cpp:92
-#, fuzzy, kde-format
-#| msgctxt "@option:check"
-#| msgid "Sign message"
+#, kde-format
 msgctxt "@info"
 msgid "All messages"
-msgstr "Підписати повідомлення"
+msgstr "Усі повідомлення"
 
 #: mail/sieve/sievescriptmodel.cpp:98
-#, fuzzy, kde-format
-#| msgid "Custom"
+#, kde-format
 msgctxt "@info"
 msgid "Custom rule"
-msgstr "Нетиповий"
+msgstr "Нетипове правило"
 
 #: mail/sieve/sievescriptmodel.cpp:106
 #, kde-format
 msgctxt "@info Filter conditions that all need to match"
 msgid "%1 and %2"
-msgstr ""
+msgstr "%1 і %2"
 
 #: mail/sieve/sievescriptmodel.cpp:108
 #, kde-format
 msgctxt "@info Filter conditions of which one needs to match"
 msgid "%1 or %2"
-msgstr ""
+msgstr "%1 або %2"
 
 #: mail/sieve/sievescriptmodel.cpp:128
-#, fuzzy, kde-format
-#| msgctxt "@action"
-#| msgid "Move to…"
+#, kde-format
 msgctxt "@info Filter action"
 msgid "Move to %1"
-msgstr "Перемістити до…"
+msgstr "Пересунути до %1"
 
 #: mail/sieve/sievescriptmodel.cpp:131
-#, fuzzy, kde-format
-#| msgctxt "@action"
-#| msgid "Delete permanently"
+#, kde-format
 msgctxt "@info Filter action"
 msgid "Delete permanently"
 msgstr "Вилучити остаточно"
 
 #: mail/sieve/sievescriptmodel.cpp:134
-#, fuzzy, kde-format
-#| msgctxt "@action"
-#| msgid "Mark as Unread"
+#, kde-format
 msgctxt "@info Filter action"
 msgid "Mark as read"
-msgstr "Позначити як непрочитане"
+msgstr "Позначити як прочитане"
 
 #: mail/sieve/sievescriptmodel.cpp:137
-#, fuzzy, kde-format
-#| msgctxt "@action"
-#| msgid "Mark as Important"
+#, kde-format
 msgctxt "@info Filter action"
 msgid "Mark as important"
 msgstr "Позначити як важливе"
@@ -5994,115 +5908,107 @@ msgstr "Позначити як важливе"
 #, kde-format
 msgctxt "@info Filter action"
 msgid "Send a copy to %1"
-msgstr ""
+msgstr "Надіслати копію %1"
 
 #: mail/sieve/sievescriptmodel.cpp:141
-#, fuzzy, kde-format
-#| msgctxt "@action"
-#| msgid "Forward"
+#, kde-format
 msgctxt "@info Filter action"
 msgid "Forward to %1"
-msgstr "Переспрямувати"
+msgstr "Переспрямувати до %1"
 
 #: mail/sieve/sievescriptmodel.cpp:146
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Keep Editing"
+#, kde-format
 msgctxt "@info Filter action"
 msgid "Keep in inbox"
-msgstr "Продовжити редагування"
+msgstr "Зберегти у «Вхідних»"
 
 #: mail/sieve/SieveSettingsPage.qml:64
 #, kde-format
 msgctxt "@action"
 msgid "Out of Office…"
-msgstr ""
+msgstr "За межами офісу…"
 
 #: mail/sieve/SieveSettingsPage.qml:74
-#, fuzzy, kde-format
-#| msgid "New Contact…"
+#, kde-format
 msgctxt "@action"
 msgid "New Script…"
-msgstr "Створити контакт…"
+msgstr "Створити скрипт…"
 
 #: mail/sieve/SieveSettingsPage.qml:80
-#, fuzzy, kde-format
-#| msgctxt "@action:inmenu"
-#| msgid "Account Settings"
+#, kde-format
 msgctxt "@action"
 msgid "Account Settings…"
-msgstr "Параметри облікового запису"
+msgstr "Параметри облікового запису…"
 
 #: mail/sieve/SieveSettingsPage.qml:87
-#, fuzzy, kde-format
-#| msgid "Refresh All"
+#, kde-format
 msgctxt "@action"
 msgid "Refresh"
-msgstr "Освіжити усі"
+msgstr "Освіжити"
 
 #: mail/sieve/SieveSettingsPage.qml:116
 #, kde-format
 msgctxt "@title:dialog"
 msgid "New Script"
-msgstr ""
+msgstr "Новий скрипт"
 
 #: mail/sieve/SieveSettingsPage.qml:131
-#, fuzzy, kde-format
-#| msgid "Contact name"
+#, kde-format
 msgctxt "@info:placeholder"
 msgid "Script name"
-msgstr "Ім'я контакту"
+msgstr "Назва скрипту"
 
 #: mail/sieve/SieveSettingsPage.qml:186
-#, fuzzy, kde-format
-#| msgid "Accounts"
+#, kde-format
 msgctxt "@label:listbox"
 msgid "IMAP account"
-msgstr "Облікові записи"
+msgstr "Обліковий запис IMAP"
 
 #: mail/sieve/SieveSettingsPage.qml:276
 #, kde-format
 msgctxt "@info"
 msgid "No account with server filters"
-msgstr ""
+msgstr "Немає облікового запису з фільтрами сервера"
 
 #: mail/sieve/SieveSettingsPage.qml:279
 #, kde-format
 msgctxt "@info"
 msgid "Not connected to the filter server"
-msgstr ""
+msgstr "Не з'єднано з сервером фільтрування"
 
 #: mail/sieve/SieveSettingsPage.qml:282
 #, kde-format
 msgctxt "@info"
 msgid "No matching rules"
-msgstr ""
+msgstr "Немає відповідних правил"
 
 #: mail/sieve/SieveSettingsPage.qml:283
 #, kde-format
 msgctxt "@info"
 msgid "No rules yet"
-msgstr ""
+msgstr "Ще немає правил"
 
 #: mail/sieve/SieveSettingsPage.qml:287
 #, kde-format
 msgctxt "@info"
 msgid "Turn on Sieve filters in the settings of an IMAP account to use them."
 msgstr ""
+"Увімкніть фільтри Sieve у параметрах облікового запису IMAP, щоб "
+"скористатися ними."
 
 #: mail/sieve/SieveSettingsPage.qml:294
 #, kde-format
 msgctxt "@info"
 msgid "Rules let you take actions automatically when a message arrives."
 msgstr ""
+"За допомогою правил ви можете виконувати дії автоматично при надходженні "
+"повідомлення."
 
 #: mail/sieve/SieveSettingsPage.qml:313
-#, fuzzy, kde-format
-#| msgctxt "@action:inmenu"
-#| msgid "Account Settings"
+#, kde-format
 msgctxt "@action:button"
 msgid "Account Settings…"
-msgstr "Параметри облікового запису"
+msgstr "Параметри облікового запису…"
 
 #~ msgid "Timezone:"
 #~ msgstr "Часовий пояс:"
