@@ -90,7 +90,7 @@ Kirigami.OverlayDrawer {
                     onTextChanged: Contact.ContactManager.setContactFilter(text)
 
                     Behavior on opacity {
-                        OpacityAnimator {
+                        NumberAnimation {
                             duration: Kirigami.Units.longDuration
                             easing.type: Easing.InOutQuad
                         }

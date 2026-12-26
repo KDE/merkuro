@@ -74,7 +74,7 @@ Kirigami.OverlayDrawer {
                     opacity: root.collapsed ? 0 : 1
                     onEditingFinished: root.search(text)
                     Behavior on opacity {
-                        OpacityAnimator {
+                        NumberAnimation {
                             duration: Kirigami.Units.longDuration
                             easing.type: Easing.InOutQuad
                         }
