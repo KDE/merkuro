@@ -187,6 +187,21 @@
             ]
         },
         {
+            "name": "kimap",
+            "config-opts": [
+                "-DBUILD_TESTING=OFF",
+                "-DCMAKE_BUILD_TYPE=RelWithDebInfo"
+            ],
+            "buildsystem": "cmake-ninja",
+            "sources": [
+                {
+                    "type": "git",
+                    "url": "https://invent.kde.org/pim/kimap.git",
+                    "branch": "master"
+                }
+            ]
+        },
+        {
             "name": "akonadi-mime",
             "config-opts": [
                 "-DBUILD_TESTING=OFF",
@@ -237,21 +252,6 @@
                         "stable-only": true,
                         "url-template": "https://gnupg.org/ftp/gcrypt/gpgmepp/gpgmepp-$version.tar.xz"
                     }
-                }
-            ]
-        },
-        {
-            "name": "ktextaddons",
-            "buildsystem": "cmake-ninja",
-            "config-opts": [
-                "-DBUILD_TESTING=OFF",
-                "-DQT_MAJOR_VERSION=6"
-            ],
-            "sources": [
-                {
-                    "type": "archive",
-                    "url": "https://download.kde.org/stable/ktextaddons/ktextaddons-2.3.0.tar.xz",
-                    "sha256": "dba60c5872e6b3197b4e3427ca952e9af7d0717ff6503ac52c2a7562ff62bc34"
                 }
             ]
         },
@@ -409,69 +409,6 @@
             ]
         },
         {
-            "name": "kldap",
-            "config-opts": [
-                "-DBUILD_TESTING=OFF",
-                "-DCMAKE_BUILD_TYPE=RelWithDebInfo"
-            ],
-            "buildsystem": "cmake-ninja",
-            "sources": [
-                {
-                    "type": "git",
-                    "url": "https://invent.kde.org/pim/kldap.git",
-                    "branch": "master"
-                }
-            ],
-            "modules": [
-                {
-                    "name": "openldap",
-                    "config-opts": [
-                        "--disable-backends",
-                        "--disable-debug",
-                        "--disable-overlays",
-                        "--disable-slapd",
-                        "--disable-syslog",
-                        "--enable-dynamic",
-                        "--enable-ipv6",
-                        "--with-cyrus-sasl",
-                        "--with-threads",
-                        "--with-tls=gnutls"
-                    ],
-                    "rm-configure": true,
-                    "sources": [
-                        {
-                            "type": "archive",
-                            "url": "https://www.openldap.org/software/download/OpenLDAP/openldap-release/openldap-2.7.2.tgz",
-                            "sha256": "aad731aa22118ff327b9b4ddfc4b6f18ef9476586205da88a532e90940b523d2",
-                            "x-checker-data": {
-                                "type": "html",
-                                "url": "https://www.openldap.org/software/download/OpenLDAP/openldap-release/",
-                                "version-pattern": "openldap-([\\d\\.-]+).tgz",
-                                "url-template": "https://www.openldap.org/software/download/OpenLDAP/openldap-release/openldap-$version.tgz"
-                            }
-                        },
-                        {
-                            "type": "script",
-                            "dest-filename": "autogen.sh",
-                            "commands": [
-                                "AUTOMAKE=\"/bin/true\" autoreconf -vfi"
-                            ]
-                        },
-                        {
-                            "type": "shell",
-                            "commands": [
-                                "cp -p /usr/share/automake-*/config.{sub,guess} ."
-                            ]
-                        }
-                    ],
-                    "cleanup": [
-                        "/bin/ldap*",
-                        "/sbin"
-                    ]
-                }
-            ]
-        },
-        {
             "name": "akonadi-search",
             "build-options": {
                 "append-path": "/usr/lib/sdk/rust-stable/bin",
@@ -489,7 +426,7 @@
                 {
                     "type": "git",
                     "url": "https://invent.kde.org/pim/akonadi-search.git",
-                    "branch": "master"
+                    "branch": "work/carl/index-accents"
                 },
                 "flatpak/akonadi-search-dependencies-cargo-generator.json"
             ]
@@ -520,36 +457,6 @@
                 {
                     "type": "git",
                     "url": "https://invent.kde.org/pim/libkdepim.git",
-                    "branch": "master"
-                }
-            ]
-        },
-        {
-            "name": "kimap",
-            "config-opts": [
-                "-DBUILD_TESTING=OFF",
-                "-DCMAKE_BUILD_TYPE=RelWithDebInfo"
-            ],
-            "buildsystem": "cmake-ninja",
-            "sources": [
-                {
-                    "type": "git",
-                    "url": "https://invent.kde.org/pim/kimap.git",
-                    "branch": "master"
-                }
-            ]
-        },
-        {
-            "name": "pimcommon",
-            "config-opts": [
-                "-DBUILD_TESTING=OFF",
-                "-DCMAKE_BUILD_TYPE=RelWithDebInfo"
-            ],
-            "buildsystem": "cmake-ninja",
-            "sources": [
-                {
-                    "type": "git",
-                    "url": "https://invent.kde.org/pim/pimcommon.git",
                     "branch": "master"
                 }
             ]
@@ -596,7 +503,8 @@
             "name": "libksieve",
             "config-opts": [
                 "-DBUILD_TESTING=OFF",
-                "-DCMAKE_BUILD_TYPE=RelWithDebInfo"
+                "-DCMAKE_BUILD_TYPE=RelWithDebInfo",
+                "-DBUILD_KSIEVECORE=OFF"
             ],
             "buildsystem": "cmake-ninja",
             "sources": [
@@ -611,14 +519,15 @@
             "name": "kdepim-runtime",
             "config-opts": [
                 "-DBUILD_TESTING=OFF",
-                "-DCMAKE_BUILD_TYPE=RelWithDebInfo"
+                "-DCMAKE_BUILD_TYPE=RelWithDebInfo",
+                "-DKDEPIM_BUILD_WIDGETS_CONFIG=OFF"
             ],
             "buildsystem": "cmake-ninja",
             "sources": [
                 {
                     "type": "git",
                     "url": "https://invent.kde.org/pim/kdepim-runtime.git",
-                    "branch": "master"
+                    "branch": "work/carl/widgets-config-option"
                 }
             ]
         },
