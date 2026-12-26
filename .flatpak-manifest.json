@@ -175,7 +175,9 @@
                 "-DBUILD_TOOLS=OFF",
                 "-DCMAKE_BUILD_TYPE=RelWithDebInfo",
                 "-DDATABASE_BACKEND=SQLITE",
-                "-DBUILD_PYTHON_BINDINGS=OFF"
+                "-DBUILD_PYTHON_BINDINGS=OFF",
+                "-DBUILD_DESIGNERPLUGIN=OFF",
+                "-DUSE_UNITY_CMAKE_SUPPORT=ON"
             ],
             "buildsystem": "cmake-ninja",
             "sources": [
@@ -190,7 +192,8 @@
             "name": "kimap",
             "config-opts": [
                 "-DBUILD_TESTING=OFF",
-                "-DCMAKE_BUILD_TYPE=RelWithDebInfo"
+                "-DCMAKE_BUILD_TYPE=RelWithDebInfo",
+                "-DUSE_UNITY_CMAKE_SUPPORT=ON"
             ],
             "buildsystem": "cmake-ninja",
             "sources": [
@@ -206,7 +209,8 @@
             "config-opts": [
                 "-DBUILD_TESTING=OFF",
                 "-DBUILD_PYTHON_BINDINGS=OFF",
-                "-DCMAKE_BUILD_TYPE=RelWithDebInfo"
+                "-DCMAKE_BUILD_TYPE=RelWithDebInfo",
+                "-DUSE_UNITY_CMAKE_SUPPORT=ON"
             ],
             "buildsystem": "cmake-ninja",
             "sources": [
@@ -296,7 +300,8 @@
             "name": "grantleetheme",
             "config-opts": [
                 "-DBUILD_TESTING=OFF",
-                "-DCMAKE_BUILD_TYPE=RelWithDebInfo"
+                "-DCMAKE_BUILD_TYPE=RelWithDebInfo",
+                "-DUSE_UNITY_CMAKE_SUPPORT=ON"
             ],
             "buildsystem": "cmake-ninja",
             "sources": [
@@ -312,7 +317,8 @@
             "config-opts": [
                 "-DBUILD_TESTING=OFF",
                 "-DBUILD_PYTHON_BINDINGS=OFF",
-                "-DCMAKE_BUILD_TYPE=RelWithDebInfo"
+                "-DCMAKE_BUILD_TYPE=RelWithDebInfo",
+                "-DUSE_UNITY_CMAKE_SUPPORT=ON"
             ],
             "buildsystem": "cmake-ninja",
             "sources": [
@@ -327,7 +333,8 @@
             "name": "libkgapi",
             "config-opts": [
                 "-DBUILD_TESTING=OFF",
-                "-DCMAKE_BUILD_TYPE=RelWithDebInfo"
+                "-DCMAKE_BUILD_TYPE=RelWithDebInfo",
+                "-DUSE_UNITY_CMAKE_SUPPORT=ON"
             ],
             "buildsystem": "cmake-ninja",
             "sources": [
@@ -342,7 +349,8 @@
             "name": "ksmtp",
             "config-opts": [
                 "-DBUILD_TESTING=OFF",
-                "-DCMAKE_BUILD_TYPE=RelWithDebInfo"
+                "-DCMAKE_BUILD_TYPE=RelWithDebInfo",
+                "-DUSE_UNITY_CMAKE_SUPPORT=ON"
             ],
             "buildsystem": "cmake-ninja",
             "sources": [
@@ -357,7 +365,8 @@
             "name": "kmailtransport",
             "config-opts": [
                 "-DBUILD_TESTING=OFF",
-                "-DCMAKE_BUILD_TYPE=RelWithDebInfo"
+                "-DCMAKE_BUILD_TYPE=RelWithDebInfo",
+                "-DUSE_UNITY_CMAKE_SUPPORT=ON"
             ],
             "buildsystem": "cmake-ninja",
             "sources": [
@@ -372,7 +381,8 @@
             "name": "kidentitymanagement",
             "config-opts": [
                 "-DBUILD_TESTING=OFF",
-                "-DCMAKE_BUILD_TYPE=RelWithDebInfo"
+                "-DCMAKE_BUILD_TYPE=RelWithDebInfo",
+                "-DUSE_UNITY_CMAKE_SUPPORT=ON"
             ],
             "buildsystem": "cmake-ninja",
             "sources": [
@@ -419,7 +429,8 @@
             "config-opts": [
                 "-DBUILD_TESTING=OFF",
                 "-DCMAKE_BUILD_TYPE=RelWithDebInfo",
-                "-DAKONADISEARCH_ENABLE_KRUNNER_RUNNER=OFF"
+                "-DAKONADISEARCH_ENABLE_KRUNNER_RUNNER=OFF",
+                "-DUSE_UNITY_CMAKE_SUPPORT=ON"
             ],
             "buildsystem": "cmake-ninja",
             "sources": [
@@ -435,7 +446,8 @@
             "name": "kmbox",
             "config-opts": [
                 "-DBUILD_TESTING=OFF",
-                "-DCMAKE_BUILD_TYPE=RelWithDebInfo"
+                "-DCMAKE_BUILD_TYPE=RelWithDebInfo",
+                "-DUSE_UNITY_CMAKE_SUPPORT=ON"
             ],
             "buildsystem": "cmake-ninja",
             "sources": [
@@ -450,7 +462,9 @@
             "name": "libkdepim",
             "config-opts": [
                 "-DBUILD_TESTING=OFF",
-                "-DCMAKE_BUILD_TYPE=RelWithDebInfo"
+                "-DCMAKE_BUILD_TYPE=RelWithDebInfo",
+                "-DBUILD_DESIGNERPLUGIN=OFF",
+                "-DUSE_UNITY_CMAKE_SUPPORT=ON"
             ],
             "buildsystem": "cmake-ninja",
             "sources": [
@@ -466,7 +480,8 @@
             "config-opts": [
                 "-DBUILD_TESTING=OFF",
                 "-DBUILD_PYTHON_BINDINGS=OFF",
-                "-DCMAKE_BUILD_TYPE=RelWithDebInfo"
+                "-DCMAKE_BUILD_TYPE=RelWithDebInfo",
+                "-DUSE_UNITY_CMAKE_SUPPORT=ON"
             ],
             "buildsystem": "cmake-ninja",
             "sources": [
@@ -482,7 +497,8 @@
             "config-opts": [
                 "-DBUILD_TESTING=OFF",
                 "-DCMAKE_BUILD_TYPE=RelWithDebInfo",
-                "-DBUILD_KSIEVECORE=OFF"
+                "-DBUILD_KSIEVECORE=OFF",
+                "-DUSE_UNITY_CMAKE_SUPPORT=ON"
             ],
             "buildsystem": "cmake-ninja",
             "sources": [
@@ -498,7 +514,8 @@
             "config-opts": [
                 "-DBUILD_TESTING=OFF",
                 "-DCMAKE_BUILD_TYPE=RelWithDebInfo",
-                "-DKDEPIM_BUILD_WIDGETS_CONFIG=OFF"
+                "-DKDEPIM_BUILD_WIDGETS_CONFIG=OFF",
+                "-DUSE_UNITY_CMAKE_SUPPORT=ON"
             ],
             "buildsystem": "cmake-ninja",
             "sources": [
@@ -513,7 +530,8 @@
             "name": "kmail-account-wizard",
             "config-opts": [
                 "-DBUILD_TESTING=OFF",
-                "-DCMAKE_BUILD_TYPE=RelWithDebInfo"
+                "-DCMAKE_BUILD_TYPE=RelWithDebInfo",
+                "-DUSE_UNITY_CMAKE_SUPPORT=ON"
             ],
             "buildsystem": "cmake-ninja",
             "sources": [
@@ -526,6 +544,10 @@
         },
         {
             "name": "mimetreeparser",
+            "config-opts": [
+                "-DBUILD_TESTING=OFF",
+                "-DUSE_UNITY_CMAKE_SUPPORT=ON"
+            ],
             "buildsystem": "cmake-ninja",
             "sources": [
                 {
@@ -540,7 +562,8 @@
             "config-opts": [
                 "-DBUILD_TESTING=OFF",
                 "-DCMAKE_BUILD_TYPE=RelWithDebInfo",
-                "-DMERKURO_FLATPAK=ON"
+                "-DMERKURO_FLATPAK=ON",
+                "-DUSE_UNITY_CMAKE_SUPPORT=ON"
             ],
             "buildsystem": "cmake-ninja",
             "sources": [
