@@ -64,6 +64,7 @@ private:
     };
     QPointer<IncidenceOccurrenceModel> m_source;
     QList<Row> m_rows;
+    bool m_rebuildPending = false;
     bool m_hideEmptyDays = true;
     bool m_showTodos = true;
     bool m_showSubTodos = true;

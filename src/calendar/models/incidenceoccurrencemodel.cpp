@@ -16,6 +16,7 @@
 #include <KSharedConfig>
 
 #include <algorithm>
+#include <utility>
 using namespace Qt::Literals::StringLiterals;
 IncidenceOccurrenceModel::IncidenceOccurrenceModel(QObject *parent)
     : QAbstractListModel(parent)
@@ -26,8 +27,11 @@ IncidenceOccurrenceModel::IncidenceOccurrenceModel(QObject *parent)
 
     m_colorWatcher = KConfigWatcher::create(KSharedConfig::openConfig());
 
-    // This is quite slow; would be nice to find a quicker way
-    connect(m_colorWatcher.data(), &KConfigWatcher::configChanged, this, &IncidenceOccurrenceModel::resetFromSource);
+    connect(m_colorWatcher.data(), &KConfigWatcher::configChanged, this, [this](const KConfigGroup &group) {
+        if (group.name() == QLatin1StringView("Resources Colors")) {
+            scheduleReset();
+        }
+    });
 }
 
 void IncidenceOccurrenceModel::setStart(const Merkuro::KDateTime &start)
@@ -90,12 +94,20 @@ void IncidenceOccurrenceModel::dropOccurrencesOutsideRange()
     const auto outside = [start = rangeStart(), end = rangeEnd()](const Occurrence &occurrence) {
         return !overlapsRange(occurrence, start, end);
     };
-    if (std::none_of(m_incidences.cbegin(), m_incidences.cend(), outside)) {
-        return;
+    for (int last = m_incidences.size() - 1; last >= 0;) {
+        if (!outside(m_incidences.at(last))) {
+            --last;
+            continue;
+        }
+        int first = last;
+        while (first > 0 && outside(m_incidences.at(first - 1))) {
+            --first;
+        }
+        beginRemoveRows({}, first, last);
+        m_incidences.remove(first, last - first + 1);
+        endRemoveRows();
+        last = first - 1;
     }
-    beginResetModel();
-    m_incidences.removeIf(outside);
-    endResetModel();
 }
 
 int IncidenceOccurrenceModel::length() const
@@ -178,11 +190,12 @@ void IncidenceOccurrenceModel::resetFromSource()
 
     setLoading(true);
 
-    beginResetModel();
-
-    m_incidences.clear();
-
-    QHash<qint64, QColor> collectionColors;
+    QList<Occurrence> occurrences;
+    struct CollectionInfo {
+        QColor color;
+        bool readOnly;
+    };
+    QHash<qint64, CollectionInfo> collections;
 
     KCalendarCore::OccurrenceIterator occurrenceIterator(*m_coreCalendar, rangeStart(), rangeEnd());
 
@@ -200,31 +213,88 @@ void IncidenceOccurrenceModel::resetFromSource()
 
         const auto item = m_coreCalendar->item(incidence);
         const auto collectionId = item.isValid() && item.parentCollection().isValid() ? item.parentCollection().id() : qint64{};
-        auto colorIt = collectionColors.constFind(collectionId);
-        if (colorIt == collectionColors.cend()) {
-            colorIt = collectionColors.insert(collectionId, CalendarUtils::collectionColor(m_coreCalendar->collection(collectionId)));
+        auto info = collections.constFind(collectionId);
+        if (info == collections.cend()) {
+            const auto collection = m_coreCalendar->collection(collectionId);
+            info = collections.insert(collectionId, {CalendarUtils::collectionColor(collection), collection.rights().testFlag(Akonadi::Collection::ReadOnly)});
         }
-        const auto collectionColor = *colorIt;
         const Occurrence occurrence{
             .start = start,
             .end = end,
             .incidence = incidence,
-            .color = incidence->color().isEmpty() ? collectionColor : QColor(incidence->color()),
+            .color = incidence->color().isEmpty() ? info->color : QColor(incidence->color()),
             .collectionId = collectionId,
             .allDay = incidence->allDay(),
             .collectionIds = {collectionId},
-            .calendarColor = collectionColor,
+            .calendarColor = info->color,
             .recurrenceId = occurrenceIterator.recurrenceId(),
+            .readOnly = info->readOnly,
         };
 
-        m_incidences.append(occurrence);
+        occurrences.append(occurrence);
     }
 
-    m_incidences = mergeOccurrences(m_incidences);
-
-    endResetModel();
-
+    updateOccurrences(mergeOccurrences(occurrences));
     setLoading(false);
+}
+
+void IncidenceOccurrenceModel::updateOccurrences(const QList<Occurrence> &occurrences)
+{
+    const auto changedUids = std::exchange(m_changedUids, {});
+    const auto sameOccurrence = [](const Occurrence &a, const Occurrence &b) {
+        return a.incidence->uid() == b.incidence->uid() && a.recurrenceId == b.recurrenceId && a.start == b.start && a.end == b.end && a.allDay == b.allDay;
+    };
+
+    // Keep the common prefix and suffix, including rows whose display data changed.
+    const int oldCount = m_incidences.size();
+    const int newCount = occurrences.size();
+    int first = 0;
+    while (first < oldCount && first < newCount && sameOccurrence(m_incidences.at(first), occurrences.at(first))) {
+        ++first;
+    }
+    int oldEnd = oldCount;
+    int newEnd = newCount;
+    while (oldEnd > first && newEnd > first && sameOccurrence(m_incidences.at(oldEnd - 1), occurrences.at(newEnd - 1))) {
+        --oldEnd;
+        --newEnd;
+    }
+    if (first < oldEnd) {
+        beginRemoveRows({}, first, oldEnd - 1);
+        m_incidences.remove(first, oldEnd - first);
+        endRemoveRows();
+    }
+    if (first < newEnd) {
+        beginInsertRows({}, first, newEnd - 1);
+        if (m_incidences.isEmpty()) {
+            m_incidences = occurrences;
+        } else {
+            for (int row = first; row < newEnd; ++row) {
+                m_incidences.insert(row, occurrences.at(row));
+            }
+        }
+        endInsertRows();
+    }
+
+    // Akonadi can update an incidence in place, keeping the same shared pointer.
+    int firstChanged = -1;
+    for (int row = 0; row < newCount; ++row) {
+        if (row >= first && row < newEnd) {
+            continue;
+        }
+        const auto &occurrence = occurrences.at(row);
+        if (m_incidences.at(row) != occurrence || changedUids.contains(occurrence.incidence->uid())) {
+            m_incidences[row] = occurrence;
+            if (firstChanged < 0) {
+                firstChanged = row;
+            }
+        } else if (firstChanged >= 0) {
+            Q_EMIT dataChanged(index(firstChanged, 0), index(row - 1, 0));
+            firstChanged = -1;
+        }
+    }
+    if (firstChanged >= 0) {
+        Q_EMIT dataChanged(index(firstChanged, 0), index(newCount - 1, 0));
+    }
 }
 
 // Copies of an event share its scheduling ID (the iTIP UID); their internal UIDs differ.
@@ -380,10 +450,8 @@ QVariant IncidenceOccurrenceModel::data(const QModelIndex &idx, int role) const
         auto todo = incidence.staticCast<KCalendarCore::Todo>();
         return todo->isOverdue();
     }
-    case IsReadOnly: {
-        const auto collection = m_coreCalendar->collection(occurrence.collectionId);
-        return collection.rights().testFlag(Akonadi::Collection::ReadOnly);
-    }
+    case IsReadOnly:
+        return occurrence.readOnly;
     case IncidenceId:
         return incidence->uid();
     case IncidenceType:
@@ -419,7 +487,18 @@ void IncidenceOccurrenceModel::setCalendar(Akonadi::ETMCalendar::Ptr calendar)
     }
     m_coreCalendar = calendar;
 
-    connect(m_coreCalendar->model(), &QAbstractItemModel::dataChanged, this, &IncidenceOccurrenceModel::scheduleReset);
+    connect(m_coreCalendar->model(), &QAbstractItemModel::dataChanged, this, [this](const QModelIndex &first, const QModelIndex &last) {
+        for (int row = first.row(); row <= last.row(); ++row) {
+            const auto item = first.siblingAtRow(row).data(Akonadi::EntityTreeModel::ItemRole).value<Akonadi::Item>();
+            if (item.hasPayload<KCalendarCore::Incidence::Ptr>()) {
+                const auto incidence = item.payload<KCalendarCore::Incidence::Ptr>();
+                if (incidence) {
+                    m_changedUids.insert(incidence->uid());
+                }
+            }
+        }
+        scheduleReset();
+    });
     connect(m_coreCalendar->model(), &QAbstractItemModel::rowsInserted, this, &IncidenceOccurrenceModel::scheduleReset);
     connect(m_coreCalendar->model(), &QAbstractItemModel::rowsRemoved, this, &IncidenceOccurrenceModel::scheduleReset);
     connect(m_coreCalendar->model(), &QAbstractItemModel::layoutChanged, this, &IncidenceOccurrenceModel::scheduleReset);

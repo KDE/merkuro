@@ -310,22 +310,13 @@ void MultiDayIncidenceModel::slotSourceDataChanged(const QModelIndex &upperLeft,
 
     for (int i = upperLeft.row(); i <= bottomRight.row(); ++i) {
         const auto sourceModelIndex = mSourceModel->index(i, 0, {});
-        const auto occurrence = sourceModelIndex.data(IncidenceOccurrenceModel::IncidenceOccurrence).value<IncidenceOccurrenceModel::Occurrence>();
-
         const auto sourceModelStartDate = mSourceModel->start().date();
-        const auto startDaysFromSourceStart = sourceModelStartDate.daysTo(occurrence.start.date());
-        const auto endDaysFromSourceStart = sourceModelStartDate.daysTo(occurrence.end.date());
-
-        const auto firstPeriodOccurrenceAppears = startDaysFromSourceStart / mPeriodLength;
-        const auto lastPeriodOccurrenceAppears = endDaysFromSourceStart / mPeriodLength;
-
-        if (firstPeriodOccurrenceAppears > rowCount() || lastPeriodOccurrenceAppears < 0) {
-            continue;
+        const auto start = sourceModelIndex.data(IncidenceOccurrenceModel::StartTime).value<Merkuro::KDateTime>().date();
+        const int first = qMax(0, int(sourceModelStartDate.daysTo(start) / mPeriodLength));
+        const int last = qMin(rowCount() - 1, int(sourceModelStartDate.daysTo(lastDate(sourceModelIndex)) / mPeriodLength));
+        for (int row = first; row <= last; ++row) {
+            rows.insert(row);
         }
-
-        const auto lastRow = rowCount() - 1;
-        rows.insert(qMin(qMax(static_cast<int>(firstPeriodOccurrenceAppears), 0), lastRow));
-        rows.insert(qMin(static_cast<int>(lastPeriodOccurrenceAppears), lastRow));
     }
 
     for (const auto row : std::as_const(rows)) {

@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: LGPL-2.0-or-later
 
 #include "models/incidenceoccurrencemodel.h"
+#include "models/hourlyincidencemodel.h"
 
 #include "filter.h"
 #include "utils.h"
@@ -290,6 +291,24 @@ private Q_SLOTS:
         QCOMPARE(model.rowCount(), m_expectedIncidenceCount);
     }
 
+    void testUnchangedRefreshKeepsRows()
+    {
+        IncidenceOccurrenceModel model;
+        QVERIFY(standardSetupModel(model));
+        QSignalSpy modelReset(&model, &QAbstractItemModel::modelReset);
+        QSignalSpy dataChanged(&model, &QAbstractItemModel::dataChanged);
+        QSignalSpy rowsInserted(&model, &QAbstractItemModel::rowsInserted);
+        QSignalSpy rowsRemoved(&model, &QAbstractItemModel::rowsRemoved);
+        QSignalSpy loadingChanged(&model, &IncidenceOccurrenceModel::loadingChanged);
+        Filter filter;
+        model.setFilter(&filter);
+        QVERIFY(loadingChanged.wait(3000));
+        QCOMPARE(modelReset.count(), 0);
+        QCOMPARE(dataChanged.count(), 0);
+        QCOMPARE(rowsInserted.count(), 0);
+        QCOMPARE(rowsRemoved.count(), 0);
+    }
+
     void testChangingStartClearsOccurrences()
     {
         IncidenceOccurrenceModel model;
@@ -313,6 +332,7 @@ private Q_SLOTS:
 
         // The reload adds the new days
         QTRY_COMPARE(model.rowCount(), m_testModelLength * 2 + 1);
+        QCOMPARE(modelReset.count(), 0);
     }
 
     void testMovingStartKeepsOccurrencesInRange()
@@ -321,7 +341,11 @@ private Q_SLOTS:
         QVERIFY(standardSetupModel(model));
 
         const auto newStart = m_now.addDays(3);
+        QSignalSpy modelReset(&model, &QAbstractItemModel::modelReset);
+        const QPersistentModelIndex retained(model.index(model.rowCount() - 1, 0));
         model.setStart(Merkuro::KDateTime(newStart));
+        QCOMPARE(modelReset.count(), 0);
+        QVERIFY(retained.isValid());
 
         // The third day's occurrence lasts two days and reaches into the new first one
         QCOMPARE(model.rowCount(), m_testModelLength - 1);
@@ -429,6 +453,8 @@ private Q_SLOTS:
         QSignalSpy createFinished(m_calendar->incidenceChanger(), &Akonadi::IncidenceChanger::createFinished);
         QSignalSpy loadingChanged(&model, &IncidenceOccurrenceModel::loadingChanged);
         QSignalSpy modelReset(&model, &IncidenceOccurrenceModel::modelReset);
+        QSignalSpy rowsInserted(&model, &QAbstractItemModel::rowsInserted);
+        const QPersistentModelIndex existing(model.index(0, 0));
 
         QVERIFY(m_calendar->incidenceChanger()->createIncidence(m_testTodo, m_testCollection) != -1);
         QVERIFY(createFinished.wait(5000));
@@ -436,7 +462,9 @@ private Q_SLOTS:
         QVERIFY(loadingChanged.wait(3000));
         QVERIFY(!model.loading());
 
-        QCOMPARE(modelReset.count(), 1);
+        QCOMPARE(modelReset.count(), 0);
+        QCOMPARE(rowsInserted.count(), 1);
+        QVERIFY(existing.isValid());
         QCOMPARE(model.rowCount(), m_expectedIncidenceCount + 1);
     }
 
@@ -455,15 +483,16 @@ private Q_SLOTS:
         // Then remove it and verify the incidence occurrence model reflects the change
         QSignalSpy deleteFinished(m_calendar.data(), &Akonadi::ETMCalendar::deleteFinished);
         QSignalSpy loadingChanged(&model, &IncidenceOccurrenceModel::loadingChanged);
+        QSignalSpy modelReset(&model, &QAbstractItemModel::modelReset);
+        QSignalSpy rowsRemoved(&model, &QAbstractItemModel::rowsRemoved);
 
         resetCalendar();
 
         QVERIFY(loadingChanged.wait(3000));
-        // Should only load once, but we are beholden to the sourceModel's behaviour
-        loadingChanged.wait(3000);
+        QTRY_COMPARE(model.rowCount(), m_expectedIncidenceCount);
         QVERIFY(!model.loading());
-
-        QCOMPARE(model.rowCount(), m_expectedIncidenceCount);
+        QCOMPARE(modelReset.count(), 0);
+        QCOMPARE(rowsRemoved.count(), 1);
     }
 
     void testIncidenceDataChanged()
@@ -487,6 +516,13 @@ private Q_SLOTS:
         QSignalSpy modifyFinished(m_calendar.data(), &Akonadi::ETMCalendar::modifyFinished);
         QSignalSpy loadingChanged(&model, &IncidenceOccurrenceModel::loadingChanged);
         QSignalSpy modelReset(&model, &IncidenceOccurrenceModel::modelReset);
+        QSignalSpy dataChanged(&model, &QAbstractItemModel::dataChanged);
+        const auto matches = model.match(model.index(0, 0), IncidenceOccurrenceModel::IncidenceId, m_testTodo->uid(), 1, Qt::MatchExactly);
+        QCOMPARE(matches.size(), 1);
+        const QPersistentModelIndex todo(matches.first());
+        HourlyIncidenceModel hourly;
+        hourly.setModel(&model);
+        QSignalSpy daysChanged(&hourly, &QAbstractItemModel::dataChanged);
 
         m_calendar->modifyIncidence(todoClone);
         QVERIFY(modifyFinished.wait(3000));
@@ -494,8 +530,13 @@ private Q_SLOTS:
         QVERIFY(loadingChanged.wait(3000));
         QVERIFY(!model.loading());
 
-        // FIXME: Currently the model emits more dataChanged signals than needed
-        QCOMPARE(modelReset.count(), 1);
+        QCOMPARE(modelReset.count(), 0);
+        QCOMPARE(dataChanged.count(), 1);
+        QCOMPARE(dataChanged.first().first().toModelIndex(), QModelIndex(todo));
+        QCOMPARE(todo.data(IncidenceOccurrenceModel::Summary).toString(), newSummary);
+        QCOMPARE(daysChanged.count(), 1);
+        QCOMPARE(daysChanged.first().at(0).toModelIndex().row(), 1);
+        QCOMPARE(daysChanged.first().at(1).toModelIndex().row(), 1);
         QCOMPARE(model.rowCount(), m_expectedIncidenceCount + 1);
     }
 

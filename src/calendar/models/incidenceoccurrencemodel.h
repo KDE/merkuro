@@ -16,6 +16,7 @@
 #include <QColor>
 #include <QDateTime>
 #include <QList>
+#include <QSet>
 #include <QSharedPointer>
 #include <QTimer>
 #include <merkurokdatetime.h>
@@ -107,6 +108,9 @@ public:
         // The calendar's color, ignoring the event's own
         QColor calendarColor{};
         QDateTime recurrenceId{};
+        bool readOnly = false;
+
+        bool operator==(const Occurrence &) const = default;
     };
 
     // Merges copies of an event that is in several calendars into one row
@@ -139,6 +143,7 @@ private:
     [[nodiscard]] QDateTime rangeStart() const;
     [[nodiscard]] QDateTime rangeEnd() const;
     void dropOccurrencesOutsideRange();
+    void updateOccurrences(const QList<Occurrence> &occurrences);
     static std::pair<QDateTime, QDateTime> incidenceOccurrenceStartEnd(const QDateTime &ocStart, const KCalendarCore::Incidence::Ptr &incidence);
     [[nodiscard]] bool incidencePassesFilter(const KCalendarCore::Incidence::Ptr &incidence);
 
@@ -152,7 +157,8 @@ private:
     int m_resetThrottleInterval = 100;
 
     bool m_loading = false;
-    QList<Occurrence> m_incidences; // We need incidences to be in a preditable order for the model
+    QList<Occurrence> m_incidences;
+    QSet<QString> m_changedUids;
     KConfigWatcher::Ptr m_colorWatcher;
     Filter *mFilter = nullptr;
     KFormat m_format;

@@ -334,7 +334,25 @@ void HourlyIncidenceModel::setModel(IncidenceOccurrenceModel *model)
     Q_EMIT modelChanged();
     endResetModel();
 
-    connect(model, &QAbstractItemModel::dataChanged, this, &HourlyIncidenceModel::scheduleReset);
+    connect(model, &QAbstractItemModel::dataChanged, this, [this](const QModelIndex &first, const QModelIndex &last) {
+        if (mRefreshTimer.isActive()) {
+            return;
+        }
+        const auto start = mSourceModel->start().date();
+        QSet<int> days;
+        for (int row = first.row(); row <= last.row(); ++row) {
+            const auto occurrence =
+                mSourceModel->index(row, 0).data(IncidenceOccurrenceModel::IncidenceOccurrence).value<IncidenceOccurrenceModel::Occurrence>();
+            const int firstDay = qMax(0, int(start.daysTo(occurrence.start.toLocalTime().date())));
+            const int lastDay = qMin(rowCount() - 1, int(start.daysTo(occurrence.end.toLocalTime().date())));
+            for (int day = firstDay; day <= lastDay; ++day) {
+                days.insert(day);
+            }
+        }
+        for (const int day : std::as_const(days)) {
+            Q_EMIT dataChanged(index(day, 0), index(day, 0), {IncidencesRole});
+        }
+    });
     connect(model, &QAbstractItemModel::layoutChanged, this, &HourlyIncidenceModel::scheduleReset);
     connect(model, &QAbstractItemModel::modelReset, this, &HourlyIncidenceModel::scheduleReset);
     connect(model, &QAbstractItemModel::rowsInserted, this, &HourlyIncidenceModel::scheduleReset);

@@ -69,6 +69,11 @@ void AgendaModel::setSourceModel(IncidenceOccurrenceModel *model)
     }
     m_source = model;
     if (m_source) {
+        connect(model, &IncidenceOccurrenceModel::loadingChanged, this, [this] {
+            if (m_rebuildPending && !m_source->loading()) {
+                rebuild();
+            }
+        });
         connect(model, &QAbstractItemModel::modelReset, this, &AgendaModel::rebuild);
         connect(model, &QAbstractItemModel::dataChanged, this, &AgendaModel::rebuild);
         connect(model, &QAbstractItemModel::rowsInserted, this, &AgendaModel::rebuild);
@@ -204,6 +209,11 @@ void AgendaModel::extendRange(bool forward)
 
 void AgendaModel::rebuild()
 {
+    // A single refresh can insert, remove and update several occurrence rows.
+    m_rebuildPending = m_source && m_source->loading();
+    if (m_rebuildPending) {
+        return;
+    }
     QMap<QDate, QList<Row>> days;
     if (m_source) {
         const auto first = m_source->start().date();
