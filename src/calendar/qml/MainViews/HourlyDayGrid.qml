@@ -56,19 +56,11 @@ Item {
         return dateTimeAt(hourAt(y), slotAt(y) * slotMinutes);
     }
 
-    Column {
-        width: root.width
-        spacing: root.gridLineWidth
-
-        Repeater {
-            model: 24
-
-            Rectangle {
-                width: root.width
-                height: root.hourHeight
-                color: root.color
-            }
-        }
+    Calendar.HourlyGridBackground {
+        anchors.fill: parent
+        hourHeight: root.hourHeight
+        gridLineWidth: root.gridLineWidth
+        color: root.color
     }
 
     DropArea {

@@ -28,6 +28,8 @@ set(merkuro_calendar_SRCS
     mousetracker.h
     importer.h
     importer.cpp
+    hourlygridbackground.h
+    hourlygridbackground.cpp
 
     models/attachmentsmodel.cpp
     models/attachmentsmodel.h

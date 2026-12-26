@@ -9,8 +9,9 @@ import QtTest
 import org.kde.merkuro.calendar as Calendar
 import org.kde.merkuro.components as MerkuroComponents
 
-Item {
+Rectangle {
     id: root
+    color: "black"
 
     readonly property real hourHeight: 40
     readonly property real gridLineWidth: 1
@@ -101,13 +102,26 @@ Item {
 
         function test_hourRows(): void {
             const grid = createGrid();
-            const column = grid.children[0];
-            const rows = column.children.filter(child => child instanceof Rectangle);
-            compare(rows.length, 24);
-            compare(rows[0].y, 0);
-            compare(rows[1].y, 41);
-            compare(rows[23].y, 23 * 41);
-            compare(rows[23].height, root.hourHeight);
+            grid.color = "red";
+            verify(waitForRendering(grid));
+            const image = grabImage(root);
+            for (let hour = 0; hour < 24; ++hour) {
+                const y = hour * 41;
+                compare(image.pixel(0, y), grid.color);
+                compare(image.pixel(99, y + 39), grid.color);
+                if (hour < 23) {
+                    compare(image.pixel(50, y + 40), root.color);
+                }
+            }
+
+            grid.hourHeight = 20;
+            grid.gridLineWidth = 2;
+            grid.color = "blue";
+            verify(waitForRendering(grid));
+            const resized = grabImage(root);
+            compare(resized.pixel(50, 19), grid.color);
+            compare(resized.pixel(50, 21), root.color);
+            compare(resized.pixel(50, 22), grid.color);
         }
 
         function test_tapDeselects(): void {
