@@ -108,6 +108,31 @@ Item {
             return page;
         }
 
+        function test_googleReminderLimit(): void {
+            const page = createPage(false);
+            const combo = findChild(page, "calendarCombo");
+            const reminders = findChild(page, "remindersModel");
+            const addButton = findChild(page, "addReminderButton");
+            const saveButton = findChild(page, "saveButton");
+            combo.calendarResource = "akonadi_google_resource_0";
+            for (let i = reminders.rowCount(); i < 5; ++i) {
+                reminders.addAlarm();
+            }
+            compare(addButton.enabled, false);
+            compare(saveButton.enabled, true);
+            combo.calendarResource = "akonadi_ical_resource_0";
+            compare(addButton.enabled, true);
+            reminders.addAlarm();
+            compare(saveButton.enabled, true);
+            combo.calendarResource = "akonadi_google_resource_0";
+            compare(saveButton.enabled, false);
+            compare(page.tooManyReminders, true);
+            reminders.deleteAlarm(0);
+            compare(saveButton.enabled, true);
+            reminders.deleteAlarm(0);
+            compare(addButton.enabled, true);
+        }
+
         function test_summaryModelUpdatesDoNotWriteBack(): void {
             const page = createPage(false);
             const field = findChild(page, "summaryField");
