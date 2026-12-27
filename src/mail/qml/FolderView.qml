@@ -139,6 +139,7 @@ Kirigami.ScrollablePage {
     ListView {
         id: mails
         model: mailsModel
+        reuseItems: true
         currentIndex: -1
         onCountChanged: if (currentIndex === -1 && count > 0) {
             currentIndex = 0;

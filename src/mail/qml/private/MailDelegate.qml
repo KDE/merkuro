@@ -77,7 +77,15 @@ Item {
     height: implicitHeight
     children: [root.control]
 
-    property bool checked: root.selectionModel.isRowSelected(root.index)
+    property bool checked: false
+
+    function updateChecked(): void {
+        root.checked = root.selectionModel.hasSelection && root.selectionModel.isRowSelected(root.index);
+    }
+
+    Component.onCompleted: updateChecked()
+    // The view reuses the delegate for other messages
+    onIndexChanged: updateChecked()
 
     readonly property bool unread: !!root.status && !root.status.isRead
     readonly property bool selected: root.selectionModel.currentIndex.row === root.index || root.checked
@@ -92,7 +100,7 @@ Item {
         target: root.selectionModel
 
         function onSelectionChanged(): void {
-            root.checked = root.selectionModel.isRowSelected(root.index);
+            root.updateChecked();
         }
     }
 
@@ -117,21 +125,25 @@ Item {
         Layout.fillWidth: true
         spacing: Kirigami.Units.smallSpacing
 
-        ColoredCheckbox {
-            visible: root.selectionModel.hasSelection
-            checked: root.checked
-            onToggled: root.selectionModel.select(root.selectionModel.model.index(root.index, 0), ItemSelectionModel.Toggle)
-
+        Loader {
+            active: root.selectionModel.hasSelection
+            visible: active
             Layout.rightMargin: Kirigami.Units.smallSpacing
             Layout.leftMargin: Kirigami.Units.smallSpacing
-            indicator {
-                implicitWidth: Kirigami.Units.gridUnit
-                implicitHeight: Kirigami.Units.gridUnit
+
+            sourceComponent: ColoredCheckbox {
+                checked: root.checked
+                onToggled: root.selectionModel.select(root.selectionModel.model.index(root.index, 0), ItemSelectionModel.Toggle)
+
+                indicator {
+                    implicitWidth: Kirigami.Units.gridUnit
+                    implicitHeight: Kirigami.Units.gridUnit
+                }
+                leftPadding: Kirigami.Units.largeSpacing
+                rightPadding: Kirigami.Units.largeSpacing
+                topPadding: Kirigami.Units.largeSpacing
+                bottomPadding: Kirigami.Units.largeSpacing
             }
-            leftPadding: Kirigami.Units.largeSpacing
-            rightPadding: Kirigami.Units.largeSpacing
-            topPadding: Kirigami.Units.largeSpacing
-            bottomPadding: Kirigami.Units.largeSpacing
         }
 
         Components.Avatar {
@@ -160,42 +172,48 @@ Item {
                     font.weight: root.unread ? Font.Bold : Font.Normal
                 }
 
-                QQC2.Label {
-                    id: unreadChildrenLabel
-                    visible: root.threaded && root.unreadDescendantCount > 0
+                Loader {
+                    active: root.threaded && root.unreadDescendantCount > 0
+                    visible: active
                     Layout.preferredWidth: Kirigami.Units.gridUnit
                     Layout.preferredHeight: Kirigami.Units.gridUnit
-                    text: root.unreadDescendantCount
-                    color: Kirigami.Theme.highlightedTextColor
-                    font.weight: Font.Bold
-                    horizontalAlignment: Text.AlignHCenter
-                    verticalAlignment: Text.AlignVCenter
 
-                    background: Rectangle {
-                        radius: height / 2
-                        color: Kirigami.Theme.highlightColor
+                    sourceComponent: QQC2.Label {
+                        text: root.unreadDescendantCount
+                        color: Kirigami.Theme.highlightedTextColor
+                        font.weight: Font.Bold
+                        horizontalAlignment: Text.AlignHCenter
+                        verticalAlignment: Text.AlignVCenter
+
+                        background: Rectangle {
+                            radius: height / 2
+                            color: Kirigami.Theme.highlightColor
+                        }
+
+                        HoverHandler {
+                            id: unreadChildrenHoverHandler
+                        }
+
+                        QQC2.ToolTip.visible: unreadChildrenHoverHandler.hovered
+                        QQC2.ToolTip.text: KI18n.i18np("%1 unread message in this thread", "%1 unread messages in this thread", root.unreadDescendantCount)
                     }
-
-                    HoverHandler {
-                        id: unreadChildrenHoverHandler
-                    }
-
-                    QQC2.ToolTip.visible: unreadChildrenHoverHandler.hovered
-                    QQC2.ToolTip.text: KI18n.i18np("%1 unread message in this thread", "%1 unread messages in this thread", root.unreadDescendantCount)
                 }
 
-                QQC2.AbstractButton {
+                Loader {
+                    active: root.status.isImportant
+                    visible: active
                     Layout.preferredWidth: Kirigami.Units.iconSizes.small
                     Layout.preferredHeight: Kirigami.Units.iconSizes.small
-                    visible: root.status.isImportant
-                    enabled: !root.selectionModel.hasSelection
 
-                    contentItem: Kirigami.Icon {
-                        source: root.status.isImportant ? 'favorite-favorited-symbolic' : 'favorite-symbolic'
-                        color: root.status.isImportant ? 'yellow' : Kirigami.Theme.textColor
-                        isMask: root.status.isImportant
+                    sourceComponent: QQC2.AbstractButton {
+                        enabled: !root.selectionModel.hasSelection
+                        contentItem: Kirigami.Icon {
+                            source: 'favorite-favorited-symbolic'
+                            color: 'yellow'
+                            isMask: true
+                        }
+                        onClicked: root.starMailRequested()
                     }
-                    onClicked: root.starMailRequested()
                 }
 
                 QQC2.Label {

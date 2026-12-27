@@ -10,12 +10,24 @@
 #include <KFormat>
 #include <KLocalizedString>
 #include <KMime/Message>
-#include <QMap>
+#include <QHash>
 using namespace Qt::Literals::StringLiterals;
 QString AbstractMailModel::formatDate(const QDateTime &dateTime)
 {
-    KFormat format;
-    return format.formatRelativeDate(dateTime.date(), QLocale::LongFormat);
+    // The message list asks for the section of every message, and many share the same date
+    static thread_local QHash<QDate, QString> cache;
+    static thread_local QDate cacheDay;
+    if (const auto today = QDate::currentDate(); cacheDay != today) {
+        cache.clear();
+        cacheDay = today;
+    }
+
+    const auto date = dateTime.date();
+    auto it = cache.constFind(date);
+    if (it == cache.cend()) {
+        it = cache.insert(date, KFormat().formatRelativeDate(date, QLocale::LongFormat));
+    }
+    return *it;
 }
 
 QVariant AbstractMailModel::dataFromItem(const Akonadi::Item &item, int role) const
@@ -31,14 +43,6 @@ QVariant AbstractMailModel::dataFromItem(const Akonadi::Item &item, int role) co
     // Static for speed reasons
     static const QString noSubject = i18nc("displayed as subject when the subject of a mail is empty", "No Subject");
     static const QString unknown(i18nc("displayed when a mail has unknown sender, receiver or date", "Unknown"));
-
-    QString subject = mail->subject()->asUnicodeString();
-    if (subject.isEmpty()) {
-        subject = u'(' + noSubject + u')';
-    }
-
-    Akonadi::MessageStatus stat;
-    stat.setStatusFromFlags(item.flags());
 
     // NOTE: remember to update AkonadiBrowserSortModel::lessThan if you insert/move columns
     switch (role) {
@@ -78,8 +82,11 @@ QVariant AbstractMailModel::dataFromItem(const Akonadi::Item &item, int role) co
         } else {
             return QString();
         }
-    case StatusRole:
-        return QVariant::fromValue(stat);
+    case StatusRole: {
+        Akonadi::MessageStatus status;
+        status.setStatusFromFlags(item.flags());
+        return QVariant::fromValue(status);
+    }
     case ItemRole:
         return QVariant::fromValue(item);
     case DispatchModeRole:
