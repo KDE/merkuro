@@ -46,12 +46,11 @@ QVariant AbstractMailModel::dataFromItem(const Akonadi::Item &item, int role) co
 
     // NOTE: remember to update AkonadiBrowserSortModel::lessThan if you insert/move columns
     switch (role) {
-    case TitleRole:
-        if (mail->subject()) {
-            return mail->subject()->asUnicodeString();
-        } else {
-            return noSubject;
-        }
+    case TitleRole: {
+        const auto subject = mail->subject(KMime::CreatePolicy::DontCreate);
+        const auto title = subject ? subject->asUnicodeString() : QString();
+        return title.isEmpty() ? noSubject : title;
+    }
     case FromRole:
         if (mail->from()) {
             return mail->from()->asUnicodeString();

@@ -301,6 +301,19 @@ private Q_SLOTS:
         QTRY_COMPARE(fixture.tree(), u"2 3 1"_s);
     }
 
+    void subjectlessMessageHasTitle()
+    {
+        Fixture fixture(Threading::NoThreading);
+        fixture.add({
+            {1, "a@example.org", "", "Mon, 01 Jun 2026 10:00:00 +0000"},
+            {2, "b@example.org", "Topic", "Mon, 01 Jun 2026 09:00:00 +0000"},
+        });
+        fixture.select();
+        QTRY_COMPARE(fixture.tree(), u"1 2"_s);
+        QCOMPARE(fixture.indexForItemId(1).data(MailPresentationModel::TitleRole).toString(), u"No Subject"_s);
+        QCOMPARE(fixture.indexForItemId(2).data(MailPresentationModel::TitleRole).toString(), u"Topic"_s);
+    }
+
     void refillResetsModel()
     {
         Fixture fixture(Threading::PerfectReferencesAndSubject);
