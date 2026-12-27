@@ -725,7 +725,7 @@ Column {
 
                                             Calendar.CalendarUiUtils.setUpIncidenceDateChange(incidenceWrapper, startOffset, endOffset, drop.source.occurrenceDate, drop.source);
                                         } else { // The resize affects the end time
-                                            const resizedDelegate = drop.source.resizerSeparator.parent;
+                                            const resizedDelegate = drop.source.resizerSeparator.incidenceDelegate;
                                             incidenceWrapper.incidenceItem = Calendar.CalendarManager.incidenceItem(resizedDelegate.incidencePtr);
 
                                             const pos = dayGrid.mapToItem(resizedDelegate, slotRect.x, slotRect.y);
@@ -747,190 +747,35 @@ Column {
                                 asynchronous: !viewColumn.isCurrentItem
                                 Repeater {
                                     id: hourlyIncidencesRepeater
-                                    model: dayColumn.incidences
 
-                                    delegate: Rectangle {
-                                        id: hourlyIncidenceDelegateBackgroundBackground
-                                        objectName: "hourlyIncidenceDelegateBackgroundBackground"
+                                    readonly property var incidences: dayColumn.incidences
+                                    property var shownIncidences: []
 
-                                        readonly property int initialIncidenceHeight: (modelData.duration * viewColumn.periodHeight) - (viewColumn.incidenceSpacing * 2) + gridLineHeightCompensation - viewColumn.gridLineWidth
-                                        readonly property real gridLineYCompensation: (modelData.starts / hourlyView.periodsPerHour) * viewColumn.gridLineWidth
-                                        readonly property real gridLineHeightCompensation: (modelData.duration / hourlyView.periodsPerHour) * viewColumn.gridLineWidth
-                                        property bool isOpenOccurrence: viewColumn.openOccurrence ?
-                                            viewColumn.openOccurrence.incidenceId === modelData.incidenceId : false
+                                    // Create the delegates again, as dragging one breaks its position bindings.
+                                    // The model is not the list itself: Qt would create a role for each property of the incidences.
+                                    function reload(): void {
+                                        model = 0;
+                                        shownIncidences = incidences;
+                                        model = shownIncidences.length;
+                                    }
 
-                                        x: viewColumn.incidenceSpacing + (modelData.priorTakenWidthShare * viewColumn.dayWidth)
-                                        y: (modelData.starts * viewColumn.periodHeight) + viewColumn.incidenceSpacing + gridLineYCompensation
-                                        width: (viewColumn.dayWidth * modelData.widthShare) - (viewColumn.incidenceSpacing * 2)
-                                        height: initialIncidenceHeight
-                                        radius: Kirigami.Units.smallSpacing
-                                        color: Qt.rgba(0,0,0,0)
-                                        visible: !modelData.allDay
+                                    onIncidencesChanged: reload()
 
-                                        property alias mouseArea: mouseArea
-                                        property var incidencePtr: modelData.incidencePtr
-                                        property MerkuroComponents.KDateTime occurrenceDate: modelData.startTime
-                                        property MerkuroComponents.KDateTime occurrenceEndDate: modelData.endTime
-                                        property bool repositionAnimationEnabled: false
-                                        property bool caught: false
-                                        property real caughtX: x
-                                        property real caughtY: y
-                                        property real caughtHeight: height
-                                        property real resizeHeight: height
+                                    delegate: Calendar.HourlyIncidenceDelegate {
+                                        required property int index
 
-                                        Drag.active: mouseArea.drag.active
-                                        Drag.hotSpot.x: mouseArea.mouseX
-
-                                        // Drag reposition animations -- when the incidence goes to the correct cell of the hourly grid
-                                        Behavior on x {
-                                            enabled: repositionAnimationEnabled
-                                            NumberAnimation {
-                                                duration: Kirigami.Units.shortDuration
-                                                easing.type: Easing.OutCubic
-                                            }
-                                        }
-
-                                        Behavior on y {
-                                            enabled: repositionAnimationEnabled
-                                            NumberAnimation {
-                                                duration: Kirigami.Units.shortDuration
-                                                easing.type: Easing.OutCubic
-                                            }
-                                        }
-
-                                        Behavior on height {
-                                            enabled: repositionAnimationEnabled
-                                            NumberAnimation {
-                                                duration: Kirigami.Units.shortDuration
-                                                easing.type: Easing.OutCubic
-                                            }
-                                        }
-
-                                        states: [
-                                            State {
-                                                when: hourlyIncidenceDelegateBackgroundBackground.mouseArea.drag.active
-                                                ParentChange { target: hourlyIncidenceDelegateBackgroundBackground; parent: viewColumn.dragOverlay }
-                                                PropertyChanges { target: hourlyIncidenceDelegateBackgroundBackground; isOpenOccurrence: true }
-                                            },
-                                            State {
-                                                when: hourlyIncidenceResizer.mouseArea.drag.active
-                                                PropertyChanges { target: hourlyIncidenceDelegateBackgroundBackground; height: resizeHeight }
-                                            },
-                                            State {
-                                                when: hourlyIncidenceDelegateBackgroundBackground.caught
-                                                ParentChange { target: hourlyIncidenceDelegateBackgroundBackground; parent: viewColumn.dragOverlay }
-                                                PropertyChanges {
-                                                    target: hourlyIncidenceDelegateBackgroundBackground
-                                                    repositionAnimationEnabled: true
-                                                    x: caughtX
-                                                    y: caughtY
-                                                    height: caughtHeight
-                                                }
-                                            }
-                                        ]
-
-                                        Calendar.IncidenceDelegateBackground {
-                                            id: incidenceDelegateBackground
-                                            isOpenOccurrence: parent.isOpenOccurrence
-                                            isDark: viewColumn.isDark
-                                            calendarColors: modelData.calendarColors
-                                        }
-
-                                        ColumnLayout {
-                                            id: incidenceContents
-
-                                            readonly property color textColor: isOpenOccurrence ?
-                                                (Calendar.LabelUtils.isDarkColor(modelData.color) ? "white" : "black") :
-                                                Calendar.LabelUtils.getIncidenceLabelColor(modelData.color, viewColumn.isDark)
-                                            readonly property bool isTinyHeight: parent.height <= Kirigami.Units.gridUnit
-
-                                            clip: true
-
-                                            anchors {
-                                                fill: parent
-                                                leftMargin: Kirigami.Units.smallSpacing + incidenceDelegateBackground.contentInset
-                                                rightMargin: Kirigami.Units.smallSpacing
-                                                topMargin: !isTinyHeight ? Kirigami.Units.smallSpacing : 0
-                                                bottomMargin: !isTinyHeight ? Kirigami.Units.smallSpacing : 0
-                                            }
-
-                                            QQC2.Label {
-                                                Layout.fillWidth: true
-                                                Layout.fillHeight: true
-                                                text: modelData.text
-                                                horizontalAlignment: Text.AlignLeft
-                                                verticalAlignment: Text.AlignTop
-                                                wrapMode: Text.Wrap
-                                                elide: Text.ElideRight
-                                                font.pointSize: parent.isTinyHeight ? Kirigami.Theme.smallFont.pointSize :
-                                                    Kirigami.Theme.defaultFont.pointSize
-                                                font.weight: Font.Medium
-                                                font.strikeout: modelData.todoCompleted
-                                                renderType: Text.QtRendering
-                                                color: incidenceContents.textColor
-                                                Behavior on color { ColorAnimation { duration: Kirigami.Units.shortDuration; easing.type: Easing.OutCubic } }
-                                            }
-
-                                            RowLayout {
-                                                width: parent.width
-                                                visible: parent.height > Kirigami.Units.gridUnit * 3
-                                                Kirigami.Icon {
-                                                    id: incidenceIcon
-                                                    implicitWidth: Kirigami.Units.iconSizes.smallMedium
-                                                    implicitHeight: Kirigami.Units.iconSizes.smallMedium
-                                                    source: modelData.incidenceTypeIcon
-                                                    isMask: true
-                                                    color: incidenceContents.textColor
-                                                    Behavior on color { ColorAnimation { duration: Kirigami.Units.shortDuration; easing.type: Easing.OutCubic } }
-                                                    visible: parent.width > Kirigami.Units.gridUnit * 4
-                                                }
-                                                QQC2.Label {
-                                                    id: timeLabel
-                                                    Layout.fillWidth: true
-                                                    horizontalAlignment: Text.AlignRight
-                                                    // Zero-width space after the dash: when the tile is too
-                                                    // narrow for the whole range, the label wraps there
-                                                    // instead of in the middle of a time.
-                                                    text: modelData.startTime.toLocaleTimeString(Locale.NarrowFormat) + "–\u200B" + modelData.endTime.toLocaleTimeString(Locale.NarrowFormat)
-                                                    wrapMode: Text.Wrap
-                                                    renderType: Text.QtRendering
-                                                    color: incidenceContents.textColor
-                                                    Behavior on color { ColorAnimation { duration: Kirigami.Units.shortDuration; easing.type: Easing.OutCubic } }
-                                                    visible: parent.width > Kirigami.Units.gridUnit * 3
-                                                }
-                                            }
-                                        }
-
-                                        Calendar.IncidenceMouseArea {
-                                            id: mouseArea
-                                            preventStealing: !Kirigami.Settings.tabletMode && !Kirigami.Settings.isMobile
-                                            incidenceData: modelData
-                                            collectionId: modelData.collectionId
-
-                                            drag.target: !Kirigami.Settings.isMobile && !modelData.isReadOnly && viewColumn.dragDropEnabled ? parent : undefined
-                                            onReleased: parent.Drag.drop()
-
-                                            onViewClicked: Calendar.CalendarUiUtils.setUpView(modelData, hourlyIncidenceDelegateBackgroundBackground)
-                                            onDeleteClicked: Calendar.CalendarUiUtils.setUpDelete(incidencePtr, deleteDate, modelData)
-                                            onTodoCompletedClicked: Calendar.CalendarUiUtils.completeTodo(incidencePtr)
-                                        }
-
-                                        Calendar.ResizerSeparator {
-                                            id: hourlyIncidenceResizer
-                                            objectName: "endDtResizeMouseArea"
-                                            anchors.left: parent.left
-                                            anchors.leftMargin: hourlyIncidenceDelegateBackgroundBackground.radius
-                                            anchors.bottom: parent.bottom
-                                            anchors.right: parent.right
-                                            anchors.rightMargin: hourlyIncidenceDelegateBackgroundBackground.radius
-                                            height: 1
-                                            oversizeMouseAreaVertical: 2
-                                            z: Infinity
-                                            enabled: !Kirigami.Settings.isMobile && !modelData.isReadOnly && modelData.resizeable
-                                            unhoveredColor: "transparent"
-
-                                            onDragPositionChanged: parent.resizeHeight = Math.max(viewColumn.periodHeight, hourlyIncidenceDelegateBackgroundBackground.initialIncidenceHeight + changeY)
-                                        }
+                                        incidenceData: hourlyIncidencesRepeater.shownIncidences[index]
+                                        dragOverlay: viewColumn.dragOverlay
+                                        dragDropEnabled: viewColumn.dragDropEnabled
+                                        openOccurrenceId: viewColumn.openOccurrence?.incidenceId ?? ""
+                                        isDark: viewColumn.isDark
+                                        dayWidth: viewColumn.dayWidth
+                                        periodHeight: viewColumn.periodHeight
+                                        periodsPerHour: hourlyView.periodsPerHour
+                                        incidenceSpacing: viewColumn.incidenceSpacing
+                                        gridLineWidth: viewColumn.gridLineWidth
+                                        defaultFont: viewColumn.Kirigami.Theme.defaultFont
+                                        smallFont: viewColumn.Kirigami.Theme.smallFont
                                     }
                                 }
                             }
