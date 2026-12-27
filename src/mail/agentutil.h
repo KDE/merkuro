@@ -8,4 +8,5 @@
 namespace AgentUtil
 {
 [[nodiscard]] Akonadi::AgentInstance::List mailAgents(bool excludeMailTransport = true);
+[[nodiscard]] bool isMailOrFilterAgent(const Akonadi::AgentInstance &instance);
 }

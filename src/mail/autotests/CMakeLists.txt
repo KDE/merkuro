@@ -59,3 +59,9 @@ ecm_add_test(parentfindertest.cpp
     LINK_LIBRARIES merkuro_mail_static Qt::Test
     NAME_PREFIX "merkuro-mail-"
 )
+
+ecm_add_test(progressmodeltest.cpp ../progressmodel.cpp
+    TEST_NAME progressmodeltest
+    LINK_LIBRARIES KF6::I18n Qt::Test Qt::Qml
+    NAME_PREFIX "merkuro-mail-"
+)

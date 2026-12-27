@@ -459,23 +459,6 @@
             ]
         },
         {
-            "name": "libkdepim",
-            "config-opts": [
-                "-DBUILD_TESTING=OFF",
-                "-DCMAKE_BUILD_TYPE=RelWithDebInfo",
-                "-DBUILD_DESIGNERPLUGIN=OFF",
-                "-DUSE_UNITY_CMAKE_SUPPORT=ON"
-            ],
-            "buildsystem": "cmake-ninja",
-            "sources": [
-                {
-                    "type": "git",
-                    "url": "https://invent.kde.org/pim/libkdepim.git",
-                    "branch": "master"
-                }
-            ]
-        },
-        {
             "name": "akonadi-calendar",
             "config-opts": [
                 "-DBUILD_TESTING=OFF",

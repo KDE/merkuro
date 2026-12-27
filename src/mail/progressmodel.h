@@ -3,35 +3,33 @@
 
 #pragma once
 
-#include <Libkdepim/ProgressManager>
 #include <QAbstractListModel>
-#include <QObject>
 #include <qqmlregistration.h>
 
 namespace Akonadi::Quick
 {
+/*!
+ * \brief List of running tasks with their overall progress.
+ */
 class ProgressModel : public QAbstractListModel
 {
     Q_OBJECT
-    QML_ELEMENT
+    QML_ANONYMOUS
 
     // Properties useful for progress bar displaying overall progress status
     Q_PROPERTY(bool working READ working NOTIFY workingChanged)
     Q_PROPERTY(bool indeterminate READ indeterminate NOTIFY indeterminateChanged)
-    Q_PROPERTY(unsigned int progress READ progress NOTIFY progressChanged)
+    Q_PROPERTY(int progress READ progress NOTIFY progressChanged)
 
 public:
     enum Roles {
         ProgressRole = Qt::UserRole + 1,
         StatusRole,
-        CanBeCancelledRole,
-        UsesBusyIndicatorRole,
-        CryptoStatusRole,
         IdRole,
     };
     Q_ENUM(Roles)
 
-    explicit ProgressModel(QObject *const parent = nullptr);
+    explicit ProgressModel(QObject *parent = nullptr);
 
     [[nodiscard]] int rowCount(const QModelIndex &parent = {}) const override;
     [[nodiscard]] QVariant data(const QModelIndex &index, int role = Qt::DisplayRole) const override;
@@ -39,33 +37,37 @@ public:
 
     [[nodiscard]] bool working() const;
     [[nodiscard]] bool indeterminate() const;
-    [[nodiscard]] unsigned int progress() const;
+    [[nodiscard]] int progress() const;
+
+    /*!
+     * Adds the item \a id, or updates its status if it already exists.
+     */
+    void setItem(const QString &id, const QString &label, const QString &status);
+    void setItemProgress(const QString &id, int progress);
+    void removeItem(const QString &id);
 
     Q_INVOKABLE void cancelItem(const QString &itemId);
 
 Q_SIGNALS:
-    void showProgressView();
     void workingChanged();
     void indeterminateChanged();
     void progressChanged();
-
-public Q_SLOTS:
-    void slotProgressItemAdded(KPIM::ProgressItem *const item);
-    void slotProgressItemCompleted(KPIM::ProgressItem *const item);
-    void slotProgressItemProgress(KPIM::ProgressItem *const item, const unsigned int progress);
-    void slotProgressItemStatus(KPIM::ProgressItem *const item, const QString &status);
-    void slotProgressItemLabel(KPIM::ProgressItem *const item, const QString &label);
-    void slotProgressItemCryptoStatus(KPIM::ProgressItem *const item, const KPIM::ProgressItem::CryptoStatus cryptoStatus);
-    void slotProgressItemUsesBusyIndicator(KPIM::ProgressItem *const item, const bool usesBusyIndicator);
-
-private Q_SLOTS:
-    void slotItemProgressDataChanged(KPIM::ProgressItem *const item, const QList<int> &roles);
+    void cancelRequested(const QString &itemId);
 
 private:
+    struct Item {
+        QString id;
+        QString label;
+        QString status;
+        int progress = 0;
+    };
+
+    [[nodiscard]] int rowForId(const QString &id) const;
     void updateOverallProperties();
-    QList<KPIM::ProgressItem *> m_items;
+
+    QList<Item> m_items;
     bool m_working = false;
     bool m_indeterminate = false;
-    unsigned int m_progress = 0;
+    int m_progress = 0;
 };
 }

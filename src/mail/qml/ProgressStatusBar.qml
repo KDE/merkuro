@@ -21,9 +21,8 @@ RowLayout {
 
     onVisibleChanged: if (!visible) popupLoader.active = false
 
-    Mail.ProgressModel {
+    Mail.AgentProgressModel {
         id: progressModel
-        onShowProgressView: popupLoader.active = true
     }
 
     QQC2.ProgressBar {
@@ -78,8 +77,6 @@ RowLayout {
                         required property string display
                         required property string status
                         required property real progress
-                        required property bool usesBusyIndicator
-                        required property bool canBeCancelled
                         required property string itemId
 
                         anchors.left: parent.left
@@ -109,7 +106,6 @@ RowLayout {
                                 from: 0
                                 to: 100
                                 value: progressDelegate.progress
-                                indeterminate: progressDelegate.usesBusyIndicator
                             }
                             QQC2.Button {
                                 Layout.maximumHeight: itemProgressBar.implicitHeight
@@ -117,7 +113,6 @@ RowLayout {
                                 flat: true
                                 text: KI18n.i18n("Cancel")
                                 icon.name: "process-stop"
-                                visible: progressDelegate.canBeCancelled
                                 onClicked: progressModel.cancelItem(progressDelegate.itemId)
                             }
                         }

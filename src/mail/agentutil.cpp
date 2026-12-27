@@ -38,4 +38,9 @@ Akonadi::AgentInstance::List mailAgents(bool excludeMailTransport)
     }
     return agents;
 }
+
+bool isMailOrFilterAgent(const Akonadi::AgentInstance &instance)
+{
+    return instance.identifier() == "akonadi_mailfilter_agent"_L1 || isMailAgent(instance, true);
+}
 }

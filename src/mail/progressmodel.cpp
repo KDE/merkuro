@@ -3,82 +3,73 @@
 
 #include "progressmodel.h"
 
+#include <KLocalizedString>
+
+#include <algorithm>
+
 using namespace Akonadi::Quick;
-using namespace KPIM;
 using namespace Qt::Literals::StringLiterals;
-ProgressModel::ProgressModel(QObject *const parent)
+
+ProgressModel::ProgressModel(QObject *parent)
     : QAbstractListModel(parent)
 {
-    const auto pm = ProgressManager::instance();
-    connect(pm, &ProgressManager::progressItemAdded, this, &ProgressModel::slotProgressItemAdded);
-    connect(pm, &ProgressManager::progressItemCompleted, this, &ProgressModel::slotProgressItemCompleted);
-    connect(pm, &ProgressManager::progressItemProgress, this, &ProgressModel::slotProgressItemProgress);
-    connect(pm, &ProgressManager::progressItemStatus, this, &ProgressModel::slotProgressItemStatus);
-    connect(pm, &ProgressManager::progressItemLabel, this, &ProgressModel::slotProgressItemLabel);
-    connect(pm, &ProgressManager::progressItemCryptoStatus, this, &ProgressModel::slotProgressItemCryptoStatus);
-    connect(pm, &ProgressManager::progressItemUsesBusyIndicator, this, &ProgressModel::slotProgressItemUsesBusyIndicator);
-    connect(pm, &ProgressManager::showProgressDialog, this, &ProgressModel::showProgressView);
 }
 
-void ProgressModel::slotProgressItemAdded(KPIM::ProgressItem *const item)
+void ProgressModel::setItem(const QString &id, const QString &label, const QString &status)
 {
-    beginInsertRows(QModelIndex(), rowCount(), rowCount());
-    m_items.append(item);
-    endInsertRows();
+    const auto row = rowForId(id);
+    if (row == -1) {
+        beginInsertRows({}, m_items.count(), m_items.count());
+        m_items.append({.id = id, .label = label, .status = status});
+        endInsertRows();
+        updateOverallProperties();
+        return;
+    }
+
+    if (m_items[row].status != status) {
+        m_items[row].status = status;
+        Q_EMIT dataChanged(index(row), index(row), {StatusRole});
+    }
+}
+
+void ProgressModel::setItemProgress(const QString &id, int progress)
+{
+    const auto row = rowForId(id);
+    if (row == -1 || progress < 0 || m_items[row].progress == progress) {
+        return;
+    }
+    m_items[row].progress = progress;
+    Q_EMIT dataChanged(index(row), index(row), {ProgressRole});
     updateOverallProperties();
 }
 
-void ProgressModel::slotProgressItemCompleted(KPIM::ProgressItem *const item)
+void ProgressModel::removeItem(const QString &id)
 {
-    const auto row = m_items.indexOf(item);
+    const auto row = rowForId(id);
     if (row == -1) {
         return;
     }
-    beginRemoveRows(QModelIndex(), row, row);
+    beginRemoveRows({}, row, row);
     m_items.removeAt(row);
     endRemoveRows();
     updateOverallProperties();
 }
 
-void ProgressModel::slotProgressItemProgress(KPIM::ProgressItem *const item, const unsigned int progress)
+void ProgressModel::cancelItem(const QString &itemId)
 {
-    Q_UNUSED(progress)
-    slotItemProgressDataChanged(item, {ProgressRole});
-}
-
-void ProgressModel::slotProgressItemStatus(KPIM::ProgressItem *const item, const QString &status)
-{
-    Q_UNUSED(status)
-    slotItemProgressDataChanged(item, {StatusRole});
-}
-
-void ProgressModel::slotProgressItemLabel(KPIM::ProgressItem *const item, const QString &label)
-{
-    Q_UNUSED(label)
-    slotItemProgressDataChanged(item, {Qt::DisplayRole});
-}
-
-void ProgressModel::slotProgressItemCryptoStatus(KPIM::ProgressItem *const item, const KPIM::ProgressItem::CryptoStatus cryptoStatus)
-{
-    Q_UNUSED(cryptoStatus)
-    slotItemProgressDataChanged(item, {CryptoStatusRole});
-}
-
-void ProgressModel::slotProgressItemUsesBusyIndicator(KPIM::ProgressItem *const item, const bool usesBusyIndicator)
-{
-    Q_UNUSED(usesBusyIndicator)
-    slotItemProgressDataChanged(item, {UsesBusyIndicatorRole});
-}
-
-void ProgressModel::slotItemProgressDataChanged(KPIM::ProgressItem *const item, const QList<int> &roles)
-{
-    const auto row = m_items.indexOf(item);
+    const auto row = rowForId(itemId);
     if (row == -1) {
         return;
     }
-    const auto idx = index(row);
-    Q_EMIT dataChanged(idx, idx, roles);
-    updateOverallProperties();
+    m_items[row].status = i18nc("@info:status", "Aborting…");
+    Q_EMIT dataChanged(index(row), index(row), {StatusRole});
+    Q_EMIT cancelRequested(itemId);
+}
+
+int ProgressModel::rowForId(const QString &id) const
+{
+    const auto it = std::ranges::find(m_items, id, &Item::id);
+    return it == m_items.cend() ? -1 : static_cast<int>(std::distance(m_items.cbegin(), it));
 }
 
 int ProgressModel::rowCount(const QModelIndex &parent) const
@@ -93,22 +84,16 @@ QVariant ProgressModel::data(const QModelIndex &index, int role) const
 {
     Q_ASSERT(checkIndex(index, QAbstractItemModel::CheckIndexOption::IndexIsValid));
 
-    const auto item = m_items.at(index.row());
+    const auto &item = m_items.at(index.row());
     switch (role) {
     case Qt::DisplayRole:
-        return item->label();
+        return item.label;
     case ProgressRole:
-        return item->progress();
+        return item.progress;
     case StatusRole:
-        return item->status();
-    case CanBeCancelledRole:
-        return item->canBeCanceled();
-    case UsesBusyIndicatorRole:
-        return item->usesBusyIndicator();
-    case CryptoStatusRole:
-        return item->cryptoStatus();
+        return item.status;
     case IdRole:
-        return item->id();
+        return item.id;
     default:
         return {};
     }
@@ -120,9 +105,6 @@ QHash<int, QByteArray> ProgressModel::roleNames() const
     rolenames.insert({
         {ProgressRole, "progress"_ba},
         {StatusRole, "status"_ba},
-        {CanBeCancelledRole, "canBeCancelled"_ba},
-        {UsesBusyIndicatorRole, "usesBusyIndicator"_ba},
-        {CryptoStatusRole, "cryptoStatus"_ba},
         {IdRole, "itemId"_ba},
     });
     return rolenames;
@@ -138,7 +120,7 @@ bool ProgressModel::indeterminate() const
     return m_indeterminate;
 }
 
-unsigned int ProgressModel::progress() const
+int ProgressModel::progress() const
 {
     return m_progress;
 }
@@ -158,27 +140,12 @@ void ProgressModel::updateOverallProperties()
     }
 
     if (working && !indeterminate) {
-        const auto item = m_items.constFirst();
-        const auto progress = item != nullptr ? item->progress() : 0;
+        const auto progress = m_items.constFirst().progress;
         if (m_progress != progress) {
             m_progress = progress;
             Q_EMIT progressChanged();
         }
     }
-}
-
-void ProgressModel::cancelItem(const QString &itemId)
-{
-    const auto item = std::find_if(m_items.begin(), m_items.end(), [itemId](const KPIM::ProgressItem *const item) {
-        return item->id() == itemId;
-    });
-
-    if (item == m_items.end()) {
-        qWarning() << "ProgressModel::cancelItem: item not found";
-        return;
-    }
-
-    (*item)->cancel();
 }
 
 #include "moc_progressmodel.cpp"

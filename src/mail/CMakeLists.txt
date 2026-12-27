@@ -5,6 +5,8 @@ add_subdirectory(sieve)
 add_subdirectory(settings)
 
 set(merkuro_mail_SRCS
+    agentprogressmodel.cpp
+    agentprogressmodel.h
     agentutil.cpp
     agentutil.h
     entitycollectionorderproxymodel.cpp
@@ -117,7 +119,6 @@ target_link_libraries(merkuro_mail_static
         KPim6::Libkleo
         QGpgmeQt6
         KF6::CalendarCore
-        KPim6::Libkdepim
         KPim6::MimeTreeParserCore
         KF6::XmlGui
         KF6::Codecs

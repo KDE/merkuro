@@ -28,7 +28,6 @@
 #include <KNotification>
 #include <KSharedConfig>
 
-#include <Libkdepim/ProgressManager>
 #include <QString>
 #include <algorithm>
 #include <array>
@@ -68,17 +67,6 @@ MailKernel::MailKernel(QObject *parent)
     connect(mEntityTreeModel, &Akonadi::EntityTreeModel::errorOccurred, this, &MailKernel::errorOccurred);
 
     connect(Akonadi::AgentManager::self(), &Akonadi::AgentManager::instanceStatusChanged, this, &MailKernel::slotInstanceStatusChanged);
-    connect(Akonadi::AgentManager::self(), &Akonadi::AgentManager::instanceProgressChanged, this, [](const Akonadi::AgentInstance &instance) {
-        const auto item = KPIM::ProgressManager::instance()->progressItem(instance.identifier());
-        if (item && instance.progress() >= 0) {
-            item->setProgress(instance.progress());
-        }
-    });
-    connect(Akonadi::AgentManager::self(), &Akonadi::AgentManager::instanceRemoved, this, [](const Akonadi::AgentInstance &instance) {
-        if (const auto item = KPIM::ProgressManager::instance()->progressItem(instance.identifier())) {
-            item->setComplete();
-        }
-    });
 }
 
 MailKernel::~MailKernel() = default;
@@ -211,33 +199,7 @@ Akonadi::ChangeRecorder *MailKernel::changeRecorder() const
 
 void MailKernel::slotInstanceStatusChanged(const Akonadi::AgentInstance &instance)
 {
-    const auto isMailInstance = instance.identifier() == QLatin1StringView("akonadi_mailfilter_agent") || AgentUtil::mailAgents().contains(instance);
-
-    if (!isMailInstance) {
-        return;
-    }
-
-    const auto progressManager = KPIM::ProgressManager::instance();
-    auto progress = progressManager->progressItem(instance.identifier());
-
-    if (instance.status() != Akonadi::AgentInstance::Running && progress) {
-        progress->setComplete();
-    }
-
-    // TODO: Crypto stuff
-    if (instance.status() == Akonadi::AgentInstance::Running) {
-        if (progress) {
-            progress->setStatus(instance.statusMessage());
-            return;
-        }
-        progress =
-            progressManager->createProgressItem(nullptr, instance.identifier(), instance.name(), instance.statusMessage(), true, KPIM::ProgressItem::Unknown);
-        progress->setTypeProgressItem(0);
-        progress->setProperty("AgentIdentifier", instance.identifier());
-        connect(progress, &KPIM::ProgressItem::progressItemCanceled, this, [instance] {
-            instance.abortCurrentTask();
-        });
-    } else if (instance.status() == Akonadi::AgentInstance::Broken) {
+    if (instance.status() == Akonadi::AgentInstance::Broken && AgentUtil::isMailOrFilterAgent(instance)) {
         const QString summary = i18n("Resource %1 is broken.\n%2", instance.name(), instance.statusMessage());
         KNotification::event(u"akonadi-resource-broken"_s, {}, summary, u"merkuro-mail"_s, KNotification::CloseOnTimeout);
     }
