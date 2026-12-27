@@ -216,6 +216,12 @@ endif()
 add_executable(merkuro-calendar
     main.cpp
 )
+if(APPLE)
+    set_target_properties(merkuro-calendar PROPERTIES
+        MACOSX_BUNDLE_BUNDLE_NAME "Merkuro Calendar"
+        MACOSX_BUNDLE_GUI_IDENTIFIER "org.kde.merkuro.calendar"
+    )
+endif()
 target_link_libraries(merkuro-calendar
     PRIVATE
         merkuro_calendar_staticplugin
