@@ -21,6 +21,8 @@
 #include <QCryptographicHash>
 #include <QItemSelectionModel>
 
+#include <algorithm>
+
 using namespace Qt::Literals::StringLiterals;
 using namespace MessageList;
 
@@ -72,6 +74,14 @@ QString StorageModel::id() const
 
     ids.sort();
     return ids.join(u':');
+}
+
+bool StorageModel::isFetching() const
+{
+    const auto indexes = mSelectionModel->selectedIndexes();
+    return std::any_of(indexes.cbegin(), indexes.cend(), [](const QModelIndex &index) {
+        return index.data(Akonadi::EntityTreeModel::FetchStateRole).toInt() == Akonadi::EntityTreeModel::FetchingState;
+    });
 }
 
 int StorageModel::rowCount() const

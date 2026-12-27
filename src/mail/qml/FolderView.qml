@@ -138,6 +138,9 @@ Kirigami.ScrollablePage {
 
     ListView {
         id: mails
+
+        readonly property bool loading: count === 0 && mailModel.loading && mailModel.folderName !== "" && root.searchString.length === 0
+
         model: mailsModel
         reuseItems: true
         currentIndex: -1
@@ -324,9 +327,23 @@ Kirigami.ScrollablePage {
 
         Kirigami.PlaceholderMessage {
             anchors.centerIn: parent
-            visible: mails.count === 0 && !mailboxSelected.visible
+            visible: mails.count === 0 && !mailboxSelected.visible && !mails.loading
             text: KI18n.i18n("Mailbox is empty")
             icon.name: "mail-folder-inbox"
+        }
+
+        Timer {
+            id: loadingTimer
+            // Most folders load faster than this, don't flash the message for them
+            interval: 300
+            running: mails.loading
+        }
+
+        // No progress bar: it stutters while the messages are threaded
+        Kirigami.PlaceholderMessage {
+            anchors.centerIn: parent
+            visible: mails.loading && !loadingTimer.running
+            text: KI18n.i18nc("@info:placeholder", "Loading…")
         }
 
         section {

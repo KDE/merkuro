@@ -161,6 +161,11 @@ void ThreadingCache::addItemToCache(MessageItem *mi)
     }
 }
 
+void ThreadingCache::clearItems()
+{
+    mItemCache.clear();
+}
+
 void ThreadingCache::updateParent(MessageItem *mi, MessageItem *parent)
 {
     if (mEnabled) {

@@ -51,6 +51,11 @@ public:
      */
     [[nodiscard]] QString id() const;
 
+    /*!
+     * Returns whether Akonadi is still fetching the messages of the selected collections.
+     */
+    [[nodiscard]] bool isFetching() const;
+
     [[nodiscard]] int rowCount() const;
     [[nodiscard]] Akonadi::Item::Id itemIdForRow(int row) const;
 

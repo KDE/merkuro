@@ -27,6 +27,10 @@ public:
     void save();
 
     void addItemToCache(MessageItem *mi);
+    /*!
+     * Forgets the items, which are about to be deleted, but keeps the known parents.
+     */
+    void clearItems();
 
     void updateParent(MessageItem *mi, MessageItem *parent);
 

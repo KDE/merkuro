@@ -62,6 +62,11 @@ public:
      */
     void setThreading(Threading threading);
 
+    /*!
+     * Returns whether the messages of the folder are being fetched or threaded for the first time.
+     */
+    [[nodiscard]] bool isLoading() const;
+
     // Mandatory QAbstractItemModel interface.
 
     int columnCount(const QModelIndex &parent = QModelIndex()) const override;
@@ -71,6 +76,15 @@ public:
     QModelIndex parent(const QModelIndex &index) const override;
     int rowCount(const QModelIndex &parent = QModelIndex()) const override;
     Qt::ItemFlags flags(const QModelIndex &index) const override;
+
+Q_SIGNALS:
+    void loadingChanged();
+
+protected:
+    /*!
+     * Must be called when other collections are selected, to wait until their messages are fetched.
+     */
+    void collectionsChanged();
 
 private:
     /*!

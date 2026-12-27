@@ -48,8 +48,12 @@ void MailPresentationModel::setCollectionSelectionModel(QItemSelectionModel *col
         return;
     }
 
+    if (m_collectionSelectionModel) {
+        disconnect(m_collectionSelectionModel, &QItemSelectionModel::selectionChanged, this, &MailPresentationModel::collectionsChanged);
+    }
     m_collectionSelectionModel = collectionSelectionModel;
     if (collectionSelectionModel) {
+        connect(collectionSelectionModel, &QItemSelectionModel::selectionChanged, this, &MailPresentationModel::collectionsChanged);
         connect(collectionSelectionModel, &QObject::destroyed, this, &MailPresentationModel::rebuildStorageModel);
     }
     rebuildStorageModel();

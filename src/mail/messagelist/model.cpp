@@ -296,6 +296,37 @@ void Model::setThreading(Threading threading)
     d->mThreading = threading;
 }
 
+bool Model::isLoading() const
+{
+    return d->mLoading;
+}
+
+void Model::collectionsChanged()
+{
+    d->mOpenTimer.start();
+    // The fetch only starts once the selection change was handled
+    d->mFillStepTimer.start(0);
+}
+
+void ModelPrivate::setLoading(bool loading)
+{
+    if (mLoading == loading) {
+        return;
+    }
+    mLoading = loading;
+    Q_EMIT q->loadingChanged();
+}
+
+bool ModelPrivate::waitForFetch() const
+{
+    // Akonadi delivers large folders in a few batches, the oldest messages first. Threading them all
+    // at once is a lot faster than inserting the later ones in the view. Don't wait for slow fetches.
+    constexpr auto maximumWait = 2s;
+    return mRootItem->childItemCount() == 0
+        && (mViewItemJobs.isEmpty() || (mModelForItemFunctions && mOpenTimer.isValid() && mOpenTimer.durationElapsed() < maximumWait))
+        && mStorageModel->isFetching();
+}
+
 int Model::columnCount(const QModelIndex &parent) const
 {
     if (parent.column() > 0) {
@@ -463,6 +494,7 @@ void ModelPrivate::clear()
     clearUnassignedMessageLists();
     clearOrphanChildrenHash();
     mParentFinder.clear();
+    mThreadingCache.clearItems();
     mViewItemJobStepChunkTimeout = 100;
     mViewItemJobStepIdleInterval = 10;
     mViewItemJobStepMessageCheckCount = 10;
@@ -470,6 +502,7 @@ void ModelPrivate::clear()
     mRootItem->killAllChildItems();
 
     q->endResetModel();
+    setLoading(false);
 }
 
 void Model::setStorageModel(StorageModel *storageModel)
@@ -567,7 +600,7 @@ void Model::setStorageModel(StorageModel *storageModel)
     // The job is still processed in timed chunks so the UI stays responsive.
     d->mViewItemJobs.append(new ViewItemJob(0, d->mStorageModel->rowCount() - 1, 150, 30, 30, true));
 
-    d->mLoading = true;
+    d->setLoading(true);
 
     d->viewItemJobStep();
 }
@@ -1684,13 +1717,19 @@ void ModelPrivate::viewItemJobStep()
         return; // nothing more to do
     }
 
+    if (waitForFetch()) {
+        setLoading(true);
+        mFillStepTimer.start(50ms);
+        return;
+    }
+
     switch (viewItemJobStepInternal()) {
     case ViewItemJobInterrupted:
         mFillStepTimer.start(mViewItemJobStepIdleInterval); // this is a single shot timer connected to viewItemJobStep()
         break;
     case ViewItemJobCompleted:
         Q_ASSERT(mModelForItemFunctions); // UI must be no (longer) disconnected in this state
-        mLoading = false;
+        setLoading(false);
         break;
     }
 }
@@ -1806,8 +1845,13 @@ void ModelPrivate::slotStorageModelRowsInserted(const QModelIndex &parent, int f
     }
 
     if (newJobNeeded) {
-        auto job = new ViewItemJob(from, to, 100, 50, 10);
-        mViewItemJobs.append(job);
+        if (mViewItemJobs.isEmpty() && mRootItem->childItemCount() == 0) {
+            // Nothing is shown yet: fill the model like in setStorageModel()
+            mViewItemJobs.append(new ViewItemJob(from, to, 150, 30, 30, true));
+            setLoading(true);
+        } else {
+            mViewItemJobs.append(new ViewItemJob(from, to, 100, 50, 10));
+        }
     }
 
     if (!mFillStepTimer.isActive()) {
@@ -1847,7 +1891,8 @@ void ModelPrivate::slotStorageModelRowsRemoved(const QModelIndex &parent, int fr
 
     int jobCount = mViewItemJobs.count();
 
-    if (mStorageModel && jobCount == 0 && mStorageModel->rowCount() == 0) {
+    if (mStorageModel && mStorageModel->rowCount() == 0) {
+        // Also drops the pending jobs, when switching to another folder while this one loads
         clear();
         return;
     }

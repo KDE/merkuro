@@ -11,6 +11,7 @@
 #include "model.h"
 #include "parentfinder.h"
 #include "threadingcache.h"
+#include <QElapsedTimer>
 #include <QHash>
 #include <QMultiHash>
 #include <QTimer>
@@ -79,6 +80,13 @@ public:
     void slotStorageModelRowsRemoved(const QModelIndex &parent, int from, int to);
     void slotStorageModelDataChanged(const QModelIndex &fromIndex, const QModelIndex &toIndex);
     void slotStorageModelLayoutChanged();
+
+    void setLoading(bool loading);
+
+    /*!
+     * Returns whether to wait for more messages before filling the empty model.
+     */
+    [[nodiscard]] bool waitForFetch() const;
 
     Model *const q;
 
@@ -160,6 +168,11 @@ public:
      * Please note that this is NOT set for later jobs: only for the first (possibly huge) one.
      */
     bool mLoading;
+
+    /*!
+     * Time since the folder was opened.
+     */
+    QElapsedTimer mOpenTimer;
 
     /**
      * This pointer is passed to the MessageItem functions that insert children.

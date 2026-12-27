@@ -218,9 +218,20 @@ public:
         return indexForItemId(id).data(MailPresentationModel::ThreadSectionDateRole).toString();
     }
 
+    void setFetching(bool fetching)
+    {
+        mCollection->setData(fetching ? Akonadi::EntityTreeModel::FetchingState : Akonadi::EntityTreeModel::IdleState,
+                             Akonadi::EntityTreeModel::FetchStateRole);
+    }
+
     void select()
     {
         mSelection.select(mSource.index(0, 0), QItemSelectionModel::ClearAndSelect | QItemSelectionModel::Rows);
+    }
+
+    void deselect()
+    {
+        mSelection.clearSelection();
     }
 
     // Serializes the tree as "id(child,child)" with siblings separated by spaces.
@@ -312,6 +323,59 @@ private Q_SLOTS:
         QTRY_COMPARE(fixture.tree(), u"1 2"_s);
         QCOMPARE(fixture.indexForItemId(1).data(MailPresentationModel::TitleRole).toString(), u"No Subject"_s);
         QCOMPARE(fixture.indexForItemId(2).data(MailPresentationModel::TitleRole).toString(), u"Topic"_s);
+    }
+
+    void fetchedBatchesAppearAtOnce()
+    {
+        Fixture fixture(Threading::PerfectReferencesAndSubject);
+        QAbstractItemModelTester tester(&fixture.model, QAbstractItemModelTester::FailureReportingMode::Fatal);
+        fixture.setFetching(true);
+        fixture.select();
+        QTRY_VERIFY(fixture.model.isLoading());
+
+        QSignalSpy insertSpy(&fixture.model, &QAbstractItemModel::rowsInserted);
+        fixture.add({{1, "a@example.org", "Topic", "Mon, 01 Jun 2026 10:00:00 +0000"}});
+        QTest::qWait(150);
+        QCOMPARE(fixture.model.rowCount(), 0);
+        fixture.add({{2, "b@example.org", "Re: Topic", "Mon, 01 Jun 2026 12:00:00 +0000", "a@example.org"}});
+        fixture.setFetching(false);
+        QTRY_COMPARE(fixture.tree(), u"1(2)"_s);
+        QCOMPARE(insertSpy.count(), 0);
+        QVERIFY(!fixture.model.isLoading());
+
+        // Messages arriving later are inserted, to keep the scroll position
+        fixture.add({{3, "c@example.org", "Other", "Mon, 01 Jun 2026 13:00:00 +0000"}});
+        QTRY_COMPARE(fixture.tree(), u"3 1(2)"_s);
+        QCOMPARE(insertSpy.count(), 1);
+    }
+
+    void emptyFolderStopsLoading()
+    {
+        Fixture fixture(Threading::PerfectReferencesAndSubject);
+        fixture.setFetching(true);
+        fixture.select();
+        QTRY_VERIFY(fixture.model.isLoading());
+        fixture.setFetching(false);
+        QTRY_VERIFY(!fixture.model.isLoading());
+        QCOMPARE(fixture.model.rowCount(), 0);
+    }
+
+    void selectingFolderAgainRebuildsThreads()
+    {
+        Fixture fixture(Threading::PerfectReferencesAndSubject);
+        QAbstractItemModelTester tester(&fixture.model, QAbstractItemModelTester::FailureReportingMode::Fatal);
+        // The parents come after their replies
+        fixture.add({
+            {1, "c@example.org", "Re: Topic", "Mon, 01 Jun 2026 13:00:00 +0000", "b@example.org"},
+            {2, "b@example.org", "Re: Topic", "Mon, 01 Jun 2026 12:00:00 +0000", "a@example.org"},
+            {3, "a@example.org", "Topic", "Mon, 01 Jun 2026 10:00:00 +0000"},
+        });
+        for (int i = 0; i < 3; ++i) {
+            fixture.select();
+            QTRY_COMPARE(fixture.tree(), u"3(2(1))"_s);
+            fixture.deselect();
+            QTRY_COMPARE(fixture.model.rowCount(), 0);
+        }
     }
 
     void refillResetsModel()

@@ -30,6 +30,7 @@ class MailPresentationModel : public MessageList::Model, public AbstractMailMode
     Q_PROPERTY(
         QItemSelectionModel *collectionSelectionModel READ collectionSelectionModel WRITE setCollectionSelectionModel NOTIFY collectionSelectionModelChanged)
     Q_PROPERTY(Threading threading READ threading WRITE setThreading NOTIFY threadingChanged)
+    Q_PROPERTY(bool loading READ isLoading NOTIFY loadingChanged)
 
 public:
     enum Threading {
