@@ -18,6 +18,10 @@ public:
 Q_SIGNALS:
     void createNewMail();
     void checkMail();
+    void goToNextMessage();
+    void goToPreviousMessage();
+    void goToNextUnreadMessage();
+    void goToPreviousUnreadMessage();
 
     void errorOccurred(const QString &error);
 

@@ -30,6 +30,12 @@ ecm_add_test(subjectutiltest.cpp ../subjectutil.cpp
     NAME_PREFIX "merkuro-mail-"
 )
 
+ecm_add_test(mailactionstest.cpp
+    TEST_NAME mailactionstest
+    LINK_LIBRARIES merkuro_mail_static Qt::Test
+    NAME_PREFIX "merkuro-mail-"
+)
+
 ecm_add_test(mailapplicationtest.cpp
     TEST_NAME mailapplicationtest
     LINK_LIBRARIES merkuro_mail_static Qt::Test

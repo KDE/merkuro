@@ -48,17 +48,20 @@ private Q_SLOTS:
                 }
             }
         }
+        QCOMPARE(seen.value(QKeySequence(Qt::Key_N)), u"go_next_message"_s);
         QCOMPARE(seen.value(QKeySequence(Qt::Key_R)), u"mail_reply"_s);
     }
 
     void shortcutsAreConfigurable()
     {
-        KSharedConfig::openConfig()->group(u"Shortcuts"_s).writeEntry("mail_forward", u"J"_s);
+        KSharedConfig::openConfig()->group(u"Shortcuts"_s).writeEntry("go_next_message", u"J"_s);
 
         MailApplication application;
-        QCOMPARE(application.action(u"mail_forward"_s)->shortcuts(), QList<QKeySequence>{QKeySequence(Qt::Key_J)});
+        QCOMPARE(application.action(u"go_next_message"_s)->shortcuts(), QList<QKeySequence>{QKeySequence(Qt::Key_J)});
 
         // The other actions keep their default shortcuts.
+        const QList<QKeySequence> previous{QKeySequence(Qt::Key_P), QKeySequence(Qt::Key_Left)};
+        QCOMPARE(application.action(u"go_prev_message"_s)->shortcuts(), previous);
         QCOMPARE(application.action(u"mail_reply"_s)->shortcut(), QKeySequence(Qt::Key_R));
     }
 };

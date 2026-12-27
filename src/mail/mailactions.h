@@ -51,6 +51,22 @@ public:
 
     Q_INVOKABLE QList<Akonadi::Item> selectionToItems() const;
 
+    /*!
+     * Returns the row of the first unread message after \a row, or -1 if there is none.
+     *
+     * Collapsed threads are searched too, and expanded when they contain the message.
+     * Start from the beginning of the list if \a row is -1.
+     */
+    Q_INVOKABLE int nextUnreadRow(int row);
+
+    /*!
+     * Returns the row of the first unread message before \a row, or -1 if there is none.
+     *
+     * Start from the end of the list if \a row is -1.
+     * \sa nextUnreadRow()
+     */
+    Q_INVOKABLE int previousUnreadRow(int row);
+
 Q_SIGNALS:
     void selectionModelChanged();
     void mailApplicationChanged();
@@ -64,6 +80,7 @@ Q_SIGNALS:
 
 private:
     void modifyStatus(const std::function<Akonadi::MessageStatus(Akonadi::MessageStatus)> &f);
+    int findUnreadRow(int row, QModelIndex (*advance)(const QAbstractItemModel *, const QModelIndex &));
     void slotTrash();
     void slotDelete();
     void prepareComposer(const Akonadi::Item &item, bool forward, bool replyAll = false);

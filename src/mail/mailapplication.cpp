@@ -85,6 +85,24 @@ void MailApplication::setupActions()
     action = new QAction(QIcon::fromTheme(u"mail-queue"_s), i18nc("@action", "Reschedule"), this);
     mainCollection()->addAction("mail_reschedule"_L1, action);
 
+    action = mainCollection()->addAction("go_next_message"_L1, this, &MailApplication::goToNextMessage);
+    action->setText(i18nc("@action", "Next Message"));
+    mainCollection()->setDefaultShortcuts(action, {QKeySequence(Qt::Key_N), QKeySequence(Qt::Key_Right)});
+
+    action = mainCollection()->addAction("go_prev_message"_L1, this, &MailApplication::goToPreviousMessage);
+    action->setText(i18nc("@action", "Previous Message"));
+    mainCollection()->setDefaultShortcuts(action, {QKeySequence(Qt::Key_P), QKeySequence(Qt::Key_Left)});
+
+    action = mainCollection()->addAction("go_next_unread_message"_L1, this, &MailApplication::goToNextUnreadMessage);
+    action->setText(i18nc("@action", "Next Unread Message"));
+    action->setIcon(QIcon::fromTheme(u"go-next-symbolic"_s));
+    mainCollection()->setDefaultShortcuts(action, {QKeySequence(Qt::Key_Plus), QKeySequence(Qt::Key_Plus | Qt::KeypadModifier)});
+
+    action = mainCollection()->addAction("go_prev_unread_message"_L1, this, &MailApplication::goToPreviousUnreadMessage);
+    action->setText(i18nc("@action", "Previous Unread Message"));
+    action->setIcon(QIcon::fromTheme(u"go-previous-symbolic"_s));
+    mainCollection()->setDefaultShortcuts(action, {QKeySequence(Qt::Key_Minus), QKeySequence(Qt::Key_Minus | Qt::KeypadModifier)});
+
     readSettings();
 }
 

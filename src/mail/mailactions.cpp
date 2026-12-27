@@ -22,6 +22,7 @@
 #include <KMime/Message>
 
 #include <KAuthorized>
+#include <KDescendantsProxyModel>
 #include <KLocalizedString>
 #include <KWindowSystem>
 #include <QDBusConnection>
@@ -38,6 +39,42 @@
 #include <utility>
 
 using namespace Qt::StringLiterals;
+
+namespace
+{
+// An invalid index stands for both ends of the tree.
+QModelIndex indexBelow(const QAbstractItemModel *model, const QModelIndex &index)
+{
+    if (model->rowCount(index) > 0) {
+        return model->index(0, 0, index);
+    }
+    for (auto ancestor = index; ancestor.isValid(); ancestor = ancestor.parent()) {
+        if (const auto sibling = ancestor.siblingAtRow(ancestor.row() + 1); sibling.isValid()) {
+            return sibling;
+        }
+    }
+    return {};
+}
+
+QModelIndex indexAbove(const QAbstractItemModel *model, const QModelIndex &index)
+{
+    if (index.isValid() && index.row() == 0) {
+        return index.parent();
+    }
+    auto above = index.isValid() ? index.siblingAtRow(index.row() - 1) : QModelIndex();
+    while (const auto count = model->rowCount(above)) {
+        above = model->index(count - 1, 0, above);
+    }
+    return above;
+}
+
+bool isUnread(const QModelIndex &index)
+{
+    Akonadi::MessageStatus status;
+    status.setStatusFromFlags(index.data(Akonadi::EntityTreeModel::ItemRole).value<Akonadi::Item>().flags());
+    return !status.isRead();
+}
+}
 
 MailActions::MailActions(QObject *parent)
     : QObject(parent)
@@ -126,6 +163,42 @@ QList<Akonadi::Item> MailActions::selectionToItems() const
         }
     }
     return items;
+}
+
+int MailActions::nextUnreadRow(int row)
+{
+    return findUnreadRow(row, indexBelow);
+}
+
+int MailActions::previousUnreadRow(int row)
+{
+    return findUnreadRow(row, indexAbove);
+}
+
+int MailActions::findUnreadRow(int row, QModelIndex (*advance)(const QAbstractItemModel *, const QModelIndex &))
+{
+    const auto proxy = m_selectionModel ? qobject_cast<KDescendantsProxyModel *>(m_selectionModel->model()) : nullptr;
+    if (!proxy || !proxy->sourceModel()) {
+        return -1;
+    }
+
+    const auto model = proxy->sourceModel();
+    auto index = advance(model, proxy->mapToSource(proxy->index(row, 0)));
+    while (index.isValid() && !isUnread(index)) {
+        index = advance(model, index);
+    }
+    if (!index.isValid()) {
+        return -1;
+    }
+
+    QModelIndexList ancestors;
+    for (auto parent = index.parent(); parent.isValid(); parent = parent.parent()) {
+        ancestors.prepend(parent);
+    }
+    for (const auto &ancestor : std::as_const(ancestors)) {
+        proxy->expandSourceIndex(ancestor);
+    }
+    return proxy->mapFromSource(index).row();
 }
 
 void MailActions::setMailApplication(MailApplication *mailApplication)

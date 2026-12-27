@@ -59,6 +59,56 @@ Kirigami.ScrollablePage {
         expandsByDefault: false
     }
 
+    function openRow(row: int): void {
+        if (row === -1) {
+            return;
+        }
+        mails.currentIndex = row;
+        // Jump instead of scrolling through all the messages in between
+        mails.positionViewAtIndex(row, ListView.Contain);
+    }
+
+    Connections {
+        target: MailApplication
+
+        function onGoToNextMessage(): void {
+            mails.incrementCurrentIndex();
+        }
+
+        function onGoToPreviousMessage(): void {
+            mails.decrementCurrentIndex();
+        }
+
+        function onGoToNextUnreadMessage(): void {
+            root.openRow(mailActions.nextUnreadRow(mails.currentIndex));
+        }
+
+        function onGoToPreviousUnreadMessage(): void {
+            root.openRow(mailActions.previousUnreadRow(mails.currentIndex));
+        }
+    }
+
+    component NavigationAction: Kirigami.Action {
+        // Another page covers the list when there is more than one layer
+        enabled: root.appWindow?.pageStack.layers.depth === 1
+    }
+
+    // Never shown, only there to activate the shortcuts
+    readonly property list<Kirigami.Action> navigationActions: [
+        NavigationAction {
+            fromQAction: MailApplication.action("go_next_message")
+        },
+        NavigationAction {
+            fromQAction: MailApplication.action("go_prev_message")
+        },
+        NavigationAction {
+            fromQAction: MailApplication.action("go_next_unread_message")
+        },
+        NavigationAction {
+            fromQAction: MailApplication.action("go_prev_unread_message")
+        }
+    ]
+
     actions: [
         Kirigami.Action {
             icon.name: 'mail-send'
