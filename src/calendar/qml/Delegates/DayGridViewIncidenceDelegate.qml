@@ -14,6 +14,8 @@ import org.kde.merkuro.components as MerkuroComponents
 Item {
     id: root
 
+    objectName: "multiDayIncidenceDelegateBackgroundBackground"
+
     required property var incidenceData
     required property Item dragOverlay
     required property bool isDark

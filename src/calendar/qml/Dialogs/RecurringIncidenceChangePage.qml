@@ -22,7 +22,8 @@ Kirigami.Page {
     property int endOffset: 0
     property MerkuroComponents.KDateTime occurrenceDate
     property Item caughtDelegate
-    property bool allDay
+    // null keeps the incidence as it is
+    property var allDay: null
 
     padding: Kirigami.Units.largeSpacing
 

@@ -717,13 +717,11 @@ Column {
                                             drop.source.caughtY = pos.y + viewColumn.incidenceSpacing;
                                             drop.source.caught = true;
 
-                                            // In case when incidence is converted to not be all day anymore, lets set it as 1h long
-                                            const endPosDate = slotStart.addSecs(60 * 60);
-
                                             const startOffset = drop.source.occurrenceDate.msecsTo(slotStart);
-                                            const endOffset = drop.source.occurrenceEndDate.msecsTo(endPosDate);
+                                            // An all-day incidence becomes a timed one of 1h, a timed one over several days keeps its duration
+                                            const endOffset = drop.source.allDay ? drop.source.occurrenceEndDate.msecsTo(slotStart.addSecs(60 * 60)) : startOffset;
 
-                                            Calendar.CalendarUiUtils.setUpIncidenceDateChange(incidenceWrapper, startOffset, endOffset, drop.source.occurrenceDate, drop.source);
+                                            Calendar.CalendarUiUtils.setUpIncidenceDateChange(incidenceWrapper, startOffset, endOffset, drop.source.occurrenceDate, drop.source, false);
                                         } else { // The resize affects the end time
                                             const resizedDelegate = drop.source.resizerSeparator.incidenceDelegate;
                                             incidenceWrapper.incidenceItem = Calendar.CalendarManager.incidenceItem(resizedDelegate.incidencePtr);
