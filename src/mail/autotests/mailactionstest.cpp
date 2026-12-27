@@ -6,9 +6,14 @@
 #include <Akonadi/EntityTreeModel>
 #include <Akonadi/MessageFlags>
 #include <KDescendantsProxyModel>
+#include <QAction>
 #include <QItemSelectionModel>
+#include <QSignalSpy>
 #include <QStandardItemModel>
+#include <QStandardPaths>
 #include <QTest>
+
+using namespace Qt::Literals::StringLiterals;
 
 namespace
 {
@@ -43,6 +48,11 @@ private:
     std::unique_ptr<MailActions> m_actions;
 
 private Q_SLOTS:
+    void initTestCase()
+    {
+        QStandardPaths::setTestModeEnabled(true);
+    }
+
     void init()
     {
         m_source = std::make_unique<QStandardItemModel>();
@@ -66,6 +76,19 @@ private Q_SLOTS:
     {
         QCOMPARE(m_actions->nextUnreadRow(-1), -1);
         QCOMPARE(m_actions->previousUnreadRow(-1), -1);
+    }
+
+    void moveAndCopyNeedAMessage()
+    {
+        MailApplication application;
+        m_actions->setMailApplication(&application);
+        QSignalSpy moveSpy(m_actions.get(), &MailActions::moveToRequested);
+        QSignalSpy copySpy(m_actions.get(), &MailActions::copyToRequested);
+
+        application.action(u"mail_move_to"_s)->trigger();
+        application.action(u"mail_copy_to"_s)->trigger();
+        QCOMPARE(moveSpy.count(), 0);
+        QCOMPARE(copySpy.count(), 0);
     }
 
     void flatList()

@@ -25,6 +25,7 @@ void MailApplication::setupActions()
         auto action = mainCollection()->addAction(actionName, this, &MailApplication::createNewMail);
         action->setText(i18n("New Mail…"));
         action->setIcon(QIcon::fromTheme(u"mail-message-new"_s));
+        mainCollection()->setDefaultShortcut(action, QKeySequence(Qt::CTRL | Qt::Key_N));
     }
 
     const auto checkMailActionName = QLatin1StringView("check_mail");
@@ -32,17 +33,20 @@ void MailApplication::setupActions()
         const auto action = mainCollection()->addAction(checkMailActionName, this, &MailApplication::checkMail);
         action->setText(i18n("Check Mail"));
         action->setIcon(QIcon::fromTheme(u"mail-receive"_s));
+        mainCollection()->setDefaultShortcut(action, QKeySequence(Qt::CTRL | Qt::Key_L));
     }
 
     auto action = new QAction(this);
     action->setIcon(QIcon::fromTheme(u"mail-mark-read-symbolic"_s));
     action->setText(i18nc("@action", "Mark as Read"));
     mainCollection()->addAction(u"mark_read"_s, action);
+    mainCollection()->setDefaultShortcut(action, QKeySequence(Qt::CTRL | Qt::Key_R));
 
     action = new QAction(this);
     action->setIcon(QIcon::fromTheme(u"mail-mark-unread-symbolic"_s));
     action->setText(i18nc("@action", "Mark as Unread"));
     mainCollection()->addAction("mark_unread"_L1, action);
+    mainCollection()->setDefaultShortcut(action, QKeySequence(Qt::CTRL | Qt::Key_U));
 
     action = new QAction(this);
     action->setCheckable(true);
@@ -63,9 +67,11 @@ void MailApplication::setupActions()
 
     action = new QAction(QIcon::fromTheme(u"edit-move-symbolic"_s), i18nc("@action", "Move to…"), this);
     mainCollection()->addAction("mail_move_to"_L1, action);
+    mainCollection()->setDefaultShortcut(action, QKeySequence(Qt::Key_M));
 
     action = new QAction(QIcon::fromTheme(u"edit-copy-symbolic"_s), i18nc("@action", "Copy to…"), this);
     mainCollection()->addAction("mail_copy_to"_L1, action);
+    mainCollection()->setDefaultShortcut(action, QKeySequence(Qt::Key_C));
 
     action = new QAction(QIcon::fromTheme(u"mail-reply-sender-symbolic"_s), i18nc("@action", "Reply"), this);
     mainCollection()->addAction("mail_reply"_L1, action);

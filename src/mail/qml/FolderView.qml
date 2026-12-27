@@ -96,6 +96,18 @@ Kirigami.ScrollablePage {
     // Never shown, only there to activate the shortcuts
     readonly property list<Kirigami.Action> shortcutActions: [
         ShortcutAction {
+            fromQAction: MailApplication.action("create_mail")
+        },
+        ShortcutAction {
+            fromQAction: MailApplication.action("check_mail")
+        },
+        ShortcutAction {
+            fromQAction: MailApplication.action("mark_read")
+        },
+        ShortcutAction {
+            fromQAction: MailApplication.action("mark_unread")
+        },
+        ShortcutAction {
             fromQAction: MailApplication.action("mail_reply")
         },
         ShortcutAction {
@@ -103,6 +115,12 @@ Kirigami.ScrollablePage {
         },
         ShortcutAction {
             fromQAction: MailApplication.action("mail_forward")
+        },
+        ShortcutAction {
+            fromQAction: MailApplication.action("mail_move_to")
+        },
+        ShortcutAction {
+            fromQAction: MailApplication.action("mail_copy_to")
         },
         ShortcutAction {
             fromQAction: MailApplication.action("go_next_message")

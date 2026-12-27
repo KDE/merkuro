@@ -50,6 +50,7 @@ private Q_SLOTS:
         }
         QCOMPARE(seen.value(QKeySequence(Qt::Key_N)), u"go_next_message"_s);
         QCOMPARE(seen.value(QKeySequence(Qt::Key_R)), u"mail_reply"_s);
+        QCOMPARE(seen.value(QKeySequence(Qt::CTRL | Qt::Key_R)), u"mark_read"_s);
     }
 
     void shortcutsAreConfigurable()

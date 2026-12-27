@@ -241,12 +241,18 @@ void MailActions::setMailApplication(MailApplication *mailApplication)
 
     m_mailMoveToAction = mailApplication->action("mail_move_to"_L1);
     connect(m_mailMoveToAction, &QAction::triggered, this, [this] {
-        Q_EMIT moveToRequested(selectionToItems());
+        const auto items = selectionToItems();
+        if (!items.isEmpty()) {
+            Q_EMIT moveToRequested(items);
+        }
     });
 
     m_mailCopyToAction = mailApplication->action("mail_copy_to"_L1);
     connect(m_mailCopyToAction, &QAction::triggered, this, [this] {
-        Q_EMIT copyToRequested(selectionToItems());
+        const auto items = selectionToItems();
+        if (!items.isEmpty()) {
+            Q_EMIT copyToRequested(items);
+        }
     });
 
     m_mailReplyAction = mailApplication->action("mail_reply"_L1);
