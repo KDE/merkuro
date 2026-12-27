@@ -30,6 +30,8 @@ set(merkuro_calendar_SRCS
     importer.cpp
     hourlygridbackground.h
     hourlygridbackground.cpp
+    monthgridbackground.h
+    monthgridbackground.cpp
 
     models/attachmentsmodel.cpp
     models/attachmentsmodel.h

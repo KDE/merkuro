@@ -80,200 +80,158 @@ Column {
         }
     }
 
-    Repeater {
-        model: root.numberOfRows
+    Item {
+        width: parent.width
+        height: root.numberOfRows * (root.dayHeight + root.spacing) - root.spacing
 
-        // One row => one week
-        Item {
-            id: weekRow
+        Calendar.MonthGridBackground {
+            id: grid
 
-            required property int index
+            x: Calendar.Config.showWeekNumbers ? root.weekHeaderWidth + root.spacing : 0
+            width: root.daysPerRow * (root.dayWidth + root.spacing) - root.spacing
+            height: parent.height
 
-            width: parent.width
-            height: root.dayHeight
-            clip: true
+            startDate: root.startDate
+            currentDate: root.currentDate
+            month: root.month + 1
+            rows: root.numberOfRows
+            columns: root.daysPerRow
+            cellWidth: root.dayWidth
+            cellHeight: root.dayHeight
+            spacing: root.spacing
+            holidayModel: Calendar.Config.showHolidaysInCalendarViews ? Calendar.HolidayModel : null
+            dropCell: dropArea.containsDrag ? cellAt(dropArea.drag.x, dropArea.drag.y) : -1
 
-            RowLayout {
-                width: weekRow.width
-                height: weekRow.height
-                spacing: root.spacing
+            Kirigami.Theme.inherit: false
+            Kirigami.Theme.colorSet: Kirigami.Theme.View
+            color: Kirigami.Theme.backgroundColor
+            otherMonthColor: Kirigami.Theme.alternateBackgroundColor
+            todayColor: Kirigami.Theme.activeBackgroundColor
+            holidayColor: Kirigami.Theme.negativeBackgroundColor
+            dropColor: Kirigami.Theme.positiveBackgroundColor
 
-                Loader {
-                    id: weekHeader
+            DropArea {
+                id: dropArea
 
-                    property MerkuroComponents.KDateTime startDate: root.startDate.addDays(weekRow.index * 7)
-
-                    active: Calendar.Config.showWeekNumbers
-                    visible: Calendar.Config.showWeekNumbers
-
-                    Layout.preferredWidth: root.weekHeaderWidth
-                    Layout.fillHeight: true
-
-                    sourceComponent: QQC2.Label {
-                        padding: Kirigami.Units.smallSpacing
-                        verticalAlignment: Qt.AlignTop
-                        horizontalAlignment: Qt.AlignHCenter
-                        text: Calendar.Utils.weekNumber(weekHeader.startDate)
-                        background: Rectangle {
-                            Kirigami.Theme.inherit: false
-                            Kirigami.Theme.colorSet: Kirigami.Theme.View
-                            color: Kirigami.Theme.backgroundColor
-                        }
+                anchors.fill: parent
+                onDropped: drop => {
+                    if (!root.isCurrentView) {
+                        return;
                     }
+                    const cell = grid.cellAt(drop.x, drop.y);
+                    const date = grid.dateAt(cell);
+                    if (date.sameDay(drop.source.occurrenceDate)) {
+                        return;
+                    }
+                    const rect = grid.cellRect(cell);
+                    const pos = mapToItem(root.dragOverlay, rect.x, rect.y);
+                    drop.source.caughtX = pos.x + root.listViewSpacing;
+                    drop.source.caughtY = root.showDayIndicator ?
+                        pos.y + Kirigami.Units.gridUnit + Kirigami.Units.largeSpacing * 1.5 :
+                        pos.y;
+                    drop.source.caught = true;
+
+                    const incidenceWrapper = Calendar.CalendarManager.createIncidenceWrapper();
+                    incidenceWrapper.incidenceItem = Calendar.CalendarManager.incidenceItem(drop.source.incidencePtr);
+
+                    let sameTimeOnDate = date;
+                    sameTimeOnDate.hour = drop.source.occurrenceDate.hour;
+                    sameTimeOnDate.minute = drop.source.occurrenceDate.minute;
+                    const offset = drop.source.occurrenceDate.msecsTo(sameTimeOnDate);
+                    Calendar.CalendarUiUtils.setUpIncidenceDateChange(incidenceWrapper, offset, offset, drop.source.occurrenceDate, drop.source)
                 }
+            }
+        }
 
-                Item {
-                    id: dayDelegate
+        // Week numbers
+        Repeater {
+            model: Calendar.Config.showWeekNumbers ? root.numberOfRows : 0
 
-                    property MerkuroComponents.KDateTime startDate: root.startDate.addDays(weekRow.index * 7)
+            QQC2.Label {
+                required property int index
 
-                    Layout.fillWidth: true
-                    Layout.fillHeight: true
+                y: index * (root.dayHeight + root.spacing)
+                width: root.weekHeaderWidth
+                height: root.dayHeight
+                padding: Kirigami.Units.smallSpacing
+                verticalAlignment: Qt.AlignTop
+                horizontalAlignment: Qt.AlignHCenter
+                text: Calendar.Utils.weekNumber(root.startDate.addDays(index * root.daysPerRow))
+                background: Rectangle {
+                    Kirigami.Theme.inherit: false
+                    Kirigami.Theme.colorSet: Kirigami.Theme.View
+                    color: Kirigami.Theme.backgroundColor
+                }
+            }
+        }
 
-                    Row {
-                        id: grid
+        // Day numbers
+        Repeater {
+            model: root.showDayIndicator ? root.numberOfRows * root.daysPerRow : 0
 
-                        spacing: root.spacing
-                        height: parent.height
+            QQC2.Button {
+                id: dayButton
 
-                        Repeater {
-                            id: gridRepeater
-                            model: root.daysPerRow
+                required property int index
 
-                            Item {
-                                id: gridItem
+                readonly property MerkuroComponents.KDateTime date: root.startDate.addDays(index)
+                readonly property int day: date.day
+                readonly property int month: date.month - 1
+                readonly property bool isToday: day === root.currentDay && month === root.currentMonth && date.year === root.currentYear
+                readonly property bool isCurrentMonth: month === root.month
+                readonly property bool isHoliday: Calendar.Config.showHolidaysInCalendarViews
+                    && Calendar.HolidayModel.revision >= 0
+                    && Calendar.HolidayModel.isHoliday(date)
+                readonly property string holidayText: isHoliday ? Calendar.HolidayModel.holidayNames(date).join("\n") : ""
 
-                                Kirigami.Theme.colorSet: Kirigami.Theme.View
+                x: grid.x + (index % root.daysPerRow) * (root.dayWidth + root.spacing)
+                y: Math.floor(index / root.daysPerRow) * (root.dayHeight + root.spacing)
+                width: root.dayWidth
+                implicitHeight: dayNumberLayout.implicitHeight
 
-                                required property var modelData
+                flat: true
+                enabled: root.daysToShow > 1
+                onClicked: Calendar.CalendarUiUtils.openDayLayer(dayButton.date)
+                activeFocusOnTab: root.isCurrentView
 
-                                readonly property MerkuroComponents.KDateTime gridSquareDate: date
-                                readonly property MerkuroComponents.KDateTime date: dayDelegate.startDate.addDays(modelData)
-                                readonly property int day: date.day
-                                readonly property int month: date.month - 1
-                                readonly property int year: date.year
-                                readonly property color bgColor: {
-                                    if (Calendar.Config.showHolidaysInCalendarViews && gridItem.isHoliday) {
-                                        Kirigami.Theme.negativeBackgroundColor
-                                    } else if (incidenceDropArea.containsDrag) {
-                                        Kirigami.Theme.positiveBackgroundColor
-                                    } else if (gridItem.isToday) {
-                                        Kirigami.Theme.activeBackgroundColor
-                                    } else if (gridItem.isCurrentMonth) {
-                                        Kirigami.Theme.backgroundColor
-                                    } else {
-                                        Kirigami.Theme.alternateBackgroundColor
-                                    }
-                                }
+                Accessible.name: dayButton.isToday && dayButton.width > Kirigami.Units.gridUnit * 5 ? todayLabel.text.replace(/<b>/g, '').replace(/<\/b>/g, '') : dayButton.date.toLocaleDateString(Locale.LongFormat)
 
-                                readonly property bool isToday: day === root.currentDay && month === root.currentMonth && year === root.currentYear
-                                readonly property bool isCurrentMonth: month === root.month
-                                readonly property bool isHoliday: Calendar.Config.showHolidaysInCalendarViews
-                                    && Calendar.HolidayModel.revision >= 0
-                                    && Calendar.HolidayModel.isHoliday(gridItem.date)
-                                readonly property string holidayText: isHoliday ? Calendar.HolidayModel.holidayNames(gridItem.date).join("\n") : ""
+                contentItem: RowLayout {
+                    id: dayNumberLayout
 
-                                height: root.dayHeight
-                                width: root.dayWidth
+                    QQC2.Label {
+                        id: todayLabel
 
-                                Rectangle {
-                                    id: backgroundRectangle
-                                    anchors.fill: parent
-                                    color: gridItem.bgColor
+                        Layout.alignment: Qt.AlignLeft | Qt.AlignTop
+                        padding: Kirigami.Units.smallSpacing
+                        text: i18n("<b>Today</b>")
+                        renderType: Text.QtRendering
+                        color: Kirigami.Theme.highlightColor
+                        visible: dayButton.isToday && dayButton.width > Kirigami.Units.gridUnit * 5
+                    }
+                    QQC2.Label {
+                        id: holidayLabel
 
-                                    Kirigami.Theme.inherit: false
-                                    Kirigami.Theme.colorSet: Kirigami.Theme.View
+                        Layout.fillWidth: true
+                        visible: Calendar.Config.showHolidaysInCalendarViews
+                        text: dayButton.holidayText
+                        color: Kirigami.Theme.negativeTextColor
+                        font.bold: true
+                        elide: Text.ElideRight
+                        padding: Kirigami.Units.smallSpacing
+                    }
+                    QQC2.Label {
+                        id: dateLabel
 
-                                    DropArea {
-                                        id: incidenceDropArea
-                                        anchors.fill: parent
-                                        z: 9999
-                                        onDropped: drop => {
-                                            if (root.isCurrentView) {
-                                                if (gridItem.date.sameDay(drop.source.occurrenceDate)) {
-                                                    return;
-                                                }
-                                                const pos = mapToItem(root.dragOverlay, 0, 0);
-                                                drop.source.caughtX = pos.x + root.listViewSpacing;
-                                                drop.source.caughtY = root.showDayIndicator ?
-                                                    pos.y + Kirigami.Units.gridUnit + Kirigami.Units.largeSpacing * 1.5 :
-                                                    pos.y;
-                                                drop.source.caught = true;
-
-                                                const incidenceWrapper = Calendar.CalendarManager.createIncidenceWrapper();
-                                                incidenceWrapper.incidenceItem = Calendar.CalendarManager.incidenceItem(drop.source.incidencePtr);
-
-                                                let sameTimeOnDate = gridItem.date;
-                                                sameTimeOnDate.hour = drop.source.occurrenceDate.hour;
-                                                sameTimeOnDate.minute = drop.source.occurrenceDate.minute;
-                                                const offset = drop.source.occurrenceDate.msecsTo(sameTimeOnDate);
-                                                Calendar.CalendarUiUtils.setUpIncidenceDateChange(incidenceWrapper, offset, offset, drop.source.occurrenceDate, drop.source)
-                                            }
-                                        }
-                                    }
-                                }
-
-                                // Day number
-                                QQC2.Button {
-                                    implicitHeight: dayNumberLayout.implicitHeight
-
-                                    flat: true
-                                    visible: root.showDayIndicator
-                                    enabled: root.daysToShow > 1
-                                    onClicked: Calendar.CalendarUiUtils.openDayLayer(gridItem.date)
-                                    activeFocusOnTab: root.isCurrentView
-
-                                    anchors {
-                                        top: parent.top
-                                        right: parent.right
-                                        left: parent.left
-                                    }
-
-                                    Accessible.name: gridItem.isToday && gridItem.width > Kirigami.Units.gridUnit * 5 ? todayLabel.text.replace(/<b>/g, '').replace(/<\/b>/g, '') : gridItem.date.toLocaleDateString(Locale.LongFormat)
-
-                                    contentItem: RowLayout {
-                                        id: dayNumberLayout
-                                        visible: root.showDayIndicator
-
-                                        QQC2.Label {
-                                            id: todayLabel
-
-                                            Layout.alignment: Qt.AlignLeft | Qt.AlignTop
-                                            padding: Kirigami.Units.smallSpacing
-                                            text: i18n("<b>Today</b>")
-                                            renderType: Text.QtRendering
-                                            color: Kirigami.Theme.highlightColor
-                                            visible: gridItem.isToday && gridItem.width > Kirigami.Units.gridUnit * 5
-                                        }
-                                        QQC2.Label {
-                                            id: holidayLabel
-
-                                            Layout.fillWidth: true
-                                            visible: Calendar.Config.showHolidaysInCalendarViews
-                                            text: gridItem.holidayText
-                                            color: Kirigami.Theme.negativeTextColor
-                                            font.bold: true
-                                            elide: Text.ElideRight
-                                            padding: Kirigami.Units.smallSpacing
-                                        }
-                                        QQC2.Label {
-                                            id: dateLabel
-
-                                            Layout.alignment: Qt.AlignRight | Qt.AlignTop
-                                            text: gridItem.date.toLocaleDateString(gridItem.day == 1 ?
-                                            "d MMM" : "d")
-                                            renderType: Text.QtRendering
-                                            padding: Kirigami.Units.smallSpacing
-                                            visible: root.showDayIndicator
-                                            color: gridItem.isToday ?
-                                                Kirigami.Theme.highlightColor :
-                                                (!gridItem.isCurrentMonth ? Kirigami.Theme.disabledTextColor : Kirigami.Theme.textColor)
-                                            font.bold: gridItem.isToday
-                                        }
-                                    }
-                                }
-                            }
-                        }
+                        Layout.alignment: Qt.AlignRight | Qt.AlignTop
+                        text: dayButton.date.toLocaleDateString(dayButton.day == 1 ?
+                        "d MMM" : "d")
+                        renderType: Text.QtRendering
+                        padding: Kirigami.Units.smallSpacing
+                        color: dayButton.isToday ?
+                            Kirigami.Theme.highlightColor :
+                            (!dayButton.isCurrentMonth ? Kirigami.Theme.disabledTextColor : Kirigami.Theme.textColor)
+                        font.bold: dayButton.isToday
                     }
                 }
             }
