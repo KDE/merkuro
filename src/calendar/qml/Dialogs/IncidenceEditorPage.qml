@@ -69,7 +69,7 @@ FormCard.FormCardPage {
     }
 
     function save(): void {
-        if (!root.validDates || editorBackend.saving || root.incidenceWrapper.hasExternalChanges) {
+        if (!root.validDates || root.tooManyReminders || editorBackend.saving || root.incidenceWrapper.hasExternalChanges) {
             return;
         }
         if (!root.editMode && root.incidenceWrapper.collectionId < 0) {
@@ -90,6 +90,8 @@ FormCard.FormCardPage {
         standardButtons: QQC2.Dialog.Ok | QQC2.Dialog.Cancel
         onAccepted: editorBackend.reload(root.incidenceWrapper)
     }
+
+    readonly property bool tooManyReminders: editorLoader.status === Loader.Ready && editorLoader.item.tooManyReminders
 
     readonly property bool validDates: {
         if (!incidenceWrapper) {
@@ -138,6 +140,13 @@ FormCard.FormCardPage {
         }
 
         Components.Banner {
+            Layout.fillWidth: true
+            visible: root.tooManyReminders
+            type: Kirigami.MessageType.Error
+            text: i18nc("@info", "Google Calendar allows up to five reminders per event. Remove extra reminders before saving.")
+        }
+
+        Components.Banner {
             id: invalidDateMessage
 
             Layout.fillWidth: true
@@ -176,7 +185,7 @@ FormCard.FormCardPage {
                 objectName: "saveButton"
                 icon.name: root.editMode ? "document-save" : "list-add"
                 text: root.editMode ? i18n("Save") : i18n("Add")
-                enabled: !editorBackend.saving && root.validDates && !root.incidenceWrapper.hasExternalChanges && root.incidenceWrapper.summary.trim().length > 0
+                enabled: !editorBackend.saving && root.validDates && !root.tooManyReminders && !root.incidenceWrapper.hasExternalChanges && root.incidenceWrapper.summary.trim().length > 0
                 QQC2.DialogButtonBox.buttonRole: QQC2.DialogButtonBox.AcceptRole
             }
 
@@ -196,6 +205,9 @@ FormCard.FormCardPage {
         sourceComponent: ColumnLayout {
             id: incidenceForm
             property alias calendarCombo: calendarCombo
+            readonly property bool googleEvent: root.incidenceWrapper.incidenceType === Calendar.IncidenceWrapper.TypeEvent
+                && calendarCombo.calendarResource.startsWith("akonadi_google_resource_")
+            readonly property bool tooManyReminders: googleEvent && remindersRepeater.count > 5
 
 	        spacing: 0
 
@@ -435,6 +447,14 @@ FormCard.FormCardPage {
                 Akonadi.FormCollectionComboBox {
                     id: calendarCombo
                     objectName: "calendarCombo"
+
+                    property string calendarResource: {
+                        if (currentIndex < 0 || currentIndex >= count || currentValue < 0) {
+                            return "";
+                        }
+                        const collection = model.data(model.index(currentIndex, 0), Akonadi.EntityTreeModel.CollectionRole);
+                        return collection?.resource ?? "";
+                    }
 
                     text: i18nc("@label", "Calendar")
 
@@ -922,7 +942,9 @@ FormCard.FormCardPage {
             FormCard.FormHeader {
                 title: i18nc("@title:group", "Reminders")
                 trailing: QQC2.ToolButton {
+                    objectName: "addReminderButton"
                     text: i18n("Add Reminder")
+                    enabled: !incidenceForm.googleEvent || remindersRepeater.count < 5
                     icon.name: 'list-add-symbolic'
                     onClicked: remindersModel.addAlarm()
                 }
@@ -930,6 +952,11 @@ FormCard.FormCardPage {
 
             FormCard.FormCard {
                 autoSeparators: true
+
+                FormCard.FormTextDelegate {
+                    visible: incidenceForm.googleEvent && remindersRepeater.count === 5
+                    text: i18nc("@info", "Google Calendar allows up to five reminders per event.")
+                }
 
                 FormCard.FormPlaceholderMessageDelegate {
                     text: i18nc("@info:placeholder", "There are no reminders")
@@ -941,6 +968,7 @@ FormCard.FormCardPage {
 
                     model: Calendar.RemindersModel {
                         id: remindersModel
+                        objectName: "remindersModel"
                         incidence: root.incidenceWrapper.incidencePtr
                     }
 
