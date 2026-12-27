@@ -51,12 +51,12 @@ void MailApplication::setupActions()
     mainCollection()->addAction("mark_important"_L1, action);
 
     action = new QAction(QIcon::fromTheme(u"user-trash-symbolic"_s), i18nc("@action", "Move to Trash"), this);
-    action->setShortcut(u"Del"_s);
     mainCollection()->addAction("mail_trash"_L1, action);
+    mainCollection()->setDefaultShortcut(action, QKeySequence(u"Del"_s));
 
     action = new QAction(QIcon::fromTheme(u"user-trash-symbolic"_s), i18nc("@action", "Delete permanently"), this);
-    action->setShortcut(u"Shift+Del"_s);
     mainCollection()->addAction("mail_delete"_L1, action);
+    mainCollection()->setDefaultShortcut(action, QKeySequence(u"Shift+Del"_s));
 
     action = new QAction(QIcon::fromTheme(u"document-save-as-symbolic"_s), i18nc("@action", "Save as…"), this);
     mainCollection()->addAction("mail_save_as"_L1, action);
@@ -68,16 +68,16 @@ void MailApplication::setupActions()
     mainCollection()->addAction("mail_copy_to"_L1, action);
 
     action = new QAction(QIcon::fromTheme(u"mail-reply-sender-symbolic"_s), i18nc("@action", "Reply"), this);
-    action->setShortcut(u"R"_s);
     mainCollection()->addAction("mail_reply"_L1, action);
+    mainCollection()->setDefaultShortcut(action, QKeySequence(u"R"_s));
 
     action = new QAction(QIcon::fromTheme(u"mail-reply-all-symbolic"_s), i18nc("@action", "Reply to All"), this);
-    action->setShortcut(u"A"_s);
     mainCollection()->addAction("mail_reply_all"_L1, action);
+    mainCollection()->setDefaultShortcut(action, QKeySequence(u"A"_s));
 
     action = new QAction(QIcon::fromTheme(u"mail-forward-symbolic"_s), i18nc("@action", "Forward"), this);
-    action->setShortcut(u"F"_s);
     mainCollection()->addAction("mail_forward"_L1, action);
+    mainCollection()->setDefaultShortcut(action, QKeySequence(u"F"_s));
 
     action = new QAction(QIcon::fromTheme(u"mail-send"_s), i18nc("@action", "Send now"), this);
     mainCollection()->addAction("send_now"_L1, action);
