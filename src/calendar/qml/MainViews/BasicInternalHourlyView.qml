@@ -368,21 +368,16 @@ Column {
                                             Repeater {
                                                 id: allDayIncidencesRepeater
 
-                                                model: line.modelData
+                                                // Not the list itself: Qt would create a role for each property of the incidences, for every line
+                                                model: line.modelData.length
 
                                                 delegate: Calendar.DayGridViewIncidenceDelegate {
-                                                    id: incidenceDelegate
+                                                    required property int index
 
-                                                    required property var modelData
-
-                                                    starts: modelData.starts
-                                                    duration: modelData.duration
-                                                    incidenceId: modelData.incidenceId
-                                                    occurrenceDate: modelData.startTime
-                                                    occurrenceEndDate: modelData.endTime
-                                                    incidencePtr: modelData.incidencePtr
-                                                    allDay: modelData.allDay
-
+                                                    incidenceData: line.modelData[index]
+                                                    themeTextColor: viewColumn.Kirigami.Theme.textColor
+                                                    defaultFont: viewColumn.Kirigami.Theme.defaultFont
+                                                    smallFont: viewColumn.Kirigami.Theme.smallFont
                                                     dayWidth: viewColumn.dayWidth
                                                     height: viewColumn.allDayViewDelegateHeight
                                                     parentViewSpacing: viewColumn.gridLineWidth

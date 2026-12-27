@@ -95,20 +95,16 @@ Column {
                     Repeater {
                         id: incidencesRepeater
 
-                        model: line.modelData
+                        // Not the list itself: Qt would create a role for each property of the incidences, for every line
+                        model: line.modelData.length
                         delegate: Calendar.DayGridViewIncidenceDelegate {
-                            id: incidenceDelegate
+                            required property int index
 
-                            required property var modelData
-
-                            starts: incidenceDelegate.modelData.starts
-                            duration: incidenceDelegate.modelData.duration
+                            incidenceData: line.modelData[index]
                             month: root.month
-                            incidenceId: incidenceDelegate.modelData.incidenceId
-                            occurrenceDate: incidenceDelegate.modelData.startTime
-                            occurrenceEndDate: incidenceDelegate.modelData.endTime
-                            incidencePtr: incidenceDelegate.modelData.incidencePtr
-                            allDay: incidenceDelegate.modelData.allDay
+                            themeTextColor: root.Kirigami.Theme.textColor
+                            defaultFont: root.Kirigami.Theme.defaultFont
+                            smallFont: root.Kirigami.Theme.smallFont
                             isDark: root.isDark
 
                             dayWidth: root.dayWidth
