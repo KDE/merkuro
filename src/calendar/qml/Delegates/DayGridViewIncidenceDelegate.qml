@@ -11,6 +11,8 @@ import org.kde.merkuro.components as MerkuroComponents
 Item {
     id: incidenceDelegate
 
+    objectName: "multiDayIncidenceDelegateBackgroundBackground"
+
     required property Item dragOverlay
 
     required property int starts
