@@ -209,6 +209,12 @@ install(TARGETS merkuro_contact EXPORT MerkuroComponents ${KF_INSTALL_TARGETS_DE
 #### Binary
 
 add_executable(merkuro-contact main.cpp)
+if(APPLE)
+    set_target_properties(merkuro-contact PROPERTIES
+        MACOSX_BUNDLE_BUNDLE_NAME "Merkuro Contacts"
+        MACOSX_BUNDLE_GUI_IDENTIFIER "org.kde.merkuro.contact"
+    )
+endif()
 target_link_libraries(merkuro-contact
     PRIVATE
         Qt::Widgets

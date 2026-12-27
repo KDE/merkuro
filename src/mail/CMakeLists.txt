@@ -158,6 +158,12 @@ ecm_target_qml_sources(merkuro_mail_static
 add_executable(merkuro-mail
     main.cpp
 )
+if(APPLE)
+    set_target_properties(merkuro-mail PROPERTIES
+        MACOSX_BUNDLE_BUNDLE_NAME "Merkuro Mail"
+        MACOSX_BUNDLE_GUI_IDENTIFIER "org.kde.merkuro.mail"
+    )
+endif()
 
 target_link_libraries(merkuro-mail
     PRIVATE
