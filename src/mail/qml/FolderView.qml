@@ -88,23 +88,32 @@ Kirigami.ScrollablePage {
         }
     }
 
-    component NavigationAction: Kirigami.Action {
+    component ShortcutAction: Kirigami.Action {
         // Another page covers the list when there is more than one layer
-        enabled: root.appWindow?.pageStack.layers.depth === 1
+        enabled: (fromQAction?.enabled ?? false) && root.appWindow?.pageStack.layers.depth === 1 // qmllint disable missing-property
     }
 
     // Never shown, only there to activate the shortcuts
-    readonly property list<Kirigami.Action> navigationActions: [
-        NavigationAction {
+    readonly property list<Kirigami.Action> shortcutActions: [
+        ShortcutAction {
+            fromQAction: MailApplication.action("mail_reply")
+        },
+        ShortcutAction {
+            fromQAction: MailApplication.action("mail_reply_all")
+        },
+        ShortcutAction {
+            fromQAction: MailApplication.action("mail_forward")
+        },
+        ShortcutAction {
             fromQAction: MailApplication.action("go_next_message")
         },
-        NavigationAction {
+        ShortcutAction {
             fromQAction: MailApplication.action("go_prev_message")
         },
-        NavigationAction {
+        ShortcutAction {
             fromQAction: MailApplication.action("go_next_unread_message")
         },
-        NavigationAction {
+        ShortcutAction {
             fromQAction: MailApplication.action("go_prev_unread_message")
         }
     ]
