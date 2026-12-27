@@ -166,7 +166,8 @@ MimeTreeParser.MailViewer {
 
             Layout.fillWidth: true
             padding: root.padding
-            horizontalPadding: Kirigami.Units.gridUnit
+            leftPadding: Kirigami.Units.gridUnit
+            rightPadding: Kirigami.Units.gridUnit
 
             contentItem: Kirigami.Heading {
                 text: root.props && root.props.title ? root.props.title : root.subject
@@ -182,7 +183,8 @@ MimeTreeParser.MailViewer {
             Layout.fillWidth: true
 
             padding: root.padding
-            horizontalPadding: Kirigami.Units.gridUnit
+            leftPadding: Kirigami.Units.gridUnit
+            rightPadding: Kirigami.Units.gridUnit
             visible: root.from.length > 0 || root.to.length > 0 || root.subject.length > 0 
 
             Kirigami.Theme.inherit: false
