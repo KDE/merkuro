@@ -10,7 +10,9 @@
 #include <KFormat>
 #include <KLocalizedString>
 #include <KMime/Message>
+#include <QDate>
 #include <QHash>
+#include <QMap>
 using namespace Qt::Literals::StringLiterals;
 QString AbstractMailModel::formatDate(const QDateTime &dateTime)
 {
