@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: merkuro\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-27 01:05+0000\n"
+"POT-Creation-Date: 2026-12-28 01:06+0000\n"
 "PO-Revision-Date: 2026-11-11 23:03+0100\n"
 "Last-Translator: Alois Spitzbart <spitz234@hotmail.com>\n"
 "Language-Team: German <kde-i18n-de@kde.org>\n"
@@ -299,7 +299,7 @@ msgid "An error occurred: %1"
 msgstr "Es ist ein Fehler aufgetreten: %1"
 
 #: calendar/incidencewrapper.cpp:207
-#: calendar/models/incidenceoccurrencemodel.cpp:392
+#: calendar/models/incidenceoccurrencemodel.cpp:460
 #: calendar/models/todosortfilterproxymodel.cpp:138
 #, kde-format
 msgid "Task"
@@ -350,7 +350,7 @@ msgid "Default from locale"
 msgstr "Standard der Spracheinstellung"
 
 #: calendar/models/todosortfilterproxymodel.cpp:150
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1056
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1084
 #, kde-format
 msgctxt "List separator"
 msgid ", "
@@ -855,9 +855,9 @@ msgstr "Diese Aktion kann nicht rückgängig gemacht werden"
 
 #: calendar/qml/Dialogs/DeleteCalendarDialog.qml:63
 #: calendar/qml/Dialogs/DeleteIncidenceDialog.qml:132
-#: calendar/qml/Dialogs/RecurringIncidenceChangePage.qml:86
+#: calendar/qml/Dialogs/RecurringIncidenceChangePage.qml:87
 #: mail/qml/actions/DeleteFolderAction.qml:36
-#: mail/qml/actions/NewFolderAction.qml:35 mail/qml/ProgressStatusBar.qml:118
+#: mail/qml/actions/NewFolderAction.qml:35 mail/qml/ProgressStatusBar.qml:114
 #, kde-format
 msgid "Cancel"
 msgstr "Abbrechen"
@@ -944,8 +944,8 @@ msgid "Delete All"
 msgstr "Alle löschen"
 
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:108
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:696
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:785
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:716
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:805
 #, fuzzy, kde-format
 #| msgctxt "@title"
 #| msgid "Timezone"
@@ -953,7 +953,7 @@ msgid "Timezone"
 msgstr "Zeitzone"
 
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:108
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:785
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:805
 #, fuzzy, kde-format
 #| msgctxt "@title"
 #| msgid "Timezone"
@@ -972,350 +972,364 @@ msgid ""
 "Reloading will discard your unsaved changes and load the latest version."
 msgstr ""
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:166
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:168
 #, kde-format
 msgctxt "%1 is incidence type"
 msgid "Edit %1"
 msgstr "%1 bearbeiten"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:167
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:169
 #, kde-format
 msgctxt "%1 is incidence type"
 msgid "Add %1"
 msgstr "%1 hinzufügen"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:181
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:183
 #, kde-format
 msgid "This incidence was deleted. Your unsaved changes have been kept."
 msgstr ""
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:182
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:184
 #, kde-format
 msgid ""
 "This incidence changed outside this editor. Your unsaved changes have been "
 "kept. Reload the latest version before saving."
 msgstr ""
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:184
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:186
 #, kde-format
 msgctxt "@action:button"
 msgid "Reload"
 msgstr "Neu laden"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:211
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:214
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:206
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Google Calendar allows up to five reminders per event. Remove extra "
+"reminders before saving."
+msgstr ""
+
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:220
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:223
 #, kde-format
 msgid "Invalid dates provided."
 msgstr "Ungültige Daten angegeben."
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:216
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:225
 #, kde-format
 msgid "End date cannot be before start date."
 msgstr "Das Enddatum kann nicht vor dem Anfangsdatum liegen."
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:238
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:247
 #: contacts/qml/private/contact_editor/ContactEditorPage.qml:214
 #: contacts/qml/private/contact_editor/ContactGroupEditorPage.qml:188
 #, kde-format
 msgid "Save"
 msgstr "Speichern"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:238
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:247
 #: contacts/qml/private/contact_editor/ContactEditorPage.qml:214
 #: contacts/qml/private/contact_editor/ContactGroupEditorPage.qml:188
 #, kde-format
 msgid "Add"
 msgstr "Hinzufügen"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:395
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:407
 #, kde-format
 msgid "Summary"
 msgstr "Zusammenfassung"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:398
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:410
 #, kde-format
 msgid "Add a title for your task"
 msgstr "Geben Sie einen Titel für Ihre Aufgabe ein"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:400
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:412
 #, kde-format
 msgid "Add a title for your event"
 msgstr "Geben Sie einen Titel für Ihren Termin ein"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:402
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:414
 #, kde-format
 msgid "Add a title for your journal entry"
 msgstr "Geben Sie einen Titel für Ihren Tagebucheintrag ein"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:413
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:422
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:425
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:434
 #: mail/qml/mailpartview/ICalPart.qml:94
 #, kde-format
 msgctxt "@label"
 msgid "Location"
 msgstr "Ort"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:499
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:519
 #, kde-format
 msgctxt "@label"
 msgid "Calendar"
 msgstr "Kalender"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:526
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:546
 #, kde-format
 msgctxt "@title:group"
 msgid "Task"
 msgstr "Aufgabe"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:544
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:564
 #, kde-format
 msgid "Completion"
 msgstr "Fortschritt"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:554
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:574
 #, kde-format
 msgid "%1%"
 msgstr "%1 %"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:573
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:593
 #, kde-format
 msgid "Priority"
 msgstr "Priorität"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:575
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:595
 #: calendar/qml/incidenceeditor/PriorityComboBox.qml:21
 #, kde-format
 msgid "Unassigned"
 msgstr "Nicht zugewiesen"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:576
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:596
 #: calendar/qml/incidenceeditor/PriorityComboBox.qml:22
 #, kde-format
 msgid "1 (Highest Priority)"
 msgstr "1 (Höchste Priorität)"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:577
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:597
 #: calendar/qml/incidenceeditor/PriorityComboBox.qml:23
 #, kde-format
 msgid "2"
 msgstr "2"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:578
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:598
 #: calendar/qml/incidenceeditor/PriorityComboBox.qml:24
 #, kde-format
 msgid "3"
 msgstr "3"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:579
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:599
 #: calendar/qml/incidenceeditor/PriorityComboBox.qml:25
 #, kde-format
 msgid "4"
 msgstr "4"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:580
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:600
 #: calendar/qml/incidenceeditor/PriorityComboBox.qml:26
 #, kde-format
 msgid "5 (Medium Priority)"
 msgstr "5 (Mittlere Priorität)"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:581
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:601
 #: calendar/qml/incidenceeditor/PriorityComboBox.qml:27
 #, kde-format
 msgid "6"
 msgstr "6"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:582
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:602
 #: calendar/qml/incidenceeditor/PriorityComboBox.qml:28
 #, kde-format
 msgid "7"
 msgstr "7"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:583
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:603
 #: calendar/qml/incidenceeditor/PriorityComboBox.qml:29
 #, kde-format
 msgid "8"
 msgstr "8"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:584
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:604
 #: calendar/qml/incidenceeditor/PriorityComboBox.qml:30
 #, kde-format
 msgid "9 (Lowest Priority)"
 msgstr "9 (Niedrigste Priorität)"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:597
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:617
 #, kde-format
 msgctxt "@title:group"
 msgid "Start"
 msgstr "Start"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:602
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:622
 #, kde-format
 msgid "All day"
 msgstr "Ganztägig"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:705
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:725
 #, kde-format
 msgctxt "@title:group"
 msgid "Due"
 msgstr "Fällig"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:705
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:725
 #, kde-format
 msgctxt "@title:group"
 msgid "End"
 msgstr "Ende"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:767
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:787
 #, kde-format
 msgid "Different end timezone"
 msgstr ""
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:794
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:814
 #, kde-format
 msgctxt "@title"
 msgid "Repeat"
 msgstr "Wiederholen"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:802
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:822
 #, kde-format
 msgctxt "@title:group"
 msgid "Attendees"
 msgstr "Teilnehmer"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:808
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:828
 #, kde-format
 msgid "Add Attendee"
 msgstr "Teilnehmer hinzufügen"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:835
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:855
 #, kde-format
 msgid "Choose from Contacts"
 msgstr "Aus Kontakten auswählen"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:840
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:860
 #, kde-format
 msgid "Fill in Manually"
 msgstr "Manuell ausfüllen"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:853
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:873
 #, fuzzy, kde-format
 #| msgid "<b>Organizer:</b>"
 msgctxt "@label:listbox"
 msgid "Organizer:"
 msgstr "<b>Veranstalter:</b>"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:865
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:885
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "There are no attendees"
 msgstr "Keine Teilnehmer"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:909
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:929
 #: contacts/qml/private/contact_editor/ContactGroupEditorPage.qml:92
 #: contacts/qml/private/ContactPage.qml:192
 #, kde-format
 msgid "Name:"
 msgstr "Name:"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:916
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:936
 #, kde-format
 msgid "Optional"
 msgstr "Optional"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:935
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:955
 #, kde-format
 msgid "Email:"
 msgstr "E-Mail:"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:944
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:964
 #, fuzzy, kde-format
 #| msgid "Send email"
 msgctxt "@label"
 msgid "Attendee email"
 msgstr "E-Mail senden"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:966
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:986
 #, kde-format
 msgid "Status:"
 msgstr "Status:"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:991
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1011
 #, kde-format
 msgid "Request RSVP"
 msgstr "Antwort anfordern"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1006
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1026
 #, kde-format
 msgctxt "@title:group"
 msgid "Reminders"
 msgstr "Erinnerungen"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1008
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1029
 #, kde-format
 msgid "Add Reminder"
 msgstr "Erinnerung hinzufügen"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1018
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1041
+#, kde-format
+msgctxt "@info"
+msgid "Google Calendar allows up to five reminders per event."
+msgstr ""
+
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1045
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "There are no reminders"
 msgstr "Keine Erinnerungen"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1038
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1066
 #, kde-format
 msgctxt "@title:group"
 msgid "Tags"
 msgstr "Stichwörter"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1040
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1068
 #, kde-format
 msgid "Manage tags…"
 msgstr "Stichwörter verwalten …"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1057
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1085
 #, kde-format
 msgid "Tap to set tags…"
 msgstr "Tippen, um Stichwörter festzulegen …"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1057
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1085
 #, kde-format
 msgid "Click to set tags…"
 msgstr "Klicken, um Stichwörter festzulegen …"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1104
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1132
 #, kde-format
 msgctxt "@title:group"
 msgid "Attachments"
 msgstr "Anhänge"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1106
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1134
 #, kde-format
 msgid "Add Attachment"
 msgstr "Anhang hinzufügen"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1113
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1141
 #, kde-format
 msgid "Add an attachment"
 msgstr "Einen Anhang hinzufügen"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1124
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1152
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "There are no attachments"
 msgstr "Keine Anhänge"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1159
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1187
 #, kde-format
 msgctxt "@title:group"
 msgid "Note"
 msgstr "Notiz"
 
-#: calendar/qml/Dialogs/RecurringIncidenceChangePage.qml:29
+#: calendar/qml/Dialogs/RecurringIncidenceChangePage.qml:30
 #, kde-format
 msgid "Change incidence date"
 msgstr "Ereignisdatum ändern"
 
-#: calendar/qml/Dialogs/RecurringIncidenceChangePage.qml:47
+#: calendar/qml/Dialogs/RecurringIncidenceChangePage.qml:48
 #, kde-format
 msgid ""
 "The item you are trying to change is a recurring item. Should the changes be "
@@ -1326,17 +1340,17 @@ msgstr ""
 "Änderungen nur für dieses Vorkommen, auch für Vorkommen in der Zukunft oder "
 "für alle Vorkommen des Elements gelten?"
 
-#: calendar/qml/Dialogs/RecurringIncidenceChangePage.qml:62
+#: calendar/qml/Dialogs/RecurringIncidenceChangePage.qml:63
 #, kde-format
 msgid "Only This Item"
 msgstr "Nur dieses Element"
 
-#: calendar/qml/Dialogs/RecurringIncidenceChangePage.qml:70
+#: calendar/qml/Dialogs/RecurringIncidenceChangePage.qml:71
 #, kde-format
 msgid "Also Future Items"
 msgstr "Auch zukünftige Elemente"
 
-#: calendar/qml/Dialogs/RecurringIncidenceChangePage.qml:78
+#: calendar/qml/Dialogs/RecurringIncidenceChangePage.qml:79
 #, kde-format
 msgid "All Occurrences"
 msgstr "Alle Vorkommen"
@@ -1659,7 +1673,7 @@ msgstr "Zurücksetzen"
 msgid "All day or Multi day"
 msgstr "Ganz- oder mehrtägig"
 
-#: calendar/qml/MainViews/DayGridViewBackground.qml:243
+#: calendar/qml/MainViews/DayGridViewBackground.qml:207
 #, kde-format
 msgid "<b>Today</b>"
 msgstr "<b>Heute</b>"
@@ -1945,7 +1959,7 @@ msgstr "Gehe zu"
 #: calendar/qml/Menus/GlobalMenuBar.qml:168 calendar/qml/Menus/MenuBar.qml:136
 #: contacts/qml/GlobalMenuBar.qml:45 contacts/qml/MenuBar.qml:40
 #: mail/qml/app/GlobalMenuBar.qml:33 mail/qml/app/MenuBar.qml:29
-#: mail/qml/FolderView.qml:65
+#: mail/qml/FolderView.qml:142
 #, kde-format
 msgctxt "@action:menu"
 msgid "Create"
@@ -2723,13 +2737,13 @@ msgctxt "@action"
 msgid "Delete contact"
 msgstr "Kontakt löschen"
 
-#: contacts/contactapplication.cpp:66 mail/mailapplication.cpp:64
+#: contacts/contactapplication.cpp:66 mail/mailapplication.cpp:68
 #, kde-format
 msgctxt "@action"
 msgid "Move to…"
 msgstr "Verschieben nach …"
 
-#: contacts/contactapplication.cpp:69 mail/mailapplication.cpp:67
+#: contacts/contactapplication.cpp:69 mail/mailapplication.cpp:72
 #, kde-format
 msgctxt "@action"
 msgid "Copy to…"
@@ -3064,13 +3078,13 @@ msgstr "Keine Kontakte"
 msgid "vCard files (*.vcf)"
 msgstr "Kalenderdateien (*.ics *.vcs)"
 
-#: contacts/qml/ContactView.qml:201 mail/qml/FolderView.qml:184
+#: contacts/qml/ContactView.qml:201 mail/qml/FolderView.qml:265
 #, kde-format
 msgctxt "@title:dialog"
 msgid "Move Selection To:"
 msgstr "Auswahl verschieben nach:"
 
-#: contacts/qml/ContactView.qml:218 mail/qml/FolderView.qml:201
+#: contacts/qml/ContactView.qml:218 mail/qml/FolderView.qml:282
 #, kde-format
 msgctxt "@title:dialog"
 msgid "Copy Selection To:"
@@ -4173,13 +4187,13 @@ msgstr "kde-i18n-de@kde.org"
 msgid "Quit"
 msgstr "Beenden"
 
-#: mail/abstractmailmodel.cpp:32
+#: mail/abstractmailmodel.cpp:46
 #, kde-format
 msgctxt "displayed as subject when the subject of a mail is empty"
 msgid "No Subject"
 msgstr "Kein Betreff"
 
-#: mail/abstractmailmodel.cpp:33
+#: mail/abstractmailmodel.cpp:47
 #, kde-format
 msgctxt "displayed when a mail has unknown sender, receiver or date"
 msgid "Unknown"
@@ -4330,7 +4344,7 @@ msgstr ""
 msgid "The calendar was updated, but the response could not be queued: %1"
 msgstr ""
 
-#: mail/mailactions.cpp:399
+#: mail/mailactions.cpp:478
 #, fuzzy, kde-format
 #| msgid "Could not decrypt the data."
 msgctxt "@info"
@@ -4342,78 +4356,108 @@ msgstr "Die Daten können nicht entschlüsselt werden."
 msgid "New Mail…"
 msgstr "Neue E-Mail …"
 
-#: mail/mailapplication.cpp:33
+#: mail/mailapplication.cpp:34
 #, kde-format
 msgid "Check Mail"
 msgstr "E-Mails abrufen"
 
-#: mail/mailapplication.cpp:39
+#: mail/mailapplication.cpp:41
 #, kde-format
 msgctxt "@action"
 msgid "Mark as Read"
 msgstr "Als gelesen markieren"
 
-#: mail/mailapplication.cpp:44
+#: mail/mailapplication.cpp:47
 #, kde-format
 msgctxt "@action"
 msgid "Mark as Unread"
 msgstr "Als ungelesen markieren"
 
-#: mail/mailapplication.cpp:50
+#: mail/mailapplication.cpp:54
 #, kde-format
 msgctxt "@action"
 msgid "Mark as Important"
 msgstr "Als wichtig markieren"
 
-#: mail/mailapplication.cpp:53 mail/qml/actions/DeleteMailAction.qml:23
+#: mail/mailapplication.cpp:57 mail/qml/actions/DeleteMailAction.qml:23
 #, kde-format
 msgctxt "@action"
 msgid "Move to Trash"
 msgstr "In den Papierkorb verschieben"
 
-#: mail/mailapplication.cpp:57
+#: mail/mailapplication.cpp:61
 #, kde-format
 msgctxt "@action"
 msgid "Delete permanently"
 msgstr "Unwiderruflich löschen"
 
-#: mail/mailapplication.cpp:61
+#: mail/mailapplication.cpp:65
 #, kde-format
 msgctxt "@action"
 msgid "Save as…"
 msgstr "Speichern unter …"
 
-#: mail/mailapplication.cpp:70 mail/qml/ConversationViewer.qml:79
+#: mail/mailapplication.cpp:76 mail/qml/ConversationViewer.qml:79
 #, kde-format
 msgctxt "@action"
 msgid "Reply"
 msgstr "Antworten"
 
-#: mail/mailapplication.cpp:74 mail/qml/ConversationViewer.qml:86
+#: mail/mailapplication.cpp:80 mail/qml/ConversationViewer.qml:86
 #, kde-format
 msgctxt "@action"
 msgid "Reply to All"
 msgstr "Allen antworten"
 
-#: mail/mailapplication.cpp:78 mail/qml/ConversationViewer.qml:93
+#: mail/mailapplication.cpp:84 mail/qml/ConversationViewer.qml:93
 #, kde-format
 msgctxt "@action"
 msgid "Forward"
 msgstr "Weiterleiten"
 
-#: mail/mailapplication.cpp:82
+#: mail/mailapplication.cpp:88
 #, kde-format
 msgctxt "@action"
 msgid "Send now"
 msgstr "Jetzt senden"
 
-#: mail/mailapplication.cpp:85
+#: mail/mailapplication.cpp:91
 #, fuzzy, kde-format
 #| msgctxt "@title"
 #| msgid "Schedule"
 msgctxt "@action"
 msgid "Reschedule"
 msgstr "Terminplan"
+
+#: mail/mailapplication.cpp:95
+#, fuzzy, kde-format
+#| msgctxt "@title:window"
+#| msgid "New Message"
+msgctxt "@action"
+msgid "Next Message"
+msgstr "Neue Nachricht"
+
+#: mail/mailapplication.cpp:99
+#, fuzzy, kde-format
+#| msgid "Previous Week"
+msgctxt "@action"
+msgid "Previous Message"
+msgstr "Vorherige Woche"
+
+#: mail/mailapplication.cpp:103
+#, fuzzy, kde-format
+#| msgctxt "@title:window"
+#| msgid "New Message"
+msgctxt "@action"
+msgid "Next Unread Message"
+msgstr "Neue Nachricht"
+
+#: mail/mailapplication.cpp:108
+#, fuzzy, kde-format
+#| msgid "Previous Work Week"
+msgctxt "@action"
+msgid "Previous Unread Message"
+msgstr "Vorherige Arbeitswoche"
 
 #: mail/mailclient.cpp:159
 #, fuzzy, kde-format
@@ -4510,12 +4554,12 @@ msgstr "Fehler beim Einreihen der Nachricht in den Postausgang: %1"
 msgid "The message was queued, but the original draft could not be removed: %1"
 msgstr ""
 
-#: mail/mailkernel.cpp:113
+#: mail/mailkernel.cpp:101
 #, kde-format
 msgid "You do not have read/write permission to your mail folders."
 msgstr ""
 
-#: mail/mailkernel.cpp:241
+#: mail/mailkernel.cpp:203
 #, kde-format
 msgid ""
 "Resource %1 is broken.\n"
@@ -4591,6 +4635,12 @@ msgstr "Es sind keine Details für den Schlüssel verfügbar."
 #: mail/mimemessagebuilder.cpp:378
 #, kde-format
 msgid "The cryptography backend did not produce an encrypted message."
+msgstr ""
+
+#: mail/progressmodel.cpp:64
+#, kde-format
+msgctxt "@info:status"
+msgid "Aborting…"
 msgstr ""
 
 #: mail/qml/actions/DeleteFolderAction.qml:23
@@ -4753,7 +4803,7 @@ msgctxt "@title"
 msgid "Search: %1"
 msgstr "Suchen: %1"
 
-#: mail/qml/FolderView.qml:73
+#: mail/qml/FolderView.qml:150
 #, fuzzy, kde-format
 #| msgctxt "@title:window"
 #| msgid "New Message"
@@ -4761,13 +4811,13 @@ msgctxt "@action"
 msgid "Thread Messages"
 msgstr "Neue Nachricht"
 
-#: mail/qml/FolderView.qml:74
+#: mail/qml/FolderView.qml:151
 #, kde-format
 msgctxt "@tooltip"
 msgid "Toggle threaded message view"
 msgstr ""
 
-#: mail/qml/FolderView.qml:115
+#: mail/qml/FolderView.qml:192
 #, kde-format
 msgctxt "Number of selected emails"
 msgid "%1 selected"
@@ -4775,17 +4825,17 @@ msgid_plural "%1 selected"
 msgstr[0] "%1 ausgewählt"
 msgstr[1] "%1 ausgewählt"
 
-#: mail/qml/FolderView.qml:161
+#: mail/qml/FolderView.qml:242
 #, kde-format
 msgid "Save Message - Merkuro Mail"
 msgstr "Nachricht speichern — Merkuro Mail"
 
-#: mail/qml/FolderView.qml:162
+#: mail/qml/FolderView.qml:243
 #, kde-format
 msgid "Email messages (*.mbox)"
 msgstr "E-Mail-Nachrichten (*.mbox)"
 
-#: mail/qml/FolderView.qml:231
+#: mail/qml/FolderView.qml:312
 #, fuzzy, kde-format
 #| msgctxt "@title:window"
 #| msgid "New Message"
@@ -4793,39 +4843,45 @@ msgctxt "@title:dialog"
 msgid "Reschedule Message"
 msgstr "Neue Nachricht"
 
-#: mail/qml/FolderView.qml:239 mail/qml/MailComposer.qml:514
+#: mail/qml/FolderView.qml:320 mail/qml/MailComposer.qml:514
 #, kde-format
 msgctxt "@label"
 msgid "Send Date and Time"
 msgstr ""
 
-#: mail/qml/FolderView.qml:248
+#: mail/qml/FolderView.qml:329
 #, kde-format
 msgctxt "@action:menu"
 msgid "Mark Message"
 msgstr "Nachricht markieren"
 
-#: mail/qml/FolderView.qml:314
+#: mail/qml/FolderView.qml:395
 #, kde-format
 msgid "No mailbox selected"
 msgstr "Kein Postfach ausgewählt"
 
-#: mail/qml/FolderView.qml:315
+#: mail/qml/FolderView.qml:396
 #, kde-format
 msgid "Select a mailbox from the sidebar."
 msgstr "Wählen Sie ein Postfach aus der Seitenleiste."
 
-#: mail/qml/FolderView.qml:318 mail/settings/AccountSettingsPage.qml:29
+#: mail/qml/FolderView.qml:399 mail/settings/AccountSettingsPage.qml:29
 #, fuzzy, kde-format
 #| msgid "Add New mail account…"
 msgctxt "@action:button"
 msgid "Set Up Email Account…"
 msgstr "Neues E-Mail-Konto hinzufügen ..."
 
-#: mail/qml/FolderView.qml:327
+#: mail/qml/FolderView.qml:408
 #, kde-format
 msgid "Mailbox is empty"
 msgstr "Postfach ist leer"
+
+#: mail/qml/FolderView.qml:423
+#, kde-format
+msgctxt "@info:placeholder"
+msgid "Loading…"
+msgstr ""
 
 #: mail/qml/mailboxselector/MailBoxListPage.qml:13
 #, kde-format
@@ -5111,14 +5167,14 @@ msgctxt "@info:accessibility"
 msgid "Responding to invitation"
 msgstr "Diese E-Mail enthält eine Einladung"
 
-#: mail/qml/private/MailDelegate.qml:184
+#: mail/qml/private/MailDelegate.qml:198
 #, kde-format
 msgid "%1 unread message in this thread"
 msgid_plural "%1 unread messages in this thread"
 msgstr[0] ""
 msgstr[1] ""
 
-#: mail/qml/private/MailDelegate.qml:228
+#: mail/qml/private/MailDelegate.qml:246
 #, fuzzy, kde-format
 #| msgctxt "@title"
 #| msgid "Schedule"
@@ -5126,7 +5182,7 @@ msgctxt "@info:tooltip %1 is a date and time"
 msgid "Scheduled at %1"
 msgstr "Terminplan"
 
-#: mail/qml/private/MailDelegate.qml:229
+#: mail/qml/private/MailDelegate.qml:247
 #, kde-format
 msgctxt "@info:tooltip"
 msgid ""
@@ -5134,7 +5190,7 @@ msgid ""
 "Reschedule action to set a date and time."
 msgstr ""
 
-#: mail/qml/private/MailDelegate.qml:242
+#: mail/qml/private/MailDelegate.qml:260
 #, kde-format
 msgid "Manual"
 msgstr "Manuell"

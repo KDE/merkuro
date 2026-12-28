@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-27 01:05+0000\n"
+"POT-Creation-Date: 2026-12-28 01:06+0000\n"
 "PO-Revision-Date: 2026-12-25 09:44+0100\n"
 "Last-Translator: Matjaž Jeran <matjaz.jeran@amis.net>\n"
 "Language-Team: Slovenian <lugos-slo@lugos.si>\n"
@@ -286,7 +286,7 @@ msgid "An error occurred: %1"
 msgstr "Prišlo je do napake: %1"
 
 #: calendar/incidencewrapper.cpp:207
-#: calendar/models/incidenceoccurrencemodel.cpp:392
+#: calendar/models/incidenceoccurrencemodel.cpp:460
 #: calendar/models/todosortfilterproxymodel.cpp:138
 #, kde-format
 msgid "Task"
@@ -337,7 +337,7 @@ msgid "Default from locale"
 msgstr "Privzeto iz območnih nastavitev"
 
 #: calendar/models/todosortfilterproxymodel.cpp:150
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1056
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1084
 #, kde-format
 msgctxt "List separator"
 msgid ", "
@@ -847,9 +847,9 @@ msgstr "Tega dejanja ne boste mogli povrniti"
 
 #: calendar/qml/Dialogs/DeleteCalendarDialog.qml:63
 #: calendar/qml/Dialogs/DeleteIncidenceDialog.qml:132
-#: calendar/qml/Dialogs/RecurringIncidenceChangePage.qml:86
+#: calendar/qml/Dialogs/RecurringIncidenceChangePage.qml:87
 #: mail/qml/actions/DeleteFolderAction.qml:36
-#: mail/qml/actions/NewFolderAction.qml:35 mail/qml/ProgressStatusBar.qml:118
+#: mail/qml/actions/NewFolderAction.qml:35 mail/qml/ProgressStatusBar.qml:114
 #, kde-format
 msgid "Cancel"
 msgstr "Prekliči"
@@ -935,14 +935,14 @@ msgid "Delete All"
 msgstr "Zbriši vse"
 
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:108
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:696
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:785
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:716
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:805
 #, kde-format
 msgid "Timezone"
 msgstr "Časovni pas"
 
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:108
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:785
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:805
 #, kde-format
 msgid "End timezone"
 msgstr "Končni časovni pas"
@@ -961,25 +961,25 @@ msgstr ""
 "Ponovno nalaganje bo zavrglo vaše neshranjene spremembe in naložilo zadnjo "
 "različico."
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:166
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:168
 #, kde-format
 msgctxt "%1 is incidence type"
 msgid "Edit %1"
 msgstr "Uredi %1"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:167
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:169
 #, kde-format
 msgctxt "%1 is incidence type"
 msgid "Add %1"
 msgstr "Dodaj %1"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:181
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:183
 #, kde-format
 msgid "This incidence was deleted. Your unsaved changes have been kept."
 msgstr ""
 "Pogostost je bila izbrisana. Vaše neshranjene spremembe so bile ohranjene."
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:182
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:184
 #, kde-format
 msgid ""
 "This incidence changed outside this editor. Your unsaved changes have been "
@@ -989,324 +989,338 @@ msgstr ""
 "spremembe so bile ohranjene. Ponovno naložite zadnjo različico pred "
 "shranjevanjem."
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:184
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:186
 #, kde-format
 msgctxt "@action:button"
 msgid "Reload"
 msgstr "Ponovno naloži"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:211
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:214
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:206
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Google Calendar allows up to five reminders per event. Remove extra "
+"reminders before saving."
+msgstr ""
+
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:220
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:223
 #, kde-format
 msgid "Invalid dates provided."
 msgstr "Dani neveljavni datumi."
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:216
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:225
 #, kde-format
 msgid "End date cannot be before start date."
 msgstr "Končni datum ne more biti pred začetnim."
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:238
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:247
 #: contacts/qml/private/contact_editor/ContactEditorPage.qml:214
 #: contacts/qml/private/contact_editor/ContactGroupEditorPage.qml:188
 #, kde-format
 msgid "Save"
 msgstr "Shrani"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:238
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:247
 #: contacts/qml/private/contact_editor/ContactEditorPage.qml:214
 #: contacts/qml/private/contact_editor/ContactGroupEditorPage.qml:188
 #, kde-format
 msgid "Add"
 msgstr "Dodaj"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:395
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:407
 #, kde-format
 msgid "Summary"
 msgstr "Povzetek"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:398
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:410
 #, kde-format
 msgid "Add a title for your task"
 msgstr "Dodajte naslov za vaše opravilo"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:400
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:412
 #, kde-format
 msgid "Add a title for your event"
 msgstr "Dodajte naslov za vaš dogodek"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:402
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:414
 #, kde-format
 msgid "Add a title for your journal entry"
 msgstr "Dodajte naslov za vaš vpis v dnevnik"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:413
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:422
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:425
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:434
 #: mail/qml/mailpartview/ICalPart.qml:94
 #, kde-format
 msgctxt "@label"
 msgid "Location"
 msgstr "Lokacija"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:499
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:519
 #, kde-format
 msgctxt "@label"
 msgid "Calendar"
 msgstr "Koledar"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:526
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:546
 #, kde-format
 msgctxt "@title:group"
 msgid "Task"
 msgstr "Opravilo"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:544
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:564
 #, kde-format
 msgid "Completion"
 msgstr "Zaključek"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:554
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:574
 #, kde-format
 msgid "%1%"
 msgstr "%1%"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:573
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:593
 #, kde-format
 msgid "Priority"
 msgstr "Prednost"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:575
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:595
 #: calendar/qml/incidenceeditor/PriorityComboBox.qml:21
 #, kde-format
 msgid "Unassigned"
 msgstr "Nedodeljeno"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:576
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:596
 #: calendar/qml/incidenceeditor/PriorityComboBox.qml:22
 #, kde-format
 msgid "1 (Highest Priority)"
 msgstr "1 (Najvišja prednost)"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:577
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:597
 #: calendar/qml/incidenceeditor/PriorityComboBox.qml:23
 #, kde-format
 msgid "2"
 msgstr "2"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:578
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:598
 #: calendar/qml/incidenceeditor/PriorityComboBox.qml:24
 #, kde-format
 msgid "3"
 msgstr "3"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:579
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:599
 #: calendar/qml/incidenceeditor/PriorityComboBox.qml:25
 #, kde-format
 msgid "4"
 msgstr "4"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:580
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:600
 #: calendar/qml/incidenceeditor/PriorityComboBox.qml:26
 #, kde-format
 msgid "5 (Medium Priority)"
 msgstr "5 (Srednja prednost)"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:581
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:601
 #: calendar/qml/incidenceeditor/PriorityComboBox.qml:27
 #, kde-format
 msgid "6"
 msgstr "6"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:582
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:602
 #: calendar/qml/incidenceeditor/PriorityComboBox.qml:28
 #, kde-format
 msgid "7"
 msgstr "7"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:583
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:603
 #: calendar/qml/incidenceeditor/PriorityComboBox.qml:29
 #, kde-format
 msgid "8"
 msgstr "8"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:584
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:604
 #: calendar/qml/incidenceeditor/PriorityComboBox.qml:30
 #, kde-format
 msgid "9 (Lowest Priority)"
 msgstr "9 (Najnižja prednost)"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:597
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:617
 #, kde-format
 msgctxt "@title:group"
 msgid "Start"
 msgstr "Začetek"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:602
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:622
 #, kde-format
 msgid "All day"
 msgstr "Ves dan"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:705
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:725
 #, kde-format
 msgctxt "@title:group"
 msgid "Due"
 msgstr "Rok"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:705
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:725
 #, kde-format
 msgctxt "@title:group"
 msgid "End"
 msgstr "Konec"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:767
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:787
 #, kde-format
 msgid "Different end timezone"
 msgstr "Različen končni časovni pas"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:794
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:814
 #, kde-format
 msgctxt "@title"
 msgid "Repeat"
 msgstr "Ponavljaj"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:802
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:822
 #, kde-format
 msgctxt "@title:group"
 msgid "Attendees"
 msgstr "Udeleženci"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:808
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:828
 #, kde-format
 msgid "Add Attendee"
 msgstr "Dodaj udeleženca"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:835
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:855
 #, kde-format
 msgid "Choose from Contacts"
 msgstr "Izberi iz stikov"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:840
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:860
 #, kde-format
 msgid "Fill in Manually"
 msgstr "Ročno izpolni"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:853
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:873
 #, kde-format
 msgctxt "@label:listbox"
 msgid "Organizer:"
 msgstr "Organizator:"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:865
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:885
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "There are no attendees"
 msgstr "Ni udeležencev"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:909
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:929
 #: contacts/qml/private/contact_editor/ContactGroupEditorPage.qml:92
 #: contacts/qml/private/ContactPage.qml:192
 #, kde-format
 msgid "Name:"
 msgstr "Ime:"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:916
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:936
 #, kde-format
 msgid "Optional"
 msgstr "Neobvezno"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:935
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:955
 #, kde-format
 msgid "Email:"
 msgstr "E-pošta:"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:944
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:964
 #, kde-format
 msgctxt "@label"
 msgid "Attendee email"
 msgstr "E-poštni naslov udeleženca"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:966
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:986
 #, kde-format
 msgid "Status:"
 msgstr "Status:"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:991
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1011
 #, kde-format
 msgid "Request RSVP"
 msgstr "Zahtevaj RSVP"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1006
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1026
 #, kde-format
 msgctxt "@title:group"
 msgid "Reminders"
 msgstr "Opomniki"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1008
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1029
 #, kde-format
 msgid "Add Reminder"
 msgstr "Dodaj opomnik"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1018
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1041
+#, kde-format
+msgctxt "@info"
+msgid "Google Calendar allows up to five reminders per event."
+msgstr ""
+
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1045
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "There are no reminders"
 msgstr "Ni opomnikov"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1038
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1066
 #, kde-format
 msgctxt "@title:group"
 msgid "Tags"
 msgstr "Oznake"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1040
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1068
 #, kde-format
 msgid "Manage tags…"
 msgstr "Upravljaj oznake…"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1057
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1085
 #, kde-format
 msgid "Tap to set tags…"
 msgstr "Tapni za nastavitev oznak…"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1057
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1085
 #, kde-format
 msgid "Click to set tags…"
 msgstr "Klikni za nastavitev oznak…"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1104
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1132
 #, kde-format
 msgctxt "@title:group"
 msgid "Attachments"
 msgstr "Priloge"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1106
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1134
 #, kde-format
 msgid "Add Attachment"
 msgstr "Dodaj prilogo"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1113
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1141
 #, kde-format
 msgid "Add an attachment"
 msgstr "Dodaj prilogo"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1124
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1152
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "There are no attachments"
 msgstr "Ni prilog"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1159
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1187
 #, kde-format
 msgctxt "@title:group"
 msgid "Note"
 msgstr "Zabeležka"
 
-#: calendar/qml/Dialogs/RecurringIncidenceChangePage.qml:29
+#: calendar/qml/Dialogs/RecurringIncidenceChangePage.qml:30
 #, kde-format
 msgid "Change incidence date"
 msgstr "Spremeni datum ponovitve"
 
-#: calendar/qml/Dialogs/RecurringIncidenceChangePage.qml:47
+#: calendar/qml/Dialogs/RecurringIncidenceChangePage.qml:48
 #, kde-format
 msgid ""
 "The item you are trying to change is a recurring item. Should the changes be "
@@ -1317,17 +1331,17 @@ msgstr ""
 "nanašajo samo na to postavko ali tudi za prihodnje postavke ali na vse "
 "ponavljajoče postavke?"
 
-#: calendar/qml/Dialogs/RecurringIncidenceChangePage.qml:62
+#: calendar/qml/Dialogs/RecurringIncidenceChangePage.qml:63
 #, kde-format
 msgid "Only This Item"
 msgstr "Samo to postavko"
 
-#: calendar/qml/Dialogs/RecurringIncidenceChangePage.qml:70
+#: calendar/qml/Dialogs/RecurringIncidenceChangePage.qml:71
 #, kde-format
 msgid "Also Future Items"
 msgstr "Tudi prihodnje postavke"
 
-#: calendar/qml/Dialogs/RecurringIncidenceChangePage.qml:78
+#: calendar/qml/Dialogs/RecurringIncidenceChangePage.qml:79
 #, kde-format
 msgid "All Occurrences"
 msgstr "Vse postavke"
@@ -1659,7 +1673,7 @@ msgstr "Ponastavi"
 msgid "All day or Multi day"
 msgstr "Ves dan ali več dni"
 
-#: calendar/qml/MainViews/DayGridViewBackground.qml:243
+#: calendar/qml/MainViews/DayGridViewBackground.qml:207
 #, kde-format
 msgid "<b>Today</b>"
 msgstr "<b>Danes</b>"
@@ -1940,7 +1954,7 @@ msgstr "Pojdi"
 #: calendar/qml/Menus/GlobalMenuBar.qml:168 calendar/qml/Menus/MenuBar.qml:136
 #: contacts/qml/GlobalMenuBar.qml:45 contacts/qml/MenuBar.qml:40
 #: mail/qml/app/GlobalMenuBar.qml:33 mail/qml/app/MenuBar.qml:29
-#: mail/qml/FolderView.qml:65
+#: mail/qml/FolderView.qml:142
 #, kde-format
 msgctxt "@action:menu"
 msgid "Create"
@@ -2710,13 +2724,13 @@ msgctxt "@action"
 msgid "Delete contact"
 msgstr "Zbriši stik"
 
-#: contacts/contactapplication.cpp:66 mail/mailapplication.cpp:64
+#: contacts/contactapplication.cpp:66 mail/mailapplication.cpp:68
 #, kde-format
 msgctxt "@action"
 msgid "Move to…"
 msgstr "Premakni v…"
 
-#: contacts/contactapplication.cpp:69 mail/mailapplication.cpp:67
+#: contacts/contactapplication.cpp:69 mail/mailapplication.cpp:72
 #, kde-format
 msgctxt "@action"
 msgid "Copy to…"
@@ -3036,13 +3050,13 @@ msgstr "Izvozi stike"
 msgid "vCard files (*.vcf)"
 msgstr "Datoteke vCard (*.vcf)"
 
-#: contacts/qml/ContactView.qml:201 mail/qml/FolderView.qml:184
+#: contacts/qml/ContactView.qml:201 mail/qml/FolderView.qml:265
 #, kde-format
 msgctxt "@title:dialog"
 msgid "Move Selection To:"
 msgstr "Prenesi izbiro v:"
 
-#: contacts/qml/ContactView.qml:218 mail/qml/FolderView.qml:201
+#: contacts/qml/ContactView.qml:218 mail/qml/FolderView.qml:282
 #, kde-format
 msgctxt "@title:dialog"
 msgid "Copy Selection To:"
@@ -4137,13 +4151,13 @@ msgstr "matjaz.jeran@amis.net,miles@filmsi.net"
 msgid "Quit"
 msgstr "Zapusti"
 
-#: mail/abstractmailmodel.cpp:32
+#: mail/abstractmailmodel.cpp:46
 #, kde-format
 msgctxt "displayed as subject when the subject of a mail is empty"
 msgid "No Subject"
 msgstr "Ni predmeta"
 
-#: mail/abstractmailmodel.cpp:33
+#: mail/abstractmailmodel.cpp:47
 #, kde-format
 msgctxt "displayed when a mail has unknown sender, receiver or date"
 msgid "Unknown"
@@ -4291,7 +4305,7 @@ msgstr ""
 "Koledar je bil posodobljen, vendar odgovora ni bilo mogoče uvrstiti v "
 "čakalno vrsto: %1"
 
-#: mail/mailactions.cpp:399
+#: mail/mailactions.cpp:478
 #, kde-format
 msgctxt "@info"
 msgid "Could not open the calendar editor: %1"
@@ -4302,76 +4316,106 @@ msgstr "Ni bilo mogoče odpreti urejevalnika koledarja: %1"
 msgid "New Mail…"
 msgstr "Novo sporočilo…"
 
-#: mail/mailapplication.cpp:33
+#: mail/mailapplication.cpp:34
 #, kde-format
 msgid "Check Mail"
 msgstr "Preveri pošto"
 
-#: mail/mailapplication.cpp:39
+#: mail/mailapplication.cpp:41
 #, kde-format
 msgctxt "@action"
 msgid "Mark as Read"
 msgstr "Označi kot prebrano"
 
-#: mail/mailapplication.cpp:44
+#: mail/mailapplication.cpp:47
 #, kde-format
 msgctxt "@action"
 msgid "Mark as Unread"
 msgstr "Označi kot neprebrano"
 
-#: mail/mailapplication.cpp:50
+#: mail/mailapplication.cpp:54
 #, kde-format
 msgctxt "@action"
 msgid "Mark as Important"
 msgstr "Označi kot pomembno"
 
-#: mail/mailapplication.cpp:53 mail/qml/actions/DeleteMailAction.qml:23
+#: mail/mailapplication.cpp:57 mail/qml/actions/DeleteMailAction.qml:23
 #, kde-format
 msgctxt "@action"
 msgid "Move to Trash"
 msgstr "Prenesi v smeti"
 
-#: mail/mailapplication.cpp:57
+#: mail/mailapplication.cpp:61
 #, kde-format
 msgctxt "@action"
 msgid "Delete permanently"
 msgstr "Zbriši trajno"
 
-#: mail/mailapplication.cpp:61
+#: mail/mailapplication.cpp:65
 #, kde-format
 msgctxt "@action"
 msgid "Save as…"
 msgstr "Shrani kot…"
 
-#: mail/mailapplication.cpp:70 mail/qml/ConversationViewer.qml:79
+#: mail/mailapplication.cpp:76 mail/qml/ConversationViewer.qml:79
 #, kde-format
 msgctxt "@action"
 msgid "Reply"
 msgstr "Odgovori"
 
-#: mail/mailapplication.cpp:74 mail/qml/ConversationViewer.qml:86
+#: mail/mailapplication.cpp:80 mail/qml/ConversationViewer.qml:86
 #, kde-format
 msgctxt "@action"
 msgid "Reply to All"
 msgstr "Odgovori vsem"
 
-#: mail/mailapplication.cpp:78 mail/qml/ConversationViewer.qml:93
+#: mail/mailapplication.cpp:84 mail/qml/ConversationViewer.qml:93
 #, kde-format
 msgctxt "@action"
 msgid "Forward"
 msgstr "Posreduj"
 
-#: mail/mailapplication.cpp:82
+#: mail/mailapplication.cpp:88
 #, kde-format
 msgctxt "@action"
 msgid "Send now"
 msgstr "Pošlji zdaj"
 
-#: mail/mailapplication.cpp:85
+#: mail/mailapplication.cpp:91
 #, kde-format
 msgctxt "@action"
 msgid "Reschedule"
 msgstr "Ponovno razporedi"
+
+#: mail/mailapplication.cpp:95
+#, fuzzy, kde-format
+#| msgctxt "@title:window"
+#| msgid "New Message"
+msgctxt "@action"
+msgid "Next Message"
+msgstr "Novo sporočilo"
+
+#: mail/mailapplication.cpp:99
+#, fuzzy, kde-format
+#| msgid "Previous Week"
+msgctxt "@action"
+msgid "Previous Message"
+msgstr "Prejšnji teden"
+
+#: mail/mailapplication.cpp:103
+#, fuzzy, kde-format
+#| msgctxt "@action"
+#| msgid "Thread Messages"
+msgctxt "@action"
+msgid "Next Unread Message"
+msgstr "Niti sporočil"
+
+#: mail/mailapplication.cpp:108
+#, fuzzy, kde-format
+#| msgid "Previous Work Week"
+msgctxt "@action"
+msgid "Previous Unread Message"
+msgstr "Prejšnji delovni teden"
 
 #: mail/mailclient.cpp:159
 #, kde-format
@@ -4464,12 +4508,12 @@ msgstr ""
 "Sporočilo je bilo postavljeno v čakalno vrsto, vendar prvotnega osnutka ni "
 "bilo mogoče odstraniti: %1"
 
-#: mail/mailkernel.cpp:113
+#: mail/mailkernel.cpp:101
 #, kde-format
 msgid "You do not have read/write permission to your mail folders."
 msgstr "Nimate dovoljenja za branje/pisanje v svoje poštne mape."
 
-#: mail/mailkernel.cpp:241
+#: mail/mailkernel.cpp:203
 #, kde-format
 msgid ""
 "Resource %1 is broken.\n"
@@ -4545,6 +4589,12 @@ msgstr "Zaledni sistem za šifriranje ni na voljo."
 #, kde-format
 msgid "The cryptography backend did not produce an encrypted message."
 msgstr "Kriptografski zaledni sistem ni ustvaril šifriranega sporočila."
+
+#: mail/progressmodel.cpp:64
+#, kde-format
+msgctxt "@info:status"
+msgid "Aborting…"
+msgstr ""
 
 #: mail/qml/actions/DeleteFolderAction.qml:23
 #: mail/qml/actions/DeleteFolderAction.qml:28
@@ -4701,19 +4751,19 @@ msgctxt "@title"
 msgid "Search: %1"
 msgstr "Išči: %1"
 
-#: mail/qml/FolderView.qml:73
+#: mail/qml/FolderView.qml:150
 #, kde-format
 msgctxt "@action"
 msgid "Thread Messages"
 msgstr "Niti sporočil"
 
-#: mail/qml/FolderView.qml:74
+#: mail/qml/FolderView.qml:151
 #, kde-format
 msgctxt "@tooltip"
 msgid "Toggle threaded message view"
 msgstr "Preklopi pogled na nit sporočil"
 
-#: mail/qml/FolderView.qml:115
+#: mail/qml/FolderView.qml:192
 #, kde-format
 msgctxt "Number of selected emails"
 msgid "%1 selected"
@@ -4723,54 +4773,60 @@ msgstr[1] "%1 izbranih"
 msgstr[2] "%1 izbranih"
 msgstr[3] "%1 izbranih"
 
-#: mail/qml/FolderView.qml:161
+#: mail/qml/FolderView.qml:242
 #, kde-format
 msgid "Save Message - Merkuro Mail"
 msgstr "Shrani sporočilo - Merkuro-Mail"
 
-#: mail/qml/FolderView.qml:162
+#: mail/qml/FolderView.qml:243
 #, kde-format
 msgid "Email messages (*.mbox)"
 msgstr "e-poštna sporočila (*.mbox)"
 
-#: mail/qml/FolderView.qml:231
+#: mail/qml/FolderView.qml:312
 #, kde-format
 msgctxt "@title:dialog"
 msgid "Reschedule Message"
 msgstr "Ponovno razporedi sporočilo"
 
-#: mail/qml/FolderView.qml:239 mail/qml/MailComposer.qml:514
+#: mail/qml/FolderView.qml:320 mail/qml/MailComposer.qml:514
 #, kde-format
 msgctxt "@label"
 msgid "Send Date and Time"
 msgstr "Datum in čas pošiljanja"
 
-#: mail/qml/FolderView.qml:248
+#: mail/qml/FolderView.qml:329
 #, kde-format
 msgctxt "@action:menu"
 msgid "Mark Message"
 msgstr "Označi sporočilo"
 
-#: mail/qml/FolderView.qml:314
+#: mail/qml/FolderView.qml:395
 #, kde-format
 msgid "No mailbox selected"
 msgstr "Ni izbranega poštnega nabiralnika"
 
-#: mail/qml/FolderView.qml:315
+#: mail/qml/FolderView.qml:396
 #, kde-format
 msgid "Select a mailbox from the sidebar."
 msgstr "Izberi poštni nabiralnik iz stranske vrstice."
 
-#: mail/qml/FolderView.qml:318 mail/settings/AccountSettingsPage.qml:29
+#: mail/qml/FolderView.qml:399 mail/settings/AccountSettingsPage.qml:29
 #, kde-format
 msgctxt "@action:button"
 msgid "Set Up Email Account…"
 msgstr "Ustvari poštni račun…"
 
-#: mail/qml/FolderView.qml:327
+#: mail/qml/FolderView.qml:408
 #, kde-format
 msgid "Mailbox is empty"
 msgstr "Poštni nabiralnik je prazen"
+
+#: mail/qml/FolderView.qml:423
+#, kde-format
+msgctxt "@info:placeholder"
+msgid "Loading…"
+msgstr ""
 
 #: mail/qml/mailboxselector/MailBoxListPage.qml:13
 #, kde-format
@@ -5036,7 +5092,7 @@ msgctxt "@info:accessibility"
 msgid "Responding to invitation"
 msgstr "Odgovarjanje na povabilo"
 
-#: mail/qml/private/MailDelegate.qml:184
+#: mail/qml/private/MailDelegate.qml:198
 #, kde-format
 msgid "%1 unread message in this thread"
 msgid_plural "%1 unread messages in this thread"
@@ -5045,13 +5101,13 @@ msgstr[1] "%1 neprebranih sporočil v tej niti"
 msgstr[2] "%1 neprebranih sporočil v tej niti"
 msgstr[3] "%1 neprebranih sporočil v tej niti"
 
-#: mail/qml/private/MailDelegate.qml:228
+#: mail/qml/private/MailDelegate.qml:246
 #, kde-format
 msgctxt "@info:tooltip %1 is a date and time"
 msgid "Scheduled at %1"
 msgstr "Načrtovano ob %1"
 
-#: mail/qml/private/MailDelegate.qml:229
+#: mail/qml/private/MailDelegate.qml:247
 #, kde-format
 msgctxt "@info:tooltip"
 msgid ""
@@ -5061,7 +5117,7 @@ msgstr ""
 "Zahtevano ročno ukrepanje. Za takojšnje pošiljanje uporabite dejanje Pošlji "
 "zdaj ali pa uporabite dejanje ponovno načrtuj za nastavitev datuma in ure."
 
-#: mail/qml/private/MailDelegate.qml:242
+#: mail/qml/private/MailDelegate.qml:260
 #, kde-format
 msgid "Manual"
 msgstr "Ročno"
