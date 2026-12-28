@@ -36,7 +36,7 @@ CalendarApplication::CalendarApplication(QObject *parent)
 
     KConfig cfg(u"defaultcalendarrc"_s);
     KConfigGroup grp(&cfg, u"General"_s);
-    grp.writeEntry(u"ApplicationId"_s, u"org.kde.merkuro"_s);
+    grp.writeEntry(u"ApplicationId"_s, u"org.kde.merkuro.calendar"_s);
 
     connect(MouseTracker::instance(), &MouseTracker::mouseButtonReleased, this, &CalendarApplication::handleMouseViewNavButtons);
 }
