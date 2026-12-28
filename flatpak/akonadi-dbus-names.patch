@@ -8,10 +8,12 @@ This allows sandboxed applications to run Akonadi without access to the D-Bus na
 SPDX-FileCopyrightText: 2026 Carl Schwan <carl@carlschwan.eu>
 SPDX-License-Identifier: LGPL-2.0-or-later
 ---
- src/core/agentconfigurationmanager.cpp |   8 +-
- src/private/dbus.cpp                   | 118 ++++++++++++++-----------
- src/private/dbus_p.h                   |   7 ++
- 3 files changed, 74 insertions(+), 59 deletions(-)
+ src/core/agentconfigurationmanager.cpp         |   8 +-
+ src/core/jobs/specialcollectionshelperjobs.cpp |  24 ++---
+ src/core/jobs/specialcollectionshelperjobs_p.h |   2 +-
+ src/private/dbus.cpp                           | 125 +++++++++++++++----------
+ src/private/dbus_p.h                           |  12 +++
+ 5 files changed, 97 insertions(+), 74 deletions(-)
 
 diff --git a/src/core/agentconfigurationmanager.cpp b/src/core/agentconfigurationmanager.cpp
 index 6092877ab..41f202cdd 100644
@@ -39,8 +41,90 @@ index 6092877ab..41f202cdd 100644
      }
  };
  } // namespace Akonadi
+diff --git a/src/core/jobs/specialcollectionshelperjobs.cpp b/src/core/jobs/specialcollectionshelperjobs.cpp
+index 4c0bff3b6..3e36e5066 100644
+--- a/src/core/jobs/specialcollectionshelperjobs.cpp
++++ b/src/core/jobs/specialcollectionshelperjobs.cpp
+@@ -20,6 +20,7 @@
+ #include "resourcesynchronizationjob.h"
+ 
+ #include "akonadicore_debug.h"
++#include "private/dbus_p.h"
+ 
+ #include <KCoreConfigSkeleton>
+ #include <KLocalizedString>
+@@ -51,15 +52,6 @@ static QString defaultResourceId(KCoreConfigSkeleton *settings)
+     return item->property().toString();
+ }
+ 
+-static QString dbusServiceName()
+-{
+-    const QString service = QStringLiteral("org.kde.pim.SpecialCollections");
+-    if (ServerManager::hasInstanceIdentifier()) {
+-        return service + ServerManager::instanceIdentifier();
+-    }
+-    return service;
+-}
+-
+ static QMetaType::Type argumentType(const QMetaObject *metaObject, const QString &method)
+ {
+     QMetaMethod metaMethod;
+@@ -594,16 +586,17 @@ void GetLockJobPrivate::doStart()
+     // since we may *already* own the name, and then registerService() returns true.
+ 
+     QDBusConnection bus = QDBusConnection::sessionBus();
+-    const bool alreadyLocked = bus.interface()->isServiceRegistered(dbusServiceName());
+-    const bool gotIt = bus.registerService(dbusServiceName());
++    const bool alreadyLocked = bus.interface()->isServiceRegistered(DBus::specialCollectionsLockName());
++    const bool gotIt = bus.registerService(DBus::specialCollectionsLockName());
+ 
+     if (gotIt && !alreadyLocked) {
+         // qCDebug(AKONADICORE_LOG) << "Got lock immediately.";
+         q->emitResult();
+     } else {
+-        auto watcher = new QDBusServiceWatcher(dbusServiceName(), QDBusConnection::sessionBus(), QDBusServiceWatcher::WatchForUnregistration, q);
++        auto watcher =
++            new QDBusServiceWatcher(DBus::specialCollectionsLockName(), QDBusConnection::sessionBus(), QDBusServiceWatcher::WatchForUnregistration, q);
+         QObject::connect(watcher, &QDBusServiceWatcher::serviceUnregistered, q, [this]() {
+-            if (QDBusConnection::sessionBus().registerService(dbusServiceName())) {
++            if (QDBusConnection::sessionBus().registerService(DBus::specialCollectionsLockName())) {
+                 mSafetyTimer->stop();
+                 q->emitResult();
+             }
+@@ -621,7 +614,8 @@ void GetLockJobPrivate::doStart()
+ 
+ void GetLockJobPrivate::timeout()
+ {
+-    qCWarning(AKONADICORE_LOG) << "Timeout trying to get lock. Check who has acquired the name" << dbusServiceName() << "on DBus, using qdbus or qdbusviewer.";
++    qCWarning(AKONADICORE_LOG) << "Timeout trying to get lock. Check who has acquired the name" << DBus::specialCollectionsLockName()
++                               << "on DBus, using qdbus or qdbusviewer.";
+     q->setError(Job::Unknown);
+     q->setErrorText(i18n("Timeout trying to get lock."));
+     q->emitResult();
+@@ -663,7 +657,7 @@ void Akonadi::setCollectionAttributes(Akonadi::Collection &collection,
+ 
+ bool Akonadi::releaseLock()
+ {
+-    return QDBusConnection::sessionBus().unregisterService(dbusServiceName());
++    return QDBusConnection::sessionBus().unregisterService(DBus::specialCollectionsLockName());
+ }
+ 
+ #include "moc_specialcollectionshelperjobs_p.cpp"
+diff --git a/src/core/jobs/specialcollectionshelperjobs_p.h b/src/core/jobs/specialcollectionshelperjobs_p.h
+index 4832874f5..3dc8a2c5f 100644
+--- a/src/core/jobs/specialcollectionshelperjobs_p.h
++++ b/src/core/jobs/specialcollectionshelperjobs_p.h
+@@ -162,7 +162,7 @@ class GetLockJobPrivate;
+ 
+   If SpecialCollectionsRequestJob needs to create a collection, it sets a lock so
+   that other instances do not interfere. This lock is an
+-  org.kde.pim.SpecialCollections name registered on D-Bus. This job is used to get
++  DBus::specialCollectionsLockName() name registered on D-Bus. This job is used to get
+   that lock.
+   This job will give the lock immediately if possible, or wait up to three
+   seconds for the lock to be released.  If the lock is not released during
 diff --git a/src/private/dbus.cpp b/src/private/dbus.cpp
-index 725e91c9b..cb312035c 100644
+index 725e91c9b..5a412ab45 100644
 --- a/src/private/dbus.cpp
 +++ b/src/private/dbus.cpp
 @@ -13,37 +13,55 @@
@@ -62,35 +146,35 @@ index 725e91c9b..cb312035c 100644
 +constexpr QStringView AgentServerService = u"AgentServer";
 +constexpr QStringView StorageJanitorService = u"Janitor";
 +constexpr QStringView UpgradingService = u"upgrading";
- 
--static QString makeServiceName(QStringView base)
++
 +QString baseServiceName()
- {
--    if (!Instance::hasIdentifier()) {
--        return base.toString();
++{
 +    // Flatpak only lets an application own names below its own ID by default, and
 +    // using them avoids any clash with the Akonadi server of the host.
 +    const QString flatpakId = qEnvironmentVariable("FLATPAK_ID");
 +    if (!flatpakId.isEmpty()) {
 +        return flatpakId + ".Akonadi"_L1;
-     }
--    return base + u'.' + Instance::identifier();
++    }
 +    return u"org.freedesktop.Akonadi"_s;
- }
++}
  
+-static QString makeServiceName(QStringView base)
 +QString makeServiceName(QStringView name)
-+{
+ {
+-    if (!Instance::hasIdentifier()) {
+-        return base.toString();
 +    QString service = baseServiceName();
 +    if (!name.isEmpty()) {
 +        service += u'.' + name;
-+    }
+     }
+-    return base + u'.' + Instance::identifier();
 +    if (Instance::hasIdentifier()) {
 +        service += u'.' + Instance::identifier();
 +    }
 +    return service;
-+}
+ }
 +} // namespace
-+
+ 
  QString DBus::serviceName(DBus::ServiceType serviceType)
  {
      switch (serviceType) {
@@ -129,7 +213,7 @@ index 725e91c9b..cb312035c 100644
      if ((parts.size() == 2 && !Akonadi::Instance::hasIdentifier())
          || (parts.size() == 3 && Akonadi::Instance::hasIdentifier() && Akonadi::Instance::identifier() == parts.at(2))) {
          // switch on parts.at( 0 )
-@@ -76,60 +95,53 @@ QString DBus::agentServiceName(const QString &agentIdentifier, DBus::AgentType a
+@@ -76,60 +95,62 @@ QString DBus::agentServiceName(const QString &agentIdentifier, DBus::AgentType a
  {
      Q_ASSERT(!agentIdentifier.isEmpty());
      Q_ASSERT(agentType != Unknown);
@@ -154,8 +238,6 @@ index 725e91c9b..cb312035c 100644
 -    serviceName += agentIdentifier;
 -    if (Akonadi::Instance::hasIdentifier()) {
 -        serviceName += u'.' % Akonadi::Instance::identifier();
--    }
--    return serviceName;
 +    name += agentIdentifier;
 +    return makeServiceName(name);
 +}
@@ -164,6 +246,16 @@ index 725e91c9b..cb312035c 100644
 +{
 +    const QString name = "AgentConfig."_L1 + agentIdentifier;
 +    return makeServiceName(name);
++}
++
++QString DBus::specialCollectionsLockName()
++{
++    if (!qEnvironmentVariableIsEmpty("FLATPAK_ID")) {
++        return makeServiceName(u"SpecialCollections");
+     }
+-    return serviceName;
++    // Historical name, without a dot before the instance
++    return u"org.kde.pim.SpecialCollections"_s + Instance::identifier();
  }
  
  std::optional<QString> DBus::parseInstanceIdentifier(const QString &serviceName)
@@ -219,7 +311,7 @@ index 725e91c9b..cb312035c 100644
 +    return parts[0].toString();
  }
 diff --git a/src/private/dbus_p.h b/src/private/dbus_p.h
-index c6f09dd2a..4a058e242 100644
+index c6f09dd2a..49862646b 100644
 --- a/src/private/dbus_p.h
 +++ b/src/private/dbus_p.h
 @@ -15,6 +15,8 @@
@@ -231,7 +323,7 @@ index c6f09dd2a..4a058e242 100644
   * @since 1.7
   */
  
-@@ -66,6 +68,11 @@ AKONADIPRIVATE_EXPORT std::optional<AgentService> parseAgentServiceName(const QS
+@@ -66,6 +68,16 @@ AKONADIPRIVATE_EXPORT std::optional<AgentService> parseAgentServiceName(const QS
   */
  AKONADIPRIVATE_EXPORT QString agentServiceName(const QString &agentIdentifier, DBus::AgentType agentType);
  
@@ -239,6 +331,11 @@ index c6f09dd2a..4a058e242 100644
 + * Returns the D-Bus service name registered while the agent \a agentIdentifier is being configured.
 + */
 +AKONADIPRIVATE_EXPORT QString agentConfigServiceName(const QString &agentIdentifier);
++
++/*!
++ * Returns the D-Bus service name used as a lock while creating the default special collections.
++ */
++AKONADIPRIVATE_EXPORT QString specialCollectionsLockName();
 +
  /**
   * Returns the Akonadi instance name encoded in the service name.
