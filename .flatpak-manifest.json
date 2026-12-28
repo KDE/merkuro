@@ -14,11 +14,10 @@
     "copy-icon": true,
     "finish-args": [
         "--device=dri",
+        "--env=AKONADI_INSTANCE=flatpak-merkuro",
         "--env=SASL_PATH=/app/lib/sasl2",
         "--filesystem=xdg-run/gnupg:ro",
         "--filesystem=~/.gnupg:create",
-        "--own-name=org.freedesktop.Akonadi",
-        "--own-name=org.freedesktop.Akonadi.*",
         "--own-name=org.kde.accountwizard",
         "--own-name=org.kde.kalendarac",
         "--own-name=org.kde.pim.*",
@@ -185,6 +184,10 @@
                     "type": "git",
                     "url": "https://invent.kde.org/pim/akonadi.git",
                     "branch": "master"
+                },
+                {
+                    "type": "patch",
+                    "path": "flatpak/akonadi-dbus-names.patch"
                 }
             ]
         },
