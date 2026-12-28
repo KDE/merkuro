@@ -5,27 +5,14 @@
 # Use custom instance to avoid clash with system-wide instance
 export AKONADI_INSTANCE="flatpak-merkuro"
 
-function stop_akonadi {
-    local akonadictl="akonadictl --instance=${AKONADI_INSTANCE}"
-    ${akonadictl} stop
-    while [[ $({$akonadictl} status 2>&1 | grep "running") ]]; do
-        sleep 1
-    done
-}
-
-# Make sure we run against our own Akonadi instance
-stop_akonadi
-
-# Make sure that our Akonadi is stopped when this script exits, as there
-# is no way to shut it down later and it would interfere with the next run.
-trap stop_akonadi EXIT
-
-# Merkuro requires that ksycoca cache exists, but cannot run kbuildsycoca5
-# automatically (because KDED lives outside of the sandbox).
-# As a workaround we force-run it ourselves. It's really only needed once,
-# but detecting whether it already exists or not is hard and the overhead
-# is minimal.
+# Flatpak sets the modification time of all files to 1970, so KService can't
+# notice that an update of the app changed them. Update its cache ourselves.
 kbuildsycoca6
+
+# Both keep running after the launcher quits, so that reminders still work.
+# Starting them again is harmless.
+akonadictl --instance="${AKONADI_INSTANCE}" start
+kalendarac &
 
 # .. aaaaand lift-off
 merkurolauncher "$@"
