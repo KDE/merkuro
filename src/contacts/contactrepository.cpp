@@ -60,6 +60,20 @@ void migrateCollectionSelection()
     oldConfig->sync();
 #endif
 }
+
+QModelIndex firstCheckableIndex(const QAbstractItemModel *model, const QModelIndex &parent = {})
+{
+    for (int row = 0, count = model->rowCount(parent); row < count; ++row) {
+        const auto index = model->index(row, 0, parent);
+        if (index.data(Qt::CheckStateRole).isValid()) {
+            return index;
+        }
+        if (const auto child = firstCheckableIndex(model, index); child.isValid()) {
+            return child;
+        }
+    }
+    return {};
+}
 }
 
 ContactRepository::ContactRepository(QObject *parent)
@@ -145,6 +159,11 @@ ContactRepository::ContactRepository(QObject *parent)
         m_collectionSelectionModel->select(restoredSelection.constFirst(), QItemSelectionModel::ClearAndSelect);
     }
 
+    // Queued, so that the saved selection is restored first and the proxy models are up to date
+    connect(m_contactModel, &Akonadi::EntityTreeModel::collectionTreeFetched, this, &ContactRepository::selectDefaultCollection, Qt::QueuedConnection);
+    connect(m_colorProxy, &QAbstractItemModel::rowsInserted, this, &ContactRepository::selectDefaultCollection, Qt::QueuedConnection);
+    connect(m_colorProxy, &QAbstractItemModel::rowsRemoved, this, &ContactRepository::selectDefaultCollection, Qt::QueuedConnection);
+
     m_selectionProxyModel = new Akonadi::SelectionProxyModel(m_checkableProxyModel->selectionModel());
     m_selectionProxyModel->setSourceModel(m_contactModel);
     m_selectionProxyModel->setFilterBehavior(KSelectionProxyModel::ChildrenOfExactSelection);
@@ -184,8 +203,23 @@ ContactRepository::~ContactRepository()
     delete m_session;
 }
 
+void ContactRepository::selectDefaultCollection()
+{
+    if (m_showBirthdays || m_collectionSelectionModel->hasSelection() || !m_contactModel->isCollectionTreeFetched()) {
+        return;
+    }
+    if (const auto index = firstCheckableIndex(m_colorProxy); index.isValid()) {
+        m_colorProxy->setData(index, Qt::Checked, Qt::CheckStateRole);
+    }
+}
+
 void ContactRepository::saveState() const
 {
+    // Keep the last selected address book while showing the birthdays or loading
+    if (!m_collectionSelectionModel->hasSelection()) {
+        return;
+    }
+
     Akonadi::ETMViewStateSaver treeStateSaver;
     const auto config = KSharedConfig::openConfig(u"merkurocontactrc"_s);
     KConfigGroup group = config->group(u"ContactCollectionSelection"_s);
@@ -217,7 +251,12 @@ void ContactRepository::setShowBirthdays(bool enabled)
 
     m_showBirthdays = enabled;
     if (enabled) {
+        m_selectionBeforeBirthdays = m_collectionSelectionModel->selectedIndexes().value(0);
         m_collectionSelectionModel->clearSelection();
+    } else if (m_selectionBeforeBirthdays.isValid()) {
+        m_collectionSelectionModel->select(m_selectionBeforeBirthdays, QItemSelectionModel::ClearAndSelect);
+    } else {
+        selectDefaultCollection();
     }
     if (enabled && !m_birthdayCalendar) {
         m_birthdayCalendar = new BirthdayCalendar(this);

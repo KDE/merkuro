@@ -5,6 +5,7 @@
 
 #include <QColor>
 #include <QObject>
+#include <QPersistentModelIndex>
 
 #include "merkuro_contact_export.h"
 
@@ -50,6 +51,7 @@ Q_SIGNALS:
 
 private:
     void saveState() const;
+    void selectDefaultCollection();
 
     Akonadi::Session *const m_session;
     Akonadi::ChangeRecorder *const m_monitor;
@@ -63,6 +65,7 @@ private:
     QAbstractItemModel *m_allContacts = nullptr;
     BirthdayCalendar *m_birthdayCalendar = nullptr;
     bool m_showBirthdays = false;
+    QPersistentModelIndex m_selectionBeforeBirthdays;
     KCheckableProxyModel *m_checkableProxyModel = nullptr;
     ColorProxyModel *m_colorProxy = nullptr;
 };
