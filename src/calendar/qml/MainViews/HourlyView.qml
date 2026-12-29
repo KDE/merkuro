@@ -51,6 +51,9 @@ Kirigami.Page {
     // On mobile, swiping replaces the buttons
     readonly property bool navigationButtonsVisible: !Kirigami.Settings.isMobile || !swipeable
 
+    // Otherwise the page row takes the touch away from the pager during fast swipes
+    Kirigami.ColumnView.preventStealing: swipeable
+
     readonly property Kirigami.Action previousAction: Kirigami.Action {
         icon.name: "go-previous"
         visible: root.navigationButtonsVisible
