@@ -75,6 +75,11 @@ Kirigami.Page {
 
     padding: 0
 
+    Calendar.CreateIncidenceButton {
+        page: root
+        date: root.visibleDate
+    }
+
     function addIncidence(type: int, eventDate: MerkuroComponents.KDateTime): void {
         Calendar.IncidenceEditorManager.openNewIncidenceEditorDialog(QQC2.ApplicationWindow.window, type, eventDate);
     }

@@ -65,6 +65,10 @@ Kirigami.Page {
 
     titleDelegate: Calendar.ViewTitleDelegate {}
 
+    Calendar.CreateIncidenceButton {
+        page: root
+    }
+
     Loader {
         id: swipeableViewLoader
         anchors.fill: parent

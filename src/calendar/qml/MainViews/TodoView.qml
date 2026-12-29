@@ -40,6 +40,7 @@ Kirigami.ScrollablePage {
 
     padding: 0
     leftPadding: Kirigami.Units.largeSpacing
+    bottomPadding: createButton.visible ? createButton.height : 0
 
     titleDelegate: RowLayout {
         spacing: 0
@@ -59,6 +60,7 @@ Kirigami.ScrollablePage {
         Kirigami.Action {
             text: i18n("Create")
             icon.name: "list-add"
+            visible: !Kirigami.Settings.isMobile
             onTriggered: Calendar.IncidenceEditorManager.openNewIncidenceEditorDialog(root.QQC2.ApplicationWindow.window, Calendar.IncidenceWrapper.TypeTodo, MerkuroComponents.KDateTimeFactory.now(), Calendar.Filter.collectionId);
         },
         Kirigami.Action {
@@ -139,6 +141,14 @@ Kirigami.ScrollablePage {
         }
     }
 
+    Calendar.CreateIncidenceButton {
+        id: createButton
+        page: root
+        incidenceType: Calendar.IncidenceWrapper.TypeTodo
+        date: MerkuroComponents.KDateTimeFactory.now()
+        collectionId: Calendar.Filter.collectionId
+    }
+
     TodoTreeView {
         id: incompleteView
         z: 5
@@ -155,6 +165,7 @@ Kirigami.ScrollablePage {
 
     footer: Kirigami.ActionTextField {
         id: addField
+        visible: !Kirigami.Settings.isMobile
         placeholderText: i18n("Create a New Task…")
         FontMetrics {
             id: textMetrics

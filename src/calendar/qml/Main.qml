@@ -289,6 +289,7 @@ BaseApplication {
     property Kirigami.Action createAction: Kirigami.Action {
         text: i18nc("@action:button", "Create")
         icon.name: "list-add"
+        visible: !Kirigami.Settings.isMobile
 
         Kirigami.Action {
             id: newEventAction

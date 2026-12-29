@@ -146,6 +146,10 @@ Kirigami.Page {
         }
     }
 
+    Calendar.CreateIncidenceButton {
+        page: root
+    }
+
     Loader {
         id: swipeableViewLoader
 
