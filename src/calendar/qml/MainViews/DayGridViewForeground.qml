@@ -91,39 +91,42 @@ Column {
                 spacing: root.listViewSpacing
 
                 model: weekDelegate.shownLines < weekDelegate.incidences.length ? weekDelegate.incidences.slice(0, weekDelegate.shownLines) : weekDelegate.incidences
-                delegate: Item {
+                delegate: Loader {
                     id: line
 
                     required property var modelData
 
                     height: root.lineHeight
                     width: ListView.view.width
+                    // Spread over several frames, as the next page is created while swiping
+                    asynchronous: !root.isCurrentView
 
-                    // Incidences
-                    Repeater {
-                        id: incidencesRepeater
+                    sourceComponent: Item {
+                        Repeater {
+                            id: incidencesRepeater
 
-                        // Not the list itself: Qt would create a role for each property of the incidences, for every line
-                        model: line.modelData.length
-                        delegate: Calendar.DayGridViewIncidenceDelegate {
-                            required property int index
+                            // Not the list itself: Qt would create a role for each property of the incidences, for every line
+                            model: line.modelData.length
+                            delegate: Calendar.DayGridViewIncidenceDelegate {
+                                required property int index
 
-                            incidenceData: line.modelData[index]
-                            month: root.month
-                            themeTextColor: root.Kirigami.Theme.textColor
-                            defaultFont: root.Kirigami.Theme.defaultFont
-                            smallFont: root.Kirigami.Theme.smallFont
-                            isDark: root.isDark
+                                incidenceData: line.modelData[index]
+                                month: root.month
+                                themeTextColor: root.Kirigami.Theme.textColor
+                                defaultFont: root.Kirigami.Theme.defaultFont
+                                smallFont: root.Kirigami.Theme.smallFont
+                                isDark: root.isDark
 
-                            dayWidth: root.dayWidth
-                            compact: root.compact
-                            enabled: !root.compact || !Kirigami.Settings.isMobile
-                            height: line.height
-                            parentViewSpacing: root.spacing
-                            horizontalSpacing: linesRepeater.spacing
-                            openOccurrenceId: root.openOccurrence && root.openOccurrence.incidenceId ? root.openOccurrence.incidenceId : ""
-                            dragDropEnabled: root.dragDropEnabled
-                            dragOverlay: root.dragOverlay
+                                dayWidth: root.dayWidth
+                                compact: root.compact
+                                enabled: !root.compact || !Kirigami.Settings.isMobile
+                                height: line.height
+                                parentViewSpacing: root.spacing
+                                horizontalSpacing: linesRepeater.spacing
+                                openOccurrenceId: root.openOccurrence && root.openOccurrence.incidenceId ? root.openOccurrence.incidenceId : ""
+                                dragDropEnabled: root.dragDropEnabled
+                                dragOverlay: root.dragOverlay
+                            }
                         }
                     }
                 }
@@ -140,39 +143,46 @@ Column {
                 }
             }
 
-            Repeater {
-                model: weekDelegate.daysWithHiddenIncidences
+            Loader {
+                active: weekDelegate.daysWithHiddenIncidences.length > 0
+                asynchronous: !root.isCurrentView
 
-                T.AbstractButton {
-                    id: hiddenButton
+                sourceComponent: Item {
+                    Repeater {
+                        model: weekDelegate.daysWithHiddenIncidences
 
-                    required property int modelData
-                    readonly property int count: weekDelegate.hiddenIncidences[modelData] ?? 0
+                        T.AbstractButton {
+                            id: hiddenButton
 
-                    x: modelData * (root.dayWidth + root.spacing)
-                    y: linesRepeater.y + weekDelegate.shownLines * (root.lineHeight + linesRepeater.spacing)
-                    width: root.dayWidth
-                    height: root.lineHeight
-                    text: i18nc("@action:button number of events that are not shown", "+%1", count)
-                    Accessible.name: i18ncp("@action:button", "Show %1 more entry", "Show %1 more entries", count)
+                            required property int modelData
+                            readonly property int count: weekDelegate.hiddenIncidences[modelData] ?? 0
 
-                    contentItem: Text {
-                        text: hiddenButton.text
-                        textFormat: Text.PlainText
-                        horizontalAlignment: Text.AlignHCenter
-                        verticalAlignment: Text.AlignVCenter
-                        font.family: root.Kirigami.Theme.smallFont.family
-                        font.pointSize: root.Kirigami.Theme.smallFont.pointSize
-                        font.underline: hoverHandler.hovered
-                        color: root.Kirigami.Theme.disabledTextColor
+                            x: modelData * (root.dayWidth + root.spacing)
+                            y: linesRepeater.y + weekDelegate.shownLines * (root.lineHeight + linesRepeater.spacing)
+                            width: root.dayWidth
+                            height: root.lineHeight
+                            text: i18nc("@action:button number of events that are not shown", "+%1", count)
+                            Accessible.name: i18ncp("@action:button", "Show %1 more entry", "Show %1 more entries", count)
+
+                            contentItem: Text {
+                                text: hiddenButton.text
+                                textFormat: Text.PlainText
+                                horizontalAlignment: Text.AlignHCenter
+                                verticalAlignment: Text.AlignVCenter
+                                font.family: root.Kirigami.Theme.smallFont.family
+                                font.pointSize: root.Kirigami.Theme.smallFont.pointSize
+                                font.underline: hoverHandler.hovered
+                                color: root.Kirigami.Theme.disabledTextColor
+                            }
+
+                            HoverHandler {
+                                id: hoverHandler
+                                cursorShape: Qt.PointingHandCursor
+                            }
+
+                            onClicked: Calendar.CalendarUiUtils.openDayLayer(weekDelegate.periodStartDate.addDays(modelData))
+                        }
                     }
-
-                    HoverHandler {
-                        id: hoverHandler
-                        cursorShape: Qt.PointingHandCursor
-                    }
-
-                    onClicked: Calendar.CalendarUiUtils.openDayLayer(weekDelegate.periodStartDate.addDays(modelData))
                 }
             }
         }
