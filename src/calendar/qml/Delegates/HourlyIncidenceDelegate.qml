@@ -46,6 +46,9 @@ Item {
     readonly property int initialIncidenceHeight: (duration * periodHeight) - (incidenceSpacing * 2) + (duration / periodsPerHour * gridLineWidth) - gridLineWidth
     property bool isOpenOccurrence: openOccurrenceId.length > 0 && openOccurrenceId === incidenceData.incidenceId
 
+    /*! Emitted when the incidence was dropped where it already is, so that nothing changes. */
+    signal droppedInPlace()
+
     property alias mouseArea: mouseArea
     property bool caught: false
     property real caughtX: 0

@@ -741,16 +741,17 @@ Column {
                                         if (drop.source.objectName === "hourlyIncidenceDelegateBackgroundBackground") {
                                             incidenceWrapper.incidenceItem = Calendar.CalendarManager.incidenceItem(drop.source.incidencePtr);
 
+                                            // We want the date as if it were "from the top" of the slot
+                                            if (drop.source.occurrenceDate.sameDay(slotStart)
+                                                && drop.source.occurrenceDate.sameTime(slotStart)) {
+                                                drop.source.droppedInPlace();
+                                                return;
+                                            }
+
                                             const pos = dayGrid.mapToItem(viewColumn.dragOverlay, slotRect.x, slotRect.y);
                                             drop.source.caughtX = pos.x + viewColumn.incidenceSpacing;
                                             drop.source.caughtY = pos.y + viewColumn.incidenceSpacing;
                                             drop.source.caught = true;
-
-                                            // We want the date as if it were "from the top" of the slot
-                                            if (drop.source.occurrenceDate.sameDay(slotStart)
-                                                && drop.source.occurrenceDate.sameTime(slotStart)) {
-                                                return;
-                                            }
 
                                             const startOffset = drop.source.occurrenceDate.msecsTo(slotStart);
                                             Calendar.CalendarUiUtils.setUpIncidenceDateChange(incidenceWrapper, startOffset, startOffset, drop.source.occurrenceDate, drop.source);
@@ -820,6 +821,8 @@ Column {
                                         gridLineWidth: viewColumn.gridLineWidth
                                         defaultFont: viewColumn.Kirigami.Theme.defaultFont
                                         smallFont: viewColumn.Kirigami.Theme.smallFont
+
+                                        onDroppedInPlace: Qt.callLater(hourlyIncidencesRepeater.reload)
                                     }
                                 }
                             }
