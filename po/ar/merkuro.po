@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kalendar\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-27 03:03+0000\n"
+"POT-Creation-Date: 2026-12-29 02:59+0000\n"
 "PO-Revision-Date: 2026-11-12 09:02+0400\n"
 "Last-Translator: Zayed Al-Saidi <zayed.alsaidi@gmail.com>\n"
 "Language-Team: ar\n"
@@ -338,7 +338,7 @@ msgid "Default from locale"
 msgstr "مبدئي من الإعدادات المحلية"
 
 #: calendar/models/todosortfilterproxymodel.cpp:162
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:973
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1001
 #, kde-format
 msgctxt "List separator"
 msgid ", "
@@ -946,24 +946,24 @@ msgid ""
 "Reloading will discard your unsaved changes and load the latest version."
 msgstr "إعادة التحميل ستتجاهل تغييراتك غير المحفوظة وتحمّل أحدث نسخة."
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:106
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:108
 #, kde-format
 msgctxt "%1 is incidence type"
 msgid "Edit %1"
 msgstr "حرّر %1"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:107
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:109
 #, kde-format
 msgctxt "%1 is incidence type"
 msgid "Add %1"
 msgstr "أضف %1"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:121
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:123
 #, kde-format
 msgid "This incidence was deleted. Your unsaved changes have been kept."
 msgstr "حُذف هذا الحدث. أُبقيت تغييراتك غير المحفوظة."
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:122
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:124
 #, kde-format
 msgid ""
 "This incidence changed outside this editor. Your unsaved changes have been "
@@ -972,319 +972,333 @@ msgstr ""
 "تغيّر هذا الحدث خارج هذا المحرر. أُبقيت تغييراتك غير المحفوظة. أعد تحميل أحدث "
 "نسخة قبل الحفظ."
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:124
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:126
 #, kde-format
 msgctxt "@action:button"
 msgid "Reload"
 msgstr "أعد التحميل"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:151
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:154
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:146
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Google Calendar allows up to five reminders per event. Remove extra "
+"reminders before saving."
+msgstr ""
+
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:160
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:163
 #, kde-format
 msgid "Invalid dates provided."
 msgstr "التواريخ المقدمة غير صحيحة."
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:156
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:165
 #, kde-format
 msgid "End date cannot be before start date."
 msgstr "لا يمكن أن يكون تاريخ الانتهاء قبل تاريخ البدء."
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:178
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:187
 #: contacts/qml/private/contact_editor/ContactEditorPage.qml:214
 #: contacts/qml/private/contact_editor/ContactGroupEditorPage.qml:188
 #, kde-format
 msgid "Save"
 msgstr "احفظ"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:178
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:187
 #: contacts/qml/private/contact_editor/ContactEditorPage.qml:214
 #: contacts/qml/private/contact_editor/ContactGroupEditorPage.qml:188
 #, kde-format
 msgid "Add"
 msgstr "أضف"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:335
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:347
 #, kde-format
 msgid "Summary"
 msgstr "الملخّص"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:338
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:350
 #, kde-format
 msgid "Add a title for your task"
 msgstr "أضف عنوان لمهمتك"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:340
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:352
 #, kde-format
 msgid "Add a title for your event"
 msgstr "أضف عنوان لحدثك"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:342
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:354
 #, kde-format
 msgid "Add a title for your journal entry"
 msgstr "أضف عنوان لمذكرتك"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:353
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:362
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:365
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:374
 #: mail/qml/mailpartview/ICalPart.qml:94
 #, kde-format
 msgctxt "@label"
 msgid "Location"
 msgstr "المكان"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:439
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:459
 #, kde-format
 msgctxt "@label"
 msgid "Calendar"
 msgstr "التقويم"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:466
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:486
 #, kde-format
 msgctxt "@title:group"
 msgid "Task"
 msgstr "المهمّة"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:484
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:504
 #, kde-format
 msgid "Completion"
 msgstr "الإكمال"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:494
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:514
 #, kde-format
 msgid "%1%"
 msgstr "%1٪"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:513
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:533
 #, kde-format
 msgid "Priority"
 msgstr "الأولويّة"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:515
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:535
 #: calendar/qml/incidenceeditor/PriorityComboBox.qml:21
 #, kde-format
 msgid "Unassigned"
 msgstr "غير معينة"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:516
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:536
 #: calendar/qml/incidenceeditor/PriorityComboBox.qml:22
 #, kde-format
 msgid "1 (Highest Priority)"
 msgstr "1 (أولوية قصوى)"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:517
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:537
 #: calendar/qml/incidenceeditor/PriorityComboBox.qml:23
 #, kde-format
 msgid "2"
 msgstr "2"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:518
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:538
 #: calendar/qml/incidenceeditor/PriorityComboBox.qml:24
 #, kde-format
 msgid "3"
 msgstr "3"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:519
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:539
 #: calendar/qml/incidenceeditor/PriorityComboBox.qml:25
 #, kde-format
 msgid "4"
 msgstr "4"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:520
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:540
 #: calendar/qml/incidenceeditor/PriorityComboBox.qml:26
 #, kde-format
 msgid "5 (Medium Priority)"
 msgstr "5 (أولوية متوسطة)"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:521
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:541
 #: calendar/qml/incidenceeditor/PriorityComboBox.qml:27
 #, kde-format
 msgid "6"
 msgstr "6"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:522
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:542
 #: calendar/qml/incidenceeditor/PriorityComboBox.qml:28
 #, kde-format
 msgid "7"
 msgstr "7"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:523
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:543
 #: calendar/qml/incidenceeditor/PriorityComboBox.qml:29
 #, kde-format
 msgid "8"
 msgstr "8"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:524
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:544
 #: calendar/qml/incidenceeditor/PriorityComboBox.qml:30
 #, kde-format
 msgid "9 (Lowest Priority)"
 msgstr "9 (أولوية دنيا)"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:537
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:557
 #, kde-format
 msgctxt "@title:group"
 msgid "Start"
 msgstr "البداية"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:542
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:562
 #, kde-format
 msgid "All day"
 msgstr "طول اليوم"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:629
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:649
 #, kde-format
 msgctxt "@title:group"
 msgid "Due"
 msgstr "الاستحقاق"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:629
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:649
 #, kde-format
 msgctxt "@title:group"
 msgid "End"
 msgstr "النهاية"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:690
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:710
 #, kde-format
 msgctxt "@title"
 msgid "Timezone"
 msgstr "المنطقة الزمنية"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:698
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:718
 #, kde-format
 msgid "Timezone:"
 msgstr "المنطقة الزمنية:"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:711
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:731
 #, kde-format
 msgctxt "@title"
 msgid "Repeat"
 msgstr "التكرار"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:719
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:739
 #, kde-format
 msgctxt "@title:group"
 msgid "Attendees"
 msgstr "الحضور"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:725
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:745
 #, kde-format
 msgid "Add Attendee"
 msgstr "أضف حضور"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:752
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:772
 #, kde-format
 msgid "Choose from Contacts"
 msgstr "اختر من المتراسلين"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:757
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:777
 #, kde-format
 msgid "Fill in Manually"
 msgstr "اكتب الحضور يدويا"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:770
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:790
 #, kde-format
 msgctxt "@label:listbox"
 msgid "Organizer:"
 msgstr "المنظّم:"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:782
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:802
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "There are no attendees"
 msgstr "لا يوجد حضور"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:826
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:846
 #: contacts/qml/private/contact_editor/ContactGroupEditorPage.qml:92
 #: contacts/qml/private/ContactPage.qml:192
 #, kde-format
 msgid "Name:"
 msgstr "الاسم:"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:833
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:853
 #, kde-format
 msgid "Optional"
 msgstr "اختياري"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:852
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:872
 #, kde-format
 msgid "Email:"
 msgstr "البريد الإلكترونيّ:"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:861
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:881
 #, kde-format
 msgctxt "@label"
 msgid "Attendee email"
 msgstr "بريد الحاضر"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:883
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:903
 #, kde-format
 msgid "Status:"
 msgstr "الحالة:"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:908
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:928
 #, kde-format
 msgid "Request RSVP"
 msgstr "اطلب الرجاء الرد"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:923
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:943
 #, kde-format
 msgctxt "@title:group"
 msgid "Reminders"
 msgstr "التذكيرات"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:925
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:946
 #, kde-format
 msgid "Add Reminder"
 msgstr "أضف تذكيرًا"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:935
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:958
+#, kde-format
+msgctxt "@info"
+msgid "Google Calendar allows up to five reminders per event."
+msgstr ""
+
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:962
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "There are no reminders"
 msgstr "لا يوجد تذكيرات"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:955
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:983
 #, kde-format
 msgctxt "@title:group"
 msgid "Tags"
 msgstr "الوسوم"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:957
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:985
 #, kde-format
 msgid "Manage tags…"
 msgstr "أدِر الوسوم…"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:974
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1002
 #, kde-format
 msgid "Tap to set tags…"
 msgstr "اطرق لتعين وسم…"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:974
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1002
 #, kde-format
 msgid "Click to set tags…"
 msgstr "انقر لتعين وسم…"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1021
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1049
 #, kde-format
 msgctxt "@title:group"
 msgid "Attachments"
 msgstr "المرفقات"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1023
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1051
 #, kde-format
 msgid "Add Attachment"
 msgstr "أضف مرفقًا"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1030
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1058
 #, kde-format
 msgid "Add an attachment"
 msgstr "أضف مرفقًا"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1041
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1069
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "There are no attachments"
 msgstr "لا توجد مرفقات"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1076
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1104
 #, kde-format
 msgctxt "@title:group"
 msgid "Note"

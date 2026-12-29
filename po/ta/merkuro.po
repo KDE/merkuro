@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kalendar\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-27 03:03+0000\n"
+"POT-Creation-Date: 2026-12-29 02:59+0000\n"
 "PO-Revision-Date: 2025-09-21 13:54+0530\n"
 "Last-Translator: Kishore G <kishore96@gmail.com>\n"
 "Language-Team: Tamil <kde-l10n-ta@kde.org>\n"
@@ -349,7 +349,7 @@ msgid "Default from locale"
 msgstr "வட்டார இயல்பிருப்பு"
 
 #: calendar/models/todosortfilterproxymodel.cpp:162
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:973
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1001
 #, kde-format
 msgctxt "List separator"
 msgid ", "
@@ -948,84 +948,92 @@ msgid ""
 "Reloading will discard your unsaved changes and load the latest version."
 msgstr ""
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:106
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:108
 #, kde-format
 msgctxt "%1 is incidence type"
 msgid "Edit %1"
 msgstr "%1 திருத்து"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:107
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:109
 #, kde-format
 msgctxt "%1 is incidence type"
 msgid "Add %1"
 msgstr "%1 சேர்"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:121
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:123
 #, kde-format
 msgid "This incidence was deleted. Your unsaved changes have been kept."
 msgstr ""
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:122
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:124
 #, kde-format
 msgid ""
 "This incidence changed outside this editor. Your unsaved changes have been "
 "kept. Reload the latest version before saving."
 msgstr ""
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:124
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:126
 #, kde-format
 msgctxt "@action:button"
 msgid "Reload"
 msgstr ""
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:151
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:154
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:146
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Google Calendar allows up to five reminders per event. Remove extra "
+"reminders before saving."
+msgstr ""
+
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:160
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:163
 #, kde-format
 msgid "Invalid dates provided."
 msgstr "செல்லுபடியாகாத தேதிகள் உள்ளிடப்பட்டன."
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:156
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:165
 #, kde-format
 msgid "End date cannot be before start date."
 msgstr "முடியும் தேதி, துவக்க தேதிக்கு முந்தையதாக இருக்க முடியாது."
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:178
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:187
 #: contacts/qml/private/contact_editor/ContactEditorPage.qml:214
 #: contacts/qml/private/contact_editor/ContactGroupEditorPage.qml:188
 #, kde-format
 msgid "Save"
 msgstr "சேமி"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:178
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:187
 #: contacts/qml/private/contact_editor/ContactEditorPage.qml:214
 #: contacts/qml/private/contact_editor/ContactGroupEditorPage.qml:188
 #, kde-format
 msgid "Add"
 msgstr "சேர்"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:335
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:347
 #, fuzzy, kde-format
 #| msgid "Summary:"
 msgid "Summary"
 msgstr "தலைப்பு:"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:338
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:350
 #, kde-format
 msgid "Add a title for your task"
 msgstr "பணிக்கான தலைப்பைச் சேர்க்கவும்"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:340
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:352
 #, kde-format
 msgid "Add a title for your event"
 msgstr "நிகழ்வுக்கான தலைப்பைச் சேர்க்கவும்"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:342
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:354
 #, kde-format
 msgid "Add a title for your journal entry"
 msgstr "நாளேடுப் பதிவுக்கான தலைப்பைச் சேர்க்கவும்"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:353
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:362
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:365
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:374
 #: mail/qml/mailpartview/ICalPart.qml:94
 #, fuzzy, kde-format
 #| msgid "Location:"
@@ -1033,227 +1041,233 @@ msgctxt "@label"
 msgid "Location"
 msgstr "இடம்:"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:439
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:459
 #, fuzzy, kde-format
 #| msgid "Calendar"
 msgctxt "@label"
 msgid "Calendar"
 msgstr "நாள்காட்டி"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:466
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:486
 #, fuzzy, kde-format
 #| msgid "Task"
 msgctxt "@title:group"
 msgid "Task"
 msgstr "பணியை"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:484
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:504
 #, fuzzy, kde-format
 #| msgid "Completion:"
 msgid "Completion"
 msgstr "நிறைவு:"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:494
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:514
 #, fuzzy, kde-format
 #| msgctxt "%1 is month name, %2 is year"
 #| msgid "%1 %2"
 msgid "%1%"
 msgstr "%1 %2"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:513
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:533
 #, fuzzy, kde-format
 #| msgid "Priority:"
 msgid "Priority"
 msgstr "முக்கியத்துவம்:"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:515
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:535
 #: calendar/qml/incidenceeditor/PriorityComboBox.qml:21
 #, kde-format
 msgid "Unassigned"
 msgstr "அமைக்கப்படவில்லை"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:516
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:536
 #: calendar/qml/incidenceeditor/PriorityComboBox.qml:22
 #, kde-format
 msgid "1 (Highest Priority)"
 msgstr "1 (அதிகப்படி முக்கியத்துவம்)"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:517
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:537
 #: calendar/qml/incidenceeditor/PriorityComboBox.qml:23
 #, kde-format
 msgid "2"
 msgstr "2"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:518
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:538
 #: calendar/qml/incidenceeditor/PriorityComboBox.qml:24
 #, kde-format
 msgid "3"
 msgstr "3"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:519
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:539
 #: calendar/qml/incidenceeditor/PriorityComboBox.qml:25
 #, kde-format
 msgid "4"
 msgstr "4"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:520
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:540
 #: calendar/qml/incidenceeditor/PriorityComboBox.qml:26
 #, kde-format
 msgid "5 (Medium Priority)"
 msgstr "5 (நடுத்தர முக்கியத்துவம்)"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:521
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:541
 #: calendar/qml/incidenceeditor/PriorityComboBox.qml:27
 #, kde-format
 msgid "6"
 msgstr "6"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:522
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:542
 #: calendar/qml/incidenceeditor/PriorityComboBox.qml:28
 #, kde-format
 msgid "7"
 msgstr "7"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:523
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:543
 #: calendar/qml/incidenceeditor/PriorityComboBox.qml:29
 #, kde-format
 msgid "8"
 msgstr "8"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:524
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:544
 #: calendar/qml/incidenceeditor/PriorityComboBox.qml:30
 #, kde-format
 msgid "9 (Lowest Priority)"
 msgstr "9 (குறைவான முக்கியத்துவம்)"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:537
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:557
 #, fuzzy, kde-format
 #| msgid "Start:"
 msgctxt "@title:group"
 msgid "Start"
 msgstr "துவக்கம்:"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:542
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:562
 #, kde-format
 msgid "All day"
 msgstr "முழு நாளும்"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:629
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:649
 #, fuzzy, kde-format
 #| msgid "Due:"
 msgctxt "@title:group"
 msgid "Due"
 msgstr "உரிய நேரம்:"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:629
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:649
 #, fuzzy, kde-format
 #| msgid "End:"
 msgctxt "@title:group"
 msgid "End"
 msgstr "முடிவு:"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:690
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:710
 #, fuzzy, kde-format
 #| msgid "Timezone:"
 msgctxt "@title"
 msgid "Timezone"
 msgstr "நேரமண்டலம்:"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:698
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:718
 #, fuzzy, kde-format
 #| msgid "Timezone:"
 msgid "Timezone:"
 msgstr "நேரமண்டலம்:"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:711
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:731
 #, fuzzy, kde-format
 #| msgid "Repeat:"
 msgctxt "@title"
 msgid "Repeat"
 msgstr "மீளநிகழ்வது:"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:719
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:739
 #, fuzzy, kde-format
 #| msgid "Attendees:"
 msgctxt "@title:group"
 msgid "Attendees"
 msgstr "பங்கேற்போர்:"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:725
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:745
 #, kde-format
 msgid "Add Attendee"
 msgstr "பங்கேற்பவரை சேர்"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:752
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:772
 #, kde-format
 msgid "Choose from Contacts"
 msgstr "தொடர்புகளிலிருந்து தேர்ந்தெடு"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:757
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:777
 #, kde-format
 msgid "Fill in Manually"
 msgstr "கைமுறையாக நிரப்பு"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:770
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:790
 #, fuzzy, kde-format
 #| msgid "<b>Organizer:</b>"
 msgctxt "@label:listbox"
 msgid "Organizer:"
 msgstr "<b>நடத்துபவர்:</b>"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:782
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:802
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "There are no attendees"
 msgstr ""
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:826
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:846
 #: contacts/qml/private/contact_editor/ContactGroupEditorPage.qml:92
 #: contacts/qml/private/ContactPage.qml:192
 #, kde-format
 msgid "Name:"
 msgstr "பெயர்:"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:833
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:853
 #, kde-format
 msgid "Optional"
 msgstr "கட்டாயமில்லை"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:852
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:872
 #, kde-format
 msgid "Email:"
 msgstr "மின்னஞ்சல்:"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:861
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:881
 #, fuzzy, kde-format
 #| msgid "Send email"
 msgctxt "@label"
 msgid "Attendee email"
 msgstr "மின்னஞ்சலை அனுப்பு"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:883
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:903
 #, kde-format
 msgid "Status:"
 msgstr "நிலை:"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:908
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:928
 #, kde-format
 msgid "Request RSVP"
 msgstr "RSVP கோரு"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:923
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:943
 #, fuzzy, kde-format
 #| msgid "Reminders:"
 msgctxt "@title:group"
 msgid "Reminders"
 msgstr "நினைவூட்டல்கள்:"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:925
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:946
 #, kde-format
 msgid "Add Reminder"
 msgstr "நினைவூட்டலை சேர்"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:935
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:958
+#, kde-format
+msgctxt "@info"
+msgid "Google Calendar allows up to five reminders per event."
+msgstr ""
+
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:962
 #, fuzzy, kde-format
 #| msgid "This event has reminder"
 #| msgid_plural "This event has reminders"
@@ -1261,53 +1275,53 @@ msgctxt "@info:placeholder"
 msgid "There are no reminders"
 msgstr "இந்நிகழ்வு நினைவூட்டலைக் கொண்டது"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:955
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:983
 #, fuzzy, kde-format
 #| msgid "Tags"
 msgctxt "@title:group"
 msgid "Tags"
 msgstr "குறிச்சொற்கள்"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:957
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:985
 #, kde-format
 msgid "Manage tags…"
 msgstr "குறிச்சொற்களை நிர்வகி…"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:974
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1002
 #, kde-format
 msgid "Tap to set tags…"
 msgstr "குறிச்சொற்களை அமைக்க தட்டுங்கள்…"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:974
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1002
 #, kde-format
 msgid "Click to set tags…"
 msgstr "குறிச்சொற்களை அமைக்க கிளிக் செய்யுங்கள்…"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1021
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1049
 #, fuzzy, kde-format
 #| msgid "Attachments:"
 msgctxt "@title:group"
 msgid "Attachments"
 msgstr "உடனிணைப்புகள்:"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1023
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1051
 #, kde-format
 msgid "Add Attachment"
 msgstr "உடனிணைப்பை சேர்"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1030
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1058
 #, kde-format
 msgid "Add an attachment"
 msgstr "உடனிணைப்பை சேர்"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1041
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1069
 #, fuzzy, kde-format
 #| msgid "Add an attachment"
 msgctxt "@info:placeholder"
 msgid "There are no attachments"
 msgstr "உடனிணைப்பை சேர்"
 
-#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1076
+#: calendar/qml/Dialogs/IncidenceEditorPage.qml:1104
 #, kde-format
 msgctxt "@title:group"
 msgid "Note"
