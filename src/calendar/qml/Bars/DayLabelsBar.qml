@@ -17,6 +17,7 @@ Row {
     property MerkuroComponents.KDateTime startDate
     property real dayWidth
     property real daysToShow
+    property bool compact: false
 
     height: childrenRect.height
 
@@ -50,10 +51,14 @@ Row {
                             return shortText;
                     }
                 }
-                level: 2
+                level: root.compact ? 5 : 2
+                color: root.compact ? Kirigami.Theme.disabledTextColor : Kirigami.Theme.textColor
                 leftPadding: Kirigami.Units.smallSpacing
                 rightPadding: Kirigami.Units.smallSpacing
                 horizontalAlignment: {
+                    if (root.compact) {
+                        return Text.AlignHCenter;
+                    }
                     switch(Calendar.Config.weekdayLabelAlignment) {
                         case Calendar.Config.Left:
                             return Text.AlignLeft;

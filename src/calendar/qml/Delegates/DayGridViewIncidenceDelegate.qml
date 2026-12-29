@@ -49,7 +49,7 @@ Item {
     property real caughtX: 0
     property real caughtY: 0
     property bool dragDropEnabled: true
-    /*! Whether all-day incidences should not keep the space of the dot. */
+    /*! Whether to leave out the dot, the title is then in the color of the incidence. */
     property bool compact: false
 
     readonly property bool spaceRestricted: width < Kirigami.Units.gridUnit * 5
@@ -62,10 +62,13 @@ Item {
         if (isOpenOccurrence) {
             return selectedContentColor;
         }
-        if (!backgroundShown) {
+        if (!backgroundShown && !compact) {
             return themeTextColor;
         }
-        // The background is only shown for incidences of the current month
+        // The label color of dark incidences is light, and not readable without the bar behind the title
+        if (!backgroundShown && !isDark && Calendar.LabelUtils.getDarkness(incidenceColor) >= 0.68) {
+            return incidenceColor;
+        }
         return Calendar.LabelUtils.getIncidenceLabelColor(incidenceColor, isDark);
     }
     Behavior on contentColor { ColorAnimation { duration: Kirigami.Units.shortDuration; easing.type: Easing.OutCubic } }
@@ -151,7 +154,7 @@ Item {
         readonly property int spacing: 5
         readonly property real margin: root.spaceRestricted ? Kirigami.Units.smallSpacing / 2 : Kirigami.Units.smallSpacing
         readonly property real colorBarWidth: root.backgroundShown && root.calendarColors.length > 1 ? Kirigami.Units.smallSpacing : 0
-        readonly property real labelX: root.compact && root.allDay ? 0 : dot.width + spacing
+        readonly property real labelX: root.compact ? 0 : dot.width + spacing
         readonly property real timeWidth: timeLabel.visible ? spacing + Math.ceil(timeLabel.implicitWidth) : 0
         // The marker keeps its spacing when it has no width
         readonly property real labelWidth: Math.max(0, width - labelX - spacing - timeWidth)
@@ -170,6 +173,8 @@ Item {
 
         Rectangle {
             id: dot
+
+            visible: !root.compact
 
             // All-day incidences keep the space of the dot, so that all labels are aligned
             y: contents.centered(height)

@@ -34,6 +34,9 @@ Item {
     property MerkuroComponents.KDateTime startDate: firstDayOfMonth.addDays(-((firstDayOfMonth.dayOfWeek - Qt.locale().firstDayOfWeek + 7) % 7))
     readonly property int month: firstDayOfMonth.month - 1
 
+    /*! Whether the days are narrow. */
+    readonly property bool compact: width < Kirigami.Units.gridUnit * 30
+
     property bool paintGrid: true
     property bool showDayIndicator: true
     property alias bgLoader: backgroundLoader.item
@@ -86,6 +89,7 @@ Item {
             isCurrentView: root.isCurrentView
             showDayIndicator: root.showDayIndicator
             weekHeaderWidth: root.weekHeaderWidth
+            compact: root.compact
         }
     }
 
@@ -108,6 +112,7 @@ Item {
             showDayIndicator: root.showDayIndicator
             openOccurrence: root.openOccurrence
             dragDropEnabled: root.dragDropEnabled
+            compact: root.compact
 
             anchors {
                 fill: parent

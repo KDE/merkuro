@@ -33,9 +33,11 @@ Column {
 
     property int numberOfLinesShown: 0
 
+    property bool compact: false
     readonly property real lineHeight: Kirigami.Units.gridUnit + Kirigami.Units.smallSpacing
     // Space for the number of the day
-    readonly property real dayNumberHeight: Kirigami.Units.gridUnit + Kirigami.Units.largeSpacing * 1.5
+    readonly property real dayNumberHeight: compact ? Math.ceil(Kirigami.Units.gridUnit * 1.5) + Kirigami.Units.smallSpacing
+        : Kirigami.Units.gridUnit + Kirigami.Units.largeSpacing * 1.5
     readonly property int maximumLines: Math.max(1, Math.floor((dayHeight - dayNumberHeight) / (lineHeight + listViewSpacing)))
 
     // Weeks
@@ -114,6 +116,8 @@ Column {
                             isDark: root.isDark
 
                             dayWidth: root.dayWidth
+                            compact: root.compact
+                            enabled: !root.compact || !Kirigami.Settings.isMobile
                             height: line.height
                             parentViewSpacing: root.spacing
                             horizontalSpacing: linesRepeater.spacing
@@ -126,6 +130,7 @@ Column {
 
                 Calendar.DayTapHandler {
                     id: listViewMenu
+                    enabled: !root.compact || !Kirigami.Settings.isMobile
                     addDate: {
                         const baseDate = weekDelegate.periodStartDate
                         const rowDayIndex = Math.floor(clickX / root.dayWidth)

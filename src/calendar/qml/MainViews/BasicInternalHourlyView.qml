@@ -173,20 +173,11 @@ Column {
                         text: dayDelegate.headingDate.toLocaleDateString("ddd")
                     }
 
-                    QQC2.Label {
+                    Calendar.DayNumberLabel {
                         anchors.horizontalCenter: parent.horizontalCenter
-                        width: Math.ceil(Kirigami.Units.gridUnit * 1.5)
-                        height: width
-                        horizontalAlignment: Text.AlignHCenter
-                        verticalAlignment: Text.AlignVCenter
+                        day: dayDelegate.headingDate.day
+                        isToday: dayDelegate.isToday
                         font.bold: true
-                        color: dayDelegate.isToday ? Kirigami.Theme.highlightedTextColor : Kirigami.Theme.textColor
-                        text: dayDelegate.headingDate.day
-                        background: Rectangle {
-                            visible: dayDelegate.isToday
-                            radius: height / 2
-                            color: Kirigami.Theme.highlightColor
-                        }
                     }
                 }
 

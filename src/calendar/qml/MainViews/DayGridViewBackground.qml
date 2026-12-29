@@ -40,6 +40,8 @@ Column {
 
     required property double weekHeaderWidth
 
+    required property bool compact
+
     property bool completed: false
 
     function updateHolidays(): void {
@@ -72,6 +74,7 @@ Column {
         dayWidth: root.dayWidth
         daysToShow: root.daysPerRow
         spacing: root.spacing
+        compact: root.compact
 
         anchors {
             leftMargin: Calendar.Config.showWeekNumbers ? root.weekHeaderWidth + root.spacing : 0
@@ -187,14 +190,32 @@ Column {
                 x: grid.x + (index % root.daysPerRow) * (root.dayWidth + root.spacing)
                 y: Math.floor(index / root.daysPerRow) * (root.dayHeight + root.spacing)
                 width: root.dayWidth
-                implicitHeight: dayNumberLayout.implicitHeight
+                // The incidences are too small to be tapped with a finger, the whole day is a button instead
+                implicitHeight: root.compact && Kirigami.Settings.isMobile ? root.dayHeight :
+                    root.compact ? compactDateLabel.height : dayNumberLayout.implicitHeight
 
+                // The labels have their own padding, which aligns them with the names of the days
+                padding: 0
                 flat: true
                 enabled: root.daysToShow > 1
                 onClicked: Calendar.CalendarUiUtils.openDayLayer(dayButton.date)
                 activeFocusOnTab: root.isCurrentView
 
                 Accessible.name: dayButton.isToday && dayButton.width > Kirigami.Units.gridUnit * 5 ? todayLabel.text.replace(/<b>/g, '').replace(/<\/b>/g, '') : dayButton.date.toLocaleDateString(Locale.LongFormat)
+
+                Calendar.DayNumberLabel {
+                    id: compactDateLabel
+
+                    anchors {
+                        top: parent.top
+                        topMargin: Math.round(Kirigami.Units.smallSpacing / 2)
+                        horizontalCenter: parent.horizontalCenter
+                    }
+                    visible: root.compact
+                    day: dayButton.day
+                    isToday: dayButton.isToday
+                    opacity: dayButton.isCurrentMonth ? 1 : 0.5
+                }
 
                 contentItem: RowLayout {
                     id: dayNumberLayout
@@ -207,13 +228,13 @@ Column {
                         text: i18n("<b>Today</b>")
                         renderType: Text.QtRendering
                         color: Kirigami.Theme.highlightColor
-                        visible: dayButton.isToday && dayButton.width > Kirigami.Units.gridUnit * 5
+                        visible: !root.compact && dayButton.isToday && dayButton.width > Kirigami.Units.gridUnit * 5
                     }
                     QQC2.Label {
                         id: holidayLabel
 
                         Layout.fillWidth: true
-                        visible: Calendar.Config.showHolidaysInCalendarViews
+                        visible: !root.compact && Calendar.Config.showHolidaysInCalendarViews
                         text: dayButton.holidayText
                         color: Kirigami.Theme.negativeTextColor
                         font.bold: true
@@ -223,6 +244,7 @@ Column {
                     QQC2.Label {
                         id: dateLabel
 
+                        visible: !root.compact
                         Layout.alignment: Qt.AlignRight | Qt.AlignTop
                         text: dayButton.date.toLocaleDateString(dayButton.day == 1 ?
                         "d MMM" : "d")
