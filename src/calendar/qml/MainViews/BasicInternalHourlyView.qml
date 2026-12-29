@@ -51,6 +51,15 @@ Column {
     property bool autoScrollToCurrentTime: true
     property bool completed: false
 
+    property MerkuroComponents.KDateTime newEventStart: MerkuroComponents.KDateTimeFactory.invalid()
+
+    function clearNewEvent(): void {
+        newEventStart = MerkuroComponents.KDateTimeFactory.invalid();
+    }
+
+    onOpenOccurrenceChanged: clearNewEvent()
+    onIsCurrentItemChanged: clearNewEvent()
+
     readonly property alias hourScrollView: hourlyView
     readonly property var hourLabels: compact ? Calendar.Utils.hourlyViewCompactHourLabels : Calendar.Utils.hourlyViewLocalisedHourLabels
 
@@ -72,7 +81,12 @@ Column {
         }
     }
 
-    onStartDateChanged: if (completed) updateHolidays()
+    onStartDateChanged: {
+        clearNewEvent();
+        if (completed) {
+            updateHolidays();
+        }
+    }
     onDaysToShowChanged: if (completed) updateHolidays()
 
     Component.onCompleted: {
@@ -726,7 +740,18 @@ Column {
                                         return Kirigami.Theme.backgroundColor;
                                     }
 
+                                    newEventStart: viewColumn.newEventStart
+
                                     onDeselect: Calendar.CalendarUiUtils.appMain.incidenceInfoViewer.close()
+                                    onHourTapped: start => {
+                                        if (Kirigami.Settings.isMobile) {
+                                            viewColumn.newEventStart = start;
+                                        }
+                                    }
+                                    onNewEventRequested: start => {
+                                        viewColumn.clearNewEvent();
+                                        Calendar.IncidenceEditorManager.openNewIncidenceEditorDialog(QQC2.ApplicationWindow.window as Kirigami.ApplicationWindow, Calendar.IncidenceWrapper.TypeEvent, start, 0, true);
+                                    }
 
                                     onDropped: function(drop: DragEvent, slotStart: MerkuroComponents.KDateTime, slotRect: rect): void {
                                         if (!viewColumn.isCurrentItem) {

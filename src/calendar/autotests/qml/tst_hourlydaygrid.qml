@@ -133,6 +133,32 @@ Rectangle {
             compare(deselectSpy.count, 1);
         }
 
+        function test_newEvent(): void {
+            const grid = createGrid();
+            const tappedSpy = createTemporaryObject(spyComponent, root, {target: grid, signalName: "hourTapped"}) as SignalSpy;
+            const requestedSpy = createTemporaryObject(spyComponent, root, {target: grid, signalName: "newEventRequested"}) as SignalSpy;
+
+            mouseClick(grid, 50, 5 * 41 + 25);
+            compare(tappedSpy.count, 1);
+            const start = tappedSpy.signalArguments[0][0];
+            verify(start.sameDay(grid.date));
+            compare(start.hour, 5);
+            compare(start.minute, 0);
+            compare(requestedSpy.count, 0);
+
+            grid.newEventStart = start;
+            mouseClick(grid, 50, 5 * 41 + 25);
+            compare(tappedSpy.count, 1);
+            compare(requestedSpy.count, 1);
+            compare(requestedSpy.signalArguments[0][0].hour, 5);
+
+            // Another day of the view
+            grid.newEventStart = start.addDays(1);
+            mouseClick(grid, 50, 5 * 41 + 25);
+            compare(tappedSpy.count, 2);
+            compare(requestedSpy.count, 1);
+        }
+
         function test_contextMenuRequestSetsHour(): void {
             const grid = createGrid();
 

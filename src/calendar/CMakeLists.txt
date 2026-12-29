@@ -186,6 +186,7 @@ ecm_add_qml_module(merkuro_calendar_static GENERATE_PLUGIN_SOURCE
         qml/Controls/CheckableCollectionNavigationView.qml
         qml/Controls/MainDrawerToggleButton.qml
         qml/Controls/CreateIncidenceButton.qml
+        qml/Controls/NewEventSlot.qml
         qml/Controls/ImportHandler.qml
 
         qml/Location/LocationMap.qml

@@ -32,6 +32,13 @@ Item {
     signal dropped(drop: DragEvent, slotStart: MerkuroComponents.KDateTime, slotRect: rect)
     signal deselect()
 
+    /*! Start of the event suggested in the view, only shown when it is on this day. */
+    property MerkuroComponents.KDateTime newEventStart: MerkuroComponents.KDateTimeFactory.invalid()
+
+    /*! Emitted when the user taps an hour. */
+    signal hourTapped(start: MerkuroComponents.KDateTime)
+    signal newEventRequested(start: MerkuroComponents.KDateTime)
+
     function hourAt(y: real): int {
         return Math.max(0, Math.min(23, Math.floor(y / (hourHeight + gridLineWidth))));
     }
@@ -90,5 +97,17 @@ Item {
         includeTime: true
         addDate: root.dateTimeAt(root.hourAt(clickY), 0)
         onDeselect: root.deselect()
+        onSingleTapped: eventPoint => root.hourTapped(root.dateTimeAt(root.hourAt(eventPoint.position.y), 0))
+    }
+
+    Loader {
+        active: root.newEventStart.isValid && root.newEventStart.sameDay(root.date)
+        y: root.newEventStart.hour * (root.hourHeight + root.gridLineWidth)
+        width: root.width
+        height: root.hourHeight
+        sourceComponent: Calendar.NewEventSlot {
+            start: root.newEventStart
+            onClicked: root.newEventRequested(start)
+        }
     }
 }
