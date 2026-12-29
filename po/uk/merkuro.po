@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-28 01:06+0000\n"
-"PO-Revision-Date: 2026-12-25 18:53+0200\n"
+"PO-Revision-Date: 2026-12-28 08:29+0200\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
@@ -1010,6 +1010,8 @@ msgid ""
 "Google Calendar allows up to five reminders per event. Remove extra "
 "reminders before saving."
 msgstr ""
+"У календарі Google передбачено підтримку лише до п'яти нагадувань на подію. "
+"Вилучіть зайві нагадування до збереження."
 
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:220
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:223
@@ -1267,6 +1269,7 @@ msgstr "Додати нагадування"
 msgctxt "@info"
 msgid "Google Calendar allows up to five reminders per event."
 msgstr ""
+"У календарі Google передбачено підтримку лише до п'яти нагадувань на подію."
 
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:1045
 #, kde-format
@@ -4402,34 +4405,28 @@ msgid "Reschedule"
 msgstr "Перепланувати"
 
 #: mail/mailapplication.cpp:95
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "New Message"
+#, kde-format
 msgctxt "@action"
 msgid "Next Message"
-msgstr "Нове повідомлення"
+msgstr "Наступне повідомлення"
 
 #: mail/mailapplication.cpp:99
-#, fuzzy, kde-format
-#| msgid "Previous Week"
+#, kde-format
 msgctxt "@action"
 msgid "Previous Message"
-msgstr "Попередній тиждень"
+msgstr "Попереднє повідомлення"
 
 #: mail/mailapplication.cpp:103
-#, fuzzy, kde-format
-#| msgctxt "@action"
-#| msgid "Thread Messages"
+#, kde-format
 msgctxt "@action"
 msgid "Next Unread Message"
-msgstr "Повідомлення гілки"
+msgstr "Наступне непрочитане повідомлення"
 
 #: mail/mailapplication.cpp:108
-#, fuzzy, kde-format
-#| msgid "Previous Work Week"
+#, kde-format
 msgctxt "@action"
 msgid "Previous Unread Message"
-msgstr "Попередній робочий тиждень"
+msgstr "Попереднє непрочитане повідомлення"
 
 #: mail/mailclient.cpp:159
 #, kde-format
@@ -4610,7 +4607,7 @@ msgstr "Модуль шифрування не видав зашифровано
 #, kde-format
 msgctxt "@info:status"
 msgid "Aborting…"
-msgstr ""
+msgstr "Переривання…"
 
 #: mail/qml/actions/DeleteFolderAction.qml:23
 #: mail/qml/actions/DeleteFolderAction.qml:28
@@ -4842,7 +4839,7 @@ msgstr "Поштова скринька порожня"
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "Loading…"
-msgstr ""
+msgstr "Завантаження…"
 
 #: mail/qml/mailboxselector/MailBoxListPage.qml:13
 #, kde-format
