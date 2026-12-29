@@ -22,9 +22,9 @@ Kirigami.NavigationTabBar {
             text: i18nc("@action:button", "Month")
         },
         Kirigami.Action {
-            property string name: "dayView"
-            fromQAction: Calendar.CalendarApplication.action("open_day_view")
-            text: i18nc("@action:button", "Day")
+            property string name: "weekView"
+            fromQAction: Calendar.CalendarApplication.action("open_week_view")
+            text: i18nc("@action:button", "Week")
         },
         Kirigami.Action {
             property string name: "todoView"
