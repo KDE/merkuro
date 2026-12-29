@@ -41,6 +41,12 @@ Kirigami.ScrollablePage {
         }
     }
 
+    function composeMessage(): void {
+        appWindow.pageStack.pushDialogLayer(Qt.resolvedUrl("./MailComposer.qml"));
+    }
+
+    bottomPadding: createButton.visible ? createButton.height : 0
+
     title: searchString.length > 0 ? KI18n.i18nc("@title", "Search: %1", searchString) : mailModel.folderName
 
     AccountWizardLoader {
@@ -151,7 +157,8 @@ Kirigami.ScrollablePage {
         Kirigami.Action {
             icon.name: 'mail-send'
             text: KI18n.i18nc("@action:menu", "Create")
-            onTriggered: root.appWindow.pageStack.pushDialogLayer(Qt.resolvedUrl("./MailComposer.qml"))
+            visible: !Kirigami.Settings.isMobile
+            onTriggered: root.composeMessage()
         },
         Kirigami.Action {
             fromQAction: MailApplication.action("check_mail")
@@ -170,6 +177,24 @@ Kirigami.ScrollablePage {
             }
         }
     ]
+
+    Components.FloatingButton {
+        id: createButton
+
+        parent: root
+        z: 1
+        anchors {
+            right: parent.right
+            bottom: parent.bottom
+        }
+        margins: Kirigami.Units.largeSpacing
+        visible: Kirigami.Settings.isMobile
+
+        icon.name: "list-add-symbolic"
+        text: KI18n.i18nc("@action:button", "New Message…")
+
+        onClicked: root.composeMessage()
+    }
 
     header: QQC2.Pane {
         Kirigami.Theme.colorSet: Kirigami.Theme.View
