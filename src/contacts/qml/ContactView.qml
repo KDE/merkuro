@@ -23,8 +23,8 @@ Kirigami.ScrollablePage {
     property var attendeeAkonadiIds
     property var contactsModel: ContactManager.filteredContacts
     property var activeContextMenu
-    readonly property Kirigami.PageRow pageStack: Kirigami.PageStack.pageStack as Kirigami.PageRow
     readonly property Kirigami.ApplicationWindow appWindow: root.QQC2.ApplicationWindow.window as Kirigami.ApplicationWindow
+    readonly property Kirigami.PageRow pageStack: root.appWindow?.pageStack ?? null
 
     title: ContactManager.showBirthdays ? KI18n.i18nc("@title:window", "Birthdays") : KI18n.i18n("Contacts")
 
