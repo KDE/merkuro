@@ -18,6 +18,11 @@ class InfiniteMerkuroCalendarViewModel : public QAbstractListModel
     // Amount of dates to add each time the model adds more dates
     Q_PROPERTY(int datesToAdd READ datesToAdd WRITE setDatesToAdd NOTIFY datesToAddChanged)
     Q_PROPERTY(int scale READ scale WRITE setScale NOTIFY scaleChanged)
+    /*!
+     * \property InfiniteMerkuroCalendarViewModel::firstDayOfWeek
+     * The day on which the week and month pages start, from 1 (Monday) to 7 (Sunday).
+     */
+    Q_PROPERTY(int firstDayOfWeek READ firstDayOfWeek WRITE setFirstDayOfWeek NOTIFY firstDayOfWeekChanged)
 
 public:
     // The decade scale is designed to be used in a 4x3 grid, so shows 12 years at a time
@@ -68,14 +73,18 @@ public:
     [[nodiscard]] int scale() const;
     void setScale(const int scale);
 
+    [[nodiscard]] int firstDayOfWeek() const;
+    void setFirstDayOfWeek(int firstDayOfWeek);
+
 Q_SIGNALS:
     void datesToAddChanged();
     void scaleChanged();
+    void firstDayOfWeekChanged();
 
 private:
     QList<QDate> m_startDates;
     QList<QDate> m_firstDayOfMonthDates;
-    QLocale m_locale;
+    int m_firstDayOfWeek = QLocale().firstDayOfWeek();
     int m_datesToAdd = 10;
     int m_scale = InvalidScale;
 };

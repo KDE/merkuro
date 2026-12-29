@@ -62,7 +62,7 @@ private:
 
     static QDate firstWeekDayDateForDate(const QDate &date)
     {
-        return CalendarUtils::startOfWeek(date, QLocale::system());
+        return CalendarUtils::startOfWeek(date, QLocale::system().firstDayOfWeek());
     }
 
     static void genericMoveTest(InfiniteMerkuroCalendarViewModel &model, std::function<void(std::pair<int, QDate>, QDate)> moveVerifyingFunc)
@@ -205,6 +205,36 @@ private Q_SLOTS:
             const auto expectedStartDate = firstDate.addDays(i * 7);
             QCOMPARE(startDate, expectedStartDate);
         }
+    }
+
+    void testFirstDayOfWeek_data()
+    {
+        QTest::addColumn<int>("firstDayOfWeek");
+        QTest::addColumn<QDate>("weekStart");
+        QTest::addColumn<QDate>("monthStart");
+        QTest::newRow("monday") << int(Qt::Monday) << QDate(2040, 5, 14) << QDate(2040, 4, 30);
+        QTest::newRow("saturday") << int(Qt::Saturday) << QDate(2040, 5, 12) << QDate(2040, 4, 28);
+        QTest::newRow("sunday") << int(Qt::Sunday) << QDate(2040, 5, 13) << QDate(2040, 4, 29);
+    }
+
+    void testFirstDayOfWeek()
+    {
+        QFETCH(int, firstDayOfWeek);
+        QFETCH(QDate, weekStart);
+        QFETCH(QDate, monthStart);
+
+        const auto startDate = [](InfiniteMerkuroCalendarViewModel &model) {
+            const int row = model.indexForDate(Merkuro::KDateTime(QDate(2040, 5, 16).startOfDay()));
+            return model.index(row, 0).data(InfiniteMerkuroCalendarViewModel::StartDateRole).value<Merkuro::KDateTime>().date();
+        };
+
+        InfiniteMerkuroCalendarViewModel model;
+        model.setScale(InfiniteMerkuroCalendarViewModel::WeekScale);
+        model.setFirstDayOfWeek(firstDayOfWeek);
+        QCOMPARE(startDate(model), weekStart);
+
+        model.setScale(InfiniteMerkuroCalendarViewModel::MonthScale);
+        QCOMPARE(startDate(model), monthStart);
     }
 
     void testMonthDates()

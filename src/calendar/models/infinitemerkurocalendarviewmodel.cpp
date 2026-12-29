@@ -35,7 +35,7 @@ void InfiniteMerkuroCalendarViewModel::setup()
         break;
     }
     case WeekScale: {
-        QDate firstDay = CalendarUtils::startOfWeek(today, m_locale);
+        QDate firstDay = CalendarUtils::startOfWeek(today, m_firstDayOfWeek);
         // We create dates before and after where our view will start from (which is today)
         firstDay = firstDay.addDays(-m_datesToAdd / 2 * 7);
 
@@ -43,7 +43,7 @@ void InfiniteMerkuroCalendarViewModel::setup()
         break;
     }
     case WorkWeekScale: {
-        QDate firstDay = CalendarUtils::startOfWeek(today, m_locale);
+        QDate firstDay = CalendarUtils::startOfWeek(today, m_firstDayOfWeek);
         firstDay = firstDay.addDays(-m_datesToAdd / 2 * 7);
         addWorkWeekDates(true, firstDay);
         break;
@@ -264,7 +264,7 @@ int InfiniteMerkuroCalendarViewModel::indexForDate(const Merkuro::KDateTime &dat
         target = target.addDays(1 - target.dayOfWeek());
         break;
     case WeekScale:
-        target = CalendarUtils::startOfWeek(target, m_locale);
+        target = CalendarUtils::startOfWeek(target, m_firstDayOfWeek);
         break;
     case ThreeDayScale:
         target = m_startDates.first().addDays(3 * static_cast<qint64>(std::floor(m_startDates.first().daysTo(target) / 3.0)));
@@ -295,7 +295,7 @@ int InfiniteMerkuroCalendarViewModel::indexForDate(const Merkuro::KDateTime &dat
             pageDate = target.addMonths(offset);
             m_firstDayOfMonthDates.append(pageDate);
             {
-                QDate start = CalendarUtils::startOfWeek(pageDate, m_locale);
+                QDate start = CalendarUtils::startOfWeek(pageDate, m_firstDayOfWeek);
                 if (start >= pageDate) {
                     start = start.addDays(-7);
                 }
@@ -425,8 +425,8 @@ void InfiniteMerkuroCalendarViewModel::addWeekDates(const bool atEnd, const QDat
             }
         }
 
-        if (startDate.dayOfWeek() != m_locale.firstDayOfWeek()) {
-            startDate = CalendarUtils::startOfWeek(startDate, m_locale);
+        if (startDate.dayOfWeek() != m_firstDayOfWeek) {
+            startDate = CalendarUtils::startOfWeek(startDate, m_firstDayOfWeek);
         }
 
         if (atEnd) {
@@ -490,7 +490,7 @@ void InfiniteMerkuroCalendarViewModel::addMonthDates(const bool atEnd, const QDa
         }
         QDate startDate = firstDay;
 
-        startDate = CalendarUtils::startOfWeek(startDate, m_locale);
+        startDate = CalendarUtils::startOfWeek(startDate, m_firstDayOfWeek);
         if (startDate >= firstDay) {
             startDate = startDate.addDays(-7);
         }
@@ -592,6 +592,25 @@ void InfiniteMerkuroCalendarViewModel::setScale(const int scale)
     Q_EMIT scaleChanged();
 
     endResetModel();
+}
+
+int InfiniteMerkuroCalendarViewModel::firstDayOfWeek() const
+{
+    return m_firstDayOfWeek;
+}
+
+void InfiniteMerkuroCalendarViewModel::setFirstDayOfWeek(int firstDayOfWeek)
+{
+    if (m_firstDayOfWeek == firstDayOfWeek) {
+        return;
+    }
+
+    beginResetModel();
+    m_firstDayOfWeek = firstDayOfWeek;
+    setup();
+    endResetModel();
+
+    Q_EMIT firstDayOfWeekChanged();
 }
 
 #include "moc_infinitemerkurocalendarviewmodel.cpp"

@@ -15,6 +15,32 @@ FormCard.FormCardPage {
     title: i18n("Calendar Views")
 
     FormCard.FormHeader {
+        title: i18nc("@title:group", "General")
+    }
+
+    FormCard.FormCard {
+        FormCard.FormComboBoxDelegate {
+            id: firstDayOfWeek
+            objectName: "firstDayOfWeekCombo"
+            text: i18nc("@label:listbox", "First day of the week")
+            enabled: !Config.isFirstDayOfWeekImmutable
+            textRole: "text"
+            valueRole: "value"
+            model: [
+                { text: i18nc("@item:inlistbox first day of the week, %1 is the name of a day", "System default (%1)", Qt.locale().standaloneDayName(Qt.locale().firstDayOfWeek)), value: 0 },
+                { text: Qt.locale().standaloneDayName(1), value: 1 },
+                { text: Qt.locale().standaloneDayName(6), value: 6 },
+                { text: Qt.locale().standaloneDayName(7), value: 7 }
+            ]
+            currentIndex: Math.max(0, model.findIndex(day => day.value === Config.firstDayOfWeek))
+            onActivated: function(index: int): void {
+                Config.firstDayOfWeek = firstDayOfWeek.currentValue;
+                Config.save();
+            }
+        }
+    }
+
+    FormCard.FormHeader {
         title: i18n("Holidays")
     }
 

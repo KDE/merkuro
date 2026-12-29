@@ -35,6 +35,7 @@ ListView {
     model: Calendar.InfiniteMerkuroCalendarViewModel {
         id: dateModel
         scale: root.scale
+        firstDayOfWeek: Calendar.DateTimeState.weekStartDay
     }
 
     function saveCurrentPage(): void {

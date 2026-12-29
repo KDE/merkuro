@@ -57,7 +57,7 @@ public:
 
     Q_INVOKABLE int weekNumber(const Merkuro::KDateTime &date) const;
 
-    [[nodiscard]] static QDate startOfWeek(const QDate &date, const QLocale &locale);
+    [[nodiscard]] static QDate startOfWeek(const QDate &date, int firstDayOfWeek);
 
     /// Akonadi color attribute, else the legacy "Resources Colors" entry
     [[nodiscard]] static QColor collectionColor(const Akonadi::Collection &collection);

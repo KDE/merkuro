@@ -31,7 +31,7 @@ Item {
     readonly property int currentYear: currentDate.year
 
     property MerkuroComponents.KDateTime firstDayOfMonth: currentDate.addDays(1 - currentDate.day).startOfDay()
-    property MerkuroComponents.KDateTime startDate: firstDayOfMonth.addDays(-((firstDayOfMonth.dayOfWeek - Qt.locale().firstDayOfWeek + 7) % 7))
+    property MerkuroComponents.KDateTime startDate: firstDayOfMonth.addDays(-((firstDayOfMonth.dayOfWeek - Calendar.DateTimeState.weekStartDay + 7) % 7))
     readonly property int month: firstDayOfMonth.month - 1
 
     /*! Whether the days are narrow. */

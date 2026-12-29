@@ -185,8 +185,7 @@ Kirigami.Page {
             anchors.fill: parent
 
             startDate: root.daysToShow === 7 ? Calendar.DateTimeState.firstDayOfWeek
-                       : root.daysToShow === 5 ? (Qt.locale().firstDayOfWeek === Qt.Monday ? Calendar.DateTimeState.firstDayOfWeek
-                                                  : Calendar.DateTimeState.firstDayOfWeek.addDays(1))
+                       : root.daysToShow === 5 ? Calendar.DateTimeState.firstDayOfWeek.addDays((8 - Calendar.DateTimeState.weekStartDay) % 7)
                        : Calendar.DateTimeState.selectedDate
             daysToShow: root.daysToShow
             dragDropEnabled: root.dragDropEnabled

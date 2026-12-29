@@ -125,9 +125,9 @@ int CalendarUtils::fullDaysBetweenDates(const Merkuro::KDateTime &date1, const M
     return date1.date().daysTo(date2.date()) + 1;
 }
 
-QDate CalendarUtils::startOfWeek(const QDate &date, const QLocale &locale)
+QDate CalendarUtils::startOfWeek(const QDate &date, int firstDayOfWeek)
 {
-    return date.addDays(-((date.dayOfWeek() - locale.firstDayOfWeek() + 7) % 7));
+    return date.addDays(-((date.dayOfWeek() - firstDayOfWeek + 7) % 7));
 }
 
 int CalendarUtils::weekNumber(const Merkuro::KDateTime &date) const

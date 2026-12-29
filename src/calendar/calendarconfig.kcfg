@@ -83,6 +83,12 @@ SPDX-License-Identifier: LGPL-2.0-or-later
     </group>
 
     <group name="GeneralView">
+        <entry name="firstDayOfWeek" type="Int">
+            <label>First day of the week: 1 (Monday), 6 (Saturday), 7 (Sunday) or 0 to follow the system locale.</label>
+            <min>0</min>
+            <max>7</max>
+            <default>0</default>
+        </entry>
         <entry name="useIncidenceInfoPopup" type="Bool">
             <label>Use a popup to view incidence information instead of a drawer.</label>
             <default>true</default>

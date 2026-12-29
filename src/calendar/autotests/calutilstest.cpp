@@ -1,6 +1,7 @@
 // SPDX-FileCopyrightText: 2023 Joshua Goins <josh@redstrate.com>
 // SPDX-License-Identifier: LGPL-2.0-or-later
 
+#include "../datetimestate.h"
 #include "../utils.h"
 
 #include <Akonadi/Collection>
@@ -126,9 +127,9 @@ private Q_SLOTS:
         QLocale locale(QLocale::German);
         QCOMPARE(locale.firstDayOfWeek(), Qt::Monday);
 
-        QCOMPARE(CalendarUtils::startOfWeek(QDate(2024, 1, 17), locale), QDate(2024, 1, 15));
-        QCOMPARE(CalendarUtils::startOfWeek(QDate(2024, 1, 15), locale), QDate(2024, 1, 15));
-        QCOMPARE(CalendarUtils::startOfWeek(QDate(2024, 1, 21), locale), QDate(2024, 1, 15));
+        QCOMPARE(CalendarUtils::startOfWeek(QDate(2024, 1, 17), locale.firstDayOfWeek()), QDate(2024, 1, 15));
+        QCOMPARE(CalendarUtils::startOfWeek(QDate(2024, 1, 15), locale.firstDayOfWeek()), QDate(2024, 1, 15));
+        QCOMPARE(CalendarUtils::startOfWeek(QDate(2024, 1, 21), locale.firstDayOfWeek()), QDate(2024, 1, 15));
     }
 
     void testStartOfWeekSunday()
@@ -136,9 +137,9 @@ private Q_SLOTS:
         QLocale locale(QLocale::English);
         QCOMPARE(locale.firstDayOfWeek(), Qt::Sunday);
 
-        QCOMPARE(CalendarUtils::startOfWeek(QDate(2024, 1, 17), locale), QDate(2024, 1, 14));
-        QCOMPARE(CalendarUtils::startOfWeek(QDate(2024, 1, 14), locale), QDate(2024, 1, 14));
-        QCOMPARE(CalendarUtils::startOfWeek(QDate(2024, 1, 20), locale), QDate(2024, 1, 14));
+        QCOMPARE(CalendarUtils::startOfWeek(QDate(2024, 1, 17), locale.firstDayOfWeek()), QDate(2024, 1, 14));
+        QCOMPARE(CalendarUtils::startOfWeek(QDate(2024, 1, 14), locale.firstDayOfWeek()), QDate(2024, 1, 14));
+        QCOMPARE(CalendarUtils::startOfWeek(QDate(2024, 1, 20), locale.firstDayOfWeek()), QDate(2024, 1, 14));
     }
 
     void testStartOfWeekSaturday()
@@ -146,9 +147,21 @@ private Q_SLOTS:
         QLocale locale(QLocale::Arabic);
         QCOMPARE(locale.firstDayOfWeek(), Qt::Saturday);
 
-        QCOMPARE(CalendarUtils::startOfWeek(QDate(2024, 1, 17), locale), QDate(2024, 1, 13));
-        QCOMPARE(CalendarUtils::startOfWeek(QDate(2024, 1, 13), locale), QDate(2024, 1, 13));
-        QCOMPARE(CalendarUtils::startOfWeek(QDate(2024, 1, 19), locale), QDate(2024, 1, 13));
+        QCOMPARE(CalendarUtils::startOfWeek(QDate(2024, 1, 17), locale.firstDayOfWeek()), QDate(2024, 1, 13));
+        QCOMPARE(CalendarUtils::startOfWeek(QDate(2024, 1, 13), locale.firstDayOfWeek()), QDate(2024, 1, 13));
+        QCOMPARE(CalendarUtils::startOfWeek(QDate(2024, 1, 19), locale.firstDayOfWeek()), QDate(2024, 1, 13));
+    }
+
+    void testWeekStartDay()
+    {
+        DateTimeState state;
+        state.setSelectedDate(Merkuro::KDateTime(QDate(2024, 1, 17).startOfDay()));
+
+        state.setWeekStartDay(Qt::Saturday);
+        QCOMPARE(state.firstDayOfWeek().date(), QDate(2024, 1, 13));
+
+        state.setWeekStartDay(0);
+        QCOMPARE(state.weekStartDay(), QLocale().firstDayOfWeek());
     }
 
     void testCollectionColor()

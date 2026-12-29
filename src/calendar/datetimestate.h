@@ -25,6 +25,12 @@ class DateTimeState : public QObject
     /// This property holds the first day of the week selected by the user
     Q_PROPERTY(Merkuro::KDateTime firstDayOfWeek READ firstDayOfWeek NOTIFY selectedDateChanged)
 
+    /*!
+     * \property DateTimeState::weekStartDay
+     * The day on which weeks start, from 1 (Monday) to 7 (Sunday). Setting it to 0 uses the day of the system locale.
+     */
+    Q_PROPERTY(int weekStartDay READ weekStartDay WRITE setWeekStartDay NOTIFY weekStartDayChanged)
+
     Q_PROPERTY(Merkuro::KDateTime currentDate MEMBER m_currentDate NOTIFY currentDateChanged)
 
 public:
@@ -32,6 +38,9 @@ public:
 
     [[nodiscard]] Merkuro::KDateTime firstDayOfMonth() const;
     [[nodiscard]] Merkuro::KDateTime firstDayOfWeek() const;
+
+    [[nodiscard]] int weekStartDay() const;
+    void setWeekStartDay(int weekStartDay);
 
     Q_INVOKABLE void setSelectedDate(const Merkuro::KDateTime &date);
     Q_INVOKABLE void setSelectedDay(const int day);
@@ -50,9 +59,10 @@ public:
 Q_SIGNALS:
     void selectedDateChanged();
     void currentDateChanged();
+    void weekStartDayChanged();
 
 private:
     Merkuro::KDateTime m_selectedDate;
     Merkuro::KDateTime m_currentDate;
-    QLocale m_locale;
+    int m_weekStartDay = QLocale().firstDayOfWeek();
 };

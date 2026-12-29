@@ -56,8 +56,26 @@ Merkuro::KDateTime DateTimeState::firstDayOfMonth() const
 Merkuro::KDateTime DateTimeState::firstDayOfWeek() const
 {
     auto result = m_selectedDate;
-    result.setDate(CalendarUtils::startOfWeek(m_selectedDate.date(), m_locale));
+    result.setDate(CalendarUtils::startOfWeek(m_selectedDate.date(), m_weekStartDay));
     return result;
+}
+
+int DateTimeState::weekStartDay() const
+{
+    return m_weekStartDay;
+}
+
+void DateTimeState::setWeekStartDay(int weekStartDay)
+{
+    if (weekStartDay < Qt::Monday || weekStartDay > Qt::Sunday) {
+        weekStartDay = QLocale().firstDayOfWeek();
+    }
+    if (m_weekStartDay == weekStartDay) {
+        return;
+    }
+    m_weekStartDay = weekStartDay;
+    Q_EMIT weekStartDayChanged();
+    Q_EMIT selectedDateChanged();
 }
 
 void DateTimeState::resetTime()

@@ -73,6 +73,7 @@ BaseApplication {
         CalendarUiUtils.appMain = root; // Most of our util functions use things defined here in main
 
         HolidayModel.holidayRegions = Config.holidayRegions;
+        DateTimeState.weekStartDay = Config.firstDayOfWeek;
 
         if (Config.lastOpenedView === -1) {
             Kirigami.Settings.isMobile ? scheduleViewAction.trigger() : monthViewAction.trigger();
@@ -112,6 +113,10 @@ BaseApplication {
 
         function onHolidayRegionsChanged(): void {
             HolidayModel.holidayRegions = Config.holidayRegions;
+        }
+
+        function onFirstDayOfWeekChanged(): void {
+            DateTimeState.weekStartDay = Config.firstDayOfWeek;
         }
     }
 
