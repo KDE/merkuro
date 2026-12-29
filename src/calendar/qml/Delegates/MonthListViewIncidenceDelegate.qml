@@ -54,6 +54,8 @@ Kirigami.AbstractCard {
     showClickFeedback: true
     background: Calendar.IncidenceDelegateBackground {
         id: incidenceBackground
+        incidenceColor: incidenceCard.modelData.color
+        incidenceEnd: incidenceCard.modelData.endTime
         isOpenOccurrence: incidenceCard.isOpenOccurrence
         isDark: incidenceCard.isDark
         calendarColors: incidenceCard.modelData.calendarColors

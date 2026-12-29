@@ -31,7 +31,7 @@ Item {
     }
 
     IncidenceDelegateBackground {
-        color: ColorUtils.incidenceBackgroundColor(collectionData.color, CalendarUiUtils.darkMode)
+        incidenceColor: collectionData.color
     }
 
     RowLayout {

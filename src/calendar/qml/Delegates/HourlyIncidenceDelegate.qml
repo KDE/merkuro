@@ -134,8 +134,8 @@ Item {
     }
 
     Calendar.IncidenceDelegateBackground {
-        readonly property var modelData: root.incidenceData
-
+        incidenceColor: root.incidenceColor
+        incidenceEnd: root.occurrenceEndDate
         isOpenOccurrence: root.isOpenOccurrence
         isDark: root.isDark
         calendarColors: root.calendarColors

@@ -4,10 +4,14 @@
 import QtQuick
 import org.kde.kirigami as Kirigami
 import org.kde.merkuro.calendar as Calendar
+import org.kde.merkuro.components as MerkuroComponents
 
 Kirigami.ShadowedRectangle {
     id: root
 
+    required property color incidenceColor
+    /*! The end of the incidence, to dim past incidences. */
+    property MerkuroComponents.KDateTime incidenceEnd
     property bool isInDayGridView: false
     property bool isOpenOccurrence: false
     property bool reactToCurrentMonth: false
@@ -19,8 +23,8 @@ Kirigami.ShadowedRectangle {
     readonly property real contentInset: colorBar.active ? Kirigami.Units.smallSpacing : 0
     
     anchors.fill: parent
-    color: isOpenOccurrence ? modelData.color :
-        Calendar.ColorUtils.incidenceBackgroundColor(modelData.color, root.isDark, modelData.endTime, Calendar.Config.pastEventsTransparencyLevel)
+    color: isOpenOccurrence ? incidenceColor :
+        Calendar.ColorUtils.incidenceBackgroundColor(incidenceColor, isDark, incidenceEnd, Calendar.Config.pastEventsTransparencyLevel)
     Behavior on color { ColorAnimation { duration: Kirigami.Units.shortDuration; easing.type: Easing.OutCubic } }
     opacity: !isInDayGridView || isOpenOccurrence || (isInCurrentMonth && allDay) ? 1 : 0
     Behavior on opacity { NumberAnimation { duration: Kirigami.Units.shortDuration; easing.type: Easing.OutCubic } }

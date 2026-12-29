@@ -134,8 +134,8 @@ Item {
         anchors.fill: parent
         active: root.backgroundShown
         sourceComponent: Calendar.IncidenceDelegateBackground {
-            readonly property var modelData: root.incidenceData
-
+            incidenceColor: root.incidenceColor
+            incidenceEnd: root.occurrenceEndDate
             isInDayGridView: true
             isOpenOccurrence: root.isOpenOccurrence
             reactToCurrentMonth: root.reactToCurrentMonth
