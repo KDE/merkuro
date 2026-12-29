@@ -100,7 +100,7 @@ Kirigami.AbstractCard {
     contentItem: RowLayout {
         id: cardContents
 
-        property color textColor: Calendar.LabelUtils.getIncidenceLabelColor(incidenceCard.modelData.color, incidenceCard.isDark)
+        property color textColor: Calendar.ColorUtils.incidenceLabelColor(incidenceCard.modelData.color, Calendar.CalendarUiUtils.viewColor, incidenceCard.modelData.endTime, Calendar.Config.pastEventsTransparencyLevel)
 
         Kirigami.Icon {
             Layout.fillHeight: true
@@ -116,7 +116,7 @@ Kirigami.AbstractCard {
 
 
             color: incidenceCard.isOpenOccurrence ?
-                (Calendar.LabelUtils.isDarkColor(incidenceCard.modelData.color) ? "white" : "black") :
+                (Calendar.ColorUtils.isDarkColor(incidenceCard.modelData.color) ? "white" : "black") :
                 cardContents.textColor
             Behavior on color { ColorAnimation { duration: Kirigami.Units.shortDuration; easing.type: Easing.OutCubic } }
         }
@@ -130,7 +130,7 @@ Kirigami.AbstractCard {
                 Layout.fillWidth: true
 
                 color: incidenceCard.isOpenOccurrence ?
-                    (Calendar.LabelUtils.isDarkColor(incidenceCard.modelData.color) ? "white" : "black") :
+                    (Calendar.ColorUtils.isDarkColor(incidenceCard.modelData.color) ? "white" : "black") :
                     cardContents.textColor
                 Behavior on color { ColorAnimation { duration: Kirigami.Units.shortDuration; easing.type: Easing.OutCubic } }
                 text: {
@@ -149,7 +149,7 @@ Kirigami.AbstractCard {
             QQC2.Label {
                 Layout.fillWidth: true
 
-                color: incidenceCard.isOpenOccurrence ? (Calendar.LabelUtils.isDarkColor(incidenceCard.modelData.color) ? "white" : "black") :
+                color: incidenceCard.isOpenOccurrence ? (Calendar.ColorUtils.isDarkColor(incidenceCard.modelData.color) ? "white" : "black") :
                     cardContents.textColor
                 Behavior on color { ColorAnimation { duration: Kirigami.Units.shortDuration; easing.type: Easing.OutCubic } }
                 text: {
@@ -174,7 +174,7 @@ Kirigami.AbstractCard {
             QQC2.Label {
                 Layout.fillWidth: true
 
-                color: incidenceCard.isOpenOccurrence ? (Calendar.LabelUtils.isDarkColor(incidenceCard.modelData.color) ? "white" : "black") :
+                color: incidenceCard.isOpenOccurrence ? (Calendar.ColorUtils.isDarkColor(incidenceCard.modelData.color) ? "white" : "black") :
                     cardContents.textColor
                 Behavior on color { ColorAnimation { duration: Kirigami.Units.shortDuration; easing.type: Easing.OutCubic } }
                 text: i18nc("Location indicator for incidence. %1 is the location", "<b>Location</b>: %1", incidenceCard.modelData.location)
@@ -186,7 +186,7 @@ Kirigami.AbstractCard {
             QQC2.Label {
                 Layout.fillWidth: true
                 color: incidenceCard.isOpenOccurrence
-                    ? (Calendar.LabelUtils.isDarkColor(incidenceCard.modelData.color) ? "white" : "black")
+                    ? (Calendar.ColorUtils.isDarkColor(incidenceCard.modelData.color) ? "white" : "black")
                     : cardContents.textColor
                 text: incidenceCard.modelData.description
                 wrapMode: Text.WordWrap
@@ -212,7 +212,7 @@ Kirigami.AbstractCard {
                 Layout.maximumHeight: Kirigami.Units.iconSizes.small
                 source: "appointment-recurring"
                 isMask: true
-                color: incidenceCard.isOpenOccurrence ? (Calendar.LabelUtils.isDarkColor(incidenceCard.modelData.color) ? "white" : "black") :
+                color: incidenceCard.isOpenOccurrence ? (Calendar.ColorUtils.isDarkColor(incidenceCard.modelData.color) ? "white" : "black") :
                     cardContents.textColor
                 Behavior on color { ColorAnimation { duration: Kirigami.Units.shortDuration; easing.type: Easing.OutCubic } }
                 visible: incidenceCard.modelData.recurs
@@ -226,7 +226,7 @@ Kirigami.AbstractCard {
                 Layout.fillHeight: true
                 source: "appointment-reminder"
                 isMask: true
-                color: incidenceCard.isOpenOccurrence ? (Calendar.LabelUtils.isDarkColor(incidenceCard.modelData.color) ? "white" : "black") :
+                color: incidenceCard.isOpenOccurrence ? (Calendar.ColorUtils.isDarkColor(incidenceCard.modelData.color) ? "white" : "black") :
                     cardContents.textColor
                 Behavior on color { ColorAnimation { duration: Kirigami.Units.shortDuration; easing.type: Easing.OutCubic } }
                 visible: incidenceCard.modelData.hasReminders

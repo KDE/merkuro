@@ -192,7 +192,7 @@ ListView {
 
         Kirigami.Theme.inherit: false
         Kirigami.Theme.colorSet: Kirigami.Theme.View
-        Kirigami.Theme.highlightColor: Calendar.LabelUtils.getIncidenceDelegateBackgroundColor(color, root.isDark)
+        Kirigami.Theme.highlightColor: Calendar.ColorUtils.incidenceBackgroundColor(color, root.isDark)
 
         Behavior on x {
             enabled: listItem.repositionAnimationEnabled

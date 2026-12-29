@@ -58,8 +58,8 @@ Item {
     property bool resizing: false
 
     property color textColor: isOpenOccurrence ?
-        (Calendar.LabelUtils.isDarkColor(incidenceColor) ? "white" : "black") :
-        Calendar.LabelUtils.getIncidenceLabelColor(incidenceColor, isDark)
+        (Calendar.ColorUtils.isDarkColor(incidenceColor) ? "white" : "black") :
+        Calendar.ColorUtils.incidenceLabelColor(incidenceColor, Calendar.CalendarUiUtils.viewColor, occurrenceEndDate, Calendar.Config.pastEventsTransparencyLevel)
     Behavior on textColor { ColorAnimation { duration: Kirigami.Units.shortDuration; easing.type: Easing.OutCubic } }
 
     x: incidenceSpacing + (incidenceData.priorTakenWidthShare * dayWidth)

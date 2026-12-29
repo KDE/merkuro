@@ -16,7 +16,11 @@ QtObject {
     /*! The mouse area of the incidence lifted with a long press, the views must not scroll meanwhile. */
     property Item liftedSource
 
-    readonly property bool darkMode: LabelUtils.isDarkColor(Kirigami.Theme.backgroundColor)
+    Kirigami.Theme.inherit: false
+    Kirigami.Theme.colorSet: Kirigami.Theme.View
+    /*! The background color of the views. */
+    readonly property color viewColor: Kirigami.Theme.backgroundColor
+    readonly property bool darkMode: ColorUtils.isDarkColor(viewColor)
 
     function setUpView(modelData, incidenceItem = null) {
         // Choose between opening the incidence information in the drawer or the popup

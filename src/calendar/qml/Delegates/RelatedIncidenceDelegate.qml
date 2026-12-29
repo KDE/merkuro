@@ -31,13 +31,13 @@ Item {
     }
 
     IncidenceDelegateBackground {
-        color: LabelUtils.getIncidenceDelegateBackgroundColor(collectionData.color, CalendarUiUtils.darkMode)
+        color: ColorUtils.incidenceBackgroundColor(collectionData.color, CalendarUiUtils.darkMode)
     }
 
     RowLayout {
         id: incidenceContents
         clip: true
-        property color textColor: LabelUtils.getIncidenceLabelColor(collectionData.color, CalendarUiUtils.darkMode)
+        property color textColor: ColorUtils.incidenceLabelColor(collectionData.color, CalendarUiUtils.viewColor)
 
         anchors.fill: parent
         anchors.margins: Kirigami.Units.largeSpacing

@@ -6,6 +6,8 @@ set(merkuro_calendar_SRCS
     remindersmodel.cpp
     utils.h
     utils.cpp
+    colorutils.h
+    colorutils.cpp
 
     datetimestate.h
     datetimestate.cpp
@@ -94,6 +96,7 @@ target_link_libraries(merkuro_calendar_static PUBLIC
     KPim6::IdentityManagementQuick
     MerkuroComponents
     PRIVATE KF6::I18nQml
+    KF6::GuiAddons
 )
 
 set_source_files_properties(qml/Controls/DatePopupSingleton.qml PROPERTIES

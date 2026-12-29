@@ -87,6 +87,7 @@ find_package(KF6 ${KF_MIN_VERSION} REQUIRED COMPONENTS
     Contacts
     CoreAddons
     DBusAddons
+    GuiAddons
     I18n
     IconThemes
     ItemModels

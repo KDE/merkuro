@@ -57,7 +57,7 @@ Item {
     readonly property bool timeShown: dayWidth >= Kirigami.Units.gridUnit * 9
     readonly property font labelFont: spaceRestricted ? smallFont : defaultFont
 
-    readonly property color selectedContentColor: Calendar.LabelUtils.isDarkColor(incidenceColor) ? "white" : "black"
+    readonly property color selectedContentColor: Calendar.ColorUtils.isDarkColor(incidenceColor) ? "white" : "black"
     property color contentColor: {
         if (isOpenOccurrence) {
             return selectedContentColor;
@@ -65,11 +65,10 @@ Item {
         if (!backgroundShown && !compact) {
             return themeTextColor;
         }
-        // The label color of dark incidences is light, and not readable without the bar behind the title
-        if (!backgroundShown && !isDark && Calendar.LabelUtils.getDarkness(incidenceColor) >= 0.68) {
-            return incidenceColor;
+        if (!backgroundShown) {
+            return Calendar.ColorUtils.readableColor(incidenceColor, Calendar.CalendarUiUtils.viewColor);
         }
-        return Calendar.LabelUtils.getIncidenceLabelColor(incidenceColor, isDark);
+        return Calendar.ColorUtils.incidenceLabelColor(incidenceColor, Calendar.CalendarUiUtils.viewColor, occurrenceEndDate, Calendar.Config.pastEventsTransparencyLevel);
     }
     Behavior on contentColor { ColorAnimation { duration: Kirigami.Units.shortDuration; easing.type: Easing.OutCubic } }
     property color markerColor: isOpenOccurrence ? selectedContentColor : incidenceColor

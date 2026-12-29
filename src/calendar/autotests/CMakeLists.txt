@@ -8,6 +8,12 @@ ecm_add_test(calutilstest.cpp
     NAME_PREFIX "merkuro-calendar-"
 )
 
+ecm_add_test(colorutilstest.cpp
+    TEST_NAME colorutilstest
+    LINK_LIBRARIES merkuro_calendar_static KF6::GuiAddons Qt::Test
+    NAME_PREFIX "merkuro-calendar-"
+)
+
 ecm_add_test(remindersmodeltest.cpp
     TEST_NAME remindersmodeltest
     LINK_LIBRARIES merkuro_calendar_static Qt::Test
