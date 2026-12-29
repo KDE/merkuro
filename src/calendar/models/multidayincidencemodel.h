@@ -69,6 +69,12 @@ public:
     [[nodiscard]] bool active() const;
     void setActive(const bool active);
 
+    /*!
+     * Counts the incidences of each day of the period in \a lines, a value of the "incidences" role,
+     * without the first \a shownLines lines.
+     */
+    Q_INVOKABLE [[nodiscard]] QList<int> hiddenIncidencesPerDay(const QVariantList &lines, int shownLines) const;
+
     void classBegin() override;
     void componentComplete() override;
 

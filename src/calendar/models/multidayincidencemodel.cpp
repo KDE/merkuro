@@ -455,6 +455,21 @@ int MultiDayIncidenceModel::incidenceCount() const
     return count;
 }
 
+QList<int> MultiDayIncidenceModel::hiddenIncidencesPerDay(const QVariantList &lines, int shownLines) const
+{
+    QList<int> counts(mPeriodLength, 0);
+    for (const auto &line : lines.mid(shownLines)) {
+        const auto incidences = line.value<QList<IncidenceData>>();
+        for (const auto &incidence : incidences) {
+            const int end = qMin(int(incidence.starts + incidence.duration), mPeriodLength);
+            for (int day = incidence.starts; day < end; ++day) {
+                ++counts[day];
+            }
+        }
+    }
+    return counts;
+}
+
 bool MultiDayIncidenceModel::active() const
 {
     return m_active;

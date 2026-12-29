@@ -314,6 +314,33 @@ private Q_SLOTS:
         QCOMPARE(actualDays, days);
     }
 
+    void hiddenIncidences()
+    {
+        const QDate monday(2026, 10, 5);
+        const auto event = [&monday](int firstDay, int lastDay) {
+            auto event = KCalendarCore::Event::Ptr::create();
+            event->setAllDay(true);
+            event->setDtStart(monday.addDays(firstDay).startOfDay());
+            event->setDtEnd(monday.addDays(lastDay).startOfDay());
+            return event;
+        };
+
+        TestOccurrenceModel source;
+        source.setStart(Merkuro::KDateTime(monday.startOfDay()));
+        source.setLength(7);
+        // The shortest events are on the first lines
+        source.events = {event(2, 2), event(2, 3), event(2, 8)};
+        MultiDayIncidenceModel model;
+        model.componentComplete();
+        model.setModel(&source);
+
+        const auto lines = model.index(0, 0).data(MultiDayIncidenceModel::IncidencesRole).toList();
+        QCOMPARE(lines.size(), 3);
+        QCOMPARE(model.hiddenIncidencesPerDay(lines, 0), (QList<int>{0, 0, 3, 2, 1, 1, 1}));
+        QCOMPARE(model.hiddenIncidencesPerDay(lines, 1), (QList<int>{0, 0, 2, 2, 1, 1, 1}));
+        QCOMPARE(model.hiddenIncidencesPerDay(lines, 3), QList<int>(7, 0));
+    }
+
     void changedOccurrenceRefreshesItsWeeks()
     {
         const QDate monday(2026, 10, 5);

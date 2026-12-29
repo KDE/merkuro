@@ -33,9 +33,15 @@ Column {
 
     property int numberOfLinesShown: 0
 
+    readonly property real lineHeight: Kirigami.Units.gridUnit + Kirigami.Units.smallSpacing
+    // Space for the number of the day
+    readonly property real dayNumberHeight: Kirigami.Units.gridUnit + Kirigami.Units.largeSpacing * 1.5
+    readonly property int maximumLines: Math.max(1, Math.floor((dayHeight - dayNumberHeight) / (lineHeight + listViewSpacing)))
+
     // Weeks
     Repeater {
         model: Calendar.MultiDayIncidenceModel {
+            id: weeksModel
             periodLength: 7
             showTodos: Calendar.Config.showTodosInCalendarViews
             showSubTodos: Calendar.Config.showSubtodosInCalendarViews
@@ -60,25 +66,23 @@ Column {
             height: root.dayHeight
             clip: true
 
+            // When not everything fits, the last line is for the number of hidden incidences
+            readonly property int shownLines: incidences.length <= root.maximumLines ? incidences.length : root.maximumLines - 1
+            readonly property list<int> hiddenIncidences: shownLines < incidences.length ? weeksModel.hiddenIncidencesPerDay(incidences, shownLines) : []
+
             ListView {
                 id: linesRepeater
 
                 anchors {
                     fill: parent
                     // Offset for date
-                    topMargin: root.showDayIndicator ? Kirigami.Units.gridUnit + Kirigami.Units.largeSpacing * 1.5 : 0
+                    topMargin: root.showDayIndicator ? root.dayNumberHeight : 0
                     rightMargin: spacing
                 }
 
-                // DO NOT use a ScrollView as a bug causes this to crash randomly.
-                // So we instead make the ListView act like a ScrollView on desktop. No crashing now!
-                flickableDirection: Flickable.VerticalFlick
-                boundsBehavior: Kirigami.Settings.isMobile ? Flickable.DragAndOvershootBounds : Flickable.StopAtBounds
-
                 clip: true
+                interactive: false
                 spacing: root.listViewSpacing
-
-                QQC2.ScrollBar.vertical: QQC2.ScrollBar {}
 
                 onCountChanged: root.numberOfLinesShown = count
 
@@ -86,10 +90,12 @@ Column {
                 delegate: Item {
                     id: line
 
+                    required property int index
                     required property var modelData
 
-                    height: Kirigami.Units.gridUnit + Kirigami.Units.smallSpacing
+                    height: root.lineHeight
                     width: ListView.view.width
+                    visible: index < weekDelegate.shownLines
 
                     // Incidences
                     Repeater {
@@ -126,6 +132,40 @@ Column {
                         return baseDate.addDays(rowDayIndex)
                     }
                     onDeselect: Calendar.CalendarUiUtils.appMain.incidenceInfoViewer.close()
+                }
+            }
+
+            Repeater {
+                model: weekDelegate.hiddenIncidences.length
+
+                QQC2.AbstractButton {
+                    id: hiddenButton
+
+                    required property int index
+                    readonly property int count: weekDelegate.hiddenIncidences[index] ?? 0
+
+                    x: index * (root.dayWidth + root.spacing)
+                    y: linesRepeater.y + weekDelegate.shownLines * (root.lineHeight + linesRepeater.spacing)
+                    width: root.dayWidth
+                    height: root.lineHeight
+                    visible: count > 0
+                    text: i18nc("@action:button number of events that are not shown", "+%1", count)
+                    Accessible.name: i18ncp("@action:button", "Show %1 more entry", "Show %1 more entries", count)
+
+                    contentItem: QQC2.Label {
+                        text: hiddenButton.text
+                        horizontalAlignment: Text.AlignHCenter
+                        verticalAlignment: Text.AlignVCenter
+                        font.pointSize: Kirigami.Theme.smallFont.pointSize
+                        font.underline: hiddenButton.hovered
+                        color: Kirigami.Theme.disabledTextColor
+                    }
+
+                    HoverHandler {
+                        cursorShape: Qt.PointingHandCursor
+                    }
+
+                    onClicked: Calendar.CalendarUiUtils.openDayLayer(weekDelegate.periodStartDate.addDays(index))
                 }
             }
         }
