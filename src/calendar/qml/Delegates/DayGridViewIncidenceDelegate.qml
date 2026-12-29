@@ -53,6 +53,8 @@ Item {
     property bool compact: false
 
     readonly property bool spaceRestricted: width < Kirigami.Units.gridUnit * 5
+    // Depends on the width of a day and not of the incidence, so that either all incidences show their time or none
+    readonly property bool timeShown: dayWidth >= Kirigami.Units.gridUnit * 9
     readonly property font labelFont: spaceRestricted ? smallFont : defaultFont
 
     readonly property color selectedContentColor: Calendar.LabelUtils.isDarkColor(incidenceColor) ? "white" : "black"
@@ -219,7 +221,7 @@ Item {
 
             y: contents.centered(height)
             x: marker.x + marker.width + contents.spacing
-            visible: !root.allDay
+            visible: !root.allDay && root.timeShown
             text: {
                 if (root.allDay) {
                     return "";
