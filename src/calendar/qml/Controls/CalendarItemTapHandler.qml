@@ -15,6 +15,8 @@ TapHandler {
     required property Akonadi.collection collection
     property Akonadi.AgentConfiguration agentConfiguration
     property bool allCollectionsChecked
+    /*! Whether a tap opens the menu, instead of only a long press or a right click. */
+    property bool menuOnTap: Kirigami.Settings.isMobile
 
     signal leftClicked
     signal closeParentDrawer
@@ -24,15 +26,24 @@ TapHandler {
     acceptedButtons: Qt.LeftButton | Qt.RightButton
 
     onTapped: (eventPoint, button) => {
-        if (button === Qt.LeftButton && !Kirigami.Settings.isMobile) {
-            root.leftClicked();
+        // Touch events don't have a button
+        if (button === Qt.RightButton || root.menuOnTap) {
+            root.openMenu();
         } else {
-            if (Kirigami.Settings.isMobile) {
-                root.closeParentDrawer();
-            }
-            const item = calendarActions.createObject(applicationWindow(), {});
-            item.popup(applicationWindow());
+            root.leftClicked();
         }
+    }
+
+    onLongPressed: if (point.device.type === PointerDevice.TouchScreen) {
+        root.openMenu();
+    }
+
+    function openMenu(): void {
+        if (Kirigami.Settings.isMobile) {
+            root.closeParentDrawer();
+        }
+        const item = calendarActions.createObject(applicationWindow(), {});
+        item.popup(applicationWindow());
     }
 
     property Component calendarActions: Calendar.CalendarItemMenu {
