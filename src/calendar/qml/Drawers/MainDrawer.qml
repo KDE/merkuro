@@ -291,6 +291,11 @@ Kirigami.OverlayDrawer {
                                     i18nc("@action:inmenu %1 is the name of the action getting re-applied", "Redo: %1", CalendarManager.undoRedoData.nextRedoDescription) : i18n("Redo")
                             },
                             Kirigami.Action {
+                                fromQAction: CalendarApplication.action('refresh_all')
+                                text: i18n("Refresh All Calendars")
+                                onTriggered: if (mainDrawer.modal) mainDrawer.close()
+                            },
+                            Kirigami.Action {
                                 fromQAction: CalendarApplication.action('open_tag_manager')
                                 onTriggered: {
                                     tagManagerAction.trigger()
