@@ -21,6 +21,16 @@ MouseArea {
     property int collectionId
     property var collectionDetails
 
+    /*! Whether a long press lifts the incidence, so that it can be dragged with a finger. */
+    property bool liftable: false
+    readonly property bool lifted: Calendar.CalendarUiUtils.liftedSource === mouseArea
+
+    function putDown(): void {
+        if (lifted) {
+            Calendar.CalendarUiUtils.liftedSource = null;
+        }
+    }
+
     Connections {
         target: mouseArea.drag
         function onActiveChanged(): void {
@@ -47,8 +57,20 @@ MouseArea {
     onPressAndHold: if(Kirigami.Settings.isMobile) {
         clickX = mouseX;
         clickY = mouseY;
-        incidenceActions.createObject(mouseArea, {}).popup();
+        if (liftable) {
+            Calendar.CalendarUiUtils.liftedSource = mouseArea;
+        } else {
+            incidenceActions.createObject(mouseArea, {}).popup();
+        }
     }
+    onReleased: if (lifted) {
+        if (!drag.active) {
+            incidenceActions.createObject(mouseArea, {}).popup();
+        }
+        // The drag has to end first
+        Qt.callLater(putDown);
+    }
+    onCanceled: putDown()
     onDoubleClicked: {
         collectionDetails = Calendar.CalendarManager.getCollectionDetails(mouseArea.collectionId)
         Calendar.IncidenceEditorManager.openEditorDialog(QQC2.ApplicationWindow.window as Kirigami.ApplicationWindow, incidenceData.incidencePtr)

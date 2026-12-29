@@ -44,7 +44,7 @@ Item {
     readonly property real duration: incidenceData.duration
 
     readonly property int initialIncidenceHeight: (duration * periodHeight) - (incidenceSpacing * 2) + (duration / periodsPerHour * gridLineWidth) - gridLineWidth
-    property bool isOpenOccurrence: openOccurrenceId.length > 0 && openOccurrenceId === incidenceData.incidenceId
+    property bool isOpenOccurrence: mouseArea.lifted || (openOccurrenceId.length > 0 && openOccurrenceId === incidenceData.incidenceId)
 
     /*! Emitted when the incidence was dropped where it already is, so that nothing changes. */
     signal droppedInPlace()
@@ -213,11 +213,14 @@ Item {
     Calendar.IncidenceMouseArea {
         id: mouseArea
 
+        readonly property bool draggable: !root.incidenceData.isReadOnly && root.dragDropEnabled
+
         preventStealing: !Kirigami.Settings.tabletMode && !Kirigami.Settings.isMobile
+        liftable: draggable
         incidenceData: root.incidenceData
         collectionId: root.incidenceData.collectionId
 
-        drag.target: !Kirigami.Settings.isMobile && !root.incidenceData.isReadOnly && root.dragDropEnabled ? root : undefined
+        drag.target: draggable && (lifted || !Kirigami.Settings.isMobile) ? root : undefined
         onContainsMouseChanged: if (containsMouse) resizer.active = resizer.canResize
         onPressed: dragStates.active = true
         onReleased: root.Drag.drop()

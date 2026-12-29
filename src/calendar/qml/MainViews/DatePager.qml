@@ -26,7 +26,7 @@ ListView {
     preferredHighlightEnd: 0
     highlightMoveDuration: 0
     boundsBehavior: Flickable.StopAtBounds
-    interactive: Kirigami.Settings.tabletMode || Kirigami.Settings.isMobile
+    interactive: (Kirigami.Settings.tabletMode || Kirigami.Settings.isMobile) && !Calendar.CalendarUiUtils.liftedSource
     cacheBuffer: width
     reuseItems: true
     clip: true

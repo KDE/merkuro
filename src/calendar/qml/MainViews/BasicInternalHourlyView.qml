@@ -599,6 +599,13 @@ Column {
             }
         }
 
+        Binding {
+            target: hourlyView.flickable
+            property: "interactive"
+            value: false
+            when: Calendar.CalendarUiUtils.liftedSource !== null
+        }
+
         Connections {
             target: hourlyView.QQC2.ScrollBar.vertical
             function onWidthChanged() {

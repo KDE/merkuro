@@ -13,6 +13,8 @@ QtObject {
     id: utilsObject
     property var appMain
     property Item dragSource
+    /*! The mouse area of the incidence lifted with a long press, the views must not scroll meanwhile. */
+    property Item liftedSource
 
     readonly property bool darkMode: LabelUtils.isDarkColor(Kirigami.Theme.backgroundColor)
 
