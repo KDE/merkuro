@@ -429,6 +429,8 @@ QQC2.ScrollView {
                             collection: model.collection
                             agentConfiguration: root.agentConfiguration
                             enabled: mode !== CalendarApplication.Contact
+                            // In the tasks view, a tap only shows the tasks of this calendar
+                            menuOnTap: Kirigami.Settings.isMobile && root.mode !== CalendarApplication.Todo
                             onLeftClicked: {
                                 Filter.collectionId = collectionId;
 
