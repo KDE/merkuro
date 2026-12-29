@@ -30,6 +30,17 @@ Kirigami.ScrollablePage {
     property alias viewerMailActions: mailActions
     property bool threadingModelRefreshPending: true
     readonly property Kirigami.ApplicationWindow appWindow: root.QQC2.ApplicationWindow.window as Kirigami.ApplicationWindow
+    /*! Whether there is enough space for the message next to the list, otherwise it covers the list. */
+    readonly property bool sideBySide: appWindow !== null && appWindow.pageStack.width >= appWindow.pageStack.defaultColumnWidth * 2
+
+    /*! Selects and shows the message at \a row, even if it is already selected. */
+    function openMessage(row: int): void {
+        mails.currentIndex = row;
+        if (!sideBySide && appWindow.pageStack.currentIndex === 0) {
+            mails.showCurrentMessage();
+            appWindow.pageStack.currentIndex = 1;
+        }
+    }
 
     title: searchString.length > 0 ? KI18n.i18nc("@title", "Search: %1", searchString) : mailModel.folderName
 
@@ -162,7 +173,7 @@ Kirigami.ScrollablePage {
         id: mails
         model: mailsModel
         currentIndex: -1
-        onCountChanged: if (currentIndex === -1 && count > 0) {
+        onCountChanged: if (root.sideBySide && currentIndex === -1 && count > 0) {
             currentIndex = 0;
         }
         clip: true
@@ -355,6 +366,12 @@ Kirigami.ScrollablePage {
         onCurrentItemChanged: if (currentIndex !== -1 && currentItem) {
             mailSelectionModel.setCurrentIndex(mailSelectionModel.model.index(currentIndex, 0), ItemSelectionModel.Current);
 
+            if (root.sideBySide || root.appWindow.pageStack.currentIndex === 1) {
+                showCurrentMessage();
+            }
+        }
+
+        function showCurrentMessage(): void {
             const pageStack = root.appWindow.pageStack;
             const currentItem = mails.currentItem as MailRow;
 
@@ -495,9 +512,7 @@ Kirigami.ScrollablePage {
                 expanded: parentDelegate.kDescendantExpanded
                 selectionModel: mailSelectionModel
 
-                onOpenMailRequested: {
-                    mails.currentIndex = index;
-                }
+                onOpenMailRequested: root.openMessage(index)
 
                 onStarMailRequested: {
                     mailSelectionModel.setCurrentIndex(mailSelectionModel.model.index(mailDelegate.index, 0), ItemSelectionModel.Current);

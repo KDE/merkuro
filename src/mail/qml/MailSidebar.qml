@@ -95,6 +95,13 @@ Kirigami.OverlayDrawer {
 
             contentItem: MailBoxList {
                 clip: true
+                onFolderChosen: {
+                    // Back to the list of messages, which a message covers in narrow windows
+                    root.pageStack.currentIndex = 0;
+                    if (root.modal) {
+                        root.close();
+                    }
+                }
             }
 
             property Kirigami.PagePool pagePool: Kirigami.PagePool {
