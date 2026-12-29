@@ -37,6 +37,20 @@ Item {
         }
     }
 
+    property list<int> createdMonths
+
+    Component {
+        id: recordingPagerComponent
+        Calendar.DatePager {
+            width: root.width
+            height: root.height
+            scale: Calendar.InfiniteMerkuroCalendarViewModel.MonthScale
+            pageComponent: Item {
+                Component.onCompleted: root.createdMonths.push((parent as Calendar.DatePagerLoader).firstDayOfMonth.month)
+            }
+        }
+    }
+
     TestCase {
         name: "DatePagerTest"
         when: windowShown
@@ -68,6 +82,14 @@ Item {
             Calendar.DateTimeState.setSelectedDate(date(1900, 12, 3));
             tryVerify(() => pager.currentItem.firstDayOfMonth.sameDay(date(1900, 12, 1)));
             verify(pager.count <= pager.model.datesToAdd);
+        }
+
+        function test_selectedPageIsCreatedFirst(): void {
+            root.createdMonths = [];
+            Calendar.DateTimeState.setSelectedDate(date(2040, 1, 17));
+            const pager = createTemporaryObject(recordingPagerComponent, root) as Calendar.DatePager;
+            verify(!!pager);
+            compare(root.createdMonths, [1], "Only the page of the selected date is created immediately");
         }
 
         function test_nextAndPreviousPage(): void {

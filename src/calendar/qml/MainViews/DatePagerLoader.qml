@@ -20,6 +20,8 @@ Loader {
     width: pager.width
     height: pager.height
     sourceComponent: pager.pageComponent
+    // Not before the pager shows the selected date, as the first page of the model would be created for nothing
+    active: pager.pagePositioned
     asynchronous: !isCurrentPage
     visible: !pooled && status === Loader.Ready
 
