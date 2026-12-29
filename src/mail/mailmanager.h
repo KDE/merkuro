@@ -28,6 +28,8 @@ class MailManager : public QObject
     Q_PROPERTY(EntityCollectionOrderProxyModel *foldersModel READ foldersModel CONSTANT)
     Q_PROPERTY(QItemSelectionModel *collectionSelectionModel READ collectionSelectionModel CONSTANT)
     Q_PROPERTY(Akonadi::EntityTreeModel *entryTreeModel READ entryTreeModel CONSTANT)
+    /*! Whether the folder list had a saved state on startup. */
+    Q_PROPERTY(bool hasSavedFolderListState MEMBER m_hasSavedFolderListState CONSTANT)
 
 public:
     explicit MailManager(QObject *parent = nullptr);
@@ -64,6 +66,7 @@ Q_SIGNALS:
 
 private:
     bool m_loading;
+    const bool m_hasSavedFolderListState;
     EntityCollectionOrderProxyModel *m_foldersModel;
 
     // folders

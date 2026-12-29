@@ -37,6 +37,29 @@ ListView {
         }
     }
 
+    // Show the folders of the accounts by default
+    Connections {
+        target: MailManager.foldersModel
+        enabled: !MailManager.hasSavedFolderListState
+
+        function onRowsInserted(parent: var): void {
+            if (!parent.valid) {
+                Qt.callLater(mailList.expandAccounts);
+            }
+        }
+    }
+
+    Component.onCompleted: if (!MailManager.hasSavedFolderListState) {
+        expandAccounts();
+    }
+
+    function expandAccounts(): void {
+        const accounts = MailManager.foldersModel;
+        for (let i = 0; i < accounts.rowCount(); i++) {
+            foldersModel.expandChildren(foldersModel.mapFromSource(accounts.index(i, 0)).row);
+        }
+    }
+
     onCurrentIndexChanged: stateSaver.currentIndex = currentIndex
     onModelChanged: currentIndex = -1
 

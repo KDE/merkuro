@@ -32,6 +32,7 @@
 #include <KLocalizedString>
 #include <KMbox/MBox>
 #include <KMime/Message>
+#include <KSharedConfig>
 #include <QApplication>
 #include <QLoggingCategory>
 #include <QPointer>
@@ -40,6 +41,7 @@ using namespace Qt::Literals::StringLiterals;
 MailManager::MailManager(QObject *parent)
     : QObject(parent)
     , m_loading(true)
+    , m_hasSavedFolderListState(KSharedConfig::openStateConfig()->group(u"mail-sidebar"_s).hasKey(u"ExpandedItems"_s))
 {
     auto &kernel = MailKernel::self();
 
