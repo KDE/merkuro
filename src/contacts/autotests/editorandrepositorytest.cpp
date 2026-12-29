@@ -63,6 +63,12 @@ private Q_SLOTS:
         fetchContactAndGroup(readOnlyContactCollection, m_readOnlyContactItem, m_readOnlyContactGroupItem);
     }
 
+    void firstAddressBookIsSelectedByDefault()
+    {
+        QTRY_COMPARE_WITH_TIMEOUT(m_repository->selectedCollectionId(), m_contactCollection.id(), 5000);
+        QTRY_COMPARE_WITH_TIMEOUT(m_repository->filteredContacts()->rowCount(), 2, 5000);
+    }
+
     void editorLoadsAndStoresContact()
     {
         ContactEditorBackend editor;
@@ -234,6 +240,19 @@ private Q_SLOTS:
         QTRY_COMPARE_WITH_TIMEOUT(m_repository->filteredContacts()->rowCount(), 0, 5000);
         QCOMPARE(contacts.data(Qt::CheckStateRole).toInt(), int(Qt::Unchecked));
         QCOMPARE(otherContacts.data(Qt::CheckStateRole).toInt(), int(Qt::Checked));
+
+        // Showing the birthdays doesn't lose the selection
+        m_repository->setShowBirthdays(true);
+        QCOMPARE(m_repository->selectedCollectionId(), -1);
+        {
+            ContactRepository restarted;
+            QTRY_COMPARE_WITH_TIMEOUT(restarted.selectedCollectionId(), m_otherContactCollection.id(), 5000);
+            // Not replaced by the default one later
+            QTest::qWait(500);
+            QCOMPARE(restarted.selectedCollectionId(), m_otherContactCollection.id());
+        }
+        m_repository->setShowBirthdays(false);
+        QCOMPARE(m_repository->selectedCollectionId(), m_otherContactCollection.id());
 
         QVERIFY(collections->setData(contacts, Qt::Checked, Qt::CheckStateRole));
         QTRY_COMPARE_WITH_TIMEOUT(m_repository->filteredContacts()->rowCount(), 2, 5000);
