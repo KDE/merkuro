@@ -14,6 +14,7 @@
     "copy-icon": true,
     "finish-args": [
         "--device=dri",
+        "--env=AKONADI_AUTOSTART_COMMAND=run_merkuro.sh --background",
         "--env=AKONADI_INSTANCE=flatpak-merkuro",
         "--env=SASL_PATH=/app/lib/sasl2",
         "--filesystem=xdg-run/gnupg:ro",

@@ -14,5 +14,10 @@ kbuildsycoca6
 akonadictl --instance="${AKONADI_INSTANCE}" start
 kalendarac &
 
+# Used for the autostart at login
+if [ "$1" = "--background" ]; then
+    exit 0
+fi
+
 # .. aaaaand lift-off
 merkurolauncher "$@"
