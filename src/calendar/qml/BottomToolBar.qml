@@ -12,24 +12,24 @@ import org.kde.merkuro.calendar as Calendar
 Kirigami.NavigationTabBar {
     actions: [
         Kirigami.Action {
+            property string name: "scheduleView"
+            fromQAction: Calendar.CalendarApplication.action("open_schedule_view")
+            text: i18nc("@action:button", "Schedule")
+        },
+        Kirigami.Action {
             property string name: "monthView"
             fromQAction: Calendar.CalendarApplication.action("open_month_view")
+            text: i18nc("@action:button", "Month")
         },
         Kirigami.Action {
-            fromQAction: Calendar.CalendarApplication.action("open_threeday_view")
-            property string name: "threeDayView"
-        },
-        Kirigami.Action {
-            fromQAction: Calendar.CalendarApplication.action("open_day_view")
             property string name: "dayView"
+            fromQAction: Calendar.CalendarApplication.action("open_day_view")
+            text: i18nc("@action:button", "Day")
         },
         Kirigami.Action {
-            fromQAction: Calendar.CalendarApplication.action("open_schedule_view")
-            property string name: "scheduleView"
-        },
-        Kirigami.Action {
-            fromQAction: Calendar.CalendarApplication.action("open_todo_view")
             property string name: "todoView"
+            fromQAction: Calendar.CalendarApplication.action("open_todo_view")
+            text: i18nc("@action:button", "Tasks")
         }
     ]
 }
