@@ -701,16 +701,17 @@ Column {
                                         if (drop.source.objectName === "hourlyIncidenceDelegateBackgroundBackground") {
                                             incidenceWrapper.incidenceItem = Calendar.CalendarManager.incidenceItem(drop.source.incidencePtr);
 
+                                            // We want the date as if it were "from the top" of the slot
+                                            if (drop.source.occurrenceDate.sameDay(slotStart)
+                                                && drop.source.occurrenceDate.sameTime(slotStart)) {
+                                                drop.source.droppedInPlace();
+                                                return;
+                                            }
+
                                             const pos = dayGrid.mapToItem(viewColumn.dragOverlay, slotRect.x, slotRect.y);
                                             drop.source.caughtX = pos.x + viewColumn.incidenceSpacing;
                                             drop.source.caughtY = pos.y + viewColumn.incidenceSpacing;
                                             drop.source.caught = true;
-
-                                            // We want the date as if it were "from the top" of the slot
-                                            if (drop.source.occurrenceDate.sameDay(slotStart)
-                                                && drop.source.occurrenceDate.sameTime(slotStart)) {
-                                                return;
-                                            }
 
                                             const startOffset = drop.source.occurrenceDate.msecsTo(slotStart);
                                             Calendar.CalendarUiUtils.setUpIncidenceDateChange(incidenceWrapper, startOffset, startOffset, drop.source.occurrenceDate, drop.source);
@@ -752,6 +753,12 @@ Column {
                                     id: hourlyIncidencesRepeater
                                     model: dayColumn.incidences
 
+                                    // Create the delegates again, as dragging one breaks its position bindings
+                                    function reload(): void {
+                                        model = 0;
+                                        model = Qt.binding(() => dayColumn.incidences);
+                                    }
+
                                     delegate: Rectangle {
                                         id: hourlyIncidenceDelegateBackgroundBackground
                                         objectName: "hourlyIncidenceDelegateBackgroundBackground"
@@ -769,6 +776,10 @@ Column {
                                         radius: Kirigami.Units.smallSpacing
                                         color: Qt.rgba(0,0,0,0)
                                         visible: !modelData.allDay
+
+                                        /*! Emitted when the incidence was dropped where it already is, so that nothing changes. */
+                                        signal droppedInPlace()
+                                        onDroppedInPlace: Qt.callLater(hourlyIncidencesRepeater.reload)
 
                                         property alias mouseArea: mouseArea
                                         property var incidencePtr: modelData.incidencePtr
