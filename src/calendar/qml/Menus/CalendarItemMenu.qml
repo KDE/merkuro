@@ -49,14 +49,6 @@ Components.ConvergentContextMenu {
         }
     }
 
-    Kirigami.Action {
-        checkable: true
-        checked: root.collectionDetails.isFiltered
-        text: i18nc("@action:inmenu", "Display Events")
-        visible: Kirigami.Settings.isMobile
-        onTriggered: root.toggle()
-    }
-
     QQC2.Action {
         icon.name: "edit-entry"
         text: i18nc("@action:inmenu", "Edit Calendar…")
