@@ -69,6 +69,8 @@ ListView {
             readonly property bool isOverdue: dateSort && section === i18n("Overdue")
             readonly property bool isToday: dateSort && section === i18n("Today")
 
+            width: root.width
+
             text: {
                 switch(root.sortBy) {
                     case Calendar.TodoSortFilterProxyModel.PriorityColumn:
@@ -80,28 +82,15 @@ ListView {
                 }
             }
 
-            contentItem: RowLayout {
-                id: rowLayout
-                spacing: Kirigami.Units.largeSpacing
+            contentItem: Kirigami.Heading {
+                opacity: listSection.isOverdue || listSection.isToday ? 1 : 0.7
+                level: 5
+                type: Kirigami.Heading.Primary
+                text: listSection.text
+                elide: Text.ElideRight
 
-                Kirigami.Heading {
-                    Layout.fillWidth: rowLayout.children.length === 1
-                    Layout.alignment: Qt.AlignVCenter
-
-                    opacity: 0.7
-                    level: 5
-                    type: Kirigami.Heading.Primary
-                    text: listSection.text
-                    elide: Text.ElideRight
-
-                    font.weight: Font.Bold
-                    color: listSection.isOverdue ? Kirigami.Theme.negativeTextColor : listSection.isToday ? Kirigami.Theme.highlightColor : Kirigami.Theme.textColor
-                }
-
-                Kirigami.Separator {
-                    Layout.fillWidth: true
-                    Layout.alignment: Qt.AlignVCenter
-                }
+                font.weight: Font.Bold
+                color: listSection.isOverdue ? Kirigami.Theme.negativeTextColor : listSection.isToday ? Kirigami.Theme.highlightColor : Kirigami.Theme.textColor
             }
         }
     }
@@ -159,10 +148,13 @@ ListView {
         }
     }
 
-    delegate: Delegates.RoundedTreeDelegate {
+    delegate: Delegates.RoundedItemDelegate {
         id: listItem
 
         readonly property bool validEndDt: model.endTime.isValid
+        readonly property bool compact: root.width < Kirigami.Units.gridUnit * 28
+        readonly property real indentation: (kDescendantLevel - 1) * Kirigami.Units.gridUnit * 1.5
+        readonly property string priorityText: priority > 0 ? i18n("Priority %1", Calendar.LabelUtils.priorityString(priority)) : ""
 
         property alias mouseArea: mouseArea
         property bool repositionAnimationEnabled: false
@@ -171,8 +163,14 @@ ListView {
         property real caughtY: y
 
         required property var model
+        required property int index
+        required property int kDescendantLevel
+        required property bool kDescendantExpandable
+        required property bool kDescendantExpanded
 
         required property string displayDueDate
+        required property string compactDueDate
+        required property string collectionName
         required property bool isOverdue
         required property int percent
         required property bool todoCompleted
@@ -182,7 +180,7 @@ ListView {
         required property var collectionId
         required property MerkuroComponents.KDateTime startTime
         required property MerkuroComponents.KDateTime endTime
-        required property var priority
+        required property int priority
         required property var todoCategories
         required property bool recurs
 
@@ -232,16 +230,24 @@ ListView {
 
         onClicked: root.viewAndRetainTodoData(model, listItem);
 
-        Accessible.description: if (listItem.validEndDt) {
-            displayDueDate + isOverdue ? i18n(" , is overdue") : ""
-        } else {
-            ''
+        Accessible.description: [listItem.displayDueDate, listItem.priorityText].filter(text => text.length > 0).join(", ")
+
+        Kirigami.Separator {
+            anchors {
+                left: parent.left
+                leftMargin: listItem.leftPadding + listItem.indentation
+                right: parent.right
+                rightMargin: listItem.rightPadding
+                bottom: parent.bottom
+            }
+            opacity: 0.5
+            visible: !listItem.Drag.active && listItem.ListView.nextSection === listItem.ListView.section
         }
 
         contentItem: Calendar.IncidenceMouseArea {
             id: mouseArea
 
-            implicitHeight: todoItemContents.implicitHeight + (Kirigami.Settings.isMobile ? Kirigami.Units.largeSpacing : Kirigami.Units.smallSpacing)
+            implicitHeight: todoItemContents.implicitHeight
 
             incidenceData: listItem.model
             collectionId: listItem.collectionId
@@ -264,52 +270,151 @@ ListView {
 
                 anchors {
                     left: parent.left
-                    leftMargin: Kirigami.Units.smallSpacing
                     right: parent.right
                     verticalCenter: parent.verticalCenter
                 }
 
                 columns: 4
-                rows: 2
-                columnSpacing: Kirigami.Settings.isMobile ? Kirigami.Units.largeSpacing * 2 : Kirigami.Units.largeSpacing
+                rows: 3
+                columnSpacing: Kirigami.Units.largeSpacing
+                rowSpacing: Kirigami.Units.smallSpacing
 
                 Calendar.TodoCheckBox {
+                    id: checkBox
+
+                    // The touch area is larger than the space taken in the layout
+                    readonly property real overlap: (Kirigami.Units.iconSizes.smallMedium - Kirigami.Units.gridUnit * 2) / 2
+
                     Layout.row: 0
                     Layout.column: 0
-                    Layout.rowSpan: root.width < Kirigami.Units.gridUnit * 28 || recurIcon.visible || dateLabel.visible ? 1 : 2
+                    Layout.preferredWidth: Kirigami.Units.gridUnit * 2
+                    Layout.preferredHeight: Kirigami.Units.gridUnit * 2
+                    Layout.margins: overlap
+                    Layout.leftMargin: overlap + listItem.indentation
 
                     todoCompleted: listItem.todoCompleted
                     todoCompletion: listItem.percent
                     todoPtr: listItem.incidencePtr
-                    color: listItem.color
+                    color: {
+                        if (!listItem.todoCompleted && listItem.priority > 0 && listItem.priority < 5) {
+                            return Kirigami.Theme.negativeTextColor;
+                        }
+                        if (!listItem.todoCompleted && listItem.priority === 5) {
+                            return Kirigami.Theme.neutralTextColor;
+                        }
+                        return listItem.color;
+                    }
+
+                    QQC2.ToolTip.visible: hovered && listItem.priorityText.length > 0
+                    QQC2.ToolTip.text: listItem.priorityText
+                    QQC2.ToolTip.delay: Kirigami.Units.toolTipDelay
                 }
 
                 QQC2.Label {
-                    id: nameLabel
                     Layout.row: 0
                     Layout.column: 1
-                    Layout.columnSpan: root.width < Kirigami.Units.gridUnit * 28 && (recurIcon.visible || dateLabel.visible) ? 2 : 1
-                    Layout.rowSpan: occurrenceLayout.visible ? 1 : 2
+                    Layout.columnSpan: !listItem.compact ? 1 : listItem.kDescendantExpandable ? 2 : 3
                     Layout.fillWidth: true
-                    Layout.alignment: Qt.AlignVCenter
                     text: listItem.model.text
                     font.strikeout: listItem.todoCompleted
                     font.weight: Font.Medium
-                    wrapMode: Text.Wrap
+                    color: listItem.todoCompleted ? Kirigami.Theme.disabledTextColor : Kirigami.Theme.textColor
+                    wrapMode: Text.WrapAtWordBoundaryOrAnywhere
+                }
+
+                RowLayout {
+                    Layout.row: 1
+                    Layout.column: 1
+                    Layout.fillWidth: true
+                    spacing: Kirigami.Units.smallSpacing
+
+                    Rectangle {
+                        Layout.preferredWidth: Kirigami.Units.smallSpacing * 2
+                        Layout.preferredHeight: Layout.preferredWidth
+                        radius: width / 2
+                        color: listItem.color
+                    }
+
+                    QQC2.Label {
+                        Layout.fillWidth: true
+                        Layout.maximumWidth: Math.ceil(implicitWidth)
+                        text: listItem.collectionName
+                        elide: Text.ElideRight
+                        font: Kirigami.Theme.smallFont
+                        color: Kirigami.Theme.disabledTextColor
+                    }
+
+                    Kirigami.Icon {
+                        source: "task-recurring"
+                        visible: listItem.recurs
+                        Layout.preferredWidth: Kirigami.Units.iconSizes.small
+                        Layout.preferredHeight: Layout.preferredWidth
+                        opacity: 0.65
+                    }
+
+                    Item { Layout.fillWidth: true }
+                }
+
+                QQC2.Label {
+                    id: dateLabel
+                    Layout.row: listItem.compact ? 1 : 0
+                    Layout.column: 2
+                    Layout.rowSpan: listItem.compact ? 1 : 2
+                    Layout.columnSpan: listItem.compact ? 2 : 1
+                    Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
+                    visible: listItem.validEndDt
+                    text: listItem.compactDueDate
+                    color: listItem.isOverdue ? Kirigami.Theme.negativeTextColor : Kirigami.Theme.linkColor
+                    font: Kirigami.Theme.smallFont
+                    leftPadding: Kirigami.Units.smallSpacing
+                    rightPadding: leftPadding
+                    topPadding: 1
+                    bottomPadding: topPadding
+                    background: Rectangle {
+                        radius: Kirigami.Units.cornerRadius
+                        color: Qt.alpha(dateLabel.color, 0.12)
+                    }
+                    QQC2.ToolTip.visible: dateHover.hovered
+                    QQC2.ToolTip.text: listItem.displayDueDate
+                    HoverHandler { id: dateHover }
+                }
+
+                Item {
+                    Layout.row: 0
+                    Layout.column: 3
+                    Layout.rowSpan: listItem.compact ? 1 : 2
+                    // Reserved in the wide layout to keep the dates aligned
+                    visible: !listItem.compact || listItem.kDescendantExpandable
+                    implicitWidth: Kirigami.Units.iconSizes.smallMedium
+                    implicitHeight: Kirigami.Units.iconSizes.smallMedium
+
+                    QQC2.ToolButton {
+                        anchors.centerIn: parent
+                        width: Kirigami.Settings.tabletMode || Kirigami.Settings.hasTransientTouchInput ? Kirigami.Units.gridUnit * 2 : parent.width
+                        height: width
+                        padding: 0
+                        visible: listItem.kDescendantExpandable
+                        display: QQC2.AbstractButton.IconOnly
+                        text: listItem.kDescendantExpanded ? i18nc("@action:button", "Collapse Subtasks") : i18nc("@action:button", "Expand Subtasks")
+                        icon.name: listItem.kDescendantExpanded ? "go-up-symbolic" : "go-down-symbolic"
+                        icon.width: Kirigami.Units.iconSizes.small
+                        icon.height: Kirigami.Units.iconSizes.small
+                        onClicked: root.model.toggleChildren(listItem.index)
+
+                        QQC2.ToolTip.visible: hovered
+                        QQC2.ToolTip.text: text
+                        QQC2.ToolTip.delay: Kirigami.Units.toolTipDelay
+                    }
                 }
 
                 Flow {
                     id: tagFlow
+                    Layout.row: 2
+                    Layout.column: 1
+                    Layout.columnSpan: 3
                     Layout.fillWidth: true
-                    Layout.minimumWidth: tagsRepeater.count > 0 ? Math.min(tagsRepeater.itemAt(0).implicitWidth, Kirigami.Units.gridUnit * 6) : -1
-                    Layout.row: root.width < Kirigami.Units.gridUnit * 28 && (recurIcon.visible || dateLabel.visible || priorityLayout.visible) ? 1 : 0
-                    Layout.column: 2
-                    Layout.rowSpan: root.width < Kirigami.Units.gridUnit * 28 ? 1 : 2
-                    Layout.columnSpan: root.width < Kirigami.Units.gridUnit * 28 ? 2 : 1
-                    Layout.rightMargin: Kirigami.Units.largeSpacing
-
-                    layoutDirection: Qt.RightToLeft
-                    spacing: Kirigami.Units.largeSpacing
+                    visible: tagsRepeater.count > 0
+                    spacing: Kirigami.Units.smallSpacing
 
                     Repeater {
                         id: tagsRepeater
@@ -321,51 +426,6 @@ ListView {
                             text: modelData
                             closable: false
                         }
-                    }
-                }
-
-                RowLayout {
-                    id: priorityLayout
-                    Layout.row: 0
-                    Layout.column: 3
-                    Layout.rowSpan: root.width < Kirigami.Units.gridUnit * 28 ? 1 : 2
-                    Layout.alignment: Qt.AlignRight
-                    Layout.rightMargin: Kirigami.Units.largeSpacing
-                    spacing: 0
-                    visible: listItem.priority > 0
-
-                    Kirigami.Icon {
-                        Layout.maximumHeight: priorityLabel.height
-                        source: "emblem-important-symbolic"
-                    }
-                    QQC2.Label {
-                        id: priorityLabel
-                        text: listItem.priority
-                    }
-                }
-
-                RowLayout {
-                    id: occurrenceLayout
-
-                    Layout.row: 1
-                    Layout.column: 1
-                    Layout.fillWidth: true
-
-                    visible: dateLabel.visible || recurIcon.visible
-
-                    QQC2.Label {
-                        id: dateLabel
-
-                        text: listItem.displayDueDate
-                        color: listItem.isOverdue ? Kirigami.Theme.negativeTextColor : Kirigami.Theme.textColor
-                        font: Kirigami.Theme.smallFont
-                        visible: listItem.validEndDt
-                    }
-                    Kirigami.Icon {
-                        id: recurIcon
-                        source: "task-recurring"
-                        visible: listItem.recurs
-                        Layout.maximumHeight: parent.height
                     }
                 }
             }
