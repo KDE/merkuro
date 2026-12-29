@@ -72,6 +72,14 @@ Item {
 
     Drag.active: mouseArea.drag.active
     Drag.hotSpot.x: mouseArea.mouseX
+    Drag.hotSpot.y: dropTargetNudge
+
+    property real dropTargetNudge: 0
+
+    /*! Update the drop target after scrolling, as Qt only does it when the incidence or its hot spot moves. */
+    function updateDropTarget(): void {
+        dropTargetNudge = dropTargetNudge === 0 ? 0.01 : 0;
+    }
 
     Loader {
         id: dragStates

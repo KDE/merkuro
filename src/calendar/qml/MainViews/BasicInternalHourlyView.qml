@@ -599,6 +599,31 @@ Column {
             }
         }
 
+        FrameAnimation {
+            id: edgeScroller
+
+            readonly property MouseArea source: viewColumn.isCurrentItem ? Calendar.CalendarUiUtils.dragSource : null
+            readonly property Calendar.HourlyIncidenceDelegate incidence: source?.parent as Calendar.HourlyIncidenceDelegate
+            readonly property real hoursPerSecond: 8
+            property real startY: 0
+
+            function pointerY(): real {
+                return source.mapToItem(hourlyView, source.mouseX, source.mouseY).y;
+            }
+
+            running: incidence !== null
+            onRunningChanged: if (running) startY = pointerY()
+            onTriggered: {
+                const pointer = pointerY();
+                const top = incidence.mapToItem(hourlyView, 0, 0).y;
+                const speed = Calendar.Utils.edgeScrollSpeed(top, pointer, pointer - startY, hourlyView.height, Kirigami.Units.gridUnit * 3);
+                if (speed !== 0) {
+                    hourlyView.scrollToMinute(hourlyView.firstVisibleMinute + speed * hoursPerSecond * 60 * Math.min(frameTime, 0.05));
+                    incidence.updateDropTarget();
+                }
+            }
+        }
+
         Binding {
             target: hourlyView.flickable
             property: "interactive"

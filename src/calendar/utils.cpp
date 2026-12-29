@@ -10,6 +10,7 @@
 #include <KSharedConfig>
 #include <QDate>
 #include <QRegularExpression>
+#include <algorithm>
 #include <chrono>
 
 using namespace std::chrono_literals;
@@ -151,6 +152,18 @@ QStringList CalendarUtils::hourlyViewLocalisedHourLabels() const
 QStringList CalendarUtils::hourlyViewCompactHourLabels() const
 {
     return m_hourlyViewCompactHourLabels;
+}
+
+qreal CalendarUtils::edgeScrollSpeed(qreal top, qreal pointer, qreal moved, qreal height, qreal margin)
+{
+    // Above the view is the all-day area, where the item can be dropped
+    if (margin <= 0 || pointer < 0) {
+        return 0;
+    }
+    if (moved < 0) {
+        return -std::clamp(std::min(margin - std::min(top, pointer), -moved) / margin, 0.0, 1.0);
+    }
+    return std::clamp(std::min(pointer - (height - margin), moved) / margin, 0.0, 1.0);
 }
 
 QString CalendarUtils::compactHourLabel(const QLocale &locale, QTime time)

@@ -76,6 +76,38 @@ private Q_SLOTS:
         QCOMPARE(CalendarUtils::compactHourLabel(locale, QTime(13, 0)).simplified().replace(QChar(0x202f), u' '), afternoon);
     }
 
+    void testEdgeScrollSpeed_data()
+    {
+        QTest::addColumn<qreal>("top");
+        QTest::addColumn<qreal>("pointer");
+        QTest::addColumn<qreal>("moved");
+        QTest::addColumn<qreal>("speed");
+
+        // The view is 400 high with a margin of 40
+        QTest::newRow("middle") << 150.0 << 200.0 << 100.0 << 0.0;
+        QTest::newRow("close to the bottom") << 330.0 << 380.0 << 100.0 << 0.5;
+        QTest::newRow("below the view") << 450.0 << 500.0 << 100.0 << 1.0;
+        QTest::newRow("close to the top") << 30.0 << 80.0 << -100.0 << -0.25;
+        QTest::newRow("top above the view") << -20.0 << 30.0 << -100.0 << -1.0;
+        QTest::newRow("item lags behind the finger") << 50.0 << 20.0 << -100.0 << -0.5;
+        QTest::newRow("all-day area") << -70.0 << -20.0 << -100.0 << 0.0;
+        QTest::newRow("grabbed at the bottom") << 330.0 << 390.0 << 0.0 << 0.0;
+        QTest::newRow("grabbed at the bottom, moved up") << 320.0 << 380.0 << -10.0 << 0.0;
+        QTest::newRow("grabbed at the top") << 0.0 << 20.0 << 0.0 << 0.0;
+        QTest::newRow("grabbed at the top, moved down") << 10.0 << 30.0 << 10.0 << 0.0;
+        QTest::newRow("starts above the view, moved up a bit") << -200.0 << 100.0 << -10.0 << -0.25;
+    }
+
+    void testEdgeScrollSpeed()
+    {
+        QFETCH(qreal, top);
+        QFETCH(qreal, pointer);
+        QFETCH(qreal, moved);
+        QFETCH(qreal, speed);
+
+        QCOMPARE(CalendarUtils::edgeScrollSpeed(top, pointer, moved, 400, 40), speed);
+    }
+
     void testRemindersLabel()
     {
         QCOMPARE(utils.secondsToReminderLabel(0), u"On event start"_s);
