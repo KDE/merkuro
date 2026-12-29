@@ -347,7 +347,8 @@ BaseApplication {
     footer: Loader {
         id: bottomLoader
         active: Kirigami.Settings.isMobile
-        visible: root.pageStack.currentItem && root.pageStack.layers.currentItem.objectName !== "settingsPage"
+        // Switching to another view closes the layers, and with them an open editor
+        visible: root.pageStack.currentItem !== null && root.pageStack.layers.depth === 1
 
         sourceComponent: BottomToolBar {}
     }
