@@ -27,6 +27,14 @@ Kirigami.OverlayDrawer {
     readonly property Kirigami.ApplicationWindow appWindow: root.QQC2.ApplicationWindow.window as Kirigami.ApplicationWindow
     readonly property bool isRightToLeft: Application.layoutDirection === Qt.RightToLeft
 
+    /*! Goes back to the list of contacts, which a contact or the drawer covers in narrow windows. */
+    function showContactList(): void {
+        pageStack.currentIndex = 0;
+        if (modal) {
+            close();
+        }
+    }
+
     AddressBookMenu {
         id: addressBookMenu
         collection: root.contextCollection
@@ -124,7 +132,10 @@ Kirigami.OverlayDrawer {
             highlighted: Contact.ContactManager.showBirthdays
             Accessible.checkable: true
             Accessible.checked: Contact.ContactManager.showBirthdays
-            onClicked: Contact.ContactManager.showBirthdays = !Contact.ContactManager.showBirthdays
+            onClicked: {
+                Contact.ContactManager.showBirthdays = !Contact.ContactManager.showBirthdays;
+                root.showContactList();
+            }
         }
 
         QQC2.ScrollView {
@@ -330,6 +341,7 @@ Kirigami.OverlayDrawer {
                             onClicked: {
                                 Contact.ContactManager.showBirthdays = false
                                 collectionItem.model.checkState = Qt.Checked
+                                root.showContactList()
                             }
 
                             QQC2.ContextMenu.onRequested: {
