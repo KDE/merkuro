@@ -14,6 +14,9 @@ QQC2.ToolButton {
     property MerkuroComponents.KDateTime lastDate
     property MerkuroComponents.KDateTime date: Calendar.DateTimeState.firstDayOfMonth
 
+    // Leave some place for the page actions on a phone
+    readonly property int monthFormat: (QQC2.ApplicationWindow.window?.width ?? Infinity) < Kirigami.Units.gridUnit * 25 ? Locale.ShortFormat : Locale.LongFormat
+
     padding: 0
     implicitHeight: contentItem.implicitHeight
     implicitWidth: contentItem.implicitWidth
@@ -30,19 +33,19 @@ QQC2.ToolButton {
         verticalAlignment: Text.AlignVCenter
         text: {
             const locale = Qt.locale();
-            const monthYearString = i18nc("%1 is month name, %2 is year", "<b>%1</b> %2", locale.standaloneMonthName(root.date.month - 1), String(root.date.year));
+            const monthYearString = (format) => i18nc("%1 is month name, %2 is year", "<b>%1</b> %2", locale.standaloneMonthName(root.date.month - 1, format), String(root.date.year));
 
             if(!root.range) {
-                return monthYearString;
+                return monthYearString(Locale.LongFormat);
             } else {
-                const endRangeMonthYearString = i18nc("%1 is month name, %2 is year", "<b>%1</b> %2", locale.standaloneMonthName(root.lastDate.month - 1), String(root.lastDate.year));
+                const endRangeMonthYearString = i18nc("%1 is month name, %2 is year", "<b>%1</b> %2", locale.standaloneMonthName(root.lastDate.month - 1, root.monthFormat), String(root.lastDate.year));
 
                 if(root.date.year !== root.lastDate.year) {
-                    return i18nc("%1 is the month and year of the range start, %2 is the same for range end", "%1 – %2", monthYearString, endRangeMonthYearString);
+                    return i18nc("%1 is the month and year of the range start, %2 is the same for range end", "%1 – %2", monthYearString(root.monthFormat), endRangeMonthYearString);
                 } else if(root.date.month !== root.lastDate.month) {
-                    return i18nc("%1 is month of range start, %2 is month + year of range end", "<b>%1</b> – %2", locale.standaloneMonthName(root.date.month - 1), endRangeMonthYearString);
+                    return i18nc("%1 is month of range start, %2 is month + year of range end", "<b>%1</b> – %2", locale.standaloneMonthName(root.date.month - 1, root.monthFormat), endRangeMonthYearString);
                 } else {
-                    return monthYearString;
+                    return monthYearString(Locale.LongFormat);
                 }
             }
         }
