@@ -26,13 +26,17 @@ Kirigami.ScrollablePage {
     readonly property Kirigami.ApplicationWindow appWindow: root.QQC2.ApplicationWindow.window as Kirigami.ApplicationWindow
     readonly property Kirigami.PageRow pageStack: root.appWindow?.pageStack ?? null
 
+    bottomPadding: createButton.visible ? createButton.height : 0
+
     title: ContactManager.showBirthdays ? KI18n.i18nc("@title:window", "Birthdays") : KI18n.i18n("Contacts")
 
     actions: Kirigami.Action {
         icon.name: 'contact-new-symbolic'
         text: KI18n.i18nc("@action:inmenu", "Create")
+        visible: !Kirigami.Settings.isMobile
         Kirigami.Action {
             id: createNewContactAction
+            icon.name: "list-add-user-symbolic"
             text: KI18n.i18nc("@action:inmenu", "New Contact")
             onTriggered: root.pageStack.pushDialogLayer(Qt.resolvedUrl("./private/contact_editor/ContactEditorPage.qml"), {
                 mode: ContactEditor.CreateMode,
@@ -41,6 +45,7 @@ Kirigami.ScrollablePage {
         }
         Kirigami.Action {
             id: createNewContactGroupAction
+            icon.name: "resource-group-new-symbolic"
             text: KI18n.i18nc("@action:inmenu", "New Contact Group")
             onTriggered: root.pageStack.pushDialogLayer(Qt.resolvedUrl("./private/contact_editor/ContactGroupEditorPage.qml"), {
                 mode: ContactGroupEditor.CreateMode,
@@ -59,6 +64,29 @@ Kirigami.ScrollablePage {
         function onCreateNewContactGroup(): void {
             createNewContactGroupAction.trigger();
         }
+    }
+
+    Components.FloatingButton {
+        id: createButton
+
+        parent: root
+        z: 1
+        anchors {
+            right: parent.right
+            bottom: parent.bottom
+        }
+        margins: Kirigami.Units.largeSpacing
+        visible: Kirigami.Settings.isMobile
+
+        icon.name: "list-add-symbolic"
+        text: KI18n.i18nc("@action:button", "Create…")
+
+        onClicked: createMenu.popup()
+    }
+
+    Components.ConvergentContextMenu {
+        id: createMenu
+        actions: [createNewContactAction, createNewContactGroupAction]
     }
 
     header: QQC2.Pane {
