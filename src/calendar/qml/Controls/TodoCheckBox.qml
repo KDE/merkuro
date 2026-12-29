@@ -20,16 +20,13 @@ ColoredCheckbox {
     onClicked: Calendar.CalendarUiUtils.completeTodo(todoPtr)
 
     indicator: Item {
-        height: parent.height
-        width: height
-        x: todoCheckbox.leftPadding
-        y: parent.height / 2 - height / 2
+        implicitHeight: Kirigami.Units.iconSizes.smallMedium
+        implicitWidth: implicitHeight
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.verticalCenter: parent.verticalCenter
 
-        // The icon provides the main circle for the checkbox when not checked,
-        // whereas the rectangle provides the circle when it is checked.
-        // The rectangle always provides the tinted background.
+        // The icon draws the circle and progress when not checked,
+        // the rectangle draws the background.
 
         Kirigami.Icon {
             isMask: true
@@ -54,13 +51,14 @@ ColoredCheckbox {
             anchors.fill: parent
             radius: todoCheckbox.radius
             border.color: todoCheckbox.checked ? todoCheckbox.color : Qt.rgba(0,0,0,0)
-            color: Qt.rgba(todoCheckbox.color.r, todoCheckbox.color.g, todoCheckbox.color.b, 0.1)
+            color: todoCheckbox.checked ? todoCheckbox.color : Qt.alpha(todoCheckbox.color, 0.1)
 
-            Rectangle {
-                anchors.margins: parent.height * 0.2
+            Kirigami.Icon {
                 anchors.fill: parent
-                radius: todoCheckbox.radius / 3
-                color: todoCheckbox.color
+                anchors.margins: Math.round(parent.height * 0.15)
+                source: "checkmark-symbolic"
+                isMask: true
+                color: Kirigami.ColorUtils.brightnessForColor(todoCheckbox.color) === Kirigami.ColorUtils.Light ? "black" : "white"
                 visible: todoCheckbox.checked
             }
         }
