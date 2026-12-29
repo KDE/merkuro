@@ -239,6 +239,37 @@ Kirigami.OverlayDrawer {
                         id: pageGroup
                     }
 
+                    Loader {
+                        active: Kirigami.Settings.isMobile
+                        visible: active
+                        Layout.fillWidth: true
+
+                        sourceComponent: RowLayout {
+                            spacing: 0
+                            uniformCellSizes: true
+
+                            Delegates.RoundedItemDelegate {
+                                action: Kirigami.Action {
+                                    fromQAction: CalendarApplication.action("edit_undo")
+                                    text: i18nc("@action:inmenu", "Undo")
+                                }
+                                Accessible.name: CalendarManager.undoRedoData.undoAvailable ?
+                                    i18nc("@action:inmenu %1 is the name of the action getting reverted", "Undo: %1", CalendarManager.undoRedoData.nextUndoDescription) : text
+                                Layout.fillWidth: true
+                            }
+
+                            Delegates.RoundedItemDelegate {
+                                action: Kirigami.Action {
+                                    fromQAction: CalendarApplication.action("edit_redo")
+                                    text: i18nc("@action:inmenu", "Redo")
+                                }
+                                Accessible.name: CalendarManager.undoRedoData.redoAvailable ?
+                                    i18nc("@action:inmenu %1 is the name of the action getting re-applied", "Redo: %1", CalendarManager.undoRedoData.nextRedoDescription) : text
+                                Layout.fillWidth: true
+                            }
+                        }
+                    }
+
                     Repeater {
                         id: generalActions
                         property list<Kirigami.Action> actions: [
@@ -280,16 +311,6 @@ Kirigami.OverlayDrawer {
                             }
                         ]
                         property list<Kirigami.Action> mobileActions: [
-                            Kirigami.Action {
-                                fromQAction: CalendarApplication.action('edit_undo')
-                                text: CalendarManager.undoRedoData.undoAvailable ?
-                                    i18nc("@action:inmenu %1 is the name of the action getting reverted", "Undo: %1", CalendarManager.undoRedoData.nextUndoDescription) : i18n("Undo")
-                            },
-                            Kirigami.Action {
-                                fromQAction: CalendarApplication.action('edit_redo')
-                                text: CalendarManager.undoRedoData.redoAvailable ?
-                                    i18nc("@action:inmenu %1 is the name of the action getting re-applied", "Redo: %1", CalendarManager.undoRedoData.nextRedoDescription) : i18n("Redo")
-                            },
                             Kirigami.Action {
                                 fromQAction: CalendarApplication.action('refresh_all')
                                 text: i18n("Refresh All Calendars")
