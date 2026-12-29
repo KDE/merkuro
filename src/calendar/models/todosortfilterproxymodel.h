@@ -59,6 +59,8 @@ public:
         TopMostParentSummaryRole, // These three here are used to help us conserve the proper sections
         TopMostParentDueDateRole, // in the Kirigami TreeListView, which otherwise will create new
         TopMostParentPriorityRole, // sections for subtasks
+        CollectionNameRole,
+        CompactDueDateRole,
     };
     Q_ENUM(Roles)
 
@@ -84,6 +86,7 @@ public:
     enum DueDateDisplayFormat {
         DisplayDateOnly,
         DisplayDateTimeAndIfOverdue,
+        DisplayCompactDateTime,
     };
     Q_ENUM(DueDateDisplayFormat)
 

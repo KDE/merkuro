@@ -50,6 +50,8 @@ QHash<int, QByteArray> TodoSortFilterProxyModel::roleNames() const
     roleNames[Roles::CompletedRole] = "todoCompleted"_ba;
     roleNames[Roles::PriorityRole] = "priority"_ba;
     roleNames[Roles::CollectionIdRole] = "collectionId"_ba;
+    roleNames[Roles::CollectionNameRole] = "collectionName"_ba;
+    roleNames[Roles::CompactDueDateRole] = "compactDueDate"_ba;
     roleNames[Roles::DurationStringRole] = "durationString"_ba;
     roleNames[Roles::RecursRole] = "recurs"_ba;
     roleNames[Roles::IsReadOnly] = "isReadOnly"_ba;
@@ -102,6 +104,8 @@ QVariant TodoSortFilterProxyModel::data(const QModelIndex &index, int role) cons
         return QVariant::fromValue(Merkuro::KDateTime(todoPtr->dtDue()));
     } else if (role == Roles::DisplayDueDateRole) {
         return todoDueDateDisplayString(todoPtr, DisplayDateTimeAndIfOverdue);
+    } else if (role == Roles::CompactDueDateRole) {
+        return todoDueDateDisplayString(todoPtr, DisplayCompactDateTime);
     } else if (role == Roles::LocationRole) {
         return todoPtr->location();
     } else if (role == Roles::AllDayRole) {
@@ -114,6 +118,8 @@ QVariant TodoSortFilterProxyModel::data(const QModelIndex &index, int role) cons
         return todoPtr->priority();
     } else if (role == Roles::CollectionIdRole) {
         return collectionId;
+    } else if (role == Roles::CollectionNameRole) {
+        return m_calendar->collection(collectionId).displayName();
     } else if (role == DurationStringRole) {
         const auto duration = KCalendarCore::Duration(todoPtr->dtStart(), todoPtr->dtDue());
 
@@ -202,6 +208,11 @@ QString TodoSortFilterProxyModel::todoDueDateDisplayString(const KCalendarCore::
     const auto todoOverdueString = includeOverdue ? i18nc("Please retain parenthesis and space", " (overdue)") : QString();
 
     const auto currentDate = QDate::currentDate();
+    if (format == DisplayCompactDateTime) {
+        const auto dateFormat = todoDateDue.year() == currentDate.year() ? u"d MMM"_s : u"d MMM yyyy"_s;
+        const auto date = systemLocale.toString(todoDateDue, dateFormat);
+        return includeTime ? date + u' ' + systemLocale.toString(todoDateTimeDue.time(), QLocale::NarrowFormat) : date;
+    }
     const auto dateFormat = todoDateDue.year() == currentDate.year() ? u"dddd dd MMMM"_s : u"dddd dd MMMM yyyy"_s;
 
     static constexpr char translationExplainer[] =
@@ -253,7 +264,7 @@ void TodoSortFilterProxyModel::emitDateDataChanged(const QModelIndex &idx)
         const auto isRecentlyOverdue = isOverdue && currentDateTime.msecsTo(dtDue) >= -m_dateRefreshTimerInterval;
 
         if (isRecentlyOverdue || m_lastDateRefreshDate != currentDate) {
-            Q_EMIT dataChanged(childIdx, childIdx, {DisplayDueDateRole, TopMostParentDueDateRole});
+            Q_EMIT dataChanged(childIdx, childIdx, {DisplayDueDateRole, CompactDueDateRole, TopMostParentDueDateRole});
 
             // For the proxy model to re-sort items into their correct section we also need to emit a
             // dataChanged() signal for the column we are sorting by in the source model
