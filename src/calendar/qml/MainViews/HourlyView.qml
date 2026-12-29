@@ -47,8 +47,13 @@ Kirigami.Page {
 
     required property QQC2.Action createEventAction
 
+    readonly property bool swipeable: Calendar.Config.hourlyViewMode === Calendar.Config.SwipeableInternalHourlyView
+    // On mobile, swiping replaces the buttons
+    readonly property bool navigationButtonsVisible: !Kirigami.Settings.isMobile || !swipeable
+
     readonly property Kirigami.Action previousAction: Kirigami.Action {
         icon.name: "go-previous"
+        visible: root.navigationButtonsVisible
         text: switch (root.daysToShow) {
             case 1:
                 return i18n("Previous Day")
@@ -65,6 +70,7 @@ Kirigami.Page {
     }
     readonly property Kirigami.Action nextAction: Kirigami.Action {
         icon.name: "go-next"
+        visible: root.navigationButtonsVisible
         text: switch (root.daysToShow) {
             case 1:
                 return i18n("Next Day")
@@ -154,7 +160,7 @@ Kirigami.Page {
         id: swipeableViewLoader
 
         anchors.fill: parent
-        active: Calendar.Config.hourlyViewMode === Calendar.Config.SwipeableInternalHourlyView
+        active: root.swipeable
 
         sourceComponent: SwipeableInternalHourlyView {
             anchors.fill: parent

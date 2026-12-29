@@ -25,8 +25,13 @@ Kirigami.Page {
 
     property bool dragDropEnabled: true
 
+    readonly property bool swipeable: Calendar.Config.monthGridMode === Calendar.Config.SwipeableMonthGrid
+    // On mobile, swiping replaces the buttons
+    readonly property bool navigationButtonsVisible: !Kirigami.Settings.isMobile || !swipeable
+
     readonly property Kirigami.Action previousAction: Kirigami.Action {
         icon.name: "go-previous"
+        visible: root.navigationButtonsVisible
         text: i18n("Previous Month")
         shortcut: StandardKey.MoveToPreviousPage
         onTriggered: Calendar.DateTimeState.selectPreviousMonth()
@@ -35,6 +40,7 @@ Kirigami.Page {
 
     readonly property Kirigami.Action nextAction: Kirigami.Action {
         icon.name: "go-next"
+        visible: root.navigationButtonsVisible
         text: i18n("Next Month")
         shortcut: StandardKey.MoveToNextPage
         onTriggered: Calendar.DateTimeState.selectNextMonth()
@@ -72,7 +78,7 @@ Kirigami.Page {
     Loader {
         id: swipeableViewLoader
         anchors.fill: parent
-        active: Calendar.Config.monthGridMode === Calendar.Config.SwipeableMonthGrid
+        active: root.swipeable
         sourceComponent: SwipeableMonthGridView {
             anchors.fill: parent
 
