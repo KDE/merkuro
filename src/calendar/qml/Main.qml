@@ -57,18 +57,16 @@ BaseApplication {
         if (root.pageStack.depth > 1) {
             root.pageStack.pop();
         }
-        root.pageStack.replace(view, viewSettings);
+        if (root.pageStack.depth === 0) {
+            root.pageStack.push(view, viewSettings);
+        } else {
+            root.pageStack.replace(view, viewSettings);
+        }
 
         if (root.filterHeaderBarLoaderItem.active) {
             root.pageStack.currentItem.header = root.filterHeaderBarLoaderItem.item;
         }
     }
-
-    pageStack.initialPage: scheduleViewComponent
-
-    property bool ignoreCurrentPage: true // HACK: ideally we just push an empty page here and save ourselves the trouble,
-    // but we have had issues with pushing empty Kirigami pages somehow causing mobile controls to show up on desktop.
-    // We use this property to temporarily allow a view to be replaced by a view of the same type
 
     Component.onCompleted: {
         CalendarApplication.calendar = CalendarManager.calendar
@@ -107,7 +105,6 @@ BaseApplication {
                 Kirigami.Settings.isMobile ? scheduleViewAction.trigger() : monthViewAction.trigger();
                 break;
         }
-        ignoreCurrentPage = false;
     }
 
     Connections {
@@ -139,44 +136,44 @@ BaseApplication {
         target: CalendarApplication
 
         function onOpenMonthView(): void {
-            if(root.pageStack.currentItem.mode !== CalendarApplication.Month || root.ignoreCurrentPage) {
+            if(root.pageStack.currentItem?.mode !== CalendarApplication.Month) {
                 root.switchView(monthViewComponent);
             }
         }
 
         function onOpenWeekView(): void {
-            if(root.pageStack.currentItem.mode !== CalendarApplication.Week || root.ignoreCurrentPage) {
+            if(root.pageStack.currentItem?.mode !== CalendarApplication.Week) {
                 root.switchView(hourlyViewComponent, { createEventAction: root.createAction} );
             }
         }
 
         function onOpenWorkWeekView(): void {
             // Assuming WorkWeek uses HourlyView with 5 days
-            if(root.pageStack.currentItem.mode !== CalendarApplication.WorkWeek || root.ignoreCurrentPage) {
+            if(root.pageStack.currentItem?.mode !== CalendarApplication.WorkWeek) {
                 root.switchView(hourlyViewComponent, { daysToShow: 5, createEventAction: root.createAction });
             }
         }
 
         function onOpenThreeDayView(): void {
-            if(root.pageStack.currentItem.mode !== CalendarApplication.ThreeDay || root.ignoreCurrentPage) {
+            if(root.pageStack.currentItem?.mode !== CalendarApplication.ThreeDay) {
                 root.switchView(hourlyViewComponent, { daysToShow: 3, createEventAction: root.createAction });
             }
         }
 
         function onOpenDayView(): void {
-            if(root.pageStack.currentItem.mode !== CalendarApplication.Day || root.ignoreCurrentPage) {
+            if(root.pageStack.currentItem?.mode !== CalendarApplication.Day) {
                 root.switchView(hourlyViewComponent, { daysToShow: 1, createEventAction: root.createAction });
             }
         }
 
         function onOpenScheduleView(): void {
-            if(root.pageStack.currentItem.mode !== CalendarApplication.Schedule || root.ignoreCurrentPage) {
+            if(root.pageStack.currentItem?.mode !== CalendarApplication.Schedule) {
                 root.switchView(scheduleViewComponent);
             }
         }
 
         function onOpenTodoView(): void {
-            if(root.pageStack.currentItem.mode !== CalendarApplication.Todo) {
+            if(root.pageStack.currentItem?.mode !== CalendarApplication.Todo) {
                 filterHeaderBar.active = true;
                 root.switchView(todoViewComponent);
             }
