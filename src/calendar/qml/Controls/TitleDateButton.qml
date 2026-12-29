@@ -14,6 +14,7 @@ QQC2.ToolButton {
     property MerkuroComponents.KDateTime lastDate
     property MerkuroComponents.KDateTime date: Calendar.DateTimeState.firstDayOfMonth
 
+    padding: 0
     implicitHeight: contentItem.implicitHeight
     implicitWidth: contentItem.implicitWidth
 
@@ -26,6 +27,7 @@ QQC2.ToolButton {
         rightPadding: Kirigami.Units.largeSpacing + Kirigami.Units.smallSpacing
 
         horizontalAlignment: Text.AlignHCenter
+        verticalAlignment: Text.AlignVCenter
         text: {
             const locale = Qt.locale();
             const monthYearString = i18nc("%1 is month name, %2 is year", "<b>%1</b> %2", locale.standaloneMonthName(root.date.month - 1), String(root.date.year));
