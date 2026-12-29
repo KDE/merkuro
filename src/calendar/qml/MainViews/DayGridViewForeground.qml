@@ -4,7 +4,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import QtQuick.Controls as QQC2
+import QtQuick.Templates as T
 import org.kde.kirigami as Kirigami
 
 import org.kde.merkuro.calendar as Calendar
@@ -71,6 +71,10 @@ Column {
             // When not everything fits, the last line is for the number of hidden incidences
             readonly property int shownLines: incidences.length <= root.maximumLines ? incidences.length : root.maximumLines - 1
             readonly property list<int> hiddenIncidences: shownLines < incidences.length ? weeksModel.hiddenIncidencesPerDay(incidences, shownLines) : []
+            readonly property list<int> daysWithHiddenIncidences: hiddenIncidences.map((count, day) => count > 0 ? day : -1).filter(day => day >= 0)
+
+            onIncidencesChanged: root.numberOfLinesShown = incidences.length
+            Component.onCompleted: root.numberOfLinesShown = incidences.length
 
             ListView {
                 id: linesRepeater
@@ -86,18 +90,14 @@ Column {
                 interactive: false
                 spacing: root.listViewSpacing
 
-                onCountChanged: root.numberOfLinesShown = count
-
-                model: weekDelegate.incidences
+                model: weekDelegate.shownLines < weekDelegate.incidences.length ? weekDelegate.incidences.slice(0, weekDelegate.shownLines) : weekDelegate.incidences
                 delegate: Item {
                     id: line
 
-                    required property int index
                     required property var modelData
 
                     height: root.lineHeight
                     width: ListView.view.width
-                    visible: index < weekDelegate.shownLines
 
                     // Incidences
                     Repeater {
@@ -141,36 +141,38 @@ Column {
             }
 
             Repeater {
-                model: weekDelegate.hiddenIncidences.length
+                model: weekDelegate.daysWithHiddenIncidences
 
-                QQC2.AbstractButton {
+                T.AbstractButton {
                     id: hiddenButton
 
-                    required property int index
-                    readonly property int count: weekDelegate.hiddenIncidences[index] ?? 0
+                    required property int modelData
+                    readonly property int count: weekDelegate.hiddenIncidences[modelData] ?? 0
 
-                    x: index * (root.dayWidth + root.spacing)
+                    x: modelData * (root.dayWidth + root.spacing)
                     y: linesRepeater.y + weekDelegate.shownLines * (root.lineHeight + linesRepeater.spacing)
                     width: root.dayWidth
                     height: root.lineHeight
-                    visible: count > 0
                     text: i18nc("@action:button number of events that are not shown", "+%1", count)
                     Accessible.name: i18ncp("@action:button", "Show %1 more entry", "Show %1 more entries", count)
 
-                    contentItem: QQC2.Label {
+                    contentItem: Text {
                         text: hiddenButton.text
+                        textFormat: Text.PlainText
                         horizontalAlignment: Text.AlignHCenter
                         verticalAlignment: Text.AlignVCenter
-                        font.pointSize: Kirigami.Theme.smallFont.pointSize
-                        font.underline: hiddenButton.hovered
-                        color: Kirigami.Theme.disabledTextColor
+                        font.family: root.Kirigami.Theme.smallFont.family
+                        font.pointSize: root.Kirigami.Theme.smallFont.pointSize
+                        font.underline: hoverHandler.hovered
+                        color: root.Kirigami.Theme.disabledTextColor
                     }
 
                     HoverHandler {
+                        id: hoverHandler
                         cursorShape: Qt.PointingHandCursor
                     }
 
-                    onClicked: Calendar.CalendarUiUtils.openDayLayer(weekDelegate.periodStartDate.addDays(index))
+                    onClicked: Calendar.CalendarUiUtils.openDayLayer(weekDelegate.periodStartDate.addDays(modelData))
                 }
             }
         }
