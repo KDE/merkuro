@@ -66,6 +66,9 @@ MimeTreeParser.MailViewer {
         item: messageLoader.item
     }
 
+    /*! There is only space for the most important action in the toolbar of a phone. */
+    readonly property int secondaryDisplayHint: Kirigami.Settings.isMobile ? Kirigami.DisplayHint.AlwaysHide : Kirigami.DisplayHint.NoPreference
+
     actions: [
         Kirigami.Action {
             text: KI18n.i18nc("@action", "Continue Editing")
@@ -78,6 +81,7 @@ MimeTreeParser.MailViewer {
         Kirigami.Action {
             text: KI18n.i18nc("@action", "Reply")
             icon.name: "mail-reply-sender-symbolic"
+            displayHint: Kirigami.Settings.isMobile ? Kirigami.DisplayHint.IconOnly | Kirigami.DisplayHint.KeepVisible : Kirigami.DisplayHint.NoPreference
             visible: !messageLoader.draft
             enabled: root.hasLoadedItem
             onTriggered: root.mailActions.replyToSender(root.actionItem)
@@ -85,6 +89,7 @@ MimeTreeParser.MailViewer {
         Kirigami.Action {
             text: KI18n.i18nc("@action", "Reply to All")
             icon.name: "mail-reply-all-symbolic"
+            displayHint: root.secondaryDisplayHint
             visible: !messageLoader.draft
             enabled: root.hasLoadedItem
             onTriggered: root.mailActions.replyToAll(root.actionItem)
@@ -92,6 +97,7 @@ MimeTreeParser.MailViewer {
         Kirigami.Action {
             text: KI18n.i18nc("@action", "Forward")
             icon.name: "mail-forward-symbolic"
+            displayHint: root.secondaryDisplayHint
             visible: !messageLoader.draft
             enabled: root.hasLoadedItem
             onTriggered: root.mailActions.forward(root.actionItem)
@@ -137,6 +143,7 @@ MimeTreeParser.MailViewer {
         },
         Kirigami.Action {
             fromQAction: MailApplication.action('mail_trash')
+            displayHint: root.secondaryDisplayHint
             enabled: root.hasLoadedItem && MailApplication.action('mail_trash').enabled
             onTriggered: {
                 root.mailActions.item = root.actionItem
@@ -146,6 +153,7 @@ MimeTreeParser.MailViewer {
         },
         Kirigami.Action {
             fromQAction: MailApplication.action('mail_delete')
+            displayHint: root.secondaryDisplayHint
             icon.color: Kirigami.Theme.negativeTextColor
             enabled: root.hasLoadedItem && MailApplication.action('mail_delete').enabled
             onTriggered: {
