@@ -199,7 +199,7 @@ FormCard.FormCard {
                     required property int index
                     Layout.fillWidth: true
                     horizontalAlignment: Text.AlignHCenter
-                    text: Qt.locale().dayName(Qt.locale().firstDayOfWeek + index, Locale.ShortFormat)
+                    text: Qt.locale().dayName((Qt.locale().firstDayOfWeek + index) % 7, Locale.ShortFormat)
                 }
             }
 
@@ -210,7 +210,7 @@ FormCard.FormCard {
                 delegate: QQC2.CheckBox {
                     required property int index
                     // We make sure we get dayNumber per the day of the week number used by C++ Qt
-                    property int dayNumber: Qt.locale().firstDayOfWeek + index > 7 ? Qt.locale().firstDayOfWeek + index - 1 - 7 : Qt.locale().firstDayOfWeek + index - 1
+                    property int dayNumber: (Qt.locale().firstDayOfWeek + 6 + index) % 7
 
                     objectName: "recurrenceWeekday" + dayNumber
                     checked: root.incidenceWrapper?.recurrenceData?.weekdays[dayNumber] ?? false
