@@ -5,7 +5,9 @@
 
 #include <KCalendarCore/Duration>
 #include <KFormat>
+#include <QLocale>
 #include <QObject>
+#include <QTime>
 #include <merkurokdatetime.h>
 #include <qqmlregistration.h>
 
@@ -22,11 +24,19 @@ class CalendarUtils : public QObject
     QML_NAMED_ELEMENT(Utils)
 
     Q_PROPERTY(QStringList hourlyViewLocalisedHourLabels READ hourlyViewLocalisedHourLabels CONSTANT)
+    /*!
+     * \property CalendarUtils::hourlyViewCompactHourLabels
+     * Same as hourlyViewLocalisedHourLabels, but without the minutes.
+     */
+    Q_PROPERTY(QStringList hourlyViewCompactHourLabels READ hourlyViewCompactHourLabels CONSTANT)
 
 public:
     explicit CalendarUtils(QObject *parent = nullptr);
 
     [[nodiscard]] QStringList hourlyViewLocalisedHourLabels() const;
+    [[nodiscard]] QStringList hourlyViewCompactHourLabels() const;
+    /*! Returns \a time formatted for \a locale without the minutes. */
+    [[nodiscard]] static QString compactHourLabel(const QLocale &locale, QTime time);
 
     Q_INVOKABLE Merkuro::KDateTime parseDateString(const QString &dateString) const;
     Q_INVOKABLE int fullDaysBetweenDates(const Merkuro::KDateTime &date1, const Merkuro::KDateTime &date2) const;
@@ -45,4 +55,5 @@ public:
 
 private:
     QStringList m_hourlyViewLocalisedHourLabels;
+    QStringList m_hourlyViewCompactHourLabels;
 };

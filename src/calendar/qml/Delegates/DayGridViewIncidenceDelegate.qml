@@ -49,6 +49,8 @@ Item {
     property real caughtX: 0
     property real caughtY: 0
     property bool dragDropEnabled: true
+    /*! Whether all-day incidences should not keep the space of the dot. */
+    property bool compact: false
 
     readonly property bool spaceRestricted: width < Kirigami.Units.gridUnit * 5
     readonly property font labelFont: spaceRestricted ? smallFont : defaultFont
@@ -147,9 +149,10 @@ Item {
         readonly property int spacing: 5
         readonly property real margin: root.spaceRestricted ? Kirigami.Units.smallSpacing / 2 : Kirigami.Units.smallSpacing
         readonly property real colorBarWidth: root.backgroundShown && root.calendarColors.length > 1 ? Kirigami.Units.smallSpacing : 0
+        readonly property real labelX: root.compact && root.allDay ? 0 : dot.width + spacing
         readonly property real timeWidth: timeLabel.visible ? spacing + Math.ceil(timeLabel.implicitWidth) : 0
         // The marker keeps its spacing when it has no width
-        readonly property real labelWidth: Math.max(0, width - dot.width - spacing * 2 - timeWidth)
+        readonly property real labelWidth: Math.max(0, width - labelX - spacing - timeWidth)
 
         // Whole pixels keep the text sharp
         function centered(itemHeight: real): real {
@@ -186,7 +189,7 @@ Item {
             id: label
 
             y: contents.centered(height)
-            x: dot.width + contents.spacing
+            x: contents.labelX
             width: root.isMultiDay ? Math.ceil(implicitWidth) : contents.labelWidth
             text: root.incidenceData.text
             clip: true

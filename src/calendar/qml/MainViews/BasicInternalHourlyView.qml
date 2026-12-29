@@ -35,8 +35,14 @@ Column {
     readonly property real dayWidth: ((width - hourLabelWidth - leftPadding - scrollbarWidth) / daysToShow) - gridLineWidth
     readonly property real incidenceSpacing: Kirigami.Units.smallSpacing / 2
     readonly property real gridLineWidth: 1.0
-    readonly property real hourLabelWidth: hourLabelMetrics.boundingRect(Calendar.Utils.hourlyViewLocalisedHourLabels[0]).width +
-        Kirigami.Units.largeSpacing * 2.5
+    readonly property bool compact: width < Kirigami.Units.gridUnit * 30
+    readonly property bool compactHeadings: compact && daysToShow > 1
+    readonly property bool compactIncidences: compact && dayWidth < Kirigami.Units.gridUnit * 4
+    readonly property font hourLabelFont: compact ? Kirigami.Theme.smallFont : Kirigami.Theme.defaultFont
+    readonly property real hourLabelWidth: compact ?
+        // 12 PM is one of the widest labels
+        Math.ceil(hourLabelMetrics.boundingRect(hourLabels[11]).width) + Kirigami.Units.smallSpacing * 3 :
+        hourLabelMetrics.boundingRect(hourLabels[0]).width + Kirigami.Units.largeSpacing * 2.5
     readonly property real periodHeight: Kirigami.Units.gridUnit
 
     property int multiDayLinesShown: 0
@@ -46,7 +52,7 @@ Column {
     property bool completed: false
 
     readonly property alias hourScrollView: hourlyView
-    readonly property var hourLabels: Calendar.Utils.hourlyViewLocalisedHourLabels
+    readonly property var hourLabels: compact ? Calendar.Utils.hourlyViewCompactHourLabels : Calendar.Utils.hourlyViewLocalisedHourLabels
 
     spacing: 0
 
@@ -94,6 +100,8 @@ Column {
 
     FontMetrics {
         id: hourLabelMetrics
+        font.family: viewColumn.hourLabelFont.family
+        font.pointSize: viewColumn.hourLabelFont.pointSize
         font.bold: true
     }
 
@@ -110,9 +118,10 @@ Column {
             id: weekNumberHeading
 
             width: viewColumn.hourLabelWidth - viewColumn.gridLineWidth
+            anchors.bottom: parent.bottom
             horizontalAlignment: Text.AlignRight
             padding: Kirigami.Units.smallSpacing
-            level: 2
+            level: viewColumn.compactHeadings ? 4 : 2
             text: Calendar.Utils.weekNumber(viewColumn.startDate)
             color: Kirigami.Theme.disabledTextColor
             background: Rectangle {
@@ -133,12 +142,44 @@ Column {
                 readonly property bool isToday: headingDate.sameDay(viewColumn.currentDate)
 
                 width: viewColumn.dayWidth
-                implicitHeight: dayHeading.implicitHeight
+                implicitHeight: viewColumn.compactHeadings ? compactDayHeading.implicitHeight + Kirigami.Units.smallSpacing : dayHeading.implicitHeight
                 color: Kirigami.Theme.backgroundColor
+
+                Column {
+                    id: compactDayHeading
+
+                    visible: viewColumn.compactHeadings
+                    width: parent.width
+
+                    QQC2.Label {
+                        width: parent.width
+                        horizontalAlignment: Text.AlignHCenter
+                        font: Kirigami.Theme.smallFont
+                        color: dayDelegate.isToday ? Kirigami.Theme.highlightColor : Kirigami.Theme.disabledTextColor
+                        text: dayDelegate.headingDate.toLocaleDateString("ddd")
+                    }
+
+                    QQC2.Label {
+                        anchors.horizontalCenter: parent.horizontalCenter
+                        width: Math.ceil(Kirigami.Units.gridUnit * 1.5)
+                        height: width
+                        horizontalAlignment: Text.AlignHCenter
+                        verticalAlignment: Text.AlignVCenter
+                        font.bold: true
+                        color: dayDelegate.isToday ? Kirigami.Theme.highlightedTextColor : Kirigami.Theme.textColor
+                        text: dayDelegate.headingDate.day
+                        background: Rectangle {
+                            visible: dayDelegate.isToday
+                            radius: height / 2
+                            color: Kirigami.Theme.highlightColor
+                        }
+                    }
+                }
 
                 Kirigami.Heading { // Heading is out of the button so the color isn't disabled when the button is
                     id: dayHeading
 
+                    visible: !viewColumn.compactHeadings
                     width: parent.width
                     horizontalAlignment: Text.AlignRight
                     padding: Kirigami.Units.smallSpacing
@@ -161,7 +202,7 @@ Column {
                 }
 
                 QQC2.Button {
-                    implicitHeight: dayHeading.implicitHeight
+                    height: parent.height
                     width: parent.width
                     activeFocusOnTab: viewColumn.isCurrentItem
 
@@ -286,7 +327,7 @@ Column {
             leftPadding: Kirigami.Units.largeSpacing
             verticalAlignment: Text.AlignTop
             horizontalAlignment: Text.AlignRight
-            text: i18n("All day or Multi day")
+            text: viewColumn.compact ? i18nc("@label events lasting the whole day", "All day") : i18n("All day or Multi day")
             wrapMode: Text.Wrap
             elide: Text.ElideRight
             font: Kirigami.Theme.smallFont
@@ -379,6 +420,7 @@ Column {
                                                     defaultFont: viewColumn.Kirigami.Theme.defaultFont
                                                     smallFont: viewColumn.Kirigami.Theme.smallFont
                                                     dayWidth: viewColumn.dayWidth
+                                                    compact: viewColumn.compactIncidences
                                                     height: viewColumn.allDayViewDelegateHeight
                                                     parentViewSpacing: viewColumn.gridLineWidth
                                                     horizontalSpacing: linesRepeater.spacing
@@ -575,7 +617,8 @@ Column {
                 Loader {
                     id: currentTimeLabelLoader
 
-                    active: currentTimeMarkerLoader.active
+                    // Too wide for the compact labels
+                    active: currentTimeMarkerLoader.active && !viewColumn.compact
                     sourceComponent: QQC2.Label {
                         id: currentTimeLabel
 
@@ -606,8 +649,10 @@ Column {
                         y: ((viewColumn.periodHeight * hourlyView.periodsPerHour) * (index + 1)) + (viewColumn.gridLineWidth * (index + 1)) -
                             (fontMetrics.height / 2) - (viewColumn.gridLineWidth / 2)
                         width: viewColumn.hourLabelWidth
+                        height: fontMetrics.height
                         rightPadding: Kirigami.Units.smallSpacing
-                        verticalAlignment: Text.AlignBottom
+                        verticalAlignment: Text.AlignVCenter
+                        font: viewColumn.hourLabelFont
                         horizontalAlignment: Text.AlignRight
                         text: modelData
                         color: Kirigami.Theme.disabledTextColor
@@ -768,6 +813,7 @@ Column {
                                         openOccurrenceId: viewColumn.openOccurrence?.incidenceId ?? ""
                                         isDark: viewColumn.isDark
                                         dayWidth: viewColumn.dayWidth
+                                        compact: viewColumn.compactIncidences
                                         periodHeight: viewColumn.periodHeight
                                         periodsPerHour: hourlyView.periodsPerHour
                                         incidenceSpacing: viewColumn.incidenceSpacing

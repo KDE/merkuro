@@ -9,7 +9,6 @@
 #include <KLocalizedString>
 #include <KSharedConfig>
 #include <QDate>
-#include <QLocale>
 #include <QRegularExpression>
 #include <chrono>
 
@@ -42,6 +41,7 @@ CalendarUtils::CalendarUtils(QObject *parent)
     for (int i = 1; i < 24; i++) {
         time.setHMS(i, 0, 0);
         m_hourlyViewLocalisedHourLabels.append(QLocale::system().toString(time, QLocale::NarrowFormat));
+        m_hourlyViewCompactHourLabels.append(compactHourLabel(QLocale::system(), time));
     }
 }
 
@@ -146,6 +146,17 @@ QColor CalendarUtils::collectionColor(const Akonadi::Collection &collection)
 QStringList CalendarUtils::hourlyViewLocalisedHourLabels() const
 {
     return m_hourlyViewLocalisedHourLabels;
+}
+
+QStringList CalendarUtils::hourlyViewCompactHourLabels() const
+{
+    return m_hourlyViewCompactHourLabels;
+}
+
+QString CalendarUtils::compactHourLabel(const QLocale &locale, QTime time)
+{
+    static const QRegularExpression minutes(QStringLiteral("[:.]?\\s*mm"));
+    return locale.toString(time, locale.timeFormat(QLocale::NarrowFormat).remove(minutes));
 }
 
 #include "moc_utils.cpp"

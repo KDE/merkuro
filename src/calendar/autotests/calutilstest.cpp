@@ -53,6 +53,29 @@ private Q_SLOTS:
         QCOMPARE(dateTime.toLocaleDateString(u"yyyy-MM-dd"_s), u"2026-10-02"_s);
     }
 
+    void testCompactHourLabel_data()
+    {
+        QTest::addColumn<QLocale>("locale");
+        QTest::addColumn<QString>("morning");
+        QTest::addColumn<QString>("afternoon");
+
+        QTest::newRow("12 hours") << QLocale(QLocale::English, QLocale::UnitedStates) << u"9 AM"_s << u"1 PM"_s;
+        QTest::newRow("24 hours") << QLocale(QLocale::German, QLocale::Germany) << u"09"_s << u"13"_s;
+        QTest::newRow("dot as separator") << QLocale(QLocale::Finnish, QLocale::Finland) << u"9"_s << u"13"_s;
+        QTest::newRow("letter as separator") << QLocale(QLocale::French, QLocale::Canada) << u"09 h"_s << u"13 h"_s;
+    }
+
+    void testCompactHourLabel()
+    {
+        QFETCH(QLocale, locale);
+        QFETCH(QString, morning);
+        QFETCH(QString, afternoon);
+
+        // Some locales use a narrow no-break space
+        QCOMPARE(CalendarUtils::compactHourLabel(locale, QTime(9, 0)).simplified().replace(QChar(0x202f), u' '), morning);
+        QCOMPARE(CalendarUtils::compactHourLabel(locale, QTime(13, 0)).simplified().replace(QChar(0x202f), u' '), afternoon);
+    }
+
     void testRemindersLabel()
     {
         QCOMPARE(utils.secondsToReminderLabel(0), u"On event start"_s);

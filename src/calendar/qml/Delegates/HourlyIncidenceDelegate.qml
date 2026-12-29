@@ -28,6 +28,9 @@ Item {
     required property real incidenceSpacing
     required property real gridLineWidth
 
+    /*! Whether to use a smaller font and smaller margins. */
+    property bool compact: false
+
     // Passed by the view, so that not every delegate needs its own Kirigami.Theme object
     required property font defaultFont
     required property font smallFont
@@ -133,12 +136,13 @@ Item {
 
         readonly property int spacing: 5
         readonly property bool isTinyHeight: root.height <= Kirigami.Units.gridUnit
+        readonly property real horizontalMargin: root.compact ? Kirigami.Units.smallSpacing / 2 : Kirigami.Units.smallSpacing
         readonly property real verticalMargin: isTinyHeight ? 0 : Kirigami.Units.smallSpacing
 
         anchors {
             fill: parent
-            leftMargin: Kirigami.Units.smallSpacing + (root.calendarColors.length > 1 ? Kirigami.Units.smallSpacing : 0)
-            rightMargin: Kirigami.Units.smallSpacing
+            leftMargin: horizontalMargin + (root.calendarColors.length > 1 ? Kirigami.Units.smallSpacing : 0)
+            rightMargin: horizontalMargin
             topMargin: verticalMargin
             bottomMargin: verticalMargin
         }
@@ -152,7 +156,7 @@ Item {
             wrapMode: Text.Wrap
             elide: Text.ElideRight
             font.family: root.defaultFont.family
-            font.pointSize: contents.isTinyHeight ? root.smallFont.pointSize : root.defaultFont.pointSize
+            font.pointSize: contents.isTinyHeight || root.compact ? root.smallFont.pointSize : root.defaultFont.pointSize
             font.weight: Font.Medium
             font.strikeout: root.incidenceData.todoCompleted
             renderType: Text.QtRendering
