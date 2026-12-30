@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: merkuro\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-29 02:59+0000\n"
-"PO-Revision-Date: 2026-12-27 19:01+0100\n"
+"POT-Creation-Date: 2026-12-30 03:51+0000\n"
+"PO-Revision-Date: 2026-12-30 00:04+0100\n"
 "Last-Translator: Eloy Cuadra <ecuadra@eloihr.net>\n"
 "Language-Team: Spanish <kde-l10n-es@kde.org>\n"
 "Language: es\n"
@@ -749,22 +749,22 @@ msgstr "Expandir el panel principal"
 msgid "Collapse Main Drawer"
 msgstr "Contraer el panel principal"
 
-#: calendar/qml/Controls/TitleDateButton.qml:31
-#: calendar/qml/Controls/TitleDateButton.qml:36
+#: calendar/qml/Controls/TitleDateButton.qml:33
+#: calendar/qml/Controls/TitleDateButton.qml:38
 #: calendar/qml/MainViews/SchedulePage.qml:277
 #, kde-format
 msgctxt "%1 is month name, %2 is year"
 msgid "<b>%1</b> %2"
 msgstr "<b>%1</b> %2"
 
-#: calendar/qml/Controls/TitleDateButton.qml:39
+#: calendar/qml/Controls/TitleDateButton.qml:41
 #, kde-format
 msgctxt ""
 "%1 is the month and year of the range start, %2 is the same for range end"
 msgid "%1 – %2"
 msgstr "%1 – %2"
 
-#: calendar/qml/Controls/TitleDateButton.qml:41
+#: calendar/qml/Controls/TitleDateButton.qml:43
 #, kde-format
 msgctxt "%1 is month of range start, %2 is month + year of range end"
 msgid "<b>%1</b> – %2"
@@ -848,7 +848,7 @@ msgstr "No se podrá revertir esta acción"
 
 #: calendar/qml/Dialogs/DeleteCalendarDialog.qml:63
 #: calendar/qml/Dialogs/DeleteIncidenceDialog.qml:122
-#: calendar/qml/Dialogs/RecurringIncidenceChangePage.qml:86
+#: calendar/qml/Dialogs/RecurringIncidenceChangePage.qml:87
 #: mail/qml/actions/DeleteFolderAction.qml:36
 #: mail/qml/actions/NewFolderAction.qml:35 mail/qml/ProgressStatusBar.qml:118
 #, kde-format
@@ -984,6 +984,8 @@ msgid ""
 "Google Calendar allows up to five reminders per event. Remove extra "
 "reminders before saving."
 msgstr ""
+"Google Calendar permite hasta cinco recordatorios por evento. Borre los "
+"recordatorios adicionales antes de guardar."
 
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:160
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:163
@@ -1246,7 +1248,7 @@ msgstr "Añadir recordatorio"
 #, kde-format
 msgctxt "@info"
 msgid "Google Calendar allows up to five reminders per event."
-msgstr ""
+msgstr "Google Calendar permite hasta cinco recordatorios por evento."
 
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:962
 #, kde-format
@@ -1303,12 +1305,12 @@ msgctxt "@title:group"
 msgid "Note"
 msgstr "Nota"
 
-#: calendar/qml/Dialogs/RecurringIncidenceChangePage.qml:29
+#: calendar/qml/Dialogs/RecurringIncidenceChangePage.qml:30
 #, kde-format
 msgid "Change incidence date"
 msgstr "Cambiar la fecha de la incidencia"
 
-#: calendar/qml/Dialogs/RecurringIncidenceChangePage.qml:47
+#: calendar/qml/Dialogs/RecurringIncidenceChangePage.qml:48
 #, kde-format
 msgid ""
 "The item you are trying to change is a recurring item. Should the changes be "
@@ -1319,17 +1321,17 @@ msgstr ""
 "deben aplicar los cambios solo a esta ocurrencia, también a todos los "
 "elementos futuros, o a todos los elementos de la ocurrencia?"
 
-#: calendar/qml/Dialogs/RecurringIncidenceChangePage.qml:62
+#: calendar/qml/Dialogs/RecurringIncidenceChangePage.qml:63
 #, kde-format
 msgid "Only This Item"
 msgstr "Solo a este elemento"
 
-#: calendar/qml/Dialogs/RecurringIncidenceChangePage.qml:70
+#: calendar/qml/Dialogs/RecurringIncidenceChangePage.qml:71
 #, kde-format
 msgid "Also Future Items"
 msgstr "También a elementos futuros"
 
-#: calendar/qml/Dialogs/RecurringIncidenceChangePage.qml:78
+#: calendar/qml/Dialogs/RecurringIncidenceChangePage.qml:79
 #, kde-format
 msgid "All Occurrences"
 msgstr "A todas las ocurrencias"
@@ -1575,61 +1577,61 @@ msgstr "Eliminar"
 msgid "Return to Location"
 msgstr "Volver a la ubicación"
 
-#: calendar/qml/Main.qml:282
+#: calendar/qml/Main.qml:279
 #, kde-format
 msgctxt "@action:button"
 msgid "Create"
 msgstr "Crear"
 
-#: calendar/qml/Main.qml:287
+#: calendar/qml/Main.qml:284
 #, kde-format
 msgctxt "@action:button"
 msgid "New Event…"
 msgstr "Nuevo evento…"
 
-#: calendar/qml/Main.qml:293
+#: calendar/qml/Main.qml:290
 #, kde-format
 msgctxt "@action:button"
 msgid "New Task…"
 msgstr "Nueva tarea…"
 
-#: calendar/qml/Main.qml:302
+#: calendar/qml/Main.qml:299
 #, kde-format
 msgctxt "@title"
 msgid "Month"
 msgstr "Mes"
 
-#: calendar/qml/Main.qml:305
+#: calendar/qml/Main.qml:302
 #, kde-format
 msgctxt "@title"
 msgid "Week"
 msgstr "Semana"
 
-#: calendar/qml/Main.qml:308
+#: calendar/qml/Main.qml:305
 #, kde-format
 msgctxt "@title"
 msgid "Work Week"
 msgstr "Semana laboral"
 
-#: calendar/qml/Main.qml:311
+#: calendar/qml/Main.qml:308
 #, kde-format
 msgctxt "@title"
 msgid "3 Days"
 msgstr "3 días"
 
-#: calendar/qml/Main.qml:314
+#: calendar/qml/Main.qml:311
 #, kde-format
 msgctxt "@title"
 msgid "Day"
 msgstr "Día"
 
-#: calendar/qml/Main.qml:317
+#: calendar/qml/Main.qml:314
 #, kde-format
 msgctxt "@title"
 msgid "Schedule"
 msgstr "Programación"
 
-#: calendar/qml/Main.qml:320
+#: calendar/qml/Main.qml:317
 #, kde-format
 msgctxt "@title"
 msgid "Tasks"
@@ -1833,73 +1835,67 @@ msgstr "Añadir tarea"
 msgid "Holidays"
 msgstr "Días festivos"
 
-#: calendar/qml/Menus/CalendarItemMenu.qml:55
-#, kde-format
-msgctxt "@action:inmenu"
-msgid "Display Events"
-msgstr "Mostrar eventos"
-
-#: calendar/qml/Menus/CalendarItemMenu.qml:62
+#: calendar/qml/Menus/CalendarItemMenu.qml:54
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Edit Calendar…"
 msgstr "Editar calendario…"
 
-#: calendar/qml/Menus/CalendarItemMenu.qml:66
+#: calendar/qml/Menus/CalendarItemMenu.qml:58
 #, kde-format
 msgctxt "@title"
 msgid "Edit Calendar"
 msgstr "Editar calendario"
 
-#: calendar/qml/Menus/CalendarItemMenu.qml:75
+#: calendar/qml/Menus/CalendarItemMenu.qml:67
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Update Calendar"
 msgstr "Actualizar calendario"
 
-#: calendar/qml/Menus/CalendarItemMenu.qml:82
+#: calendar/qml/Menus/CalendarItemMenu.qml:74
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Delete Calendar"
 msgstr "Borrar calendario"
 
-#: calendar/qml/Menus/CalendarItemMenu.qml:108
+#: calendar/qml/Menus/CalendarItemMenu.qml:100
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Calendar source settings…"
 msgstr "Preferencias de fuentes de calendarios…"
 
-#: calendar/qml/Menus/CalendarItemMenu.qml:115
+#: calendar/qml/Menus/CalendarItemMenu.qml:107
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Update calendar source"
 msgstr "Actualizar fuente de calendario"
 
-#: calendar/qml/Menus/CalendarItemMenu.qml:122
+#: calendar/qml/Menus/CalendarItemMenu.qml:114
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Delete calendar source"
 msgstr "Borrar fuente de calendario"
 
-#: calendar/qml/Menus/CalendarItemMenu.qml:134
+#: calendar/qml/Menus/CalendarItemMenu.qml:126
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Show all"
 msgstr "Mostrar todas"
 
-#: calendar/qml/Menus/CalendarItemMenu.qml:141
+#: calendar/qml/Menus/CalendarItemMenu.qml:133
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Hide all"
 msgstr "Ocultar todas"
 
-#: calendar/qml/Menus/CalendarItemMenu.qml:147
+#: calendar/qml/Menus/CalendarItemMenu.qml:139
 #, kde-format
 msgctxt "@action:button"
 msgid "Set calendar color…"
 msgstr "Asignar color del calendario…"
 
-#: calendar/qml/Menus/CalendarItemMenu.qml:151
+#: calendar/qml/Menus/CalendarItemMenu.qml:143
 #, kde-format
 msgctxt "@title:window"
 msgid "Choose Calendar Color"
@@ -1928,7 +1924,7 @@ msgstr "Ir"
 #: calendar/qml/Menus/GlobalMenuBar.qml:168 calendar/qml/Menus/MenuBar.qml:136
 #: contacts/qml/GlobalMenuBar.qml:45 contacts/qml/MenuBar.qml:40
 #: mail/qml/app/GlobalMenuBar.qml:33 mail/qml/app/MenuBar.qml:29
-#: mail/qml/FolderView.qml:86
+#: mail/qml/FolderView.qml:115
 #, kde-format
 msgctxt "@action:menu"
 msgid "Create"
@@ -2905,7 +2901,7 @@ msgstr[0] "%1 año"
 msgstr[1] "%1 años"
 
 #: contacts/qml/ContactView.qml:29 contacts/qml/private/ContactsPage.qml:22
-#: contacts/qml/Sidebar.qml:149 launcher/Main.qml:53
+#: contacts/qml/Sidebar.qml:160 launcher/Main.qml:53
 #, kde-format
 msgid "Contacts"
 msgstr "Contactos"
@@ -2993,13 +2989,13 @@ msgstr "Exportar contactos"
 msgid "vCard files (*.vcf)"
 msgstr "Archivos vCard (*.vcf)"
 
-#: contacts/qml/ContactView.qml:201 mail/qml/FolderView.qml:206
+#: contacts/qml/ContactView.qml:201 mail/qml/FolderView.qml:235
 #, kde-format
 msgctxt "@title:dialog"
 msgid "Move Selection To:"
 msgstr "Mover la selección a:"
 
-#: contacts/qml/ContactView.qml:218 mail/qml/FolderView.qml:223
+#: contacts/qml/ContactView.qml:218 mail/qml/FolderView.qml:252
 #, kde-format
 msgctxt "@title:dialog"
 msgid "Copy Selection To:"
@@ -4045,7 +4041,7 @@ msgstr "Libretas de contactos"
 msgid "Add New Address Book Source…"
 msgstr "Añadir nueva fuente de libreta de direcciones…"
 
-#: contacts/qml/Sidebar.qml:122
+#: contacts/qml/Sidebar.qml:130
 #, kde-format
 msgctxt "@action:button Show contacts with birthdays"
 msgid "Birthdays"
@@ -4427,25 +4423,25 @@ msgstr "Abrir archivo"
 msgid "Choose file"
 msgstr "Escoger archivo"
 
-#: mail/qml/FolderView.qml:34
+#: mail/qml/FolderView.qml:63
 #, kde-format
 msgctxt "@title"
 msgid "Search: %1"
 msgstr "Buscar: %1"
 
-#: mail/qml/FolderView.qml:94
+#: mail/qml/FolderView.qml:123
 #, kde-format
 msgctxt "@action"
 msgid "Thread Messages"
 msgstr "Hilos de mensajes"
 
-#: mail/qml/FolderView.qml:95
+#: mail/qml/FolderView.qml:124
 #, kde-format
 msgctxt "@tooltip"
 msgid "Toggle threaded message view"
 msgstr "Conmutar la vista de hilos de mensajes"
 
-#: mail/qml/FolderView.qml:137
+#: mail/qml/FolderView.qml:166
 #, kde-format
 msgctxt "Number of selected emails"
 msgid "%1 selected"
@@ -4453,45 +4449,45 @@ msgid_plural "%1 selected"
 msgstr[0] "%1 seleccionado"
 msgstr[1] "%1 seleccionados"
 
-#: mail/qml/FolderView.qml:183
+#: mail/qml/FolderView.qml:212
 #, kde-format
 msgid "Save Message - Merkuro Mail"
 msgstr "Guardar mensaje - Correo de Merkuro"
 
-#: mail/qml/FolderView.qml:184
+#: mail/qml/FolderView.qml:213
 #, kde-format
 msgid "Email messages (*.mbox)"
 msgstr "Mensajes de correo electrónico (*.mbox)"
 
-#: mail/qml/FolderView.qml:252
+#: mail/qml/FolderView.qml:281
 #, kde-format
 msgctxt "@title:dialog"
 msgid "Reschedule Message"
 msgstr "Reprogramar mensaje"
 
-#: mail/qml/FolderView.qml:260 mail/qml/MailComposer.qml:260
+#: mail/qml/FolderView.qml:289 mail/qml/MailComposer.qml:260
 #, kde-format
 msgctxt "@label"
 msgid "Send Date and Time"
 msgstr "Fecha y hora de envío"
 
-#: mail/qml/FolderView.qml:269
+#: mail/qml/FolderView.qml:298
 #, kde-format
 msgctxt "@action:menu"
 msgid "Mark Message"
 msgstr "Marcar mensaje"
 
-#: mail/qml/FolderView.qml:335
+#: mail/qml/FolderView.qml:364
 #, kde-format
 msgid "No mailbox selected"
 msgstr "No se ha seleccionado ningún buzón"
 
-#: mail/qml/FolderView.qml:336
+#: mail/qml/FolderView.qml:365
 #, kde-format
 msgid "Select a mailbox from the sidebar."
 msgstr "Seleccione un buzón en la barra lateral."
 
-#: mail/qml/FolderView.qml:343
+#: mail/qml/FolderView.qml:372
 #, kde-format
 msgid "Mailbox is empty"
 msgstr "El buzón está vacío"
@@ -4786,3 +4782,7 @@ msgctxt ""
 "etc.)"
 msgid "Select the account type"
 msgstr "Seleccionar el tipo de cuenta cuenta"
+
+#~ msgctxt "@action:inmenu"
+#~ msgid "Display Events"
+#~ msgstr "Mostrar eventos"

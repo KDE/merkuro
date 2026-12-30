@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kalendar\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-29 02:59+0000\n"
-"PO-Revision-Date: 2026-12-06 23:30+0100\n"
+"POT-Creation-Date: 2026-12-30 03:51+0000\n"
+"PO-Revision-Date: 2026-12-28 10:50+0100\n"
 "Last-Translator: Libor Filípek <libor.filipek@gmail.com>\n"
 "Language-Team: Czech <kde-i18n-doc@kde.org>\n"
 "Language: cs\n"
@@ -51,10 +51,9 @@ msgid "Work Week View"
 msgstr "Pohled pracovního týdne"
 
 #: calendar/calendarapplication.cpp:94
-#, fuzzy, kde-format
-#| msgid "Ctrl+6"
+#, kde-format
 msgid "Ctrl+7"
-msgstr "Ctrl+6"
+msgstr "Ctrl+7"
 
 #: calendar/calendarapplication.cpp:100
 #, kde-format
@@ -750,22 +749,22 @@ msgstr "Rozbalit hlavní šuplík"
 msgid "Collapse Main Drawer"
 msgstr "Sbalit hlavní šuplík"
 
-#: calendar/qml/Controls/TitleDateButton.qml:31
-#: calendar/qml/Controls/TitleDateButton.qml:36
+#: calendar/qml/Controls/TitleDateButton.qml:33
+#: calendar/qml/Controls/TitleDateButton.qml:38
 #: calendar/qml/MainViews/SchedulePage.qml:277
 #, kde-format
 msgctxt "%1 is month name, %2 is year"
 msgid "<b>%1</b> %2"
 msgstr "<b>%1</b> %2"
 
-#: calendar/qml/Controls/TitleDateButton.qml:39
+#: calendar/qml/Controls/TitleDateButton.qml:41
 #, kde-format
 msgctxt ""
 "%1 is the month and year of the range start, %2 is the same for range end"
 msgid "%1 – %2"
 msgstr "%1 – %2"
 
-#: calendar/qml/Controls/TitleDateButton.qml:41
+#: calendar/qml/Controls/TitleDateButton.qml:43
 #, kde-format
 msgctxt "%1 is month of range start, %2 is month + year of range end"
 msgid "<b>%1</b> – %2"
@@ -849,7 +848,7 @@ msgstr "Tento krok nelze vrátit"
 
 #: calendar/qml/Dialogs/DeleteCalendarDialog.qml:63
 #: calendar/qml/Dialogs/DeleteIncidenceDialog.qml:122
-#: calendar/qml/Dialogs/RecurringIncidenceChangePage.qml:86
+#: calendar/qml/Dialogs/RecurringIncidenceChangePage.qml:87
 #: mail/qml/actions/DeleteFolderAction.qml:36
 #: mail/qml/actions/NewFolderAction.qml:35 mail/qml/ProgressStatusBar.qml:118
 #, kde-format
@@ -983,6 +982,8 @@ msgid ""
 "Google Calendar allows up to five reminders per event. Remove extra "
 "reminders before saving."
 msgstr ""
+"Google Kalendář umožňuje nastavit až pět upomínek na jednu událost. Před "
+"uložením odstraňte přebytečné upomínky."
 
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:160
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:163
@@ -1245,7 +1246,7 @@ msgstr "Přidat upomínku"
 #, kde-format
 msgctxt "@info"
 msgid "Google Calendar allows up to five reminders per event."
-msgstr ""
+msgstr "Google Kalendář umožňuje nastavit až pět upomínek na jednu událost."
 
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:962
 #, kde-format
@@ -1302,12 +1303,12 @@ msgctxt "@title:group"
 msgid "Note"
 msgstr "Poznámka"
 
-#: calendar/qml/Dialogs/RecurringIncidenceChangePage.qml:29
+#: calendar/qml/Dialogs/RecurringIncidenceChangePage.qml:30
 #, kde-format
 msgid "Change incidence date"
 msgstr "Změnit datum položky"
 
-#: calendar/qml/Dialogs/RecurringIncidenceChangePage.qml:47
+#: calendar/qml/Dialogs/RecurringIncidenceChangePage.qml:48
 #, kde-format
 msgid ""
 "The item you are trying to change is a recurring item. Should the changes be "
@@ -1318,17 +1319,17 @@ msgstr ""
 "uplatnit pouze na tento jediný výskyt a na budoucí položky, nebo na všechny "
 "opakované položky?"
 
-#: calendar/qml/Dialogs/RecurringIncidenceChangePage.qml:62
+#: calendar/qml/Dialogs/RecurringIncidenceChangePage.qml:63
 #, kde-format
 msgid "Only This Item"
 msgstr "Pouze tato položka"
 
-#: calendar/qml/Dialogs/RecurringIncidenceChangePage.qml:70
+#: calendar/qml/Dialogs/RecurringIncidenceChangePage.qml:71
 #, kde-format
 msgid "Also Future Items"
 msgstr "Také budoucí položky"
 
-#: calendar/qml/Dialogs/RecurringIncidenceChangePage.qml:78
+#: calendar/qml/Dialogs/RecurringIncidenceChangePage.qml:79
 #, kde-format
 msgid "All Occurrences"
 msgstr "Všechny výskyty"
@@ -1579,61 +1580,61 @@ msgstr "Odstranit"
 msgid "Return to Location"
 msgstr "Vrátit na pozici"
 
-#: calendar/qml/Main.qml:282
+#: calendar/qml/Main.qml:279
 #, kde-format
 msgctxt "@action:button"
 msgid "Create"
 msgstr "Vytvořit"
 
-#: calendar/qml/Main.qml:287
+#: calendar/qml/Main.qml:284
 #, kde-format
 msgctxt "@action:button"
 msgid "New Event…"
 msgstr "Nová událost…"
 
-#: calendar/qml/Main.qml:293
+#: calendar/qml/Main.qml:290
 #, kde-format
 msgctxt "@action:button"
 msgid "New Task…"
 msgstr "Nový úkol…"
 
-#: calendar/qml/Main.qml:302
+#: calendar/qml/Main.qml:299
 #, kde-format
 msgctxt "@title"
 msgid "Month"
 msgstr "Měsíc"
 
-#: calendar/qml/Main.qml:305
+#: calendar/qml/Main.qml:302
 #, kde-format
 msgctxt "@title"
 msgid "Week"
 msgstr "Týden"
 
-#: calendar/qml/Main.qml:308
+#: calendar/qml/Main.qml:305
 #, kde-format
 msgctxt "@title"
 msgid "Work Week"
 msgstr "Pracovní týden"
 
-#: calendar/qml/Main.qml:311
+#: calendar/qml/Main.qml:308
 #, kde-format
 msgctxt "@title"
 msgid "3 Days"
 msgstr "3 dny"
 
-#: calendar/qml/Main.qml:314
+#: calendar/qml/Main.qml:311
 #, kde-format
 msgctxt "@title"
 msgid "Day"
 msgstr "Den"
 
-#: calendar/qml/Main.qml:317
+#: calendar/qml/Main.qml:314
 #, kde-format
 msgctxt "@title"
 msgid "Schedule"
 msgstr "Naplánovat"
 
-#: calendar/qml/Main.qml:320
+#: calendar/qml/Main.qml:317
 #, kde-format
 msgctxt "@title"
 msgid "Tasks"
@@ -1837,73 +1838,67 @@ msgstr "Přidat úkol"
 msgid "Holidays"
 msgstr "Svátky"
 
-#: calendar/qml/Menus/CalendarItemMenu.qml:55
-#, kde-format
-msgctxt "@action:inmenu"
-msgid "Display Events"
-msgstr "Zobrazit události"
-
-#: calendar/qml/Menus/CalendarItemMenu.qml:62
+#: calendar/qml/Menus/CalendarItemMenu.qml:54
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Edit Calendar…"
 msgstr "Upravit kalendář…"
 
-#: calendar/qml/Menus/CalendarItemMenu.qml:66
+#: calendar/qml/Menus/CalendarItemMenu.qml:58
 #, kde-format
 msgctxt "@title"
 msgid "Edit Calendar"
 msgstr "Upravit kalendář"
 
-#: calendar/qml/Menus/CalendarItemMenu.qml:75
+#: calendar/qml/Menus/CalendarItemMenu.qml:67
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Update Calendar"
 msgstr "Aktualizovat kalendář"
 
-#: calendar/qml/Menus/CalendarItemMenu.qml:82
+#: calendar/qml/Menus/CalendarItemMenu.qml:74
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Delete Calendar"
 msgstr "Smazat kalendář"
 
-#: calendar/qml/Menus/CalendarItemMenu.qml:108
+#: calendar/qml/Menus/CalendarItemMenu.qml:100
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Calendar source settings…"
 msgstr "Nastavení zdroje kalendáře…"
 
-#: calendar/qml/Menus/CalendarItemMenu.qml:115
+#: calendar/qml/Menus/CalendarItemMenu.qml:107
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Update calendar source"
 msgstr "Aktualizovat zdroj kalendáře"
 
-#: calendar/qml/Menus/CalendarItemMenu.qml:122
+#: calendar/qml/Menus/CalendarItemMenu.qml:114
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Delete calendar source"
 msgstr "Smazat zdroj kalendáře"
 
-#: calendar/qml/Menus/CalendarItemMenu.qml:134
+#: calendar/qml/Menus/CalendarItemMenu.qml:126
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Show all"
 msgstr "Zobrazit vše"
 
-#: calendar/qml/Menus/CalendarItemMenu.qml:141
+#: calendar/qml/Menus/CalendarItemMenu.qml:133
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Hide all"
 msgstr "Skrýt vše"
 
-#: calendar/qml/Menus/CalendarItemMenu.qml:147
+#: calendar/qml/Menus/CalendarItemMenu.qml:139
 #, kde-format
 msgctxt "@action:button"
 msgid "Set calendar color…"
 msgstr "Nastavit barvu kalendáře…"
 
-#: calendar/qml/Menus/CalendarItemMenu.qml:151
+#: calendar/qml/Menus/CalendarItemMenu.qml:143
 #, kde-format
 msgctxt "@title:window"
 msgid "Choose Calendar Color"
@@ -1932,7 +1927,7 @@ msgstr "Přejít"
 #: calendar/qml/Menus/GlobalMenuBar.qml:168 calendar/qml/Menus/MenuBar.qml:136
 #: contacts/qml/GlobalMenuBar.qml:45 contacts/qml/MenuBar.qml:40
 #: mail/qml/app/GlobalMenuBar.qml:33 mail/qml/app/MenuBar.qml:29
-#: mail/qml/FolderView.qml:86
+#: mail/qml/FolderView.qml:115
 #, kde-format
 msgctxt "@action:menu"
 msgid "Create"
@@ -2920,7 +2915,7 @@ msgstr[1] "%1 roky"
 msgstr[2] "%1 let"
 
 #: contacts/qml/ContactView.qml:29 contacts/qml/private/ContactsPage.qml:22
-#: contacts/qml/Sidebar.qml:149 launcher/Main.qml:53
+#: contacts/qml/Sidebar.qml:160 launcher/Main.qml:53
 #, kde-format
 msgid "Contacts"
 msgstr "Kontakty"
@@ -3011,13 +3006,13 @@ msgstr "Exportovat kontakty"
 msgid "vCard files (*.vcf)"
 msgstr "Soubory vCard (*.vcf)"
 
-#: contacts/qml/ContactView.qml:201 mail/qml/FolderView.qml:206
+#: contacts/qml/ContactView.qml:201 mail/qml/FolderView.qml:235
 #, kde-format
 msgctxt "@title:dialog"
 msgid "Move Selection To:"
 msgstr "Přesunout výběr do:"
 
-#: contacts/qml/ContactView.qml:218 mail/qml/FolderView.qml:223
+#: contacts/qml/ContactView.qml:218 mail/qml/FolderView.qml:252
 #, kde-format
 msgctxt "@title:dialog"
 msgid "Copy Selection To:"
@@ -4067,7 +4062,7 @@ msgstr "Knihy adres"
 msgid "Add New Address Book Source…"
 msgstr "Přidat nový zdroj knihy adres…"
 
-#: contacts/qml/Sidebar.qml:122
+#: contacts/qml/Sidebar.qml:130
 #, kde-format
 msgctxt "@action:button Show contacts with birthdays"
 msgid "Birthdays"
@@ -4445,25 +4440,25 @@ msgstr "Otevřít soubor"
 msgid "Choose file"
 msgstr "Vyberte soubor"
 
-#: mail/qml/FolderView.qml:34
+#: mail/qml/FolderView.qml:63
 #, kde-format
 msgctxt "@title"
 msgid "Search: %1"
 msgstr "Hledat: %1"
 
-#: mail/qml/FolderView.qml:94
+#: mail/qml/FolderView.qml:123
 #, kde-format
 msgctxt "@action"
 msgid "Thread Messages"
 msgstr "Zprávy ve vlákně"
 
-#: mail/qml/FolderView.qml:95
+#: mail/qml/FolderView.qml:124
 #, kde-format
 msgctxt "@tooltip"
 msgid "Toggle threaded message view"
 msgstr "Přepnout na zobrazení zpráv ve vlákně"
 
-#: mail/qml/FolderView.qml:137
+#: mail/qml/FolderView.qml:166
 #, kde-format
 msgctxt "Number of selected emails"
 msgid "%1 selected"
@@ -4472,45 +4467,45 @@ msgstr[0] "%1 vybraný"
 msgstr[1] "%1 vybraní"
 msgstr[2] "%1 vybraných"
 
-#: mail/qml/FolderView.qml:183
+#: mail/qml/FolderView.qml:212
 #, kde-format
 msgid "Save Message - Merkuro Mail"
 msgstr "Uložit zprávu – Merkuro Mail"
 
-#: mail/qml/FolderView.qml:184
+#: mail/qml/FolderView.qml:213
 #, kde-format
 msgid "Email messages (*.mbox)"
 msgstr "E-mailové zprávy (*.mbox)"
 
-#: mail/qml/FolderView.qml:252
+#: mail/qml/FolderView.qml:281
 #, kde-format
 msgctxt "@title:dialog"
 msgid "Reschedule Message"
 msgstr "Znovu naplánovat zprávu"
 
-#: mail/qml/FolderView.qml:260 mail/qml/MailComposer.qml:260
+#: mail/qml/FolderView.qml:289 mail/qml/MailComposer.qml:260
 #, kde-format
 msgctxt "@label"
 msgid "Send Date and Time"
 msgstr "Datum a čas odeslání"
 
-#: mail/qml/FolderView.qml:269
+#: mail/qml/FolderView.qml:298
 #, kde-format
 msgctxt "@action:menu"
 msgid "Mark Message"
 msgstr "Označit zprávu"
 
-#: mail/qml/FolderView.qml:335
+#: mail/qml/FolderView.qml:364
 #, kde-format
 msgid "No mailbox selected"
 msgstr "Není vybrána žádná poštovní schránka"
 
-#: mail/qml/FolderView.qml:336
+#: mail/qml/FolderView.qml:365
 #, kde-format
 msgid "Select a mailbox from the sidebar."
 msgstr "Vyberte poštovní schránku z postranního panelu."
 
-#: mail/qml/FolderView.qml:343
+#: mail/qml/FolderView.qml:372
 #, kde-format
 msgid "Mailbox is empty"
 msgstr "Schránka je prázdná"
@@ -4806,6 +4801,10 @@ msgctxt ""
 "etc.)"
 msgid "Select the account type"
 msgstr "Vyberte typ účtu"
+
+#~ msgctxt "@action:inmenu"
+#~ msgid "Display Events"
+#~ msgstr "Zobrazit události"
 
 #~ msgctxt ""
 #~ "A date format, adapt formatting to locale conventions (see https://doc.qt."

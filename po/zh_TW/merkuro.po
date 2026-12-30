@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kalendar\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-29 02:59+0000\n"
+"POT-Creation-Date: 2026-12-30 03:51+0000\n"
 "PO-Revision-Date: 2026-12-15 19:33+0900\n"
 "Last-Translator: Kisaragi Hiu <mail@kisaragi-hiu.com>\n"
 "Language-Team: Traditional Chinese <zh-l10n@lists.slat.org>\n"
@@ -744,22 +744,22 @@ msgstr "展開側邊欄"
 msgid "Collapse Main Drawer"
 msgstr "收起側邊欄"
 
-#: calendar/qml/Controls/TitleDateButton.qml:31
-#: calendar/qml/Controls/TitleDateButton.qml:36
+#: calendar/qml/Controls/TitleDateButton.qml:33
+#: calendar/qml/Controls/TitleDateButton.qml:38
 #: calendar/qml/MainViews/SchedulePage.qml:277
 #, kde-format
 msgctxt "%1 is month name, %2 is year"
 msgid "<b>%1</b> %2"
 msgstr "%2 年 <b>%1</b>"
 
-#: calendar/qml/Controls/TitleDateButton.qml:39
+#: calendar/qml/Controls/TitleDateButton.qml:41
 #, kde-format
 msgctxt ""
 "%1 is the month and year of the range start, %2 is the same for range end"
 msgid "%1 – %2"
 msgstr "%1 – %2"
 
-#: calendar/qml/Controls/TitleDateButton.qml:41
+#: calendar/qml/Controls/TitleDateButton.qml:43
 #, kde-format
 msgctxt "%1 is month of range start, %2 is month + year of range end"
 msgid "<b>%1</b> – %2"
@@ -843,7 +843,7 @@ msgstr "您將無法復原這個動作"
 
 #: calendar/qml/Dialogs/DeleteCalendarDialog.qml:63
 #: calendar/qml/Dialogs/DeleteIncidenceDialog.qml:122
-#: calendar/qml/Dialogs/RecurringIncidenceChangePage.qml:86
+#: calendar/qml/Dialogs/RecurringIncidenceChangePage.qml:87
 #: mail/qml/actions/DeleteFolderAction.qml:36
 #: mail/qml/actions/NewFolderAction.qml:35 mail/qml/ProgressStatusBar.qml:118
 #, kde-format
@@ -1289,12 +1289,12 @@ msgctxt "@title:group"
 msgid "Note"
 msgstr "備註"
 
-#: calendar/qml/Dialogs/RecurringIncidenceChangePage.qml:29
+#: calendar/qml/Dialogs/RecurringIncidenceChangePage.qml:30
 #, kde-format
 msgid "Change incidence date"
 msgstr "變更事件日期"
 
-#: calendar/qml/Dialogs/RecurringIncidenceChangePage.qml:47
+#: calendar/qml/Dialogs/RecurringIncidenceChangePage.qml:48
 #, kde-format
 msgid ""
 "The item you are trying to change is a recurring item. Should the changes be "
@@ -1304,17 +1304,17 @@ msgstr ""
 "您試圖變更的項目是一個重複項目。您要將此變更套用到這個事件，套用到它和未來的"
 "重複事件，還是套用到所有重複事件？"
 
-#: calendar/qml/Dialogs/RecurringIncidenceChangePage.qml:62
+#: calendar/qml/Dialogs/RecurringIncidenceChangePage.qml:63
 #, kde-format
 msgid "Only This Item"
 msgstr "只對此項目"
 
-#: calendar/qml/Dialogs/RecurringIncidenceChangePage.qml:70
+#: calendar/qml/Dialogs/RecurringIncidenceChangePage.qml:71
 #, kde-format
 msgid "Also Future Items"
 msgstr "此項目和未來項目"
 
-#: calendar/qml/Dialogs/RecurringIncidenceChangePage.qml:78
+#: calendar/qml/Dialogs/RecurringIncidenceChangePage.qml:79
 #, kde-format
 msgid "All Occurrences"
 msgstr "所有事件"
@@ -1557,61 +1557,61 @@ msgstr "移除"
 msgid "Return to Location"
 msgstr "回到位置"
 
-#: calendar/qml/Main.qml:282
+#: calendar/qml/Main.qml:279
 #, kde-format
 msgctxt "@action:button"
 msgid "Create"
 msgstr "建立"
 
-#: calendar/qml/Main.qml:287
+#: calendar/qml/Main.qml:284
 #, kde-format
 msgctxt "@action:button"
 msgid "New Event…"
 msgstr "新活動…"
 
-#: calendar/qml/Main.qml:293
+#: calendar/qml/Main.qml:290
 #, kde-format
 msgctxt "@action:button"
 msgid "New Task…"
 msgstr "新工作…"
 
-#: calendar/qml/Main.qml:302
+#: calendar/qml/Main.qml:299
 #, kde-format
 msgctxt "@title"
 msgid "Month"
 msgstr "月"
 
-#: calendar/qml/Main.qml:305
+#: calendar/qml/Main.qml:302
 #, kde-format
 msgctxt "@title"
 msgid "Week"
 msgstr "週"
 
-#: calendar/qml/Main.qml:308
+#: calendar/qml/Main.qml:305
 #, kde-format
 msgctxt "@title"
 msgid "Work Week"
 msgstr "工作週"
 
-#: calendar/qml/Main.qml:311
+#: calendar/qml/Main.qml:308
 #, kde-format
 msgctxt "@title"
 msgid "3 Days"
 msgstr "3 天"
 
-#: calendar/qml/Main.qml:314
+#: calendar/qml/Main.qml:311
 #, kde-format
 msgctxt "@title"
 msgid "Day"
 msgstr "單日"
 
-#: calendar/qml/Main.qml:317
+#: calendar/qml/Main.qml:314
 #, kde-format
 msgctxt "@title"
 msgid "Schedule"
 msgstr "行程"
 
-#: calendar/qml/Main.qml:320
+#: calendar/qml/Main.qml:317
 #, kde-format
 msgctxt "@title"
 msgid "Tasks"
@@ -1815,73 +1815,67 @@ msgstr "新增工作"
 msgid "Holidays"
 msgstr "假日"
 
-#: calendar/qml/Menus/CalendarItemMenu.qml:55
-#, kde-format
-msgctxt "@action:inmenu"
-msgid "Display Events"
-msgstr "顯示活動"
-
-#: calendar/qml/Menus/CalendarItemMenu.qml:62
+#: calendar/qml/Menus/CalendarItemMenu.qml:54
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Edit Calendar…"
 msgstr "編輯行事曆…"
 
-#: calendar/qml/Menus/CalendarItemMenu.qml:66
+#: calendar/qml/Menus/CalendarItemMenu.qml:58
 #, kde-format
 msgctxt "@title"
 msgid "Edit Calendar"
 msgstr "編輯行事曆"
 
-#: calendar/qml/Menus/CalendarItemMenu.qml:75
+#: calendar/qml/Menus/CalendarItemMenu.qml:67
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Update Calendar"
 msgstr "更新行事曆"
 
-#: calendar/qml/Menus/CalendarItemMenu.qml:82
+#: calendar/qml/Menus/CalendarItemMenu.qml:74
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Delete Calendar"
 msgstr "刪除行事曆"
 
-#: calendar/qml/Menus/CalendarItemMenu.qml:108
+#: calendar/qml/Menus/CalendarItemMenu.qml:100
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Calendar source settings…"
 msgstr "行事曆來源設定…"
 
-#: calendar/qml/Menus/CalendarItemMenu.qml:115
+#: calendar/qml/Menus/CalendarItemMenu.qml:107
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Update calendar source"
 msgstr "更新行事曆來源"
 
-#: calendar/qml/Menus/CalendarItemMenu.qml:122
+#: calendar/qml/Menus/CalendarItemMenu.qml:114
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Delete calendar source"
 msgstr "刪除行事曆來源"
 
-#: calendar/qml/Menus/CalendarItemMenu.qml:134
+#: calendar/qml/Menus/CalendarItemMenu.qml:126
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Show all"
 msgstr "顯示全部"
 
-#: calendar/qml/Menus/CalendarItemMenu.qml:141
+#: calendar/qml/Menus/CalendarItemMenu.qml:133
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Hide all"
 msgstr "隱藏全部"
 
-#: calendar/qml/Menus/CalendarItemMenu.qml:147
+#: calendar/qml/Menus/CalendarItemMenu.qml:139
 #, kde-format
 msgctxt "@action:button"
 msgid "Set calendar color…"
 msgstr "設定行事曆顏色…"
 
-#: calendar/qml/Menus/CalendarItemMenu.qml:151
+#: calendar/qml/Menus/CalendarItemMenu.qml:143
 #, kde-format
 msgctxt "@title:window"
 msgid "Choose Calendar Color"
@@ -1910,7 +1904,7 @@ msgstr "跳至"
 #: calendar/qml/Menus/GlobalMenuBar.qml:168 calendar/qml/Menus/MenuBar.qml:136
 #: contacts/qml/GlobalMenuBar.qml:45 contacts/qml/MenuBar.qml:40
 #: mail/qml/app/GlobalMenuBar.qml:33 mail/qml/app/MenuBar.qml:29
-#: mail/qml/FolderView.qml:86
+#: mail/qml/FolderView.qml:115
 #, kde-format
 msgctxt "@action:menu"
 msgid "Create"
@@ -2870,7 +2864,7 @@ msgid_plural "%1 years"
 msgstr[0] "%1 歲"
 
 #: contacts/qml/ContactView.qml:29 contacts/qml/private/ContactsPage.qml:22
-#: contacts/qml/Sidebar.qml:149 launcher/Main.qml:53
+#: contacts/qml/Sidebar.qml:160 launcher/Main.qml:53
 #, kde-format
 msgid "Contacts"
 msgstr "聯絡人"
@@ -2955,13 +2949,13 @@ msgstr "匯出聯絡人"
 msgid "vCard files (*.vcf)"
 msgstr "vCard 檔案 (*.vcf)"
 
-#: contacts/qml/ContactView.qml:201 mail/qml/FolderView.qml:206
+#: contacts/qml/ContactView.qml:201 mail/qml/FolderView.qml:235
 #, kde-format
 msgctxt "@title:dialog"
 msgid "Move Selection To:"
 msgstr "將所選移動到："
 
-#: contacts/qml/ContactView.qml:218 mail/qml/FolderView.qml:223
+#: contacts/qml/ContactView.qml:218 mail/qml/FolderView.qml:252
 #, kde-format
 msgctxt "@title:dialog"
 msgid "Copy Selection To:"
@@ -4000,7 +3994,7 @@ msgstr "通訊錄"
 msgid "Add New Address Book Source…"
 msgstr "新增通訊錄來源…"
 
-#: contacts/qml/Sidebar.qml:122
+#: contacts/qml/Sidebar.qml:130
 #, kde-format
 msgctxt "@action:button Show contacts with birthdays"
 msgid "Birthdays"
@@ -4372,70 +4366,70 @@ msgstr "開啟檔案"
 msgid "Choose file"
 msgstr "選擇檔案…"
 
-#: mail/qml/FolderView.qml:34
+#: mail/qml/FolderView.qml:63
 #, kde-format
 msgctxt "@title"
 msgid "Search: %1"
 msgstr "搜尋：%1"
 
-#: mail/qml/FolderView.qml:94
+#: mail/qml/FolderView.qml:123
 #, kde-format
 msgctxt "@action"
 msgid "Thread Messages"
 msgstr "信件對話串"
 
-#: mail/qml/FolderView.qml:95
+#: mail/qml/FolderView.qml:124
 #, kde-format
 msgctxt "@tooltip"
 msgid "Toggle threaded message view"
 msgstr "切換信件對話串檢視"
 
-#: mail/qml/FolderView.qml:137
+#: mail/qml/FolderView.qml:166
 #, kde-format
 msgctxt "Number of selected emails"
 msgid "%1 selected"
 msgid_plural "%1 selected"
 msgstr[0] "選取 %1 個"
 
-#: mail/qml/FolderView.qml:183
+#: mail/qml/FolderView.qml:212
 #, kde-format
 msgid "Save Message - Merkuro Mail"
 msgstr "儲存信件 - Merkuro 郵件"
 
-#: mail/qml/FolderView.qml:184
+#: mail/qml/FolderView.qml:213
 #, kde-format
 msgid "Email messages (*.mbox)"
 msgstr "郵件訊息 (*.mbox)"
 
-#: mail/qml/FolderView.qml:252
+#: mail/qml/FolderView.qml:281
 #, kde-format
 msgctxt "@title:dialog"
 msgid "Reschedule Message"
 msgstr "重新安排信件時間"
 
-#: mail/qml/FolderView.qml:260 mail/qml/MailComposer.qml:260
+#: mail/qml/FolderView.qml:289 mail/qml/MailComposer.qml:260
 #, kde-format
 msgctxt "@label"
 msgid "Send Date and Time"
 msgstr "傳送日期與時間"
 
-#: mail/qml/FolderView.qml:269
+#: mail/qml/FolderView.qml:298
 #, kde-format
 msgctxt "@action:menu"
 msgid "Mark Message"
 msgstr "標記信件"
 
-#: mail/qml/FolderView.qml:335
+#: mail/qml/FolderView.qml:364
 #, kde-format
 msgid "No mailbox selected"
 msgstr "未選取信箱"
 
-#: mail/qml/FolderView.qml:336
+#: mail/qml/FolderView.qml:365
 #, kde-format
 msgid "Select a mailbox from the sidebar."
 msgstr "請從側邊欄裡選取一個郵件。"
 
-#: mail/qml/FolderView.qml:343
+#: mail/qml/FolderView.qml:372
 #, kde-format
 msgid "Mailbox is empty"
 msgstr "信箱是空的"
@@ -4729,6 +4723,10 @@ msgctxt ""
 "etc.)"
 msgid "Select the account type"
 msgstr "選取帳號類型"
+
+#~ msgctxt "@action:inmenu"
+#~ msgid "Display Events"
+#~ msgstr "顯示活動"
 
 #~ msgctxt ""
 #~ "A date format, adapt formatting to locale conventions (see https://doc.qt."
