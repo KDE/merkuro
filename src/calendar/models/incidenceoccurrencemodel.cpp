@@ -15,6 +15,8 @@
 #include <KLocalizedString>
 #include <KSharedConfig>
 
+#include <QSet>
+
 #include <algorithm>
 #include <utility>
 using namespace Qt::Literals::StringLiterals;
@@ -297,20 +299,48 @@ void IncidenceOccurrenceModel::updateOccurrences(const QList<Occurrence> &occurr
     }
 }
 
+// Copies of a meeting often list different attendees, or none, so only two lists
+// without anyone in common tell events apart.
+static bool haveOnlyDifferentPeople(const KCalendarCore::Incidence::Ptr &a, const KCalendarCore::Incidence::Ptr &b)
+{
+    const auto people = [](const KCalendarCore::Incidence::Ptr &incidence) {
+        QSet<QString> emails;
+        const auto attendees = incidence->attendees();
+        for (const auto &attendee : attendees) {
+            emails.insert(attendee.email().toLower());
+        }
+        emails.remove(QString());
+        // Some servers list the organizer as an attendee, others don't
+        if (!emails.isEmpty()) {
+            emails.insert(incidence->organizer().email().toLower());
+            emails.remove(QString());
+        }
+        return emails;
+    };
+    const auto peopleA = people(a);
+    const auto peopleB = people(b);
+    return !peopleA.isEmpty() && !peopleB.isEmpty() && !peopleA.intersects(peopleB);
+}
+
 // Copies of an event share its scheduling ID (the iTIP UID); their internal UIDs differ.
+// Events added to each calendar separately don't, so the same title and times count too.
 // Only events from different calendars are merged. The main copy is a writable one if
 // there is one, and the row stays where its earliest copy was.
 QList<IncidenceOccurrenceModel::Occurrence> IncidenceOccurrenceModel::mergeOccurrences(const QList<Occurrence> &occurrences)
 {
-    const auto keyFor = [](const Occurrence &occurrence) -> QString {
-        // All-day events compare by date, whatever their time zone
-        const auto point = [&occurrence](const QDateTime &dateTime) {
-            if (!dateTime.isValid()) {
-                return QString();
-            }
-            return occurrence.allDay ? dateTime.date().toString(Qt::ISODate) : QString::number(dateTime.toMSecsSinceEpoch());
-        };
-        return QStringList{occurrence.incidence->schedulingID(), point(occurrence.recurrenceId), point(occurrence.start)}.join(QChar(0x1f));
+    // All-day events compare by date, whatever their time zone
+    const auto point = [](const Occurrence &occurrence, const QDateTime &dateTime) {
+        if (!dateTime.isValid()) {
+            return QString();
+        }
+        return occurrence.allDay ? dateTime.date().toString(Qt::ISODate) : QString::number(dateTime.toMSecsSinceEpoch());
+    };
+    const auto keyFor = [&point](const Occurrence &occurrence) {
+        return QStringList{occurrence.incidence->schedulingID(), point(occurrence, occurrence.recurrenceId), point(occurrence, occurrence.start)}.join(
+            QChar(0x1f));
+    };
+    const auto contentKeyFor = [&point](const Occurrence &occurrence, const QString &title) {
+        return QStringList{title, point(occurrence, occurrence.start), point(occurrence, occurrence.end)}.join(QChar(0x1f));
     };
 
     QList<QList<qsizetype>> groups; // indices into occurrences
@@ -338,28 +368,65 @@ QList<IncidenceOccurrenceModel::Occurrence> IncidenceOccurrenceModel::mergeOccur
         }
     }
 
-    if (groups.size() == occurrences.size()) {
+    const auto mainCopyFirst = [&occurrences](qsizetype a, qsizetype b) {
+        const auto &occurrenceA = occurrences.at(a);
+        const auto &occurrenceB = occurrences.at(b);
+        const bool readOnlyA = occurrenceA.incidence->isReadOnly();
+        const bool readOnlyB = occurrenceB.incidence->isReadOnly();
+        if (readOnlyA != readOnlyB) {
+            return !readOnlyA;
+        }
+        return occurrenceA.collectionId < occurrenceB.collectionId;
+    };
+
+    // Only now, so that a copy with the same scheduling ID is preferred over a lookalike
+    QList<QList<qsizetype>> contentGroups;
+    QHash<QString, QList<qsizetype>> contentGroupsByKey; // key -> indices into contentGroups
+    for (const auto &group : std::as_const(groups)) {
+        // Copies can have different titles, compare the one that is shown
+        const auto &occurrence = occurrences.at(*std::min_element(group.cbegin(), group.cend(), mainCopyFirst));
+        const auto title = occurrence.incidence->summary().simplified().toCaseFolded();
+        if (occurrence.incidence->type() != KCalendarCore::IncidenceBase::TypeEvent || title.isEmpty()) {
+            contentGroups.append(group);
+            continue;
+        }
+
+        // The same scheduling ID here means another occurrence of the same series
+        const auto conflicts = [&occurrences](qsizetype a, qsizetype b) {
+            return occurrences.at(a).collectionId == occurrences.at(b).collectionId
+                || occurrences.at(a).incidence->schedulingID() == occurrences.at(b).incidence->schedulingID()
+                || haveOnlyDifferentPeople(occurrences.at(a).incidence, occurrences.at(b).incidence);
+        };
+        auto &candidateGroups = contentGroupsByKey[contentKeyFor(occurrence, title)];
+        const auto target = std::find_if(candidateGroups.cbegin(), candidateGroups.cend(), [&](qsizetype groupIndex) {
+            const auto &members = contentGroups.at(groupIndex);
+            return std::none_of(members.cbegin(), members.cend(), [&](qsizetype member) {
+                return std::any_of(group.cbegin(), group.cend(), [&](qsizetype other) {
+                    return conflicts(member, other);
+                });
+            });
+        });
+        if (target == candidateGroups.cend()) {
+            candidateGroups.append(contentGroups.size());
+            contentGroups.append(group);
+        } else {
+            contentGroups[*target].append(group);
+        }
+    }
+
+    if (contentGroups.size() == occurrences.size()) {
         return occurrences; // Nothing to merge
     }
 
     QList<Occurrence> merged;
-    merged.reserve(groups.size());
-    for (auto members : std::as_const(groups)) {
+    merged.reserve(contentGroups.size());
+    for (auto members : std::as_const(contentGroups)) {
         if (members.size() == 1) {
             merged.append(occurrences.at(members.first()));
             continue;
         }
 
-        std::stable_sort(members.begin(), members.end(), [&occurrences](qsizetype a, qsizetype b) {
-            const auto &occurrenceA = occurrences.at(a);
-            const auto &occurrenceB = occurrences.at(b);
-            const bool readOnlyA = occurrenceA.incidence->isReadOnly();
-            const bool readOnlyB = occurrenceB.incidence->isReadOnly();
-            if (readOnlyA != readOnlyB) {
-                return !readOnlyA;
-            }
-            return occurrenceA.collectionId < occurrenceB.collectionId;
-        });
+        std::stable_sort(members.begin(), members.end(), mainCopyFirst);
 
         auto primary = occurrences.at(members.first());
         primary.collectionIds.clear();

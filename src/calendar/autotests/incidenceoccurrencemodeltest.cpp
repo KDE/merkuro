@@ -655,11 +655,110 @@ private Q_SLOTS:
         QVERIFY(merged.at(0).calendarColors.isEmpty());
     }
 
-    void testMergeKeepsOtherSchedulingIdsApart()
+    void testMergeSameContent_data()
     {
-        // Unrelated events with the same title and time
-        const QList<IncidenceOccurrenceModel::Occurrence> input{copyOf(u"a"_s, u"lunch-a"_s, 10), copyOf(u"b"_s, u"lunch-b"_s, 20)};
-        QCOMPARE(uids(IncidenceOccurrenceModel::mergeOccurrences(input)), (QStringList{u"a"_s, u"b"_s}));
+        QTest::addColumn<QString>("titleA");
+        QTest::addColumn<QString>("titleB");
+        QTest::addColumn<int>("startHour");
+        QTest::addColumn<int>("endHour");
+        QTest::addColumn<qint64>("collectionId");
+        QTest::addColumn<int>("rows");
+
+        const auto title = u"Team lunch"_s;
+        QTest::newRow("same title and times") << title << title << 10 << 11 << qint64{20} << 1;
+        QTest::newRow("case and spaces") << title << u" team  Lunch"_s << 10 << 11 << qint64{20} << 1;
+        QTest::newRow("other title") << title << u"Team dinner"_s << 10 << 11 << qint64{20} << 2;
+        QTest::newRow("no title") << QString() << QString() << 10 << 11 << qint64{20} << 2;
+        QTest::newRow("other start") << title << title << 9 << 11 << qint64{20} << 2;
+        QTest::newRow("other end") << title << title << 10 << 12 << qint64{20} << 2;
+        QTest::newRow("same calendar") << title << title << 10 << 11 << qint64{10} << 2;
+    }
+
+    void testMergeSameContent()
+    {
+        QFETCH(const QString, titleA);
+        QFETCH(const QString, titleB);
+        QFETCH(const int, startHour);
+        QFETCH(const int, endHour);
+        QFETCH(const qint64, collectionId);
+        QFETCH(const int, rows);
+
+        const auto a = copyOf(u"a"_s, u"a"_s, 10);
+        a.incidence->setSummary(titleA);
+        const auto b = copyOf(u"b"_s, u"b"_s, collectionId, Qt::blue, startHour, endHour);
+        b.incidence->setSummary(titleB);
+        QCOMPARE(IncidenceOccurrenceModel::mergeOccurrences({a, b}).size(), rows);
+        QCOMPARE(IncidenceOccurrenceModel::mergeOccurrences({b, a}).size(), rows);
+    }
+
+    void testMergeComparesAttendees_data()
+    {
+        QTest::addColumn<QStringList>("attendees");
+        QTest::addColumn<QString>("organizer");
+        QTest::addColumn<int>("rows");
+
+        QTest::newRow("none") << QStringList{} << QString() << 1;
+        QTest::newRow("none but an organizer") << QStringList{} << u"eve@example.org"_s << 1;
+        QTest::newRow("no address") << QStringList{QString()} << u"eve@example.org"_s << 1;
+        QTest::newRow("some in common") << QStringList{u"Bob@example.org"_s, u"eve@example.org"_s} << QString() << 1;
+        QTest::newRow("organizer in common") << QStringList{u"eve@example.org"_s} << u"bob@example.org"_s << 1;
+        QTest::newRow("nobody in common") << QStringList{u"eve@example.org"_s} << QString() << 2;
+    }
+
+    void testMergeComparesAttendees()
+    {
+        QFETCH(const QStringList, attendees);
+        QFETCH(const QString, organizer);
+        QFETCH(const int, rows);
+
+        const auto a = copyOf(u"a"_s, u"a"_s, 10);
+        a.incidence->addAttendee(KCalendarCore::Attendee(QString(), u"alice@example.org"_s));
+        a.incidence->addAttendee(KCalendarCore::Attendee(QString(), u"bob@example.org"_s));
+        const auto b = copyOf(u"b"_s, u"b"_s, 20);
+        for (const auto &email : attendees) {
+            // Named, as an attendee without name and address is not kept
+            b.incidence->addAttendee(KCalendarCore::Attendee(u"Name"_s, email));
+        }
+        QCOMPARE(b.incidence->attendees().size(), attendees.size());
+        b.incidence->setOrganizer(KCalendarCore::Person(QString(), organizer));
+        QCOMPARE(IncidenceOccurrenceModel::mergeOccurrences({a, b}).size(), rows);
+        QCOMPARE(IncidenceOccurrenceModel::mergeOccurrences({b, a}).size(), rows);
+    }
+
+    void testMergePrefersSchedulingIdOverContent()
+    {
+        // The lookalike comes first, but the copy of the invitation is the better match
+        const QList<IncidenceOccurrenceModel::Occurrence> input{
+            copyOf(u"lookalike"_s, u"other"_s, 10),
+            copyOf(u"copy 20"_s, u"shared"_s, 20),
+            copyOf(u"copy 10"_s, u"shared"_s, 10),
+        };
+        const auto merged = IncidenceOccurrenceModel::mergeOccurrences(input);
+        QCOMPARE(uids(merged), (QStringList{u"lookalike"_s, u"copy 10"_s}));
+        QCOMPARE(merged.at(1).collectionIds, (QList<qint64>{10, 20}));
+    }
+
+    void testMergeComparesTitleOfMainCopy()
+    {
+        // The copy in calendar 20 still has the old title, which another event has too
+        const auto main = copyOf(u"main"_s, u"shared"_s, 10);
+        main.incidence->setSummary(u"New title"_s);
+        const auto outdated = copyOf(u"outdated"_s, u"shared"_s, 20);
+        const auto other = copyOf(u"other"_s, u"other"_s, 30);
+        QCOMPARE(uids(IncidenceOccurrenceModel::mergeOccurrences({main, outdated, other})), (QStringList{u"main"_s, u"other"_s}));
+        QCOMPARE(uids(IncidenceOccurrenceModel::mergeOccurrences({outdated, main, other})), (QStringList{u"main"_s, u"other"_s}));
+    }
+
+    void testMergeKeepsMovedOccurrenceApart()
+    {
+        // Calendar 10 moved Monday's occurrence onto Tuesday's slot and has no Tuesday
+        const QDateTime monday(QDate(2040, 1, 2), QTime(10, 0));
+        const QDateTime tuesday(QDate(2040, 1, 3), QTime(10, 0));
+        auto moved = copyOf(u"moved"_s, u"weekly"_s, 10);
+        moved.recurrenceId = monday;
+        auto regular = copyOf(u"regular"_s, u"weekly"_s, 20);
+        regular.recurrenceId = tuesday;
+        QCOMPARE(IncidenceOccurrenceModel::mergeOccurrences({moved, regular}).size(), 2);
     }
 
     void testMergeKeepsOtherOccurrencesApart()
