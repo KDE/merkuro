@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: merkuro\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-28 01:06+0000\n"
+"POT-Creation-Date: 2026-12-30 01:13+0000\n"
 "PO-Revision-Date: 2026-11-21 19:50+0100\n"
 "Last-Translator: Josep M. Ferrer <txemaq@gmail.com>\n"
 "Language-Team: Catalan <kde-i18n-ca@kde.org>\n"
@@ -21,7 +21,7 @@ msgstr ""
 "X-Generator: Lokalize 25.04.0\n"
 
 #: calendar/calendarapplication.cpp:25 calendar/calendarapplication.cpp:31
-#: calendar/qml/MainViews/TodoView.qml:66
+#: calendar/qml/MainViews/TodoView.qml:68
 #, kde-format
 msgid "Sort"
 msgstr "Ordena"
@@ -78,7 +78,7 @@ msgid "Ctrl+4"
 msgstr "Ctrl+4"
 
 #: calendar/calendarapplication.cpp:132
-#: calendar/qml/Settings/ViewSettingsPage.qml:221
+#: calendar/qml/Settings/ViewSettingsPage.qml:247
 #, kde-format
 msgid "Schedule View"
 msgstr "Vista de la planificació"
@@ -89,7 +89,7 @@ msgid "Ctrl+5"
 msgstr "Ctrl+5"
 
 #: calendar/calendarapplication.cpp:148
-#: calendar/qml/Settings/ViewSettingsPage.qml:164
+#: calendar/qml/Settings/ViewSettingsPage.qml:190
 #, kde-format
 msgid "Month View"
 msgstr "Vista mensual"
@@ -297,7 +297,7 @@ msgstr "S'ha produït un error: %1"
 
 #: calendar/incidencewrapper.cpp:207
 #: calendar/models/incidenceoccurrencemodel.cpp:460
-#: calendar/models/todosortfilterproxymodel.cpp:138
+#: calendar/models/todosortfilterproxymodel.cpp:144
 #, kde-format
 msgid "Task"
 msgstr "Tasca"
@@ -346,39 +346,39 @@ msgctxt "@item:inlistbox"
 msgid "Default from locale"
 msgstr "Predeterminat de la configuració regional"
 
-#: calendar/models/todosortfilterproxymodel.cpp:150
+#: calendar/models/todosortfilterproxymodel.cpp:156
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:1084
 #, kde-format
 msgctxt "List separator"
 msgid ", "
 msgstr ", "
 
-#: calendar/models/todosortfilterproxymodel.cpp:168
+#: calendar/models/todosortfilterproxymodel.cpp:174
 #, kde-format
 msgid "No set date"
 msgstr "No hi ha establida cap data"
 
-#: calendar/models/todosortfilterproxymodel.cpp:172
+#: calendar/models/todosortfilterproxymodel.cpp:178
 #: calendar/qml/MainViews/TodoTreeView.qml:69
 #, kde-format
 msgid "Overdue"
 msgstr "Endarrerida"
 
-#: calendar/models/todosortfilterproxymodel.cpp:178
-#: calendar/qml/MainViews/MonthView.qml:46
+#: calendar/models/todosortfilterproxymodel.cpp:184
+#: calendar/qml/MainViews/MonthView.qml:55
 #: calendar/qml/MainViews/SchedulePage.qml:53
 #: calendar/qml/MainViews/TodoTreeView.qml:70
 #, kde-format
 msgid "Today"
 msgstr "Hui"
 
-#: calendar/models/todosortfilterproxymodel.cpp:201
+#: calendar/models/todosortfilterproxymodel.cpp:207
 #, kde-format
 msgctxt "Please retain space"
 msgid " at %1"
 msgstr " a les %1"
 
-#: calendar/models/todosortfilterproxymodel.cpp:202
+#: calendar/models/todosortfilterproxymodel.cpp:208
 #, kde-format
 msgctxt "Please retain parenthesis and space"
 msgid " (overdue)"
@@ -394,37 +394,68 @@ msgstr "Filtra per etiquetes"
 msgid "All Tasks"
 msgstr "Totes les tasques"
 
-#: calendar/qml/CalendarUtils/LabelUtils.js:83
+#: calendar/qml/BottomToolBar.qml:17
+#, fuzzy, kde-format
+#| msgctxt "@title"
+#| msgid "Schedule"
+msgctxt "@action:button"
+msgid "Schedule"
+msgstr "Planificació"
+
+#: calendar/qml/BottomToolBar.qml:22
+#, fuzzy, kde-format
+#| msgctxt "@title"
+#| msgid "Month"
+msgctxt "@action:button"
+msgid "Month"
+msgstr "Mes"
+
+#: calendar/qml/BottomToolBar.qml:27
+#, fuzzy, kde-format
+#| msgctxt "@title"
+#| msgid "Week"
+msgctxt "@action:button"
+msgid "Week"
+msgstr "Setmana"
+
+#: calendar/qml/BottomToolBar.qml:32
+#, fuzzy, kde-format
+#| msgid "Tasks"
+msgctxt "@action:button"
+msgid "Tasks"
+msgstr "Tasques"
+
+#: calendar/qml/CalendarUtils/LabelUtils.js:29
 #, kde-format
 msgctxt "%1 is the priority level number"
 msgid "%1 (Highest priority)"
 msgstr "%1 (prioritat més alta)"
 
-#: calendar/qml/CalendarUtils/LabelUtils.js:85
+#: calendar/qml/CalendarUtils/LabelUtils.js:31
 #, kde-format
 msgctxt "%1 is the priority level number"
 msgid "%1 (Mid-high priority)"
 msgstr "%1 (prioritat mitjana-alta)"
 
-#: calendar/qml/CalendarUtils/LabelUtils.js:87
+#: calendar/qml/CalendarUtils/LabelUtils.js:33
 #, kde-format
 msgctxt "%1 is the priority level number"
 msgid "%1 (Medium priority)"
 msgstr "%1 (prioritat mitjana)"
 
-#: calendar/qml/CalendarUtils/LabelUtils.js:89
+#: calendar/qml/CalendarUtils/LabelUtils.js:35
 #, kde-format
 msgctxt "%1 is the priority level number"
 msgid "%1 (Mid-low priority)"
 msgstr "%1 (Prioritat mitjana-baixa )"
 
-#: calendar/qml/CalendarUtils/LabelUtils.js:91
+#: calendar/qml/CalendarUtils/LabelUtils.js:37
 #, kde-format
 msgctxt "%1 is the priority level number"
 msgid "%1 (Lowest priority)"
 msgstr "%1 (prioritat més baixa)"
 
-#: calendar/qml/CalendarUtils/LabelUtils.js:93
+#: calendar/qml/CalendarUtils/LabelUtils.js:39
 #, kde-format
 msgid "No set priority level"
 msgstr "No hi ha establit cap nivell de prioritat"
@@ -438,6 +469,18 @@ msgstr "Etiquetes"
 #, kde-format
 msgid "Calendars"
 msgstr "Calendaris"
+
+#: calendar/qml/Controls/CreateIncidenceButton.qml:35 calendar/qml/Main.qml:304
+#, kde-format
+msgctxt "@action:button"
+msgid "New Task…"
+msgstr "Tasca nova…"
+
+#: calendar/qml/Controls/CreateIncidenceButton.qml:35 calendar/qml/Main.qml:298
+#, kde-format
+msgctxt "@action:button"
+msgid "New Event…"
+msgstr "Esdeveniment nou…"
 
 #: calendar/qml/Controls/DateControls/TimePicker.qml:50
 #, kde-format
@@ -627,18 +670,18 @@ msgid_plural "Sub-tasks"
 msgstr[0] "Subtasca"
 msgstr[1] "Subtasques"
 
-#: calendar/qml/Controls/IncidenceMouseArea.qml:68
+#: calendar/qml/Controls/IncidenceMouseArea.qml:90
 #, kde-format
 msgid "View"
 msgstr "Visualitza"
 
-#: calendar/qml/Controls/IncidenceMouseArea.qml:74
+#: calendar/qml/Controls/IncidenceMouseArea.qml:96
 #: calendar/qml/Drawers/IncidenceInfoDrawer.qml:79
 #, kde-format
 msgid "Edit"
 msgstr "Edita"
 
-#: calendar/qml/Controls/IncidenceMouseArea.qml:83
+#: calendar/qml/Controls/IncidenceMouseArea.qml:105
 #: calendar/qml/Dialogs/DeleteIncidenceDialog.qml:35
 #: calendar/qml/Dialogs/DeleteIncidenceDialog.qml:122
 #: calendar/qml/Drawers/IncidenceInfoDrawer.qml:85
@@ -646,99 +689,99 @@ msgstr "Edita"
 msgid "Delete"
 msgstr "Suprimix"
 
-#: calendar/qml/Controls/IncidenceMouseArea.qml:95
+#: calendar/qml/Controls/IncidenceMouseArea.qml:117
 #, kde-format
 msgid "Mark Task as Incomplete"
 msgstr "Marca la tasca com a no finalitzada"
 
-#: calendar/qml/Controls/IncidenceMouseArea.qml:95
+#: calendar/qml/Controls/IncidenceMouseArea.qml:117
 #, kde-format
 msgid "Mark Task as Complete"
 msgstr "Marca la tasca com a finalitzada"
 
-#: calendar/qml/Controls/IncidenceMouseArea.qml:103
+#: calendar/qml/Controls/IncidenceMouseArea.qml:125
 #: calendar/qml/Drawers/IncidenceInfoDrawer.qml:97
 #, kde-format
 msgid "Add Sub-Task"
 msgstr "Afig una subtasca"
 
-#: calendar/qml/Controls/IncidenceMouseArea.qml:116
+#: calendar/qml/Controls/IncidenceMouseArea.qml:138
 #, kde-format
 msgid "Set priority…"
 msgstr "Establix la prioritat…"
 
-#: calendar/qml/Controls/IncidenceMouseArea.qml:128
-#: calendar/qml/Controls/IncidenceMouseArea.qml:209
+#: calendar/qml/Controls/IncidenceMouseArea.qml:150
+#: calendar/qml/Controls/IncidenceMouseArea.qml:231
 #, kde-format
 msgid "None"
 msgstr "Cap"
 
-#: calendar/qml/Controls/IncidenceMouseArea.qml:134
+#: calendar/qml/Controls/IncidenceMouseArea.qml:156
 #, kde-format
 msgid "1 (highest priority)"
 msgstr "1 (prioritat més alta)"
 
-#: calendar/qml/Controls/IncidenceMouseArea.qml:140
+#: calendar/qml/Controls/IncidenceMouseArea.qml:162
 #, kde-format
 msgid "2 (mid-high priority)"
 msgstr "2 (prioritat mitjana-alta)"
 
-#: calendar/qml/Controls/IncidenceMouseArea.qml:146
+#: calendar/qml/Controls/IncidenceMouseArea.qml:168
 #, kde-format
 msgid "3 (mid-high priority)"
 msgstr "3 (prioritat mitjana-alta)"
 
-#: calendar/qml/Controls/IncidenceMouseArea.qml:152
+#: calendar/qml/Controls/IncidenceMouseArea.qml:174
 #, kde-format
 msgid "4 (mid-high priority)"
 msgstr "4 (prioritat mitjana-alta)"
 
-#: calendar/qml/Controls/IncidenceMouseArea.qml:158
+#: calendar/qml/Controls/IncidenceMouseArea.qml:180
 #, kde-format
 msgid "5 (medium priority)"
 msgstr "5 (prioritat mitjana)"
 
-#: calendar/qml/Controls/IncidenceMouseArea.qml:164
+#: calendar/qml/Controls/IncidenceMouseArea.qml:186
 #, kde-format
 msgid "6 (mid-low priority)"
 msgstr "6 (prioritat mitjana-baixa )"
 
-#: calendar/qml/Controls/IncidenceMouseArea.qml:170
+#: calendar/qml/Controls/IncidenceMouseArea.qml:192
 #, kde-format
 msgid "7 (mid-low priority)"
 msgstr "7 (prioritat mitjana-baixa )"
 
-#: calendar/qml/Controls/IncidenceMouseArea.qml:176
+#: calendar/qml/Controls/IncidenceMouseArea.qml:198
 #, kde-format
 msgid "8 (mid-low priority)"
 msgstr "8 (prioritat mitjana-baixa )"
 
-#: calendar/qml/Controls/IncidenceMouseArea.qml:182
+#: calendar/qml/Controls/IncidenceMouseArea.qml:204
 #, kde-format
 msgid "9 (lowest priority)"
 msgstr "9 (prioritat més baixa)"
 
-#: calendar/qml/Controls/IncidenceMouseArea.qml:190
+#: calendar/qml/Controls/IncidenceMouseArea.qml:212
 #, kde-format
 msgid "Set due date…"
 msgstr "Establix la data de venciment…"
 
-#: calendar/qml/Controls/IncidenceMouseArea.qml:215
+#: calendar/qml/Controls/IncidenceMouseArea.qml:237
 #, kde-format
 msgid "Today (%1)"
 msgstr "Hui (%1)"
 
-#: calendar/qml/Controls/IncidenceMouseArea.qml:223
+#: calendar/qml/Controls/IncidenceMouseArea.qml:245
 #, kde-format
 msgid "Tomorrow (%1)"
 msgstr "Demà (%1)"
 
-#: calendar/qml/Controls/IncidenceMouseArea.qml:230
+#: calendar/qml/Controls/IncidenceMouseArea.qml:252
 #, kde-format
 msgid "In a week (%1)"
 msgstr "D'ací a una setmana (%1)"
 
-#: calendar/qml/Controls/IncidenceMouseArea.qml:238
+#: calendar/qml/Controls/IncidenceMouseArea.qml:260
 #, kde-format
 msgid "In a month (%1)"
 msgstr "D'ací a un mes (%1)"
@@ -753,61 +796,68 @@ msgstr "Expandix el calaix principal"
 msgid "Collapse Main Drawer"
 msgstr "Reduïx el calaix principal"
 
-#: calendar/qml/Controls/TitleDateButton.qml:31
+#: calendar/qml/Controls/NewEventSlot.qml:19
+#, fuzzy, kde-format
+#| msgid "New Event…"
+msgctxt "@action:button %1 is a time"
+msgid "New Event at %1"
+msgstr "Esdeveniment nou…"
+
 #: calendar/qml/Controls/TitleDateButton.qml:36
-#: calendar/qml/MainViews/SchedulePage.qml:271
+#: calendar/qml/Controls/TitleDateButton.qml:41
+#: calendar/qml/MainViews/SchedulePage.qml:276
 #, kde-format
 msgctxt "%1 is month name, %2 is year"
 msgid "<b>%1</b> %2"
 msgstr "<b>%1</b> %2"
 
-#: calendar/qml/Controls/TitleDateButton.qml:39
+#: calendar/qml/Controls/TitleDateButton.qml:44
 #, kde-format
 msgctxt ""
 "%1 is the month and year of the range start, %2 is the same for range end"
 msgid "%1 – %2"
 msgstr "%1 – %2"
 
-#: calendar/qml/Controls/TitleDateButton.qml:41
+#: calendar/qml/Controls/TitleDateButton.qml:46
 #, kde-format
 msgctxt "%1 is month of range start, %2 is month + year of range end"
 msgid "<b>%1</b> – %2"
 msgstr "<b>%1</b> – %2"
 
-#: calendar/qml/Delegates/MonthListViewIncidenceDelegate.qml:138
+#: calendar/qml/Delegates/MonthListViewIncidenceDelegate.qml:140
 #, kde-format
 msgctxt "%1 is the name of the event"
 msgid "%1 (Day %2 of %3)"
 msgstr "%1 (dia %2 de %3)"
 
-#: calendar/qml/Delegates/MonthListViewIncidenceDelegate.qml:157
+#: calendar/qml/Delegates/MonthListViewIncidenceDelegate.qml:159
 #, kde-format
 msgid "Runs all day"
 msgstr "Funciona tot el dia"
 
-#: calendar/qml/Delegates/MonthListViewIncidenceDelegate.qml:161
+#: calendar/qml/Delegates/MonthListViewIncidenceDelegate.qml:163
 #, kde-format
 msgctxt "Displays times between incidence start and end"
 msgid "%1 - %2"
 msgstr "%1 – %2"
 
-#: calendar/qml/Delegates/MonthListViewIncidenceDelegate.qml:164
+#: calendar/qml/Delegates/MonthListViewIncidenceDelegate.qml:166
 #, kde-format
 msgid "Starts at %1"
 msgstr "Comença a les %1"
 
-#: calendar/qml/Delegates/MonthListViewIncidenceDelegate.qml:166
+#: calendar/qml/Delegates/MonthListViewIncidenceDelegate.qml:168
 #, kde-format
 msgid "Ends at %1"
 msgstr "Finalitza a les %1"
 
-#: calendar/qml/Delegates/MonthListViewIncidenceDelegate.qml:168
+#: calendar/qml/Delegates/MonthListViewIncidenceDelegate.qml:170
 #, kde-format
 msgctxt "Label for incidence in between multiday start/finish"
 msgid "Runs All Day"
 msgstr "Funciona tot el dia"
 
-#: calendar/qml/Delegates/MonthListViewIncidenceDelegate.qml:180
+#: calendar/qml/Delegates/MonthListViewIncidenceDelegate.qml:182
 #, kde-format
 msgctxt "Location indicator for incidence. %1 is the location"
 msgid "<b>Location</b>: %1"
@@ -1386,6 +1436,7 @@ msgid "Redo: "
 msgstr "Refés: "
 
 #: calendar/qml/Drawers/MainDrawer.qml:176
+#: calendar/qml/Drawers/MainDrawer.qml:316
 #: calendar/qml/Menus/GlobalMenuBar.qml:133 calendar/qml/Menus/MenuBar.qml:104
 #, kde-format
 msgid "Refresh All Calendars"
@@ -1396,34 +1447,38 @@ msgstr "Actualitza tots els calendaris"
 msgid "Configure"
 msgstr "Configura"
 
-#: calendar/qml/Drawers/MainDrawer.qml:286
+#: calendar/qml/Drawers/MainDrawer.qml:254
+#, fuzzy, kde-format
+#| msgid "Undo"
+msgctxt "@action:inmenu"
+msgid "Undo"
+msgstr "Desfés"
+
+#: calendar/qml/Drawers/MainDrawer.qml:257
 #, kde-format
 msgctxt "@action:inmenu %1 is the name of the action getting reverted"
 msgid "Undo: %1"
 msgstr "Desfés: %1"
 
-#: calendar/qml/Drawers/MainDrawer.qml:286
-#, kde-format
-msgid "Undo"
-msgstr "Desfés"
+#: calendar/qml/Drawers/MainDrawer.qml:264
+#, fuzzy, kde-format
+#| msgid "Redo"
+msgctxt "@action:inmenu"
+msgid "Redo"
+msgstr "Refés"
 
-#: calendar/qml/Drawers/MainDrawer.qml:291
+#: calendar/qml/Drawers/MainDrawer.qml:267
 #, kde-format
 msgctxt "@action:inmenu %1 is the name of the action getting re-applied"
 msgid "Redo: %1"
 msgstr "Refés: %1"
 
-#: calendar/qml/Drawers/MainDrawer.qml:291
-#, kde-format
-msgid "Redo"
-msgstr "Refés"
-
-#: calendar/qml/Drawers/MainDrawer.qml:302
+#: calendar/qml/Drawers/MainDrawer.qml:328
 #, kde-format
 msgid "Settings"
 msgstr "Configuració"
 
-#: calendar/qml/Drawers/MainDrawer.qml:378
+#: calendar/qml/Drawers/MainDrawer.qml:404
 #, kde-format
 msgid "View all tasks"
 msgstr "Vista de totes les tasques"
@@ -1601,333 +1656,349 @@ msgstr "Elimina"
 msgid "Return to Location"
 msgstr "Retorna a la ubicació"
 
-#: calendar/qml/Main.qml:290
+#: calendar/qml/Main.qml:292
 #, kde-format
 msgctxt "@action:button"
 msgid "Create"
 msgstr "Crea"
 
-#: calendar/qml/Main.qml:295
-#, kde-format
-msgctxt "@action:button"
-msgid "New Event…"
-msgstr "Esdeveniment nou…"
-
-#: calendar/qml/Main.qml:301
-#, kde-format
-msgctxt "@action:button"
-msgid "New Task…"
-msgstr "Tasca nova…"
-
-#: calendar/qml/Main.qml:310
+#: calendar/qml/Main.qml:313
 #, kde-format
 msgctxt "@title"
 msgid "Month"
 msgstr "Mes"
 
-#: calendar/qml/Main.qml:313
+#: calendar/qml/Main.qml:316
 #, kde-format
 msgctxt "@title"
 msgid "Week"
 msgstr "Setmana"
 
-#: calendar/qml/Main.qml:316
+#: calendar/qml/Main.qml:319
 #, kde-format
 msgctxt "@title"
 msgid "Work Week"
 msgstr "Setmana laboral"
 
-#: calendar/qml/Main.qml:319
+#: calendar/qml/Main.qml:322
 #, kde-format
 msgctxt "@title"
 msgid "3 Days"
 msgstr "3 dies"
 
-#: calendar/qml/Main.qml:322
+#: calendar/qml/Main.qml:325
 #, kde-format
 msgctxt "@title"
 msgid "Day"
 msgstr "Dia"
 
-#: calendar/qml/Main.qml:325
+#: calendar/qml/Main.qml:328
 #, kde-format
 msgctxt "@title"
 msgid "Schedule"
 msgstr "Planificació"
 
-#: calendar/qml/Main.qml:328
+#: calendar/qml/Main.qml:331
 #, kde-format
 msgctxt "@title"
 msgid "Tasks"
 msgstr "Tasques"
 
-#: calendar/qml/MainViews/BasicInternalHourlyView.qml:276
+#: calendar/qml/MainViews/BasicInternalHourlyView.qml:322
 #, kde-format
 msgctxt "@action:button"
 msgid "Reset"
 msgstr "Restablix"
 
-#: calendar/qml/MainViews/BasicInternalHourlyView.qml:289
+#: calendar/qml/MainViews/BasicInternalHourlyView.qml:335
+#, fuzzy, kde-format
+#| msgid "All day"
+msgctxt "@label events lasting the whole day"
+msgid "All day"
+msgstr "Tot el dia"
+
+#: calendar/qml/MainViews/BasicInternalHourlyView.qml:335
 #, kde-format
 msgid "All day or Multi day"
 msgstr "Tot el dia o diversos dies"
 
-#: calendar/qml/MainViews/DayGridViewBackground.qml:207
+#: calendar/qml/MainViews/DayGridViewBackground.qml:228
 #, kde-format
 msgid "<b>Today</b>"
 msgstr "<b>Hui</b>"
 
-#: calendar/qml/MainViews/HourlyView.qml:56
+#: calendar/qml/MainViews/DayGridViewForeground.qml:164
+#, fuzzy, kde-format
+#| msgid "%1%"
+msgctxt "@action:button number of events that are not shown"
+msgid "+%1"
+msgstr "%1 %"
+
+#: calendar/qml/MainViews/DayGridViewForeground.qml:165
+#, fuzzy, kde-format
+#| msgctxt "@info"
+#| msgid "%1 entry"
+#| msgid_plural "%1 entries"
+msgctxt "@action:button"
+msgid "Show %1 more entry"
+msgid_plural "Show %1 more entries"
+msgstr[0] "%1 entrada"
+msgstr[1] "%1 entrades"
+
+#: calendar/qml/MainViews/HourlyView.qml:62
 #, kde-format
 msgid "Previous Day"
 msgstr "Dia anterior"
 
-#: calendar/qml/MainViews/HourlyView.qml:58
+#: calendar/qml/MainViews/HourlyView.qml:64
 #, kde-format
 msgid "Previous Three Days"
 msgstr "Tres dies anteriors"
 
-#: calendar/qml/MainViews/HourlyView.qml:60
+#: calendar/qml/MainViews/HourlyView.qml:66
 #, kde-format
 msgid "Previous Work Week"
 msgstr "Setmana laboral anterior"
 
-#: calendar/qml/MainViews/HourlyView.qml:62
+#: calendar/qml/MainViews/HourlyView.qml:68
 #, kde-format
 msgid "Previous Week"
 msgstr "Setmana anterior"
 
-#: calendar/qml/MainViews/HourlyView.qml:72
+#: calendar/qml/MainViews/HourlyView.qml:79
 #, kde-format
 msgid "Next Day"
 msgstr "Dia següent"
 
-#: calendar/qml/MainViews/HourlyView.qml:74
+#: calendar/qml/MainViews/HourlyView.qml:81
 #, kde-format
 msgid "Next Three Days"
 msgstr "Tres dies següents"
 
-#: calendar/qml/MainViews/HourlyView.qml:76
+#: calendar/qml/MainViews/HourlyView.qml:83
 #, kde-format
 msgid "Next Work Week"
 msgstr "Setmana laboral següent"
 
-#: calendar/qml/MainViews/HourlyView.qml:78
+#: calendar/qml/MainViews/HourlyView.qml:85
 #, kde-format
 msgid "Next Week"
 msgstr "Setmana següent"
 
-#: calendar/qml/MainViews/HourlyView.qml:86
+#: calendar/qml/MainViews/HourlyView.qml:93
 #, kde-format
 msgid "Now"
 msgstr "Ara"
 
-#: calendar/qml/MainViews/HourlyView.qml:124
+#: calendar/qml/MainViews/HourlyView.qml:99
 #, kde-format
 msgctxt "@action:inmenu open week view"
 msgid "Week"
 msgstr "Setmana"
 
-#: calendar/qml/MainViews/HourlyView.qml:132
+#: calendar/qml/MainViews/HourlyView.qml:106
 #, kde-format
 msgctxt "@action:inmenu open work week view"
 msgid "Work Week"
 msgstr "Setmana laboral"
 
-#: calendar/qml/MainViews/HourlyView.qml:140
+#: calendar/qml/MainViews/HourlyView.qml:113
 #, kde-format
 msgctxt "@action:inmenu open 3 days view"
 msgid "3 Days"
 msgstr "3 dies"
 
-#: calendar/qml/MainViews/HourlyView.qml:147
+#: calendar/qml/MainViews/HourlyView.qml:120
 #, kde-format
 msgctxt "@action:inmenu open day view"
 msgid "Day"
 msgstr "Dia"
 
-#: calendar/qml/MainViews/MonthView.qml:30
+#: calendar/qml/MainViews/MonthView.qml:38
 #: calendar/qml/MainViews/SchedulePage.qml:39
 #, kde-format
 msgid "Previous Month"
 msgstr "Mes anterior"
 
-#: calendar/qml/MainViews/MonthView.qml:38
+#: calendar/qml/MainViews/MonthView.qml:47
 #: calendar/qml/MainViews/SchedulePage.qml:46
 #, kde-format
 msgid "Next Month"
 msgstr "Mes següent"
 
-#: calendar/qml/MainViews/SchedulePage.qml:366
+#: calendar/qml/MainViews/SchedulePage.qml:371
 #, fuzzy, kde-format
 #| msgctxt "@title:group"
 #| msgid "Recent events"
 msgid "No events"
 msgstr "Esdeveniments recents"
 
-#: calendar/qml/MainViews/SchedulePage.qml:368
+#: calendar/qml/MainViews/SchedulePage.qml:373
 #, kde-format
 msgid "Nothing on the books today. Tap to add something."
 msgstr "Res d'hui als llibres. Toqueu per a afegir alguna cosa."
 
-#: calendar/qml/MainViews/SchedulePage.qml:369
+#: calendar/qml/MainViews/SchedulePage.qml:374
 #, kde-format
 msgid "Nothing on the books today. Click to add something."
 msgstr "Res sobre els llibres d'hui. Cliqueu per a afegir alguna cosa."
 
-#: calendar/qml/MainViews/TodoTreeView.qml:75
+#: calendar/qml/MainViews/TodoTreeView.qml:77
+#: calendar/qml/MainViews/TodoTreeView.qml:157
 #, kde-format
 msgid "Priority %1"
 msgstr "Prioritat %1"
 
-#: calendar/qml/MainViews/TodoTreeView.qml:75
+#: calendar/qml/MainViews/TodoTreeView.qml:77
 #, kde-format
 msgid "No set priority"
 msgstr "No hi ha establida cap prioritat"
 
-#: calendar/qml/MainViews/TodoTreeView.qml:122
+#: calendar/qml/MainViews/TodoTreeView.qml:111
 #, kde-format
 msgid "No task sets enabled."
 msgstr "No hi ha establida cap tasca."
 
-#: calendar/qml/MainViews/TodoTreeView.qml:129
+#: calendar/qml/MainViews/TodoTreeView.qml:118
 #, kde-format
 msgid "Calendar is not enabled"
 msgstr "El calendari no està habilitat"
 
-#: calendar/qml/MainViews/TodoTreeView.qml:132
+#: calendar/qml/MainViews/TodoTreeView.qml:121
 #, kde-format
 msgid "Enable"
 msgstr "Habilita"
 
-#: calendar/qml/MainViews/TodoTreeView.qml:141
+#: calendar/qml/MainViews/TodoTreeView.qml:130
 #, kde-format
 msgid "No tasks completed"
 msgstr "No hi ha completada cap tasca"
 
-#: calendar/qml/MainViews/TodoTreeView.qml:141
+#: calendar/qml/MainViews/TodoTreeView.qml:130
 #, kde-format
 msgid "No tasks left to complete"
 msgstr "No queda cap tasca per a completar"
 
-#: calendar/qml/MainViews/TodoTreeView.qml:143
-#: calendar/qml/MainViews/TodoView.qml:60
+#: calendar/qml/MainViews/TodoTreeView.qml:132
+#: calendar/qml/MainViews/TodoView.qml:61
 #, kde-format
 msgid "Create"
 msgstr "Crea"
 
-# skip-rule: t-sp_co
-#: calendar/qml/MainViews/TodoTreeView.qml:236
+#: calendar/qml/MainViews/TodoTreeView.qml:398
 #, kde-format
-msgid " , is overdue"
-msgstr " , està endarrerida"
+msgctxt "@action:button"
+msgid "Collapse Subtasks"
+msgstr ""
 
-#: calendar/qml/MainViews/TodoView.qml:48
+#: calendar/qml/MainViews/TodoTreeView.qml:398
+#, fuzzy, kde-format
+#| msgid "Sub-task"
+#| msgid_plural "Sub-tasks"
+msgctxt "@action:button"
+msgid "Expand Subtasks"
+msgstr "Subtasca"
+
+#: calendar/qml/MainViews/TodoView.qml:49
 #: calendar/qml/Settings/ConfigurationsView.qml:24
 #: calendar/qml/Settings/TaskSettingsPage.qml:11
 #, kde-format
 msgid "Tasks"
 msgstr "Tasques"
 
-#: calendar/qml/MainViews/TodoView.qml:95
+#: calendar/qml/MainViews/TodoView.qml:97
 #, kde-format
 msgid "Show Completed"
 msgstr "Mostra les completades"
 
-#: calendar/qml/MainViews/TodoView.qml:110
+#: calendar/qml/MainViews/TodoView.qml:112
 #, kde-format
 msgid "Completed Tasks in %1"
 msgstr "Tasques completades a %1"
 
-#: calendar/qml/MainViews/TodoView.qml:110
+#: calendar/qml/MainViews/TodoView.qml:112
 #, kde-format
 msgid "Completed Tasks"
 msgstr "Tasques completades"
 
-#: calendar/qml/MainViews/TodoView.qml:158
+#: calendar/qml/MainViews/TodoView.qml:169
 #, kde-format
 msgid "Create a New Task…"
 msgstr "Crea una tasca nova…"
 
-#: calendar/qml/MainViews/TodoView.qml:198
+#: calendar/qml/MainViews/TodoView.qml:209
 #, kde-format
 msgctxt "@action:button"
 msgid "Add Task"
 msgstr "Afig una tasca"
 
 #: calendar/qml/MainViews/WeekViewHolidayRow.qml:46
-#: calendar/qml/Settings/ViewSettingsPage.qml:18
+#: calendar/qml/Settings/ViewSettingsPage.qml:44
 #, kde-format
 msgid "Holidays"
 msgstr "Dies festius"
 
-#: calendar/qml/Menus/CalendarItemMenu.qml:55
-#, kde-format
-msgctxt "@action:inmenu"
-msgid "Display Events"
-msgstr "Mostra els esdeveniments"
-
-#: calendar/qml/Menus/CalendarItemMenu.qml:62
+#: calendar/qml/Menus/CalendarItemMenu.qml:54
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Edit Calendar…"
 msgstr "Edita el calendari…"
 
-#: calendar/qml/Menus/CalendarItemMenu.qml:66
+#: calendar/qml/Menus/CalendarItemMenu.qml:58
 #, kde-format
 msgctxt "@title"
 msgid "Edit Calendar"
 msgstr "Edició de calendari"
 
-#: calendar/qml/Menus/CalendarItemMenu.qml:75
+#: calendar/qml/Menus/CalendarItemMenu.qml:67
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Update Calendar"
 msgstr "Actualitza el calendari"
 
-#: calendar/qml/Menus/CalendarItemMenu.qml:82
+#: calendar/qml/Menus/CalendarItemMenu.qml:74
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Delete Calendar"
 msgstr "Suprimix el calendari"
 
-#: calendar/qml/Menus/CalendarItemMenu.qml:108
+#: calendar/qml/Menus/CalendarItemMenu.qml:100
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Calendar source settings…"
 msgstr "Configureu la font de calendari…"
 
-#: calendar/qml/Menus/CalendarItemMenu.qml:115
+#: calendar/qml/Menus/CalendarItemMenu.qml:107
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Update calendar source"
 msgstr "Actualitza la font de calendari"
 
-#: calendar/qml/Menus/CalendarItemMenu.qml:122
+#: calendar/qml/Menus/CalendarItemMenu.qml:114
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Delete calendar source"
 msgstr "Suprimix la font de calendari"
 
-#: calendar/qml/Menus/CalendarItemMenu.qml:134
+#: calendar/qml/Menus/CalendarItemMenu.qml:126
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Show all"
 msgstr "Mostra-ho tot"
 
-#: calendar/qml/Menus/CalendarItemMenu.qml:141
+#: calendar/qml/Menus/CalendarItemMenu.qml:133
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Hide all"
 msgstr "Ocultar-ho tot"
 
-#: calendar/qml/Menus/CalendarItemMenu.qml:147
+#: calendar/qml/Menus/CalendarItemMenu.qml:139
 #, kde-format
 msgctxt "@action:button"
 msgid "Set calendar color…"
 msgstr "Establix el color del calendari…"
 
-#: calendar/qml/Menus/CalendarItemMenu.qml:151
+#: calendar/qml/Menus/CalendarItemMenu.qml:143
 #, kde-format
 msgctxt "@title:window"
 msgid "Choose Calendar Color"
@@ -1956,7 +2027,7 @@ msgstr "Ves"
 #: calendar/qml/Menus/GlobalMenuBar.qml:168 calendar/qml/Menus/MenuBar.qml:136
 #: contacts/qml/GlobalMenuBar.qml:45 contacts/qml/MenuBar.qml:40
 #: mail/qml/app/GlobalMenuBar.qml:33 mail/qml/app/MenuBar.qml:29
-#: mail/qml/FolderView.qml:142
+#: mail/qml/FolderView.qml:159
 #, kde-format
 msgctxt "@action:menu"
 msgid "Create"
@@ -2169,127 +2240,150 @@ msgstr "Vista de tasques"
 msgid "Show completed subtasks"
 msgstr "Mostra les subtasques completades"
 
-#: calendar/qml/Settings/ViewSettingsPage.qml:27
+#: calendar/qml/Settings/ViewSettingsPage.qml:18
+#, fuzzy, kde-format
+#| msgctxt "@title"
+#| msgid "General"
+msgctxt "@title:group"
+msgid "General"
+msgstr "General"
+
+#: calendar/qml/Settings/ViewSettingsPage.qml:25
+#, fuzzy, kde-format
+#| msgid "First name or chosen name"
+msgctxt "@label:listbox"
+msgid "First day of the week"
+msgstr "Nom de pila"
+
+#: calendar/qml/Settings/ViewSettingsPage.qml:30
+#, fuzzy, kde-format
+#| msgctxt "@action:button Set the outgoing account as the default"
+#| msgid "Set as default"
+msgctxt "@item:inlistbox first day of the week, %1 is the name of a day"
+msgid "System default (%1)"
+msgstr "Establix com a predeterminat"
+
+#: calendar/qml/Settings/ViewSettingsPage.qml:53
 #, kde-format
 msgid "Show holidays in calendar views"
 msgstr "Mostra els festius en les vistes de calendari"
 
-#: calendar/qml/Settings/ViewSettingsPage.qml:39
+#: calendar/qml/Settings/ViewSettingsPage.qml:65
 #, kde-format
 msgctxt "@label:listbox"
 msgid "Holiday regions"
 msgstr "Regions de dies festius"
 
-#: calendar/qml/Settings/ViewSettingsPage.qml:119
+#: calendar/qml/Settings/ViewSettingsPage.qml:145
 #, kde-format
 msgid "Event Details"
 msgstr "Detalls d'esdeveniments"
 
-#: calendar/qml/Settings/ViewSettingsPage.qml:128
+#: calendar/qml/Settings/ViewSettingsPage.qml:154
 #, kde-format
 msgid "Open event details in"
 msgstr "Obri els detalls de l'esdeveniment a"
 
-#: calendar/qml/Settings/ViewSettingsPage.qml:131
+#: calendar/qml/Settings/ViewSettingsPage.qml:157
 #, kde-format
 msgid "Popup"
 msgstr "Finestra emergent"
 
-#: calendar/qml/Settings/ViewSettingsPage.qml:131
+#: calendar/qml/Settings/ViewSettingsPage.qml:157
 #, kde-format
 msgid "Side panel"
 msgstr "Quadro lateral"
 
-#: calendar/qml/Settings/ViewSettingsPage.qml:145
+#: calendar/qml/Settings/ViewSettingsPage.qml:171
 #, kde-format
 msgid "Past event transparency"
 msgstr "Transparència dels esdeveniments passats"
 
-#: calendar/qml/Settings/ViewSettingsPage.qml:172
+#: calendar/qml/Settings/ViewSettingsPage.qml:198
 #, kde-format
 msgid "Show week numbers"
 msgstr "Mostra els números de les setmanes"
 
-#: calendar/qml/Settings/ViewSettingsPage.qml:184
+#: calendar/qml/Settings/ViewSettingsPage.qml:210
 #, kde-format
 msgid "Weekday label alignment"
 msgstr "Alineació de les etiquetes del dia de la setmana"
 
-#: calendar/qml/Settings/ViewSettingsPage.qml:189
+#: calendar/qml/Settings/ViewSettingsPage.qml:215
 #, kde-format
 msgid "Left"
 msgstr "Esquerra"
 
-#: calendar/qml/Settings/ViewSettingsPage.qml:190
+#: calendar/qml/Settings/ViewSettingsPage.qml:216
 #, kde-format
 msgid "Center"
 msgstr "Centre"
 
-#: calendar/qml/Settings/ViewSettingsPage.qml:191
+#: calendar/qml/Settings/ViewSettingsPage.qml:217
 #, kde-format
 msgid "Right"
 msgstr "Dreta"
 
-#: calendar/qml/Settings/ViewSettingsPage.qml:203
+#: calendar/qml/Settings/ViewSettingsPage.qml:229
 #, kde-format
 msgid "Weekday label length"
 msgstr "Llargària de les etiquetes del dia de la setmana"
 
-#: calendar/qml/Settings/ViewSettingsPage.qml:208
+#: calendar/qml/Settings/ViewSettingsPage.qml:234
 #, kde-format
 msgid "Full name (Monday)"
 msgstr "Nom complet (dilluns)"
 
-#: calendar/qml/Settings/ViewSettingsPage.qml:209
+#: calendar/qml/Settings/ViewSettingsPage.qml:235
 #, kde-format
 msgid "Abbreviated (Mon)"
 msgstr "Abreujat (dil)"
 
-#: calendar/qml/Settings/ViewSettingsPage.qml:210
+#: calendar/qml/Settings/ViewSettingsPage.qml:236
 #, kde-format
 msgid "Letter only (M)"
 msgstr "Només una lletra (l)"
 
-#: calendar/qml/Settings/ViewSettingsPage.qml:227
+#: calendar/qml/Settings/ViewSettingsPage.qml:253
 #, kde-format
 msgid "Hide empty days"
 msgstr "Oculta els dies buits"
 
-#: calendar/qml/Settings/ViewSettingsPage.qml:238
+#: calendar/qml/Settings/ViewSettingsPage.qml:264
 #, kde-format
 msgid "Advanced Presentation"
 msgstr "Presentació avançada"
 
-#: calendar/qml/Settings/ViewSettingsPage.qml:247
+#: calendar/qml/Settings/ViewSettingsPage.qml:273
 #, kde-format
 msgid "Month view"
 msgstr "Vista mensual"
 
-#: calendar/qml/Settings/ViewSettingsPage.qml:249
-#: calendar/qml/Settings/ViewSettingsPage.qml:268
+#: calendar/qml/Settings/ViewSettingsPage.qml:275
+#: calendar/qml/Settings/ViewSettingsPage.qml:294
 #, kde-format
 msgid "Swipeable views require higher system performance."
 msgstr ""
 "Les vistes que es poden lliscar requerix un rendiment més gran del sistema."
 
-#: calendar/qml/Settings/ViewSettingsPage.qml:253
-#: calendar/qml/Settings/ViewSettingsPage.qml:272
+#: calendar/qml/Settings/ViewSettingsPage.qml:279
+#: calendar/qml/Settings/ViewSettingsPage.qml:298
 #, kde-format
 msgid "Swipeable"
 msgstr "Es pot lliscar"
 
-#: calendar/qml/Settings/ViewSettingsPage.qml:254
-#: calendar/qml/Settings/ViewSettingsPage.qml:273
+#: calendar/qml/Settings/ViewSettingsPage.qml:280
+#: calendar/qml/Settings/ViewSettingsPage.qml:299
 #, kde-format
 msgid "Basic"
 msgstr "Bàsic"
 
-#: calendar/qml/Settings/ViewSettingsPage.qml:266
+#: calendar/qml/Settings/ViewSettingsPage.qml:292
 #, kde-format
 msgid "Week view"
 msgstr "Vista de setmana"
 
-#: calendar/qml/Settings/ViewSettingsPage.qml:284
+#: calendar/qml/Settings/ViewSettingsPage.qml:310
 #, kde-format
 msgid "Month grid border width (pixels)"
 msgstr "Amplària de la vora de la quadrícula de mes (píxels)"
@@ -2408,17 +2502,17 @@ msgstr "1 hora"
 msgid "%1 minutes"
 msgstr "%1 minuts"
 
-#: calendar/utils.cpp:51
+#: calendar/utils.cpp:52
 #, kde-format
 msgid "%1 before start of event"
 msgstr "%1 abans de començar l'esdeveniment"
 
-#: calendar/utils.cpp:53
+#: calendar/utils.cpp:54
 #, kde-format
 msgid "%1 after start of event"
 msgstr "%1 després de començar l'esdeveniment"
 
-#: calendar/utils.cpp:55
+#: calendar/utils.cpp:56
 #, kde-format
 msgid "On event start"
 msgstr "Al començament de l'esdeveniment"
@@ -2938,37 +3032,45 @@ msgid_plural "%1 years"
 msgstr[0] "%1 any"
 msgstr[1] "%1 anys"
 
-#: contacts/qml/ContactView.qml:29 contacts/qml/private/ContactsPage.qml:22
-#: contacts/qml/Sidebar.qml:150 launcher/Main.qml:53
+#: contacts/qml/ContactView.qml:31 contacts/qml/private/ContactsPage.qml:22
+#: contacts/qml/Sidebar.qml:161 launcher/Main.qml:53
 #, kde-format
 msgid "Contacts"
 msgstr "Contactes"
 
-#: contacts/qml/ContactView.qml:29
+#: contacts/qml/ContactView.qml:31
 #, kde-format
 msgctxt "@title:window"
 msgid "Birthdays"
 msgstr "Dates de naixement"
 
-#: contacts/qml/ContactView.qml:33
+#: contacts/qml/ContactView.qml:35
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Create"
 msgstr "Crea"
 
-#: contacts/qml/ContactView.qml:36
+#: contacts/qml/ContactView.qml:40
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "New Contact"
 msgstr "Contacte nou"
 
-#: contacts/qml/ContactView.qml:44
+#: contacts/qml/ContactView.qml:49
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "New Contact Group"
 msgstr "Grup de contactes nou"
 
-#: contacts/qml/ContactView.qml:93
+#: contacts/qml/ContactView.qml:82
+#, fuzzy, kde-format
+#| msgctxt "@action:button"
+#| msgid "Create"
+msgctxt "@action:button"
+msgid "Create…"
+msgstr "Crea"
+
+#: contacts/qml/ContactView.qml:121
 #, kde-format
 msgctxt "Number of selected contacts"
 msgid "%1 selected"
@@ -2976,7 +3078,7 @@ msgid_plural "%1 selected"
 msgstr[0] "%1 seleccionat"
 msgstr[1] "%1 seleccionats"
 
-#: contacts/qml/ContactView.qml:133
+#: contacts/qml/ContactView.qml:161
 #, kde-format
 msgctxt "%1 is the number of imported contacts"
 msgid "%1 contact imported successfully."
@@ -2984,12 +3086,12 @@ msgid_plural "%1 contacts imported successfully."
 msgstr[0] "S'ha importat correctament %1 contacte."
 msgstr[1] "S'han importat correctament %1 contactes."
 
-#: contacts/qml/ContactView.qml:135
+#: contacts/qml/ContactView.qml:163
 #, kde-format
 msgid "Could not import contacts: %1"
 msgstr "No s'han pogut importar els contactes: %1"
 
-#: contacts/qml/ContactView.qml:141
+#: contacts/qml/ContactView.qml:169
 #, kde-format
 msgctxt "%1 is the number of exported contacts"
 msgid "%1 contact exported successfully."
@@ -2997,60 +3099,60 @@ msgid_plural "%1 contacts exported successfully."
 msgstr[0] "S'ha exportat correctament %1 contacte."
 msgstr[1] "S'han exportat correctament %1 contactes."
 
-#: contacts/qml/ContactView.qml:143
+#: contacts/qml/ContactView.qml:171
 #, kde-format
 msgid "Could not export contacts: %1"
 msgstr "No s'han pogut exportar els contactes: %1"
 
-#: contacts/qml/ContactView.qml:164
+#: contacts/qml/ContactView.qml:192
 #, kde-format
 msgid "Import contacts"
 msgstr "Importació de contactes"
 
-#: contacts/qml/ContactView.qml:165
+#: contacts/qml/ContactView.qml:193
 #, kde-format
 msgid "vCard files (*.vcf *.vcard)"
 msgstr "Fitxers vCard (*.vcf *.vcard)"
 
-#: contacts/qml/ContactView.qml:171
+#: contacts/qml/ContactView.qml:199
 #, kde-format
 msgid "Import Contacts To:"
 msgstr "Importa contactes a:"
 
-#: contacts/qml/ContactView.qml:184
+#: contacts/qml/ContactView.qml:212
 #, kde-format
 msgid "Export contacts"
 msgstr "Exportació de contactes"
 
-#: contacts/qml/ContactView.qml:187 contacts/qml/private/ContactPage.qml:96
+#: contacts/qml/ContactView.qml:215 contacts/qml/private/ContactPage.qml:96
 #, kde-format
 msgid "vCard files (*.vcf)"
 msgstr "Fitxers vCard (*.vcf)"
 
-#: contacts/qml/ContactView.qml:201 mail/qml/FolderView.qml:265
+#: contacts/qml/ContactView.qml:229 mail/qml/FolderView.qml:301
 #, kde-format
 msgctxt "@title:dialog"
 msgid "Move Selection To:"
 msgstr "Mou la selecció a:"
 
-#: contacts/qml/ContactView.qml:218 mail/qml/FolderView.qml:282
+#: contacts/qml/ContactView.qml:246 mail/qml/FolderView.qml:318
 #, kde-format
 msgctxt "@title:dialog"
 msgid "Copy Selection To:"
 msgstr "Copia la selecció a:"
 
-#: contacts/qml/ContactView.qml:307 contacts/qml/private/ContactsPage.qml:51
+#: contacts/qml/ContactView.qml:335 contacts/qml/private/ContactsPage.qml:51
 #, kde-format
 msgctxt "Placeholder"
 msgid "No Name"
 msgstr "Sense nom"
 
-#: contacts/qml/ContactView.qml:371 contacts/qml/private/ContactsPage.qml:63
+#: contacts/qml/ContactView.qml:399 contacts/qml/private/ContactsPage.qml:63
 #, kde-format
 msgid "No contacts"
 msgstr "No hi ha cap contacte"
 
-#: contacts/qml/ContactView.qml:371
+#: contacts/qml/ContactView.qml:399
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "No birthdays"
@@ -4081,26 +4183,26 @@ msgstr "Llibretes de contactes"
 msgid "Add New Address Book Source…"
 msgstr "Afig una font nova de llibreta d'adreces…"
 
-#: contacts/qml/Sidebar.qml:42
+#: contacts/qml/Sidebar.qml:50
 #, fuzzy, kde-format
 #| msgid "Contacts"
 msgctxt "@info:accessible"
 msgid "Contacts sidebar"
 msgstr "Contactes"
 
-#: contacts/qml/Sidebar.qml:123
+#: contacts/qml/Sidebar.qml:131
 #, kde-format
 msgctxt "@action:button Show contacts with birthdays"
 msgid "Birthdays"
 msgstr "Dates de naixement"
 
-#: contacts/qml/Sidebar.qml:208
+#: contacts/qml/Sidebar.qml:219
 #, kde-format
 msgctxt "@info:accessible Address book group state"
 msgid "Expanded"
 msgstr ""
 
-#: contacts/qml/Sidebar.qml:209
+#: contacts/qml/Sidebar.qml:220
 #, kde-format
 msgctxt "@info:accessible Address book group state"
 msgid "Collapsed"
@@ -4335,19 +4437,19 @@ msgctxt "@action"
 msgid "Save as…"
 msgstr "Anomena i guarda…"
 
-#: mail/mailapplication.cpp:76 mail/qml/ConversationViewer.qml:79
+#: mail/mailapplication.cpp:76 mail/qml/ConversationViewer.qml:82
 #, kde-format
 msgctxt "@action"
 msgid "Reply"
 msgstr "Respon"
 
-#: mail/mailapplication.cpp:80 mail/qml/ConversationViewer.qml:86
+#: mail/mailapplication.cpp:80 mail/qml/ConversationViewer.qml:90
 #, kde-format
 msgctxt "@action"
 msgid "Reply to All"
 msgstr "Respon a tots"
 
-#: mail/mailapplication.cpp:84 mail/qml/ConversationViewer.qml:93
+#: mail/mailapplication.cpp:84 mail/qml/ConversationViewer.qml:98
 #, kde-format
 msgctxt "@action"
 msgid "Forward"
@@ -4688,46 +4790,46 @@ msgstr "Crea una carpeta"
 msgid "Folder Name…"
 msgstr "Nom de la carpeta…"
 
-#: mail/qml/ConversationViewer.qml:71
+#: mail/qml/ConversationViewer.qml:74
 #, kde-format
 msgctxt "@action"
 msgid "Continue Editing"
 msgstr ""
 
-#: mail/qml/ConversationViewer.qml:100
+#: mail/qml/ConversationViewer.qml:106
 #, fuzzy, kde-format
 #| msgid "Create Folder"
 msgctxt "@action"
 msgid "Create To-do…"
 msgstr "Crea una carpeta"
 
-#: mail/qml/ConversationViewer.qml:108
+#: mail/qml/ConversationViewer.qml:114
 #, fuzzy, kde-format
 #| msgid "New Event…"
 msgctxt "@action"
 msgid "Create Event…"
 msgstr "Esdeveniment nou…"
 
-#: mail/qml/ConversationViewer.qml:116
+#: mail/qml/ConversationViewer.qml:122
 #, fuzzy, kde-format
 #| msgid "Create Folder"
 msgctxt "@action"
 msgid "Create Filter"
 msgstr "Crea una carpeta"
 
-#: mail/qml/ConversationViewer.qml:123
+#: mail/qml/ConversationViewer.qml:129
 #, kde-format
 msgctxt "@action:inmenu Create a filter"
 msgid "For This Sender…"
 msgstr ""
 
-#: mail/qml/ConversationViewer.qml:128
+#: mail/qml/ConversationViewer.qml:134
 #, kde-format
 msgctxt "@action:inmenu Create a filter"
 msgid "For This Mailing List…"
 msgstr ""
 
-#: mail/qml/ConversationViewer.qml:133
+#: mail/qml/ConversationViewer.qml:139
 #, fuzzy, kde-format
 #| msgctxt "displayed as subject when the subject of a mail is empty"
 #| msgid "No Subject"
@@ -4745,25 +4847,33 @@ msgstr "Obri un fitxer"
 msgid "Choose file"
 msgstr "Trieu un fitxer"
 
-#: mail/qml/FolderView.qml:33
+#: mail/qml/FolderView.qml:50
 #, kde-format
 msgctxt "@title"
 msgid "Search: %1"
 msgstr "Busca: %1"
 
-#: mail/qml/FolderView.qml:150
+#: mail/qml/FolderView.qml:168
 #, kde-format
 msgctxt "@action"
 msgid "Thread Messages"
 msgstr "Fil de missatges"
 
-#: mail/qml/FolderView.qml:151
+#: mail/qml/FolderView.qml:169
 #, kde-format
 msgctxt "@tooltip"
 msgid "Toggle threaded message view"
 msgstr "Canvia la vista dels missatges en fils"
 
-#: mail/qml/FolderView.qml:192
+#: mail/qml/FolderView.qml:194
+#, fuzzy, kde-format
+#| msgctxt "@title:window"
+#| msgid "New Message"
+msgctxt "@action:button"
+msgid "New Message…"
+msgstr "Missatge nou"
+
+#: mail/qml/FolderView.qml:228
 #, kde-format
 msgctxt "Number of selected emails"
 msgid "%1 selected"
@@ -4771,56 +4881,56 @@ msgid_plural "%1 selected"
 msgstr[0] "%1 seleccionat"
 msgstr[1] "%1 seleccionats"
 
-#: mail/qml/FolderView.qml:242
+#: mail/qml/FolderView.qml:278
 #, kde-format
 msgid "Save Message - Merkuro Mail"
 msgstr "Guarda el missatge – Correu de Merkuro"
 
-#: mail/qml/FolderView.qml:243
+#: mail/qml/FolderView.qml:279
 #, kde-format
 msgid "Email messages (*.mbox)"
 msgstr "Missatges de correu (*.mbox)"
 
-#: mail/qml/FolderView.qml:312
+#: mail/qml/FolderView.qml:348
 #, kde-format
 msgctxt "@title:dialog"
 msgid "Reschedule Message"
 msgstr "Replanificació de missatge"
 
-#: mail/qml/FolderView.qml:320 mail/qml/MailComposer.qml:514
+#: mail/qml/FolderView.qml:356 mail/qml/MailComposer.qml:514
 #, kde-format
 msgctxt "@label"
 msgid "Send Date and Time"
 msgstr "Data i hora d'enviament"
 
-#: mail/qml/FolderView.qml:329
+#: mail/qml/FolderView.qml:365
 #, kde-format
 msgctxt "@action:menu"
 msgid "Mark Message"
 msgstr "Marca el missatge"
 
-#: mail/qml/FolderView.qml:395
+#: mail/qml/FolderView.qml:431
 #, kde-format
 msgid "No mailbox selected"
 msgstr "No s'ha seleccionat cap bústia"
 
-#: mail/qml/FolderView.qml:396
+#: mail/qml/FolderView.qml:432
 #, kde-format
 msgid "Select a mailbox from the sidebar."
 msgstr "Trieu una bústia des de la barra lateral."
 
-#: mail/qml/FolderView.qml:399 mail/settings/AccountSettingsPage.qml:29
+#: mail/qml/FolderView.qml:435 mail/settings/AccountSettingsPage.qml:29
 #, kde-format
 msgctxt "@action:button"
 msgid "Set Up Email Account…"
 msgstr ""
 
-#: mail/qml/FolderView.qml:408
+#: mail/qml/FolderView.qml:444
 #, kde-format
 msgid "Mailbox is empty"
 msgstr "La bústia està buida"
 
-#: mail/qml/FolderView.qml:423
+#: mail/qml/FolderView.qml:459
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "Loading…"
@@ -6132,6 +6242,14 @@ msgstr ""
 msgctxt "@action:button"
 msgid "Account Settings…"
 msgstr "Configureu el compte"
+
+# skip-rule: t-sp_co
+#~ msgid " , is overdue"
+#~ msgstr " , està endarrerida"
+
+#~ msgctxt "@action:inmenu"
+#~ msgid "Display Events"
+#~ msgstr "Mostra els esdeveniments"
 
 #~ msgid "Timezone:"
 #~ msgstr "Fus horari:"
