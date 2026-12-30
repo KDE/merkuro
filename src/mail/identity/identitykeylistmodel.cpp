@@ -126,8 +126,7 @@ QModelIndex IdentityKeyListModel::indexForIdentity(const KIdentityManagementCore
         smimeKey = identity.smimeSigningKey();
         break;
     default:
-        Q_UNREACHABLE();
-        return {};
+        Q_UNREACHABLE_RETURN({});
     }
 
     const auto matchingPgpIdx = indexForKey(pgpKey);
