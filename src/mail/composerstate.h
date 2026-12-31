@@ -26,7 +26,7 @@ class ComposerState : public QObject
     Q_PROPERTY(CryptoProtocol cryptoProtocol READ cryptoProtocol WRITE setCryptoProtocol NOTIFY cryptographyChanged)
 
 public:
-    enum CryptoProtocol {
+    enum CryptoProtocol : int {
         OpenPGP,
         SMime,
     };

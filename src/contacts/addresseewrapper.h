@@ -76,7 +76,7 @@ public:
     /**
      * Describes what the display name should look like.
      */
-    enum DisplayType {
+    enum DisplayType : int {
         SimpleName, ///< A name of the form: givenName familyName
         FullName, ///< A name of the form: prefix givenName additionalName familyName suffix
         ReverseNameWithComma, ///< A name of the form: familyName, givenName
@@ -218,5 +218,5 @@ private:
     EmailModel *const m_emailModel;
     ImppModel *const m_imppModel;
     PhoneModel *const m_phoneModel;
-    DisplayType m_displayType;
+    DisplayType m_displayType = DisplayType::SimpleName;
 };
