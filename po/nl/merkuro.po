@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: kalendar\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-30 01:13+0000\n"
-"PO-Revision-Date: 2026-12-28 12:06+0100\n"
+"PO-Revision-Date: 2026-12-30 18:12+0100\n"
 "Last-Translator: Freek de Kruijf <freekdekruijf@kde.nl>\n"
 "Language-Team: \n"
 "Language: nl\n"
@@ -389,32 +389,25 @@ msgid "All Tasks"
 msgstr "Alle taken"
 
 #: calendar/qml/BottomToolBar.qml:17
-#, fuzzy, kde-format
-#| msgctxt "@title"
-#| msgid "Schedule"
+#, kde-format
 msgctxt "@action:button"
 msgid "Schedule"
 msgstr "Planning"
 
 #: calendar/qml/BottomToolBar.qml:22
-#, fuzzy, kde-format
-#| msgctxt "@title"
-#| msgid "Month"
+#, kde-format
 msgctxt "@action:button"
 msgid "Month"
 msgstr "Maand"
 
 #: calendar/qml/BottomToolBar.qml:27
-#, fuzzy, kde-format
-#| msgctxt "@title"
-#| msgid "Week"
+#, kde-format
 msgctxt "@action:button"
 msgid "Week"
 msgstr "Week"
 
 #: calendar/qml/BottomToolBar.qml:32
-#, fuzzy, kde-format
-#| msgid "Tasks"
+#, kde-format
 msgctxt "@action:button"
 msgid "Tasks"
 msgstr "Taken"
@@ -790,11 +783,10 @@ msgid "Collapse Main Drawer"
 msgstr "Hoofdschuiflade invouwen"
 
 #: calendar/qml/Controls/NewEventSlot.qml:19
-#, fuzzy, kde-format
-#| msgid "New Event…"
+#, kde-format
 msgctxt "@action:button %1 is a time"
 msgid "New Event at %1"
-msgstr "Nieuwe afspraak…"
+msgstr "Nieuwe afspraak op %1"
 
 #: calendar/qml/Controls/TitleDateButton.qml:36
 #: calendar/qml/Controls/TitleDateButton.qml:41
@@ -1438,8 +1430,7 @@ msgid "Configure"
 msgstr "Configureren"
 
 #: calendar/qml/Drawers/MainDrawer.qml:254
-#, fuzzy, kde-format
-#| msgid "Undo"
+#, kde-format
 msgctxt "@action:inmenu"
 msgid "Undo"
 msgstr "Ongedaan maken"
@@ -1451,8 +1442,7 @@ msgid "Undo: %1"
 msgstr "Ongedaan maken: %1"
 
 #: calendar/qml/Drawers/MainDrawer.qml:264
-#, fuzzy, kde-format
-#| msgid "Redo"
+#, kde-format
 msgctxt "@action:inmenu"
 msgid "Redo"
 msgstr "Opnieuw"
@@ -1701,8 +1691,7 @@ msgid "Reset"
 msgstr "Reset"
 
 #: calendar/qml/MainViews/BasicInternalHourlyView.qml:335
-#, fuzzy, kde-format
-#| msgid "All day"
+#, kde-format
 msgctxt "@label events lasting the whole day"
 msgid "All day"
 msgstr "Gehele dag"
@@ -1718,22 +1707,18 @@ msgid "<b>Today</b>"
 msgstr "<b>Vandaag</b>"
 
 #: calendar/qml/MainViews/DayGridViewForeground.qml:164
-#, fuzzy, kde-format
-#| msgid "%1%"
+#, kde-format
 msgctxt "@action:button number of events that are not shown"
 msgid "+%1"
-msgstr "%1%"
+msgstr "+%1"
 
 #: calendar/qml/MainViews/DayGridViewForeground.qml:165
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid "%1 entry"
-#| msgid_plural "%1 entries"
+#, kde-format
 msgctxt "@action:button"
 msgid "Show %1 more entry"
 msgid_plural "Show %1 more entries"
-msgstr[0] "%1 item"
-msgstr[1] "%1 items"
+msgstr[0] "Nog %1 item meer tonen"
+msgstr[1] "Nog %1 items meer tonen"
 
 #: calendar/qml/MainViews/HourlyView.qml:62
 #, kde-format
@@ -1874,20 +1859,16 @@ msgid "Create"
 msgstr "Aanmaken"
 
 #: calendar/qml/MainViews/TodoTreeView.qml:398
-#, fuzzy, kde-format
-#| msgctxt "@info:accessible Address book group state"
-#| msgid "Collapsed"
+#, kde-format
 msgctxt "@action:button"
 msgid "Collapse Subtasks"
-msgstr "Ingevouwen"
+msgstr "Sub-taken invouwen"
 
 #: calendar/qml/MainViews/TodoTreeView.qml:398
-#, fuzzy, kde-format
-#| msgid "Sub-task"
-#| msgid_plural "Sub-tasks"
+#, kde-format
 msgctxt "@action:button"
 msgid "Expand Subtasks"
-msgstr "Subtaak"
+msgstr "Subtaken uitvouwen"
 
 #: calendar/qml/MainViews/TodoView.qml:49
 #: calendar/qml/Settings/ConfigurationsView.qml:24
@@ -2231,27 +2212,22 @@ msgid "Show completed subtasks"
 msgstr "Voltooide subtaken tonen"
 
 #: calendar/qml/Settings/ViewSettingsPage.qml:18
-#, fuzzy, kde-format
-#| msgctxt "@title"
-#| msgid "General"
+#, kde-format
 msgctxt "@title:group"
 msgid "General"
 msgstr "Algemeen"
 
 #: calendar/qml/Settings/ViewSettingsPage.qml:25
-#, fuzzy, kde-format
-#| msgid "First name or chosen name"
+#, kde-format
 msgctxt "@label:listbox"
 msgid "First day of the week"
-msgstr "Eerste naam of voornaam"
+msgstr "Eerste dag van de week"
 
 #: calendar/qml/Settings/ViewSettingsPage.qml:30
-#, fuzzy, kde-format
-#| msgctxt "@action:button Set the outgoing account as the default"
-#| msgid "Set as default"
+#, kde-format
 msgctxt "@item:inlistbox first day of the week, %1 is the name of a day"
 msgid "System default (%1)"
-msgstr "Als standaard instellen"
+msgstr "Systeemstandaard (%1)"
 
 #: calendar/qml/Settings/ViewSettingsPage.qml:53
 #, kde-format
@@ -3051,12 +3027,10 @@ msgid "New Contact Group"
 msgstr "Nieuwe contactgroep"
 
 #: contacts/qml/ContactView.qml:82
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Create"
+#, kde-format
 msgctxt "@action:button"
 msgid "Create…"
-msgstr "Aanmaken"
+msgstr "Aanmaken…"
 
 #: contacts/qml/ContactView.qml:121
 #, kde-format
@@ -4821,12 +4795,10 @@ msgid "Toggle threaded message view"
 msgstr "Weergave van discussieberichten omschakelen"
 
 #: mail/qml/FolderView.qml:194
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "New Message"
+#, kde-format
 msgctxt "@action:button"
 msgid "New Message…"
-msgstr "Nieuw bericht"
+msgstr "Nieuw bericht…"
 
 #: mail/qml/FolderView.qml:228
 #, kde-format

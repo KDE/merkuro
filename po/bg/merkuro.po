@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: merkuro\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-30 01:13+0000\n"
-"PO-Revision-Date: 2026-12-24 20:55+0100\n"
+"PO-Revision-Date: 2026-12-30 21:33+0100\n"
 "Last-Translator: Mincho Kondarev <mkondarev@yahoo.de>\n"
 "Language-Team: Bulgarian <kde-i18n-doc@kde.org>\n"
 "Language: bg\n"
@@ -50,10 +50,9 @@ msgid "Work Week View"
 msgstr "Изглед работна седмица"
 
 #: calendar/calendarapplication.cpp:94
-#, fuzzy, kde-format
-#| msgid "Ctrl+6"
+#, kde-format
 msgid "Ctrl+7"
-msgstr "Ctrl+6"
+msgstr "Ctrl+7"
 
 #: calendar/calendarapplication.cpp:100
 #, kde-format
@@ -389,32 +388,25 @@ msgid "All Tasks"
 msgstr "Всички задачи"
 
 #: calendar/qml/BottomToolBar.qml:17
-#, fuzzy, kde-format
-#| msgctxt "@title"
-#| msgid "Schedule"
+#, kde-format
 msgctxt "@action:button"
 msgid "Schedule"
-msgstr "Планиране"
+msgstr "График"
 
 #: calendar/qml/BottomToolBar.qml:22
-#, fuzzy, kde-format
-#| msgctxt "@title"
-#| msgid "Month"
+#, kde-format
 msgctxt "@action:button"
 msgid "Month"
 msgstr "Месец"
 
 #: calendar/qml/BottomToolBar.qml:27
-#, fuzzy, kde-format
-#| msgctxt "@title"
-#| msgid "Week"
+#, kde-format
 msgctxt "@action:button"
 msgid "Week"
 msgstr "Седмица"
 
 #: calendar/qml/BottomToolBar.qml:32
-#, fuzzy, kde-format
-#| msgid "Tasks"
+#, kde-format
 msgctxt "@action:button"
 msgid "Tasks"
 msgstr "Задачи"
@@ -790,11 +782,10 @@ msgid "Collapse Main Drawer"
 msgstr "Затваряне на основното чекмедже"
 
 #: calendar/qml/Controls/NewEventSlot.qml:19
-#, fuzzy, kde-format
-#| msgid "New Event…"
+#, kde-format
 msgctxt "@action:button %1 is a time"
 msgid "New Event at %1"
-msgstr "Ново събитие…"
+msgstr "Ново събитие в %1"
 
 #: calendar/qml/Controls/TitleDateButton.qml:36
 #: calendar/qml/Controls/TitleDateButton.qml:41
@@ -1047,6 +1038,8 @@ msgid ""
 "Google Calendar allows up to five reminders per event. Remove extra "
 "reminders before saving."
 msgstr ""
+"Google Календар позволява до пет напомняния за всяко събитие. Премахнете "
+"излишните напомняния преди запазване."
 
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:220
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:223
@@ -1303,7 +1296,7 @@ msgstr "Добавяне на напомняне"
 #, kde-format
 msgctxt "@info"
 msgid "Google Calendar allows up to five reminders per event."
-msgstr ""
+msgstr "Google Календар позволява до пет напомняния за всяко събитие."
 
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:1045
 #, kde-format
@@ -1434,8 +1427,7 @@ msgid "Configure"
 msgstr "Настройки"
 
 #: calendar/qml/Drawers/MainDrawer.qml:254
-#, fuzzy, kde-format
-#| msgid "Undo"
+#, kde-format
 msgctxt "@action:inmenu"
 msgid "Undo"
 msgstr "Отмяна"
@@ -1447,8 +1439,7 @@ msgid "Undo: %1"
 msgstr "Отмяна: %1"
 
 #: calendar/qml/Drawers/MainDrawer.qml:264
-#, fuzzy, kde-format
-#| msgid "Redo"
+#, kde-format
 msgctxt "@action:inmenu"
 msgid "Redo"
 msgstr "Повтаряне"
@@ -1697,8 +1688,7 @@ msgid "Reset"
 msgstr "Възстановяване на мащаба"
 
 #: calendar/qml/MainViews/BasicInternalHourlyView.qml:335
-#, fuzzy, kde-format
-#| msgid "All day"
+#, kde-format
 msgctxt "@label events lasting the whole day"
 msgid "All day"
 msgstr "Цял ден"
@@ -1714,22 +1704,18 @@ msgid "<b>Today</b>"
 msgstr "<b>Днес</b>"
 
 #: calendar/qml/MainViews/DayGridViewForeground.qml:164
-#, fuzzy, kde-format
-#| msgid "%1%"
+#, kde-format
 msgctxt "@action:button number of events that are not shown"
 msgid "+%1"
-msgstr "%1%"
+msgstr "+%1"
 
 #: calendar/qml/MainViews/DayGridViewForeground.qml:165
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid "%1 entry"
-#| msgid_plural "%1 entries"
+#, kde-format
 msgctxt "@action:button"
 msgid "Show %1 more entry"
 msgid_plural "Show %1 more entries"
-msgstr[0] "%1 запис"
-msgstr[1] "%1 записа"
+msgstr[0] "Показване на още %1 запис"
+msgstr[1] "Показване на още %1 записа"
 
 #: calendar/qml/MainViews/HourlyView.qml:62
 #, kde-format
@@ -1870,20 +1856,16 @@ msgid "Create"
 msgstr "Създаване"
 
 #: calendar/qml/MainViews/TodoTreeView.qml:398
-#, fuzzy, kde-format
-#| msgctxt "@info:accessible Address book group state"
-#| msgid "Collapsed"
+#, kde-format
 msgctxt "@action:button"
 msgid "Collapse Subtasks"
-msgstr "Сгънат"
+msgstr "Свиване на подзадачите"
 
 #: calendar/qml/MainViews/TodoTreeView.qml:398
-#, fuzzy, kde-format
-#| msgid "Sub-task"
-#| msgid_plural "Sub-tasks"
+#, kde-format
 msgctxt "@action:button"
 msgid "Expand Subtasks"
-msgstr "Подзадача"
+msgstr "Разширяване на подзадачите"
 
 #: calendar/qml/MainViews/TodoView.qml:49
 #: calendar/qml/Settings/ConfigurationsView.qml:24
@@ -2227,27 +2209,22 @@ msgid "Show completed subtasks"
 msgstr "Показване на завършени подзадачи"
 
 #: calendar/qml/Settings/ViewSettingsPage.qml:18
-#, fuzzy, kde-format
-#| msgctxt "@title"
-#| msgid "General"
+#, kde-format
 msgctxt "@title:group"
 msgid "General"
-msgstr "Общи настройки"
+msgstr "Общи"
 
 #: calendar/qml/Settings/ViewSettingsPage.qml:25
-#, fuzzy, kde-format
-#| msgid "First name or chosen name"
+#, kde-format
 msgctxt "@label:listbox"
 msgid "First day of the week"
-msgstr "Първо име или избрано име"
+msgstr "Първи ден от седмицата"
 
 #: calendar/qml/Settings/ViewSettingsPage.qml:30
-#, fuzzy, kde-format
-#| msgctxt "@action:button Set the outgoing account as the default"
-#| msgid "Set as default"
+#, kde-format
 msgctxt "@item:inlistbox first day of the week, %1 is the name of a day"
 msgid "System default (%1)"
-msgstr "Задаване по подразбиране"
+msgstr "Системен стандарт (%1)"
 
 #: calendar/qml/Settings/ViewSettingsPage.qml:53
 #, kde-format
@@ -3046,12 +3023,10 @@ msgid "New Contact Group"
 msgstr "Нова група за контакти"
 
 #: contacts/qml/ContactView.qml:82
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Create"
+#, kde-format
 msgctxt "@action:button"
 msgid "Create…"
-msgstr "Създаване"
+msgstr "Създаване…"
 
 #: contacts/qml/ContactView.qml:121
 #, kde-format
@@ -4440,34 +4415,28 @@ msgid "Reschedule"
 msgstr "Пренасрочване"
 
 #: mail/mailapplication.cpp:95
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "New Message"
+#, kde-format
 msgctxt "@action"
 msgid "Next Message"
-msgstr "Ново съобщение"
+msgstr "Следващо съобщение"
 
 #: mail/mailapplication.cpp:99
-#, fuzzy, kde-format
-#| msgid "Previous Week"
+#, kde-format
 msgctxt "@action"
 msgid "Previous Message"
-msgstr "Предишна седмица"
+msgstr "Предишно съобщение"
 
 #: mail/mailapplication.cpp:103
-#, fuzzy, kde-format
-#| msgctxt "@action"
-#| msgid "Thread Messages"
+#, kde-format
 msgctxt "@action"
 msgid "Next Unread Message"
-msgstr "Съобщения в нишка"
+msgstr "Следващо непрочетено съобщение"
 
 #: mail/mailapplication.cpp:108
-#, fuzzy, kde-format
-#| msgid "Previous Work Week"
+#, kde-format
 msgctxt "@action"
 msgid "Previous Unread Message"
-msgstr "Предишна работна седмица"
+msgstr "Предишно непрочетено съобщение"
 
 #: mail/mailclient.cpp:159
 #, kde-format
@@ -4646,7 +4615,7 @@ msgstr "Криптографският бекенд не генерира кри
 #, kde-format
 msgctxt "@info:status"
 msgid "Aborting…"
-msgstr ""
+msgstr "Прекъсване…"
 
 #: mail/qml/actions/DeleteFolderAction.qml:23
 #: mail/qml/actions/DeleteFolderAction.qml:28
@@ -4816,12 +4785,10 @@ msgid "Toggle threaded message view"
 msgstr "Превключване на изгледа по нишки"
 
 #: mail/qml/FolderView.qml:194
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "New Message"
+#, kde-format
 msgctxt "@action:button"
 msgid "New Message…"
-msgstr "Ново съобщение"
+msgstr "&Ново съобщение…"
 
 #: mail/qml/FolderView.qml:228
 #, kde-format
@@ -4884,7 +4851,7 @@ msgstr "Пощенската кутия е празна"
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "Loading…"
-msgstr ""
+msgstr "Зареждане…"
 
 #: mail/qml/mailboxselector/MailBoxListPage.qml:13
 #, kde-format
@@ -5326,7 +5293,7 @@ msgstr "Отказ от промените?"
 #, kde-format
 msgctxt "@info"
 msgid "Your changes to this script haven't been saved."
-msgstr ""
+msgstr "Промените по този скрипт не са запазени."
 
 #: mail/sieve/SieveEditor.qml:73
 #, kde-format
@@ -5410,53 +5377,49 @@ msgstr ""
 "използването им."
 
 #: mail/sieve/SieveOutOfOfficePage.qml:14
-#, fuzzy, kde-format
-#| msgid "Office"
+#, kde-format
 msgctxt "@title"
 msgid "Out of Office"
-msgstr "Офис"
+msgstr "Извън офиса"
 
 #: mail/sieve/SieveOutOfOfficePage.qml:25
 #, kde-format
 msgctxt "@info"
 msgid "The server doesn't support automatic replies"
-msgstr ""
+msgstr "Сървърът не поддържа автоматични отговори"
 
 #: mail/sieve/SieveOutOfOfficePage.qml:34
 #, kde-format
 msgctxt "@option:check"
 msgid "Send automatic replies"
-msgstr ""
+msgstr "Изпращане на автоматични отговори"
 
 #: mail/sieve/SieveOutOfOfficePage.qml:35
 #, kde-format
 msgctxt "@info"
 msgid "The last day is in the past, no replies are sent anymore."
-msgstr ""
+msgstr "Последният ден е в миналото, вече не се изпращат отговори."
 
 #: mail/sieve/SieveOutOfOfficePage.qml:43
 #, kde-format
 msgctxt "@label:chooser"
 msgid "First day"
-msgstr ""
+msgstr "Първи ден"
 
 #: mail/sieve/SieveOutOfOfficePage.qml:53
-#, fuzzy, kde-format
-#| msgid "1 day"
+#, kde-format
 msgctxt "@label:chooser"
 msgid "Last day"
-msgstr "1 ден"
+msgstr "Последен ден"
 
 #: mail/sieve/SieveOutOfOfficePage.qml:59
 #, kde-format
 msgctxt "@info"
 msgid "The last day is before the first day."
-msgstr ""
+msgstr "Крайната дата е преди началната дата."
 
 #: mail/sieve/SieveOutOfOfficePage.qml:65
-#, fuzzy, kde-format
-#| msgctxt "@action"
-#| msgid "Reply"
+#, kde-format
 msgctxt "@title:group"
 msgid "Reply"
 msgstr "Отговор"
@@ -5488,12 +5451,10 @@ msgstr ""
 "Брой дни между отговорите до същия подател (0 за стандартното за сървъра)"
 
 #: mail/sieve/SieveOutOfOfficePage.qml:95
-#, fuzzy, kde-format
-#| msgctxt "@label:textbox"
-#| msgid "Your addresses"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "Your other addresses"
-msgstr "Вашите адреси"
+msgstr "Други ваши адреси"
 
 #: mail/sieve/SieveOutOfOfficePage.qml:96 mail/sieve/SieveRuleEditor.qml:271
 #, kde-format
@@ -5809,7 +5770,7 @@ msgstr ""
 #, kde-format
 msgctxt "@info"
 msgid "Your changes to this rule haven't been saved."
-msgstr ""
+msgstr "Промените в това правило не са запазени."
 
 #: mail/sieve/SieveScriptDelegate.qml:46
 #, kde-format
@@ -5926,28 +5887,22 @@ msgid "%1 domain is not “%2”"
 msgstr "Домейнът на %1 не е „%2“"
 
 #: mail/sieve/sievescriptmodel.cpp:72
-#, fuzzy, kde-format
-#| msgctxt "@option:check"
-#| msgid "Reply automatically"
+#, kde-format
 msgctxt "@info Filter action, %1 and %2 are dates"
 msgid "Reply automatically from %1 to %2"
-msgstr "Автоматичен отговор"
+msgstr "Автоматичен отговор от %1 до %2"
 
 #: mail/sieve/sievescriptmodel.cpp:75
-#, fuzzy, kde-format
-#| msgctxt "@option:check"
-#| msgid "Reply automatically"
+#, kde-format
 msgctxt "@info Filter action, %1 is a date"
 msgid "Reply automatically from %1"
-msgstr "Автоматичен отговор"
+msgstr "Автоматичен отговор от %1"
 
 #: mail/sieve/sievescriptmodel.cpp:78
-#, fuzzy, kde-format
-#| msgctxt "@option:check"
-#| msgid "Reply automatically"
+#, kde-format
 msgctxt "@info Filter action, %1 is a date"
 msgid "Reply automatically until %1"
-msgstr "Автоматичен отговор"
+msgstr "Автоматичен отговор до %1"
 
 #: mail/sieve/sievescriptmodel.cpp:80
 #, kde-format
@@ -5956,19 +5911,16 @@ msgid "Reply automatically"
 msgstr "Автоматичен отговор"
 
 #: mail/sieve/sievescriptmodel.cpp:89
-#, fuzzy, kde-format
-#| msgid "Office"
+#, kde-format
 msgctxt "@info"
 msgid "Out of office"
-msgstr "Офис"
+msgstr "Извън офиса"
 
 #: mail/sieve/sievescriptmodel.cpp:92
-#, fuzzy, kde-format
-#| msgctxt "@option:check"
-#| msgid "Sign message"
+#, kde-format
 msgctxt "@info"
 msgid "All messages"
-msgstr "Подписване на съобщението"
+msgstr "Всички съобщения"
 
 #: mail/sieve/sievescriptmodel.cpp:98
 #, kde-format
@@ -6034,7 +5986,7 @@ msgstr "Запазване в входящата кутия"
 #, kde-format
 msgctxt "@action"
 msgid "Out of Office…"
-msgstr ""
+msgstr "Извън офиса…"
 
 #: mail/sieve/SieveSettingsPage.qml:74
 #, kde-format
@@ -6115,10 +6067,3 @@ msgstr ""
 msgctxt "@action:button"
 msgid "Account Settings…"
 msgstr "Настройки на акаунта…"
-
-#~ msgid " , is overdue"
-#~ msgstr ", е просрочен"
-
-#~ msgctxt "@action:inmenu"
-#~ msgid "Display Events"
-#~ msgstr "Показване на събития"
