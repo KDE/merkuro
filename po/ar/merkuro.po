@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kalendar\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-30 01:13+0000\n"
-"PO-Revision-Date: 2026-12-24 10:26+0400\n"
+"POT-Creation-Date: 2027-01-01 01:04+0000\n"
+"PO-Revision-Date: 2026-12-31 10:31+0400\n"
 "Last-Translator: Zayed Al-Saidi <zayed.alsaidi@gmail.com>\n"
 "Language-Team: ar\n"
 "Language: ar\n"
@@ -287,7 +287,7 @@ msgid "An error occurred: %1"
 msgstr "حدث خطأ: %1"
 
 #: calendar/incidencewrapper.cpp:207
-#: calendar/models/incidenceoccurrencemodel.cpp:460
+#: calendar/models/incidenceoccurrencemodel.cpp:527
 #: calendar/models/todosortfilterproxymodel.cpp:144
 #, kde-format
 msgid "Task"
@@ -386,35 +386,28 @@ msgid "All Tasks"
 msgstr "كل المهام"
 
 #: calendar/qml/BottomToolBar.qml:17
-#, fuzzy, kde-format
-#| msgctxt "@title"
-#| msgid "Schedule"
+#, kde-format
 msgctxt "@action:button"
 msgid "Schedule"
-msgstr "الجدولة"
+msgstr "الجدول"
 
 #: calendar/qml/BottomToolBar.qml:22
-#, fuzzy, kde-format
-#| msgctxt "@title"
-#| msgid "Month"
+#, kde-format
 msgctxt "@action:button"
 msgid "Month"
 msgstr "الشهر"
 
 #: calendar/qml/BottomToolBar.qml:27
-#, fuzzy, kde-format
-#| msgctxt "@title"
-#| msgid "Week"
+#, kde-format
 msgctxt "@action:button"
 msgid "Week"
 msgstr "الأسبوع"
 
 #: calendar/qml/BottomToolBar.qml:32
-#, fuzzy, kde-format
-#| msgid "Tasks"
+#, kde-format
 msgctxt "@action:button"
 msgid "Tasks"
-msgstr "المهامّ"
+msgstr "المهام"
 
 #: calendar/qml/CalendarUtils/LabelUtils.js:29
 #, kde-format
@@ -798,11 +791,10 @@ msgid "Collapse Main Drawer"
 msgstr "اطوِ الدرج الرئيسي"
 
 #: calendar/qml/Controls/NewEventSlot.qml:19
-#, fuzzy, kde-format
-#| msgid "New Event…"
+#, kde-format
 msgctxt "@action:button %1 is a time"
 msgid "New Event at %1"
-msgstr "حدث جديد..."
+msgstr "حدث جديد في %1"
 
 #: calendar/qml/Controls/TitleDateButton.qml:36
 #: calendar/qml/Controls/TitleDateButton.qml:41
@@ -1054,6 +1046,8 @@ msgid ""
 "Google Calendar allows up to five reminders per event. Remove extra "
 "reminders before saving."
 msgstr ""
+"يسمح تقويم Google بما يصل إلى خمسة تذكيرات لكل حدث. أزل التذكيرات الإضافية "
+"قبل الحفظ."
 
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:220
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:223
@@ -1310,7 +1304,7 @@ msgstr "أضف تذكيرًا"
 #, kde-format
 msgctxt "@info"
 msgid "Google Calendar allows up to five reminders per event."
-msgstr ""
+msgstr "يسمح تقويم Google بما يصل إلى خمسة تذكيرات لكل حدث."
 
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:1045
 #, kde-format
@@ -1440,8 +1434,7 @@ msgid "Configure"
 msgstr "اضبط"
 
 #: calendar/qml/Drawers/MainDrawer.qml:254
-#, fuzzy, kde-format
-#| msgid "Undo"
+#, kde-format
 msgctxt "@action:inmenu"
 msgid "Undo"
 msgstr "تراجع"
@@ -1453,11 +1446,10 @@ msgid "Undo: %1"
 msgstr "تراجع: %1"
 
 #: calendar/qml/Drawers/MainDrawer.qml:264
-#, fuzzy, kde-format
-#| msgid "Redo"
+#, kde-format
 msgctxt "@action:inmenu"
 msgid "Redo"
-msgstr "كرّر"
+msgstr "إعادة"
 
 #: calendar/qml/Drawers/MainDrawer.qml:267
 #, kde-format
@@ -1723,11 +1715,10 @@ msgid "Reset"
 msgstr "صفّر"
 
 #: calendar/qml/MainViews/BasicInternalHourlyView.qml:335
-#, fuzzy, kde-format
-#| msgid "All day"
+#, kde-format
 msgctxt "@label events lasting the whole day"
 msgid "All day"
-msgstr "طول اليوم"
+msgstr "طوال اليوم"
 
 #: calendar/qml/MainViews/BasicInternalHourlyView.qml:335
 #, kde-format
@@ -1740,26 +1731,22 @@ msgid "<b>Today</b>"
 msgstr "<b>اليوم</b>"
 
 #: calendar/qml/MainViews/DayGridViewForeground.qml:164
-#, fuzzy, kde-format
-#| msgid "%1%"
+#, kde-format
 msgctxt "@action:button number of events that are not shown"
 msgid "+%1"
-msgstr "%1٪"
+msgstr "+%1"
 
 #: calendar/qml/MainViews/DayGridViewForeground.qml:165
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid "%1 entry"
-#| msgid_plural "%1 entries"
+#, kde-format
 msgctxt "@action:button"
 msgid "Show %1 more entry"
 msgid_plural "Show %1 more entries"
-msgstr[0] "لا يوجد أي مُدخَلة"
-msgstr[1] "مُدخَلة واحدة"
-msgstr[2] "مُدخَلتين"
-msgstr[3] "%1 مدخلات"
-msgstr[4] "%1 مدخلة"
-msgstr[5] "%1 مدخلة"
+msgstr[0] "عرض المزيد من المدخلات"
+msgstr[1] "عرض مدخل واحد إضافي"
+msgstr[2] "عرض مدخلين إضافيين"
+msgstr[3] "عرض %1 مدخلات إضافية"
+msgstr[4] "عرض %1 مدخلًا إضافيًا"
+msgstr[5] "عرض %1 مدخل إضافي"
 
 #: calendar/qml/MainViews/HourlyView.qml:62
 #, kde-format
@@ -1900,20 +1887,16 @@ msgid "Create"
 msgstr "أنشئ"
 
 #: calendar/qml/MainViews/TodoTreeView.qml:398
-#, fuzzy, kde-format
-#| msgctxt "@info:accessible Address book group state"
-#| msgid "Collapsed"
+#, kde-format
 msgctxt "@action:button"
 msgid "Collapse Subtasks"
-msgstr "مطوي"
+msgstr "طيّ المهام الفرعية"
 
 #: calendar/qml/MainViews/TodoTreeView.qml:398
-#, fuzzy, kde-format
-#| msgid "Sub-task"
-#| msgid_plural "Sub-tasks"
+#, kde-format
 msgctxt "@action:button"
 msgid "Expand Subtasks"
-msgstr "مهمة فرعية"
+msgstr "توسيع المهام الفرعية"
 
 #: calendar/qml/MainViews/TodoView.qml:49
 #: calendar/qml/Settings/ConfigurationsView.qml:24
@@ -2256,27 +2239,22 @@ msgid "Show completed subtasks"
 msgstr "أظهر المهام الفرعية المنجزة"
 
 #: calendar/qml/Settings/ViewSettingsPage.qml:18
-#, fuzzy, kde-format
-#| msgctxt "@title"
-#| msgid "General"
+#, kde-format
 msgctxt "@title:group"
 msgid "General"
-msgstr "عامّ"
+msgstr "عام"
 
 #: calendar/qml/Settings/ViewSettingsPage.qml:25
-#, fuzzy, kde-format
-#| msgid "First name or chosen name"
+#, kde-format
 msgctxt "@label:listbox"
 msgid "First day of the week"
-msgstr "الاسم الأول أو اسم مختار"
+msgstr "أول يوم في الأسبوع"
 
 #: calendar/qml/Settings/ViewSettingsPage.qml:30
-#, fuzzy, kde-format
-#| msgctxt "@action:button Set the outgoing account as the default"
-#| msgid "Set as default"
+#, kde-format
 msgctxt "@item:inlistbox first day of the week, %1 is the name of a day"
 msgid "System default (%1)"
-msgstr "اجعله المبدئي"
+msgstr "مبدئي النظام (%1)"
 
 #: calendar/qml/Settings/ViewSettingsPage.qml:53
 #, kde-format
@@ -3119,12 +3097,10 @@ msgid "New Contact Group"
 msgstr "مجموعة متراسلين جديدة"
 
 #: contacts/qml/ContactView.qml:82
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Create"
+#, kde-format
 msgctxt "@action:button"
 msgid "Create…"
-msgstr "أنشئ"
+msgstr "إنشاء…"
 
 #: contacts/qml/ContactView.qml:121
 #, kde-format
@@ -4541,34 +4517,28 @@ msgid "Reschedule"
 msgstr "أعد الجدولة"
 
 #: mail/mailapplication.cpp:95
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "New Message"
+#, kde-format
 msgctxt "@action"
 msgid "Next Message"
-msgstr "رسالة جديدة"
+msgstr "الرسالة التالية"
 
 #: mail/mailapplication.cpp:99
-#, fuzzy, kde-format
-#| msgid "Previous Week"
+#, kde-format
 msgctxt "@action"
 msgid "Previous Message"
-msgstr "الأسبوع السابق"
+msgstr "الرسالة السابقة"
 
 #: mail/mailapplication.cpp:103
-#, fuzzy, kde-format
-#| msgctxt "@action"
-#| msgid "Thread Messages"
+#, kde-format
 msgctxt "@action"
 msgid "Next Unread Message"
-msgstr "اجعل الرسائل في سلسلة موضوع"
+msgstr "الرسالة التالية غير المقروءة"
 
 #: mail/mailapplication.cpp:108
-#, fuzzy, kde-format
-#| msgid "Previous Work Week"
+#, kde-format
 msgctxt "@action"
 msgid "Previous Unread Message"
-msgstr "أسبوع العمل السابق"
+msgstr "الرسالة السابقة غير المقروءة"
 
 #: mail/mailclient.cpp:159
 #, kde-format
@@ -4741,7 +4711,7 @@ msgstr "لم تُنتج الواجهة الخلفية للتعمية رسالة 
 #, kde-format
 msgctxt "@info:status"
 msgid "Aborting…"
-msgstr ""
+msgstr "إجهاض…"
 
 #: mail/qml/actions/DeleteFolderAction.qml:23
 #: mail/qml/actions/DeleteFolderAction.qml:28
@@ -4858,31 +4828,28 @@ msgid "Create Event…"
 msgstr "أنشئ حدثًا…"
 
 #: mail/qml/ConversationViewer.qml:122
-#, fuzzy, kde-format
-#| msgid "Create Folder"
+#, kde-format
 msgctxt "@action"
 msgid "Create Filter"
-msgstr "أنشئ مجلّدًا"
+msgstr "إنشاء مرشح"
 
 #: mail/qml/ConversationViewer.qml:129
 #, kde-format
 msgctxt "@action:inmenu Create a filter"
 msgid "For This Sender…"
-msgstr ""
+msgstr "لهذا المرسل…"
 
 #: mail/qml/ConversationViewer.qml:134
 #, kde-format
 msgctxt "@action:inmenu Create a filter"
 msgid "For This Mailing List…"
-msgstr ""
+msgstr "لقائمة البريد هذه…"
 
 #: mail/qml/ConversationViewer.qml:139
-#, fuzzy, kde-format
-#| msgctxt "displayed as subject when the subject of a mail is empty"
-#| msgid "No Subject"
+#, kde-format
 msgctxt "@action:inmenu Create a filter"
 msgid "For This Subject…"
-msgstr "لا موضوع"
+msgstr "لهذا الموضوع…"
 
 #: mail/qml/desktopactions/OpenMbox.qml:19
 #, kde-format
@@ -4913,12 +4880,10 @@ msgid "Toggle threaded message view"
 msgstr "تبديل عرض الرسائل المُرتبة حسب سلسلة المحادثة"
 
 #: mail/qml/FolderView.qml:194
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "New Message"
+#, kde-format
 msgctxt "@action:button"
 msgid "New Message…"
-msgstr "رسالة جديدة"
+msgstr "رسالة جديدة…"
 
 #: mail/qml/FolderView.qml:228
 #, kde-format
@@ -4985,7 +4950,7 @@ msgstr "صندوق البريد فارغ"
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "Loading…"
-msgstr ""
+msgstr "جارٍ التحميل…"
 
 #: mail/qml/mailboxselector/MailBoxListPage.qml:13
 #, kde-format
@@ -5338,7 +5303,7 @@ msgstr "الحسابات"
 #, kde-format
 msgctxt "@title"
 msgid "Server Filters"
-msgstr ""
+msgstr "مرشحات الخادم"
 
 #: mail/settings/TransportConfigurationForm.qml:32
 #, kde-format
@@ -5388,569 +5353,504 @@ msgstr "حدد نوع الحساب"
 #: mail/sieve/sieveclient.cpp:75
 #, kde-format
 msgid "The ManageSieve server rejected the command."
-msgstr ""
+msgstr "رفض خادم ManageSieve الأمر."
 
 #: mail/sieve/sieveclient.cpp:77
-#, fuzzy, kde-format
-#| msgid "Contact does not exist any more"
+#, kde-format
 msgid "The script does not exist on the server anymore."
-msgstr "لم يعد المتراسل موجودًا"
+msgstr "لم يعد النص موجودًا على الخادم."
 
 #: mail/sieve/SieveEditor.qml:23
-#, fuzzy, kde-format
-#| msgid "Check Mail"
+#, kde-format
 msgctxt "@action"
 msgid "Check"
-msgstr "التمس البريد"
+msgstr "تحقق"
 
 #: mail/sieve/SieveEditor.qml:29
-#, fuzzy, kde-format
-#| msgid "Save"
+#, kde-format
 msgctxt "@action"
 msgid "Save"
 msgstr "احفظ"
 
 #: mail/sieve/SieveEditor.qml:35
-#, fuzzy, kde-format
-#| msgid "Actions"
+#, kde-format
 msgctxt "@action"
 msgid "Active"
-msgstr "الإجراءات"
+msgstr "نشط"
 
 #: mail/sieve/SieveEditor.qml:45
-#, fuzzy, kde-format
-#| msgctxt "@action"
-#| msgid "Delete contact"
+#, kde-format
 msgctxt "@action"
 msgid "Delete Script…"
-msgstr "احذف المتراسل"
+msgstr "احذف النص…"
 
 #: mail/sieve/SieveEditor.qml:58 mail/sieve/SieveRulePage.qml:76
 #, kde-format
 msgctxt "@title:dialog"
 msgid "Discard Changes?"
-msgstr ""
+msgstr "أتتجاهل التغييرات؟"
 
 #: mail/sieve/SieveEditor.qml:59
 #, kde-format
 msgctxt "@info"
 msgid "Your changes to this script haven't been saved."
-msgstr ""
+msgstr "لم تُحفظ تغييراتك على هذا النص."
 
 #: mail/sieve/SieveEditor.qml:73
-#, fuzzy, kde-format
-#| msgctxt "@action"
-#| msgid "Delete contact"
+#, kde-format
 msgctxt "@title:dialog"
 msgid "Delete Script?"
-msgstr "احذف المتراسل"
+msgstr "أتحذف النص؟"
 
 #: mail/sieve/SieveEditor.qml:84
 #, kde-format
 msgctxt "@info"
 msgid "Delete “%1” from the server?"
-msgstr ""
+msgstr "أتحذف «%1» من الخادم؟"
 
 #: mail/sieve/SieveEditor.qml:102
 #, kde-format
 msgctxt "@label"
 msgid "Sieve script"
-msgstr ""
+msgstr "نص Sieve"
 
 #: mail/sieve/sievemanager.cpp:408
-#, fuzzy, kde-format
-#| msgid "Could not import contacts: %1"
+#, kde-format
 msgid "Could not read the IMAP account settings: %1"
-msgstr "تعذّر استيراد المتراسلين: %1"
+msgstr "تعذرت قراءة إعدادات حساب IMAP: %1"
 
 #: mail/sieve/sievemanager.cpp:435
 #, kde-format
 msgid "Enter a valid ManageSieve server and port in the account settings."
-msgstr ""
+msgstr "أدخل خادم ManageSieve ومنفذًا صالحين في إعدادات الحساب."
 
 #: mail/sieve/sievemanager.cpp:455
 #, kde-format
 msgid "Enter a username in the account settings."
-msgstr ""
+msgstr "أدخل اسم مستخدم في إعدادات الحساب."
 
 #: mail/sieve/sievemanager.cpp:468
 #, kde-format
 msgid "No password is available for ManageSieve. Check the account settings."
-msgstr ""
+msgstr "لا تتوفر كلمة مرور لـ ManageSieve. تحقق من إعدادات الحساب."
 
 #: mail/sieve/sievemanager.cpp:496
 #, kde-format
 msgid "Enter a unique script name."
-msgstr ""
+msgstr "أدخل اسم نص فريدًا."
 
 #: mail/sieve/sievemanager.cpp:603
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid "Draft saved"
+#, kde-format
 msgid "Script saved."
-msgstr "حُفظت المسودة"
+msgstr "حُفظ النص."
 
 #: mail/sieve/sievemanager.cpp:620
-#, fuzzy, kde-format
-#| msgid "Send date is not valid."
+#, kde-format
 msgid "The script is valid."
-msgstr "التاريخ الإرسال غير صالح."
+msgstr "النص صالح."
 
 #: mail/sieve/SieveMessageRulePage.qml:48
-#, fuzzy, kde-format
-#| msgid "This encrypted draft cannot be edited."
+#, kde-format
 msgctxt "@info"
 msgid "The rules can't be edited"
-msgstr "لا يمكن تحرير هذه المسودة المشفّرة."
+msgstr "لا يمكن تحرير القواعد"
 
 #: mail/sieve/SieveMessageRulePage.qml:49
 #, kde-format
 msgctxt "@info"
 msgid "Server filters are turned off"
-msgstr ""
+msgstr "مرشحات الخادم متوقفة"
 
 #: mail/sieve/SieveMessageRulePage.qml:51
 #, kde-format
 msgctxt "@info"
 msgid "Fix the scripts of this account in the settings, under Server Filters."
-msgstr ""
+msgstr "أصلح نصوص هذا الحساب في الإعدادات، ضمن مرشحات الخادم."
 
 #: mail/sieve/SieveMessageRulePage.qml:52
 #, kde-format
 msgctxt "@info"
 msgid "Turn on Sieve filters in the settings of this IMAP account to use them."
-msgstr ""
+msgstr "شغّل مرشحات Sieve في إعدادات حساب IMAP هذا لاستخدامها."
 
 #: mail/sieve/SieveOutOfOfficePage.qml:14
-#, fuzzy, kde-format
-#| msgid "Office"
+#, kde-format
 msgctxt "@title"
 msgid "Out of Office"
-msgstr "المكتب"
+msgstr "خارج المكتب"
 
 #: mail/sieve/SieveOutOfOfficePage.qml:25
 #, kde-format
 msgctxt "@info"
 msgid "The server doesn't support automatic replies"
-msgstr ""
+msgstr "لا يدعم الخادم الردود الآلية"
 
 #: mail/sieve/SieveOutOfOfficePage.qml:34
 #, kde-format
 msgctxt "@option:check"
 msgid "Send automatic replies"
-msgstr ""
+msgstr "أرسل ردودًا آلية"
 
 #: mail/sieve/SieveOutOfOfficePage.qml:35
 #, kde-format
 msgctxt "@info"
 msgid "The last day is in the past, no replies are sent anymore."
-msgstr ""
+msgstr "اليوم الأخير في الماضي، ولم تُرسل أي ردود بعد الآن."
 
 #: mail/sieve/SieveOutOfOfficePage.qml:43
 #, kde-format
 msgctxt "@label:chooser"
 msgid "First day"
-msgstr ""
+msgstr "اليوم الأول"
 
 #: mail/sieve/SieveOutOfOfficePage.qml:53
-#, fuzzy, kde-format
-#| msgid "1 day"
+#, kde-format
 msgctxt "@label:chooser"
 msgid "Last day"
-msgstr "يوم واحد"
+msgstr "اليوم الأخير"
 
 #: mail/sieve/SieveOutOfOfficePage.qml:59
 #, kde-format
 msgctxt "@info"
 msgid "The last day is before the first day."
-msgstr ""
+msgstr "اليوم الأخير قبل اليوم الأول."
 
 #: mail/sieve/SieveOutOfOfficePage.qml:65
-#, fuzzy, kde-format
-#| msgctxt "@action"
-#| msgid "Reply"
+#, kde-format
 msgctxt "@title:group"
 msgid "Reply"
-msgstr "ردّ"
+msgstr "الرد"
 
 #: mail/sieve/SieveOutOfOfficePage.qml:74 mail/sieve/SieveRuleEditor.qml:246
-#, fuzzy, kde-format
-#| msgid "Subject:"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "Subject"
-msgstr "الموضوع:"
+msgstr "الموضوع"
 
 #: mail/sieve/SieveOutOfOfficePage.qml:75 mail/sieve/SieveRuleEditor.qml:247
 #: mail/sieve/SieveRuleEditor.qml:303
-#, fuzzy, kde-format
-#| msgid "Optional"
+#, kde-format
 msgctxt "@info:placeholder"
 msgid "Optional"
 msgstr "اختياري"
 
 #: mail/sieve/SieveOutOfOfficePage.qml:81 mail/sieve/SieveRuleEditor.qml:254
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "New Message"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "Message"
-msgstr "رسالة جديدة"
+msgstr "الرسالة"
 
 #: mail/sieve/SieveOutOfOfficePage.qml:87 mail/sieve/SieveRuleEditor.qml:261
 #, kde-format
 msgctxt "@label:spinbox"
 msgid "Days between replies to the same sender (0 for the server's default)"
-msgstr ""
+msgstr "الأيام بين الردود على المرسل نفسه (0 لمبدئ الخادم)"
 
 #: mail/sieve/SieveOutOfOfficePage.qml:95
-#, fuzzy, kde-format
-#| msgctxt "@title:group"
-#| msgid "Addresses"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "Your other addresses"
-msgstr "العناوين"
+msgstr "عناوينك الأخرى"
 
 #: mail/sieve/SieveOutOfOfficePage.qml:96 mail/sieve/SieveRuleEditor.qml:271
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "Optional, separated by commas"
-msgstr ""
+msgstr "اختياري، مفصولة بفواصل"
 
 #: mail/sieve/SieveRuleDelegate.qml:91
-#, fuzzy, kde-format
-#| msgid "Enable"
+#, kde-format
 msgctxt "@option:check %1 is the name of a filter rule"
 msgid "Enable %1"
-msgstr "مكّن"
+msgstr "تمكين %1"
 
 #: mail/sieve/SieveRuleEditor.qml:20
-#, fuzzy, kde-format
-#| msgid "New Folder"
+#, kde-format
 msgctxt "@title"
 msgid "New Rule"
-msgstr "مجلّد جديد"
+msgstr "قاعدة جديدة"
 
 #: mail/sieve/SieveRuleEditor.qml:20
-#, fuzzy, kde-format
-#| msgctxt "@title"
-#| msgid "Edit Folder"
+#, kde-format
 msgctxt "@title"
 msgid "Edit Rule"
-msgstr "حرر المجلد"
+msgstr "تحرير القاعدة"
 
 #: mail/sieve/SieveRuleEditor.qml:29
-#, fuzzy, kde-format
-#| msgid "Delete All"
+#, kde-format
 msgctxt "@title:dialog"
 msgid "Delete Rule?"
-msgstr "احذف الكل"
+msgstr "حذف القاعدة؟"
 
 #: mail/sieve/SieveRuleEditor.qml:30
 #, kde-format
 msgctxt "@info"
 msgid "This can't be undone."
-msgstr ""
+msgstr "لا يمكن التراجع عن هذا."
 
 #: mail/sieve/SieveRuleEditor.qml:37
-#, fuzzy, kde-format
-#| msgid "Locations"
+#, kde-format
 msgctxt "@title:group"
 msgid "Conditions"
-msgstr "المواقع"
+msgstr "الشروط"
 
 #: mail/sieve/SieveRuleEditor.qml:45
 #, kde-format
 msgctxt "@label:listbox"
 msgid "Apply this rule if"
-msgstr ""
+msgstr "طبّق هذه القاعدة إذا"
 
 #: mail/sieve/SieveRuleEditor.qml:47
 #, kde-format
 msgctxt "@item:inlistbox Apply this rule if"
 msgid "All conditions match"
-msgstr ""
+msgstr "طابقت كل الشروط"
 
 #: mail/sieve/SieveRuleEditor.qml:48
 #, kde-format
 msgctxt "@item:inlistbox Apply this rule if"
 msgid "Any condition matches"
-msgstr ""
+msgstr "طابق أي شرط"
 
 #: mail/sieve/SieveRuleEditor.qml:77
 #, kde-format
 msgctxt "@item:inlistbox Part of an email"
 msgid "Anywhere"
-msgstr ""
+msgstr "في أي مكان"
 
 #: mail/sieve/SieveRuleEditor.qml:78
-#, fuzzy, kde-format
-#| msgid "From:"
+#, kde-format
 msgctxt "@item:inlistbox Part of an email"
 msgid "From"
-msgstr "من:"
+msgstr "من"
 
 #: mail/sieve/SieveRuleEditor.qml:79
 #, kde-format
 msgctxt "@item:inlistbox Part of an email"
 msgid "To or CC"
-msgstr ""
+msgstr "إلى أو نسخة"
 
 #: mail/sieve/SieveRuleEditor.qml:80
-#, fuzzy, kde-format
-#| msgid "Subject:"
+#, kde-format
 msgctxt "@item:inlistbox Part of an email"
 msgid "Subject"
-msgstr "الموضوع:"
+msgstr "الموضوع"
 
 #: mail/sieve/SieveRuleEditor.qml:81
 #, kde-format
 msgctxt "@item:inlistbox Part of an email"
 msgid "Mailing list"
-msgstr ""
+msgstr "القائمة البريدية"
 
 #: mail/sieve/SieveRuleEditor.qml:82
 #, kde-format
 msgctxt "@item:inlistbox Part of an email"
 msgid "Body"
-msgstr ""
+msgstr "النص"
 
 #: mail/sieve/SieveRuleEditor.qml:83
-#, fuzzy, kde-format
-#| msgid "Show week headers"
+#, kde-format
 msgctxt "@item:inlistbox Part of an email"
 msgid "Other header"
-msgstr "اعرض ترويسات الأسبوع"
+msgstr "ترويسة أخرى"
 
 #: mail/sieve/SieveRuleEditor.qml:88
 #, kde-format
 msgctxt "@label:listbox"
 msgid "Part of the message"
-msgstr ""
+msgstr "جزء من الرسالة"
 
 #: mail/sieve/SieveRuleEditor.qml:97
-#, fuzzy, kde-format
-#| msgid "No contacts"
+#, kde-format
 msgctxt "@item:inlistbox Filter condition"
 msgid "contains"
-msgstr "بلا متراسلين"
+msgstr "يحتوي"
 
 #: mail/sieve/SieveRuleEditor.qml:98
 #, kde-format
 msgctxt "@item:inlistbox Filter condition"
 msgid "does not contain"
-msgstr ""
+msgstr "لا يحتوي"
 
 #: mail/sieve/SieveRuleEditor.qml:99
-#, fuzzy, kde-format
-#| msgid "Miss"
+#, kde-format
 msgctxt "@item:inlistbox Filter condition"
 msgid "is"
-msgstr "الآنسة"
+msgstr "هو"
 
 #: mail/sieve/SieveRuleEditor.qml:100
 #, kde-format
 msgctxt "@item:inlistbox Filter condition"
 msgid "is not"
-msgstr ""
+msgstr "ليس"
 
 #: mail/sieve/SieveRuleEditor.qml:101
 #, kde-format
 msgctxt "@item:inlistbox Filter condition with * and ? as wildcards"
 msgid "matches"
-msgstr ""
+msgstr "يطابق"
 
 #: mail/sieve/SieveRuleEditor.qml:102
 #, kde-format
 msgctxt "@item:inlistbox Filter condition with * and ? as wildcards"
 msgid "does not match"
-msgstr ""
+msgstr "لا يطابق"
 
 #: mail/sieve/SieveRuleEditor.qml:104
 #, kde-format
 msgctxt "@item:inlistbox Filter condition"
 msgid "domain is"
-msgstr ""
+msgstr "النطاق هو"
 
 #: mail/sieve/SieveRuleEditor.qml:105
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid "No domain signature"
+#, kde-format
 msgctxt "@item:inlistbox Filter condition"
 msgid "domain is not"
-msgstr "لا توقيع للنطاق"
+msgstr "النطاق ليس"
 
 #: mail/sieve/SieveRuleEditor.qml:111
-#, fuzzy, kde-format
-#| msgid "Completion"
+#, kde-format
 msgctxt "@label:listbox"
 msgid "Comparison"
-msgstr "الإكمال"
+msgstr "المقارنة"
 
 #: mail/sieve/SieveRuleEditor.qml:120
-#, fuzzy, kde-format
-#| msgctxt "@label"
-#| msgid "Partner's name"
+#, kde-format
 msgctxt "@info:placeholder"
 msgid "Header name"
-msgstr "اسم الشّريك"
+msgstr "اسم الترويسة"
 
 #: mail/sieve/SieveRuleEditor.qml:133
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "Text to search for"
-msgstr ""
+msgstr "النص المطلوب البحث عنه"
 
 #: mail/sieve/SieveRuleEditor.qml:139
-#, fuzzy, kde-format
-#| msgid "Remove filtering tag"
+#, kde-format
 msgctxt "@action:button"
 msgid "Remove Condition"
-msgstr "أزل ترشيح الوسم"
+msgstr "أزل الشرط"
 
 #: mail/sieve/SieveRuleEditor.qml:155
-#, fuzzy, kde-format
-#| msgid "Add Contact"
+#, kde-format
 msgctxt "@action:button"
 msgid "Add Condition"
-msgstr "أضف مراسلا"
+msgstr "أضف شرطًا"
 
 #: mail/sieve/SieveRuleEditor.qml:163
 #, kde-format
 msgctxt "@title:group Actions of a filter rule"
 msgid "Then"
-msgstr ""
+msgstr "ثم"
 
 #: mail/sieve/SieveRuleEditor.qml:172
-#, fuzzy, kde-format
-#| msgctxt "@action"
-#| msgid "Mark as Unread"
+#, kde-format
 msgctxt "@option:check"
 msgid "Mark as read"
-msgstr "علّم كَغَير مقروءة"
+msgstr "علّم كمقروء"
 
 #: mail/sieve/SieveRuleEditor.qml:179
-#, fuzzy, kde-format
-#| msgctxt "@action"
-#| msgid "Mark as Important"
+#, kde-format
 msgctxt "@option:check"
 msgid "Mark as important"
-msgstr "علّمها هامّة"
+msgstr "علّم كمهم"
 
 #: mail/sieve/SieveRuleEditor.qml:186
-#, fuzzy, kde-format
-#| msgctxt "@action"
-#| msgid "Move to Trash"
+#, kde-format
 msgctxt "@option:check"
 msgid "Move to a folder"
-msgstr "انقل إلى المهملات"
+msgstr "انقل إلى مجلد"
 
 #: mail/sieve/SieveRuleEditor.qml:200
-#, fuzzy, kde-format
-#| msgid "Add Folder"
+#, kde-format
 msgctxt "@label:listbox"
 msgid "Folder"
-msgstr "أضف مجلدًا"
+msgstr "المجلد"
 
 #: mail/sieve/SieveRuleEditor.qml:208
 #, kde-format
 msgctxt "@option:check"
 msgid "Create the folder if it doesn't exist"
-msgstr ""
+msgstr "أنشئ المجلد إن لم يكن موجودًا"
 
 #: mail/sieve/SieveRuleEditor.qml:214
-#, fuzzy, kde-format
-#| msgctxt "@action"
-#| msgid "Forward"
+#, kde-format
 msgctxt "@option:check"
 msgid "Forward"
-msgstr "حوّل"
+msgstr "أعد التوجيه"
 
 #: mail/sieve/SieveRuleEditor.qml:221
-#, fuzzy, kde-format
-#| msgctxt "@action"
-#| msgid "Forward"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "Forward to"
-msgstr "حوّل"
+msgstr "أعد التوجيه إلى"
 
 #: mail/sieve/SieveRuleEditor.qml:222
-#, fuzzy, kde-format
-#| msgid "@person:example.com"
+#, kde-format
 msgctxt "@info:placeholder"
 msgid "email@example.com"
-msgstr "@person:example.com"
+msgstr "email@example.com"
 
 #: mail/sieve/SieveRuleEditor.qml:230
 #, kde-format
 msgctxt "@option:check"
 msgid "Keep a copy in the mailbox"
-msgstr ""
+msgstr "احتفظ بنسخة في صندوق البريد"
 
 #: mail/sieve/SieveRuleEditor.qml:231
 #, kde-format
 msgctxt "@info"
 msgid "Not supported by the server. The message will only be forwarded."
-msgstr ""
+msgstr "الخادم لا يدعم هذه الميزة. ستُعاد الرسالة بالتوجيه فقط."
 
 #: mail/sieve/SieveRuleEditor.qml:239
-#, fuzzy, kde-format
-#| msgctxt "@action"
-#| msgid "Reply to All"
+#, kde-format
 msgctxt "@option:check"
 msgid "Reply automatically"
-msgstr "ردّ على الكل"
+msgstr "رُدّ آليًا"
 
 #: mail/sieve/SieveRuleEditor.qml:270
-#, fuzzy, kde-format
-#| msgctxt "@title:group"
-#| msgid "Addresses"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "Your addresses"
-msgstr "العناوين"
+msgstr "عناوينك"
 
 #: mail/sieve/SieveRuleEditor.qml:278
-#, fuzzy, kde-format
-#| msgctxt "@action"
-#| msgid "Delete permanently"
+#, kde-format
 msgctxt "@option:check"
 msgid "Delete permanently"
-msgstr "احذف نهائيًّا"
+msgstr "احذف نهائيًا"
 
 #: mail/sieve/SieveRuleEditor.qml:279
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid "This message has no body text."
+#, kde-format
 msgctxt "@info"
 msgid "The message won't be moved to the trash."
-msgstr "لا نص لهذه الرسالة."
+msgstr "لن تُنقل الرسالة إلى المهملات."
 
 #: mail/sieve/SieveRuleEditor.qml:286
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Continue to Schedule"
+#, kde-format
 msgctxt "@option:check"
 msgid "Continue to apply other rules"
-msgstr "تابع إلى الجدولة"
+msgstr "تابع تطبيق القواعد الأخرى"
 
 #: mail/sieve/SieveRuleEditor.qml:294
 #, kde-format
 msgctxt "@title:group"
 msgid "Rule"
-msgstr ""
+msgstr "القاعدة"
 
 #: mail/sieve/SieveRuleEditor.qml:309
-#, fuzzy, kde-format
-#| msgid "Enable"
+#, kde-format
 msgctxt "@option:check"
 msgid "Enabled"
-msgstr "مكّن"
+msgstr "مُمكّنة"
 
 #: mail/sieve/SieveRuleEditor.qml:316
-#, fuzzy, kde-format
-#| msgid "Delete All"
+#, kde-format
 msgctxt "@action:button"
 msgid "Delete Rule…"
-msgstr "احذف الكل"
+msgstr "احذف القاعدة…"
 
 #: mail/sieve/SieveRulePage.qml:54
 #, kde-format
@@ -5958,346 +5858,307 @@ msgctxt "@info"
 msgid ""
 "The script “%1” is inactive. The rule won't be applied until you activate "
 "the script in the settings."
-msgstr ""
+msgstr "السكربت «%1» غير نشط. لن تُطبّق القاعدة حتى تنشّط السكربت في الإعدادات."
 
 #: mail/sieve/SieveRulePage.qml:77
 #, kde-format
 msgctxt "@info"
 msgid "Your changes to this rule haven't been saved."
-msgstr ""
+msgstr "لم تُحفظ تغييراتك على هذه القاعدة."
 
 #: mail/sieve/SieveScriptDelegate.qml:46
-#, fuzzy, kde-format
-#| msgid "Actions"
+#, kde-format
 msgctxt "@info:status"
 msgid "Active"
-msgstr "الإجراءات"
+msgstr "نشطة"
 
 #: mail/sieve/SieveScriptDelegate.qml:46
 #, kde-format
 msgctxt "@info:status"
 msgid "Inactive"
-msgstr ""
+msgstr "غير نشطة"
 
 #: mail/sieve/SieveScriptDelegate.qml:55 mail/sieve/SieveSettingsPage.qml:304
-#, fuzzy, kde-format
-#| msgctxt "@action:button Create new calendar"
-#| msgid "Create New"
+#, kde-format
 msgctxt "@action:button"
 msgid "Create Rule"
-msgstr "أنشئ جديدًا"
+msgstr "أنشئ قاعدة"
 
 #: mail/sieve/SieveScriptDelegate.qml:67
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Edit Draft"
+#, kde-format
 msgctxt "@action:button"
 msgid "Edit Script"
-msgstr "تحرير المسودة"
+msgstr "حرّر النص"
 
 #: mail/sieve/SieveScriptDelegate.qml:79
 #, kde-format
 msgctxt "@option:check %1 is the name of a script"
 msgid "Activate %1"
-msgstr ""
+msgstr "فعّل %1"
 
 #: mail/sieve/sievescriptmodel.cpp:20
 #, kde-format
 msgctxt "@info Part of an email"
 msgid "Anywhere"
-msgstr ""
+msgstr "أي مكان"
 
 #: mail/sieve/sievescriptmodel.cpp:22
-#, fuzzy, kde-format
-#| msgid "From:"
+#, kde-format
 msgctxt "@info Part of an email"
 msgid "From"
-msgstr "من:"
+msgstr "من"
 
 #: mail/sieve/sievescriptmodel.cpp:24
 #, kde-format
 msgctxt "@info Part of an email"
 msgid "To or CC"
-msgstr ""
+msgstr "إلى أو نسخة"
 
 #: mail/sieve/sievescriptmodel.cpp:26
-#, fuzzy, kde-format
-#| msgid "Subject:"
+#, kde-format
 msgctxt "@info Part of an email"
 msgid "Subject"
-msgstr "الموضوع:"
+msgstr "الموضوع"
 
 #: mail/sieve/sievescriptmodel.cpp:28
 #, kde-format
 msgctxt "@info Part of an email"
 msgid "Mailing list"
-msgstr ""
+msgstr "القائمة البريدية"
 
 #: mail/sieve/sievescriptmodel.cpp:30
 #, kde-format
 msgctxt "@info Part of an email"
 msgid "Body"
-msgstr ""
+msgstr "النص"
 
 #: mail/sieve/sievescriptmodel.cpp:42
 #, kde-format
 msgctxt "@info %1 is a part of an email, e.g. Subject"
 msgid "%1 contains “%2”"
-msgstr ""
+msgstr "%1 يحتوي على «%2»"
 
 #: mail/sieve/sievescriptmodel.cpp:44
 #, kde-format
 msgctxt "@info %1 is a part of an email, e.g. Subject"
 msgid "%1 does not contain “%2”"
-msgstr ""
+msgstr "%1 لا يحتوي على «%2»"
 
 #: mail/sieve/sievescriptmodel.cpp:46
 #, kde-format
 msgctxt "@info %1 is a part of an email, e.g. Subject"
 msgid "%1 is “%2”"
-msgstr ""
+msgstr "%1 هو «%2»"
 
 #: mail/sieve/sievescriptmodel.cpp:48
 #, kde-format
 msgctxt "@info %1 is a part of an email, e.g. Subject"
 msgid "%1 is not “%2”"
-msgstr ""
+msgstr "%1 ليس «%2»"
 
 #: mail/sieve/sievescriptmodel.cpp:50
 #, kde-format
 msgctxt "@info %1 is a part of an email, e.g. Subject"
 msgid "%1 matches “%2”"
-msgstr ""
+msgstr "%1 يطابق «%2»"
 
 #: mail/sieve/sievescriptmodel.cpp:52
 #, kde-format
 msgctxt "@info %1 is a part of an email, e.g. Subject"
 msgid "%1 does not match “%2”"
-msgstr ""
+msgstr "%1 لا يطابق «%2»"
 
 #: mail/sieve/sievescriptmodel.cpp:54
 #, kde-format
 msgctxt "@info %1 is a part of an email containing an address, e.g. From"
 msgid "%1 domain is “%2”"
-msgstr ""
+msgstr "نطاق %1 هو «%2»"
 
 #: mail/sieve/sievescriptmodel.cpp:56
 #, kde-format
 msgctxt "@info %1 is a part of an email containing an address, e.g. From"
 msgid "%1 domain is not “%2”"
-msgstr ""
+msgstr "نطاق %1 ليس «%2»"
 
 #: mail/sieve/sievescriptmodel.cpp:72
-#, fuzzy, kde-format
-#| msgctxt "@action"
-#| msgid "Reply to All"
+#, kde-format
 msgctxt "@info Filter action, %1 and %2 are dates"
 msgid "Reply automatically from %1 to %2"
-msgstr "ردّ على الكل"
+msgstr "رد آليًا من %1 إلى %2"
 
 #: mail/sieve/sievescriptmodel.cpp:75
-#, fuzzy, kde-format
-#| msgctxt "@action"
-#| msgid "Reply to All"
+#, kde-format
 msgctxt "@info Filter action, %1 is a date"
 msgid "Reply automatically from %1"
-msgstr "ردّ على الكل"
+msgstr "رد آليًا من %1"
 
 #: mail/sieve/sievescriptmodel.cpp:78
-#, fuzzy, kde-format
-#| msgctxt "@action"
-#| msgid "Reply to All"
+#, kde-format
 msgctxt "@info Filter action, %1 is a date"
 msgid "Reply automatically until %1"
-msgstr "ردّ على الكل"
+msgstr "رد آليًا حتى %1"
 
 #: mail/sieve/sievescriptmodel.cpp:80
-#, fuzzy, kde-format
-#| msgctxt "@action"
-#| msgid "Reply to All"
+#, kde-format
 msgctxt "@info Filter action"
 msgid "Reply automatically"
-msgstr "ردّ على الكل"
+msgstr "رد آليًا"
 
 #: mail/sieve/sievescriptmodel.cpp:89
-#, fuzzy, kde-format
-#| msgid "Office"
+#, kde-format
 msgctxt "@info"
 msgid "Out of office"
-msgstr "المكتب"
+msgstr "خارج المكتب"
 
 #: mail/sieve/sievescriptmodel.cpp:92
-#, fuzzy, kde-format
-#| msgctxt "@option:check"
-#| msgid "Sign message"
+#, kde-format
 msgctxt "@info"
 msgid "All messages"
-msgstr "وقّع الرسالة"
+msgstr "كل الرسائل"
 
 #: mail/sieve/sievescriptmodel.cpp:98
-#, fuzzy, kde-format
-#| msgid "Custom"
+#, kde-format
 msgctxt "@info"
 msgid "Custom rule"
-msgstr "مخصّص"
+msgstr "قاعدة مخصصة"
 
 #: mail/sieve/sievescriptmodel.cpp:106
 #, kde-format
 msgctxt "@info Filter conditions that all need to match"
 msgid "%1 and %2"
-msgstr ""
+msgstr "%1 و%2"
 
 #: mail/sieve/sievescriptmodel.cpp:108
 #, kde-format
 msgctxt "@info Filter conditions of which one needs to match"
 msgid "%1 or %2"
-msgstr ""
+msgstr "%1 أو %2"
 
 #: mail/sieve/sievescriptmodel.cpp:128
-#, fuzzy, kde-format
-#| msgctxt "@action"
-#| msgid "Move to…"
+#, kde-format
 msgctxt "@info Filter action"
 msgid "Move to %1"
-msgstr "انقل إلى…"
+msgstr "انقل إلى %1"
 
 #: mail/sieve/sievescriptmodel.cpp:131
-#, fuzzy, kde-format
-#| msgctxt "@action"
-#| msgid "Delete permanently"
+#, kde-format
 msgctxt "@info Filter action"
 msgid "Delete permanently"
-msgstr "احذف نهائيًّا"
+msgstr "احذف نهائيًا"
 
 #: mail/sieve/sievescriptmodel.cpp:134
-#, fuzzy, kde-format
-#| msgctxt "@action"
-#| msgid "Mark as Unread"
+#, kde-format
 msgctxt "@info Filter action"
 msgid "Mark as read"
-msgstr "علّم كَغَير مقروءة"
+msgstr "علّم كمقروء"
 
 #: mail/sieve/sievescriptmodel.cpp:137
-#, fuzzy, kde-format
-#| msgctxt "@action"
-#| msgid "Mark as Important"
+#, kde-format
 msgctxt "@info Filter action"
 msgid "Mark as important"
-msgstr "علّمها هامّة"
+msgstr "علّم كمهم"
 
 #: mail/sieve/sievescriptmodel.cpp:140
 #, kde-format
 msgctxt "@info Filter action"
 msgid "Send a copy to %1"
-msgstr ""
+msgstr "أرسل نسخة إلى %1"
 
 #: mail/sieve/sievescriptmodel.cpp:141
-#, fuzzy, kde-format
-#| msgctxt "@action"
-#| msgid "Forward"
+#, kde-format
 msgctxt "@info Filter action"
 msgid "Forward to %1"
-msgstr "حوّل"
+msgstr "أعد التوجيه إلى %1"
 
 #: mail/sieve/sievescriptmodel.cpp:146
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Keep Editing"
+#, kde-format
 msgctxt "@info Filter action"
 msgid "Keep in inbox"
-msgstr "واصل التحرير"
+msgstr "أبقِ في الوارد"
 
 #: mail/sieve/SieveSettingsPage.qml:64
 #, kde-format
 msgctxt "@action"
 msgid "Out of Office…"
-msgstr ""
+msgstr "خارج المكتب…"
 
 #: mail/sieve/SieveSettingsPage.qml:74
-#, fuzzy, kde-format
-#| msgid "New Contact…"
+#, kde-format
 msgctxt "@action"
 msgid "New Script…"
-msgstr "متراسل جديد…"
+msgstr "نص برمجي جديد…"
 
 #: mail/sieve/SieveSettingsPage.qml:80
-#, fuzzy, kde-format
-#| msgctxt "@action:inmenu"
-#| msgid "Account Settings"
+#, kde-format
 msgctxt "@action"
 msgid "Account Settings…"
-msgstr "إعدادات الحساب"
+msgstr "إعدادات الحساب…"
 
 #: mail/sieve/SieveSettingsPage.qml:87
-#, fuzzy, kde-format
-#| msgid "Refresh All"
+#, kde-format
 msgctxt "@action"
 msgid "Refresh"
-msgstr "حدّث الكل"
+msgstr "حدّث"
 
 #: mail/sieve/SieveSettingsPage.qml:116
 #, kde-format
 msgctxt "@title:dialog"
 msgid "New Script"
-msgstr ""
+msgstr "نص برمجي جديد"
 
 #: mail/sieve/SieveSettingsPage.qml:131
-#, fuzzy, kde-format
-#| msgid "Contact name"
+#, kde-format
 msgctxt "@info:placeholder"
 msgid "Script name"
-msgstr "اسم المتراسل"
+msgstr "اسم النص البرمجي"
 
 #: mail/sieve/SieveSettingsPage.qml:186
-#, fuzzy, kde-format
-#| msgid "Accounts"
+#, kde-format
 msgctxt "@label:listbox"
 msgid "IMAP account"
-msgstr "الحسابات"
+msgstr "حساب IMAP"
 
 #: mail/sieve/SieveSettingsPage.qml:276
 #, kde-format
 msgctxt "@info"
 msgid "No account with server filters"
-msgstr ""
+msgstr "لا يوجد حساب بمرشحات الخادم"
 
 #: mail/sieve/SieveSettingsPage.qml:279
 #, kde-format
 msgctxt "@info"
 msgid "Not connected to the filter server"
-msgstr ""
+msgstr "غير متصل بخادم المرشحات"
 
 #: mail/sieve/SieveSettingsPage.qml:282
 #, kde-format
 msgctxt "@info"
 msgid "No matching rules"
-msgstr ""
+msgstr "لا توجد قواعد مطابقة"
 
 #: mail/sieve/SieveSettingsPage.qml:283
 #, kde-format
 msgctxt "@info"
 msgid "No rules yet"
-msgstr ""
+msgstr "لا توجد قواعد بعد"
 
 #: mail/sieve/SieveSettingsPage.qml:287
 #, kde-format
 msgctxt "@info"
 msgid "Turn on Sieve filters in the settings of an IMAP account to use them."
-msgstr ""
+msgstr "شغّل مرشحات Sieve في إعدادات حساب IMAP لاستخدامها."
 
 #: mail/sieve/SieveSettingsPage.qml:294
 #, kde-format
 msgctxt "@info"
 msgid "Rules let you take actions automatically when a message arrives."
-msgstr ""
+msgstr "تتيح لك القواعد تنفيذ إجراءات آليًا عند وصول رسالة."
 
 #: mail/sieve/SieveSettingsPage.qml:313
-#, fuzzy, kde-format
-#| msgctxt "@action:inmenu"
-#| msgid "Account Settings"
+#, kde-format
 msgctxt "@action:button"
 msgid "Account Settings…"
-msgstr "إعدادات الحساب"
+msgstr "إعدادات الحساب…"
 
 #~ msgid " , is overdue"
 #~ msgstr "  تأخّرت"
