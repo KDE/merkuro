@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: kalendar\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2027-01-01 01:04+0000\n"
-"PO-Revision-Date: 2026-12-25 07:48+0200\n"
+"PO-Revision-Date: 2027-01-01 07:45+0200\n"
 "Last-Translator: Alexander Yavorsky <kekcuha@gmail.com>\n"
 "Language-Team: Basealt Translation Team\n"
 "Language: ru\n"
@@ -389,32 +389,25 @@ msgid "All Tasks"
 msgstr "Все задачи"
 
 #: calendar/qml/BottomToolBar.qml:17
-#, fuzzy, kde-format
-#| msgctxt "@title"
-#| msgid "Schedule"
+#, kde-format
 msgctxt "@action:button"
 msgid "Schedule"
 msgstr "Расписание"
 
 #: calendar/qml/BottomToolBar.qml:22
-#, fuzzy, kde-format
-#| msgctxt "@title"
-#| msgid "Month"
+#, kde-format
 msgctxt "@action:button"
 msgid "Month"
 msgstr "Месяц"
 
 #: calendar/qml/BottomToolBar.qml:27
-#, fuzzy, kde-format
-#| msgctxt "@title"
-#| msgid "Week"
+#, kde-format
 msgctxt "@action:button"
 msgid "Week"
 msgstr "Неделя"
 
 #: calendar/qml/BottomToolBar.qml:32
-#, fuzzy, kde-format
-#| msgid "Tasks"
+#, kde-format
 msgctxt "@action:button"
 msgid "Tasks"
 msgstr "Задачи"
@@ -795,11 +788,10 @@ msgid "Collapse Main Drawer"
 msgstr "Свернуть боковую панель"
 
 #: calendar/qml/Controls/NewEventSlot.qml:19
-#, fuzzy, kde-format
-#| msgid "New Event…"
+#, kde-format
 msgctxt "@action:button %1 is a time"
 msgid "New Event at %1"
-msgstr "Создать событие…"
+msgstr "Создать событие в %1"
 
 #: calendar/qml/Controls/TitleDateButton.qml:36
 #: calendar/qml/Controls/TitleDateButton.qml:41
@@ -1056,6 +1048,8 @@ msgid ""
 "Google Calendar allows up to five reminders per event. Remove extra "
 "reminders before saving."
 msgstr ""
+"В календаре Google у события может быть не более пяти напоминаний. Удалите "
+"лишние напоминания перед сохранением."
 
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:220
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:223
@@ -1312,7 +1306,7 @@ msgstr "Добавить напоминание"
 #, kde-format
 msgctxt "@info"
 msgid "Google Calendar allows up to five reminders per event."
-msgstr ""
+msgstr "В календаре Google у события может быть не более пяти напоминаний."
 
 #: calendar/qml/Dialogs/IncidenceEditorPage.qml:1045
 #, kde-format
@@ -1442,8 +1436,7 @@ msgid "Configure"
 msgstr "Параметры"
 
 #: calendar/qml/Drawers/MainDrawer.qml:254
-#, fuzzy, kde-format
-#| msgid "Undo"
+#, kde-format
 msgctxt "@action:inmenu"
 msgid "Undo"
 msgstr "Отменить"
@@ -1455,8 +1448,7 @@ msgid "Undo: %1"
 msgstr "Отменить: %1"
 
 #: calendar/qml/Drawers/MainDrawer.qml:264
-#, fuzzy, kde-format
-#| msgid "Redo"
+#, kde-format
 msgctxt "@action:inmenu"
 msgid "Redo"
 msgstr "Повторить"
@@ -1715,8 +1707,7 @@ msgid "Reset"
 msgstr "Сбросить"
 
 #: calendar/qml/MainViews/BasicInternalHourlyView.qml:335
-#, fuzzy, kde-format
-#| msgid "All day"
+#, kde-format
 msgctxt "@label events lasting the whole day"
 msgid "All day"
 msgstr "Весь день"
@@ -1732,24 +1723,20 @@ msgid "<b>Today</b>"
 msgstr "<b>Сегодня</b>"
 
 #: calendar/qml/MainViews/DayGridViewForeground.qml:164
-#, fuzzy, kde-format
-#| msgid "%1%"
+#, kde-format
 msgctxt "@action:button number of events that are not shown"
 msgid "+%1"
-msgstr "%1 %"
+msgstr "+%1"
 
 #: calendar/qml/MainViews/DayGridViewForeground.qml:165
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid "%1 entry"
-#| msgid_plural "%1 entries"
+#, kde-format
 msgctxt "@action:button"
 msgid "Show %1 more entry"
 msgid_plural "Show %1 more entries"
-msgstr[0] "%1 запись"
-msgstr[1] "%1 записи"
-msgstr[2] "%1 записей"
-msgstr[3] "%1 запись"
+msgstr[0] "Показать ещё %1 запись"
+msgstr[1] "Показать ещё %1 записи"
+msgstr[2] "Показать ещё %1 записей"
+msgstr[3] "Показать ещё %1 запись"
 
 #: calendar/qml/MainViews/HourlyView.qml:62
 #, kde-format
@@ -1890,20 +1877,16 @@ msgid "Create"
 msgstr "Создать"
 
 #: calendar/qml/MainViews/TodoTreeView.qml:398
-#, fuzzy, kde-format
-#| msgctxt "@info:accessible Address book group state"
-#| msgid "Collapsed"
+#, kde-format
 msgctxt "@action:button"
 msgid "Collapse Subtasks"
-msgstr "Свёрнута"
+msgstr "Свернуть подзадачи"
 
 #: calendar/qml/MainViews/TodoTreeView.qml:398
-#, fuzzy, kde-format
-#| msgid "Sub-task"
-#| msgid_plural "Sub-tasks"
+#, kde-format
 msgctxt "@action:button"
 msgid "Expand Subtasks"
-msgstr "Подзадачи"
+msgstr "Развернуть подзадачи"
 
 #: calendar/qml/MainViews/TodoView.qml:49
 #: calendar/qml/Settings/ConfigurationsView.qml:24
@@ -2247,27 +2230,22 @@ msgid "Show completed subtasks"
 msgstr "Показывать завершённые подзадачи"
 
 #: calendar/qml/Settings/ViewSettingsPage.qml:18
-#, fuzzy, kde-format
-#| msgctxt "@title"
-#| msgid "General"
+#, kde-format
 msgctxt "@title:group"
 msgid "General"
 msgstr "Общие"
 
 #: calendar/qml/Settings/ViewSettingsPage.qml:25
-#, fuzzy, kde-format
-#| msgid "First name or chosen name"
+#, kde-format
 msgctxt "@label:listbox"
 msgid "First day of the week"
-msgstr "Имя"
+msgstr "Первый день недели"
 
 #: calendar/qml/Settings/ViewSettingsPage.qml:30
-#, fuzzy, kde-format
-#| msgctxt "@action:button Set the outgoing account as the default"
-#| msgid "Set as default"
+#, kde-format
 msgctxt "@item:inlistbox first day of the week, %1 is the name of a day"
 msgid "System default (%1)"
-msgstr "Установить по умолчанию"
+msgstr "Как в системе (%1)"
 
 #: calendar/qml/Settings/ViewSettingsPage.qml:53
 #, kde-format
@@ -3089,12 +3067,10 @@ msgid "New Contact Group"
 msgstr "Создать группу контактов"
 
 #: contacts/qml/ContactView.qml:82
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Create"
+#, kde-format
 msgctxt "@action:button"
 msgid "Create…"
-msgstr "Создать"
+msgstr "Создать…"
 
 #: contacts/qml/ContactView.qml:121
 #, kde-format
@@ -4504,34 +4480,28 @@ msgid "Reschedule"
 msgstr "Перенести"
 
 #: mail/mailapplication.cpp:95
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "New Message"
+#, kde-format
 msgctxt "@action"
 msgid "Next Message"
-msgstr "Новое сообщение"
+msgstr "Следующее письмо"
 
 #: mail/mailapplication.cpp:99
-#, fuzzy, kde-format
-#| msgid "Previous Week"
+#, kde-format
 msgctxt "@action"
 msgid "Previous Message"
-msgstr "Предыдущая неделя"
+msgstr "Предыдущее письмо"
 
 #: mail/mailapplication.cpp:103
-#, fuzzy, kde-format
-#| msgctxt "@action"
-#| msgid "Thread Messages"
+#, kde-format
 msgctxt "@action"
 msgid "Next Unread Message"
-msgstr "Письма дискуссиями"
+msgstr "Следующее непрочитанное письмо"
 
 #: mail/mailapplication.cpp:108
-#, fuzzy, kde-format
-#| msgid "Previous Work Week"
+#, kde-format
 msgctxt "@action"
 msgid "Previous Unread Message"
-msgstr "Предыдущая рабочая неделя"
+msgstr "Предыдущее непрочитанное письмо"
 
 #: mail/mailclient.cpp:159
 #, kde-format
@@ -4708,7 +4678,7 @@ msgstr "Криптографический модуль не создал заш
 #, kde-format
 msgctxt "@info:status"
 msgid "Aborting…"
-msgstr ""
+msgstr "Прерывание…"
 
 #: mail/qml/actions/DeleteFolderAction.qml:23
 #: mail/qml/actions/DeleteFolderAction.qml:28
@@ -4878,12 +4848,10 @@ msgid "Toggle threaded message view"
 msgstr "Показывать письма дискуссиями"
 
 #: mail/qml/FolderView.qml:194
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "New Message"
+#, kde-format
 msgctxt "@action:button"
 msgid "New Message…"
-msgstr "Новое сообщение"
+msgstr "Создать письмо…"
 
 #: mail/qml/FolderView.qml:228
 #, kde-format
@@ -4948,7 +4916,7 @@ msgstr "Почтовый ящик пуст"
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "Loading…"
-msgstr ""
+msgstr "Загрузка…"
 
 #: mail/qml/mailboxselector/MailBoxListPage.qml:13
 #, kde-format
